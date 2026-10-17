@@ -23,7 +23,7 @@ from itsdangerous import (
     SignatureExpired,
 )
 
-from models import db, Product, User, Order
+from models import db, Product, User, Order, Wishlist
 
 
 # ==========================================
@@ -138,8 +138,56 @@ def is_admin():
 
 
 @app.context_processor
-def inject_admin_status():
-    return {"is_admin": is_admin}
+def inject_wishlist_and_admin():
+    user = current_user()
+    if user:
+        try:
+            count = Wishlist.query.filter_by(user_id=user.id).count()
+        except Exception:
+            count = 0
+        return {"is_admin": is_admin(), "wishlist_count": count}
+    return {"is_admin": is_admin(), "wishlist_count": 0}
+
+# --- WISHLIST ROUTES ---
+@app.route("/wishlist")
+def wishlist_page():
+    user = current_user()
+    if not user:
+        flash("Please log in to view your wishlist.")
+        return redirect(url_for("login"))
+    items = Wishlist.query.filter_by(user_id=user.id).order_by(Wishlist.id.desc()).all()
+    return render_template("wishlist.html", items=items)
+
+@app.route("/add-to-wishlist/<int:product_id>", methods=["POST"])
+def add_to_wishlist(product_id):
+    user = current_user()
+    if not user:
+        flash("Please log in to save items.")
+        return redirect(url_for("login"))
+    product = db.session.get(Product, product_id)
+    if not product:
+        flash("Product not found.")
+        return redirect(url_for("shop"))
+    exists = Wishlist.query.filter_by(user_id=user.id, product_id=product_id).first()
+    if not exists:
+        db.session.add(Wishlist(user_id=user.id, product_id=product_id))
+        db.session.commit()
+        flash(f"{product.name} added to wishlist!")
+    else:
+        flash("Already in wishlist.")
+    return redirect(request.referrer or url_for("shop"))
+
+@app.route("/remove-from-wishlist/<int:product_id>", methods=["POST"])
+def remove_from_wishlist(product_id):
+    user = current_user()
+    if not user:
+        return redirect(url_for("login"))
+    item = Wishlist.query.filter_by(user_id=user.id, product_id=product_id).first()
+    if item:
+        db.session.delete(item)
+        db.session.commit()
+        flash("Removed from wishlist.")
+    return redirect(url_for("wishlist_page"))
 
 @app.route('/googledc57c5c4d08a9272.html')
 def google_verify():

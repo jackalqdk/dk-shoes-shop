@@ -452,6 +452,7 @@
     <a href="{{ url_for('shop') }}">All Shoes</a>
     <a href="{{ url_for('categories') }}">Categories</a>
     <a href="{{ url_for('cart') }}">My Cart</a>
+    <a href="{{ url_for('wishlist_page') }}">Wishlist ({{ wishlist_count }})</a>
     <a href="{{ url_for('account') }}">My Account</a>
 </nav>
 
@@ -518,7 +519,7 @@
                         ₦{{ "{:,.2f}".format(product.price|float) }}
                     </div>
 
-                    <button
+                                        <button
                         type="button"
                         class="add-button"
                         data-add-url="{{ url_for('add_to_cart', product_id=product.id) }}"
@@ -526,6 +527,12 @@
                     >
                         ADD TO CART 🛒
                     </button>
+
+                    <form method="POST" action="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="margin-top:8px;">
+                        <button type="submit" style="width:100%; background:white; color:#123b65; border:1px solid #123b65; padding:10px; border-radius:3px; font-size:11px; font-weight:bold; cursor:pointer;">
+                            ♡ ADD TO WISHLIST
+                        </button>
+                    </form>
 
                 </div>
             </article>

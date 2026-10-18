@@ -278,18 +278,31 @@ def home():
 
 
 # ==========================================
-# SHOP PAGE
+# SHOP PAGE - FIXED SEARCH + CATEGORY FILTER
 # ==========================================
 
 @app.route("/shop")
 def shop():
     search = request.args.get("q", "").strip()
+    category = request.args.get("category", "").strip()
 
     query = Product.query
 
     if search:
         query = query.filter(
-            Product.name.ilike(f"%{search}%")
+            db.or_(
+                Product.name.ilike(f"%{search}%"),
+                Product.description.ilike(f"%{search}%")
+            )
+        )
+    
+    if category:
+        query = query.filter(
+            db.or_(
+                Product.name.ilike(f"%{category}%"),
+                Product.description.ilike(f"%{category}%"),
+                Product.category.ilike(f"%{category}%") if hasattr(Product, 'category') else Product.name.ilike(f"%{category}%")
+            )
         )
 
     products = query.order_by(
@@ -299,25 +312,66 @@ def shop():
     return render_template(
         "shop.html",
         products=products,
-        search=search
+        search=search,
+        selected_category=category
     )
 
-
 # ==========================================
-# CATEGORIES
+# CATEGORIES - NOW FILTERS
 # ==========================================
 
 @app.route("/categories")
 def categories():
-    products = Product.query.order_by(
+    category = request.args.get("cat", "").strip()
+    search = request.args.get("q", "").strip()
+    
+    query = Product.query
+    
+    if category:
+        query = query.filter(
+            db.or_(
+                Product.name.ilike(f"%{category}%"),
+                Product.description.ilike(f"%{category}%")
+            )
+        )
+    
+    if search:
+        query = query.filter(
+            db.or_(
+                Product.name.ilike(f"%{search}%"),
+                Product.description.ilike(f"%{search}%")
+            )
+        )
+
+    products = query.order_by(
         Product.id.desc()
     ).all()
 
+    # Get unique categories from product names (simple auto-categorization)
+    all_products = Product.query.all()
+    cats = set()
+    for p in all_products:
+        name_lower = p.name.lower()
+        if "sneaker" in name_lower or "air" in name_lower:
+            cats.add("Sneakers")
+        if "boot" in name_lower:
+            cats.add("Boots")
+        if "slipper" in name_lower or "slide" in name_lower:
+            cats.add("Slippers")
+        if "loafer" in name_lower or "formal" in name_lower or "office" in name_lower:
+            cats.add("Formal")
+        if "sandal" in name_lower:
+            cats.add("Sandals")
+    # Always have these
+    cats.update(["Sneakers", "Boots", "Formal", "Sandals", "Slippers"])
+
     return render_template(
         "categories.html",
-        products=products
+        products=products,
+        categories=sorted(cats),
+        selected_category=category,
+        search=search
     )
-
 
 # ==========================================
 # SHOPPING CART
@@ -1196,11 +1250,63 @@ def update_order_status(order_id):
     flash(f"Order #{order.id} status updated to {new_status}.")
     return redirect(url_for("admin_orders"))
 
+# This runs when Render starts (gunicorn)
+with app.app_context():
+    db.create_all()
+    try:
+        db.session.execute(db.text("""
+            CREATE TABLE IF NOT EXISTS wishlist (
+                id SERIAL PRIMARY KEY,
+                user_id INTEGER NOT NULL REFERENCES users(id),
+                product_id INTEGER NOT NULL REFERENCES products(id),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+        """))
+        db.session.commit()
+        print("Wishlist table ensured on startup!")
+    except Exception as e:
+        print(f"Startup wishlist check: {e}")
+        db.session.rollback()
 
 # ==========================================
-# RUN WEBSITE
+# RATINGS / REVIEWS
 # ==========================================
 
+@app.route("/product/<int:product_id>")
+def product_detail(product_id):
+    product = Product.query.get_or_404(product_id)
+    reviews = Review.query.filter_by(product_id=product_id).order_by(Review.created_at.desc()).all()
+    avg_rating = 0
+    if reviews:
+        avg_rating = sum(r.rating for r in reviews) / len(reviews)
+    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating)
+
+@app.route("/product/<int:product_id>/review", methods=["POST"])
+def add_review(product_id):
+    if not session.get("user_id"):
+        flash("Login to review")
+        return redirect(url_for("login"))
+    
+    rating = int(request.form.get("rating", 0))
+    comment = request.form.get("comment", "").strip()
+    
+    if rating < 1 or rating > 5:
+        flash("Rating must be 1-5")
+        return redirect(url_for("product_detail", product_id=product_id))
+    
+    # Check if already reviewed
+    existing = Review.query.filter_by(user_id=session["user_id"], product_id=product_id).first()
+    if existing:
+        existing.rating = rating
+        existing.comment = comment
+    else:
+        review = Review(user_id=session["user_id"], product_id=product_id, rating=rating, comment=comment)
+        db.session.add(review)
+    
+    db.session.commit()
+    flash("Review added!")
+    return redirect(url_for("product_detail", product_id=product_id))
+    
 if __name__ == "__main__":
   app.run(
     host="0.0.0.0",

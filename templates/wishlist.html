@@ -1,31 +1,94 @@
-{% extends "base.html" %}
-{% block content %}
-<div style="max-width:900px; margin:40px auto; padding:20px;">
-  <h2>My Wishlist ({{ items|length }})</h2>
-  <a href="{{ url_for('shop') }}">← Continue Shopping</a>
-  <hr>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - DK Shoes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .wishlist-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .wishlist-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .remove-btn {
+            width: 100%;
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .empty-wishlist {
+            text-align: center;
+            padding: 50px;
+            background: #f8f8f8;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<header class="main-header">
+    <div class="logo">DK SHOES</div>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('shop') }}">Shop</a>
+        <a href="{{ url_for('wishlist_page') }}">Wishlist ({{ wishlist_count }})</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+        <a href="{{ url_for('account') }}">Account</a>
+    </nav>
+</header>
 
-  {% if not items %}
-    <p>Your wishlist is empty.</p>
-  {% else %}
-    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:20px;">
-      {% for item in items %}
-      <div style="border:1px solid #ddd; padding:15px; border-radius:8px; text-align:center;">
-        <img src="{{ url_for('static', filename='images/' + item.product.image) }}" 
-             style="width:100%; height:200px; object-fit:cover; border-radius:5px;">
-        <h4 style="margin-top:10px;">{{ item.product.name }}</h4>
-        <p><strong>${{ item.product.price }}</strong></p>
-        
-        <form method="POST" action="{{ url_for('add_to_cart', product_id=item.product.id) }}" style="display:inline;">
-          <button type="submit" style="background:black; color:white; padding:8px 12px; border:none; border-radius:4px; cursor:pointer;">Add to Cart</button>
-        </form>
+<section class="section">
+    <h1>My Wishlist ♡</h1>
 
-        <form method="POST" action="{{ url_for('remove_from_wishlist', product_id=item.product.id) }}" style="display:inline;">
-          <button type="submit" style="background:red; color:white; padding:8px 12px; border:none; border-radius:4px; cursor:pointer;">Remove</button>
-        </form>
-      </div>
-      {% endfor %}
-    </div>
-  {% endif %}
-</div>
-{% endblock %}
+    {% if items %}
+        <div class="wishlist-grid">
+            {% for item in items %}
+                <div class="wishlist-card">
+                    <img src="{{ url_for('static', filename='images/' + item.product.image) }}" alt="{{ item.product.name }}">
+                    <h3>{{ item.product.name }}</h3>
+                    <p>₦{{ "%.2f"|format(item.product.price) }}</p>
+                    <form method="POST" action="{{ url_for('add_to_cart', product_id=item.product.id) }}">
+                        <button type="submit" style="width:100%; background:#123b65; color:white; padding:10px; border:none; border-radius:5px; margin-top:8px; cursor:pointer;">ADD TO CART</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('remove_from_wishlist', product_id=item.product.id) }}">
+                        <button type="submit" class="remove-btn">Remove</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-wishlist">
+            <h2>Your wishlist is empty 😢</h2>
+            <p>Save your favorite shoes here</p>
+            <a href="{{ url_for('shop') }}" style="display:inline-block; margin-top:15px; padding:12px 20px; background:#123b65; color:white; text-decoration:none; border-radius:5px;">Go Shopping</a>
+        </div>
+    {% endif %}
+</section>
+
+<footer>
+    <h3>DK Shoes</h3>
+    <p>Kano, Zoo Road, Amana Plaza</p>
+    <p>WhatsApp: 09072488838</p>
+    <p>© 2026 DAN KABO SHOES Nig. Ltd.</p>
+</footer>
+</body>
+</html>

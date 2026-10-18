@@ -489,27 +489,48 @@
         <span>{{ products|length }} products available</span>
     </div>
 
-    <div class="products">
+    <div class="product-card">
+    <div class="product-image">
+        <a href="{{ url_for('product_detail', product_id=product.id) }}">
+            {% if product.image %}
+                <img
+                    src="{{ url_for('static', filename='images/' ~ product.image) }}"
+                    alt="{{ product.name }}"
+                    loading="lazy"
+                    style="width:100%; height:220px; object-fit:cover; border-radius:8px;"
+                >
+            {% else %}
+                <span class="placeholder">👞</span>
+            {% endif %}
+        </a>
+    </div>
 
-        {% for product in products %}
+    <div class="product-info" style="padding:10px; text-align:center;">
+        <a href="{{ url_for('product_detail', product_id=product.id) }}" style="text-decoration:none; color:black;">
+            <h4 style="margin:8px 0;">{{ product.name }}</h4>
+        </a>
 
-            <article class="product">
+        <!-- Rating Stars -->
+        {% if product.reviews %}
+            {% set avg = product.reviews|map(attribute='rating')|sum / product.reviews|length %}
+            <p style="margin:4px 0; color:#ffa500; font-size:14px;">
+                {{ "⭐"|safe * (avg|int) }}{{ "☆"|safe * (5 - avg|int) }} {{ "%.1f"|format(avg) }} ({{ product.reviews|length }})
+            </p>
+        {% else %}
+            <p style="margin:4px 0; color:#999; font-size:13px;">No reviews yet</p>
+        {% endif %}
 
-                <div class="product-image">
-                    {% if product.image %}
-                        <img
-                            src="{{ url_for('static', filename='images/' ~ product.image) }}"
-                            alt="{{ product.name }}"
-                            loading="lazy"
-                        >
-                    {% else %}
-                        <span class="placeholder">👞</span>
-                    {% endif %}
-                </div>
+        <p style="font-weight:bold; margin:8px 0;">₦{{ product.price }}</p>
 
-                <div class="product-details">
+        <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+            <button type="submit" style="width:100%; background:#123b65; color:white; padding:10px; border:none; border-radius:5px; cursor:pointer; margin-bottom:5px;">Add to Cart</button>
+        </form>
 
-                    <h3>{{ product.name }}</h3>
+        <form method="POST" action="{{ url_for('add_to_wishlist', product_id=product.id) }}">
+            <button type="submit" style="width:100%; background:white; border:1px solid #ddd; padding:8px; border-radius:5px; cursor:pointer;">♡ Wishlist</button>
+        </form>
+    </div>
+</div>
 
                     <div class="description">
                         {{ product.description or 'Quality shoes for everyday comfort and style.' }}

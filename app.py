@@ -1279,32 +1279,31 @@ def product_detail(product_id):
     avg_rating = 0
     if reviews:
         avg_rating = sum(r.rating for r in reviews) / len(reviews)
-    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating)
+    
+    wishlist_count = 0
+    if session.get("user_id"):
+        wishlist_count = Wishlist.query.filter_by(user_id=session["user_id"]).count()
+    
+    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, wishlist_count=wishlist_count)
 
 @app.route("/product/<int:product_id>/review", methods=["POST"])
 def add_review(product_id):
     if not session.get("user_id"):
-        flash("Login to review")
         return redirect(url_for("login"))
-    
     rating = int(request.form.get("rating", 0))
     comment = request.form.get("comment", "").strip()
-    
     if rating < 1 or rating > 5:
-        flash("Rating must be 1-5")
         return redirect(url_for("product_detail", product_id=product_id))
     
-    # Check if already reviewed
+    # check if already reviewed
     existing = Review.query.filter_by(user_id=session["user_id"], product_id=product_id).first()
     if existing:
         existing.rating = rating
         existing.comment = comment
     else:
-        review = Review(user_id=session["user_id"], product_id=product_id, rating=rating, comment=comment)
-        db.session.add(review)
-    
+        new_review = Review(user_id=session["user_id"], product_id=product_id, rating=rating, comment=comment)
+        db.session.add(new_review)
     db.session.commit()
-    flash("Review added!")
     return redirect(url_for("product_detail", product_id=product_id))
     
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ from datetime import datetime
 db = SQLAlchemy()
 
 class Product(db.Model):
+    __tablename__ = 'product'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     price = db.Column(db.Float, nullable=False)
@@ -11,77 +12,30 @@ class Product(db.Model):
     image = db.Column(db.String(200))
 
 class User(db.Model):
+    __tablename__ = 'user'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     password = db.Column(db.String(200), nullable=False)
 
 class Order(db.Model):
+    __tablename__ = 'order'
     id = db.Column(db.Integer, primary_key=True)
-
-    # Link an order to the customer who placed it.
-    # Nullable keeps guest checkout possible.
-    user_id = db.Column(
-        db.Integer,
-        db.ForeignKey("user.id"),
-        nullable=True
-    )
-
-    customer_name = db.Column(
-        db.String(100),
-        nullable=False
-    )
-
-    phone = db.Column(
-        db.String(30),
-        nullable=False
-    )
-
-    address = db.Column(
-        db.Text,
-        nullable=False
-    )
-
-    payment_method = db.Column(
-        db.String(50),
-        nullable=False
-    )
-
-    items = db.Column(
-        db.Text,
-        nullable=False,
-        default="{}"
-    )
-
-    total = db.Column(
-        db.Float,
-        nullable=False
-    )
-
-    status = db.Column(
-        db.String(30),
-        default="Pending"
-    )
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)
+    customer_name = db.Column(db.String(100), nullable=False)
+    phone = db.Column(db.String(30), nullable=False)
+    address = db.Column(db.Text, nullable=False)
+    payment_method = db.Column(db.String(50), nullable=False)
+    items = db.Column(db.Text, nullable=False, default="{}")
+    total = db.Column(db.Float, nullable=False)
+    status = db.Column(db.String(30), default="Pending")
 
 class Wishlist(db.Model):
+    __tablename__ = 'wishlist'
     id = db.Column(db.Integer, primary_key=True)
-
-    user_id = db.Column(
-        db.Integer,
-        db.ForeignKey("user.id"),
-        nullable=False
-    )
-
-    product_id = db.Column(
-        db.Integer,
-        db.ForeignKey("product.id"),
-        nullable=False
-    )
-
-    created_at = db.Column(
-        db.DateTime,
-        default=datetime.utcnow
-    )
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    product_id = db.Column(db.Integer, db.ForeignKey("product.id"), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     user = db.relationship('User', backref='wishlist_items')
     product = db.relationship('Product')
@@ -89,3 +43,15 @@ class Wishlist(db.Model):
     __table_args__ = (
         db.UniqueConstraint('user_id', 'product_id', name='unique_user_product'),
     )
+
+class Review(db.Model):
+    __tablename__ = 'reviews'
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    product_id = db.Column(db.Integer, db.ForeignKey("product.id"), nullable=False)
+    rating = db.Column(db.Integer, nullable=False)
+    comment = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    user = db.relationship('User', backref='reviews')
+    product = db.relationship('Product', backref=db.backref('reviews', lazy=True, cascade="all, delete-orphan"))

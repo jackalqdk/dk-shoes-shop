@@ -23,7 +23,7 @@ from itsdangerous import (
     SignatureExpired,
 )
 
-from models import db, Product, User, Order, Wishlist
+from models import db, Product, User, Order, Wishlist , Review
 
 
 # ==========================================

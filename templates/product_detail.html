@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - DK Shoes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="main-header">
+    <div class="logo">DK SHOES</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/shop">Shop</a>
+        <a href="/cart">Cart</a>
+        <a href="/account">Account</a>
+    </nav>
+</header>
+
+<div style="max-width:900px; margin:30px auto; padding:20px;">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px;">
+    <img src="{{ url_for('static', filename='images/' + product.image) }}" style="width:100%; border-radius:10px;">
+    <div>
+      <h1>{{ product.name }}</h1>
+      <p>{{ product.description }}</p>
+      <h2>₦{{ product.price }}</h2>
+      <p>⭐ {{ "%.1f"|format(avg_rating) }} / 5 ({{ reviews|length }} reviews)</p>
+      <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}" style="margin-top:15px;">
+        <button type="submit" style="width:100%; background:#123b65; color:white; padding:12px; border:none; border-radius:5px; cursor:pointer;">Add to Cart</button>
+      </form>
+      <form method="POST" action="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="margin-top:8px;">
+        <button type="submit" style="width:100%; padding:10px; border:1px solid #ddd; background:white; border-radius:5px; cursor:pointer;">♡ Wishlist</button>
+      </form>
+    </div>
+  </div>
+
+  <hr style="margin:40px 0;">
+  
+  <h3>Customer Reviews</h3>
+  
+  {% if session.get('user_id') %}
+  <form method="POST" action="{{ url_for('add_review', product_id=product.id) }}" style="background:#f9f9f9; padding:20px; border-radius:10px; margin:20px 0;">
+    <h4>Write a Review</h4>
+    <select name="rating" required style="padding:8px; width:100%; margin:10px 0;">
+      <option value="">Select Rating</option>
+      <option value="5">⭐⭐⭐⭐⭐ 5 - Excellent</option>
+      <option value="4">⭐⭐⭐⭐ 4 - Good</option>
+      <option value="3">⭐⭐⭐ 3 - Average</option>
+      <option value="2">⭐⭐ 2 - Poor</option>
+      <option value="1">⭐ 1 - Bad</option>
+    </select>
+    <textarea name="comment" placeholder="Your review..." style="width:100%; padding:10px; height:80px; margin:10px 0;"></textarea>
+    <button type="submit" style="background:black; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">Submit Review</button>
+  </form>
+  {% else %}
+  <p><a href="{{ url_for('login') }}">Login to write a review</a></p>
+  {% endif %}
+
+  {% for r in reviews %}
+  <div style="border-bottom:1px solid #eee; padding:15px 0;">
+    <strong>{{ r.user.name }}</strong> - {{ "⭐"*r.rating }} ({{ r.rating }}/5)<br>
+    <small>{{ r.created_at.strftime('%Y-%m-%d') }}</small>
+    <p>{{ r.comment }}</p>
+  </div>
+  {% else %}
+  <p>No reviews yet. Be first!</p>
+  {% endfor %}
+</div>
+</body>
+</html>

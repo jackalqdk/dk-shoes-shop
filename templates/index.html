@@ -54,14 +54,17 @@
             {% endif %}
         {% endwith %}
 
-             <!-- HERO BANNER - MEDIUM WITH SHOE IMAGE -->
-        <section class="hero" style="min-height:280px; padding:35px 7%; display:flex; align-items:center; background: linear-gradient(90deg, rgba(30,17,9,.92) 0%, rgba(30,17,9,.15) 100%), url('https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1800&q=85') center 55% / cover no-repeat; border-radius:12px; color:white;">
+                    <!-- HERO BANNER - MEDIUM WITH SHOE IMAGE -->
+        <section class="hero" style="min-height:300px; padding:35px 5%; display:flex; align-items:center; background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 100%), url('https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1200&q=80') center 60% / cover no-repeat; color:white; border-radius:10px; margin-bottom:20px;">
             <div>
-                <p style="letter-spacing:2px; font-size:12px; color:#f68b1e; font-weight:700; margin:0;">WELCOME TO DK SHOES</p>
-                <h1 style="font-size:28px; line-height:1.15; margin:8px 0; font-weight:800;">Step Into Quality.<br>Walk With Confidence.</h1>
-                <p style="opacity:0.9; max-width:420px; font-size:14px; margin:8px 0 15px 0;">Discover quality footwear for every occasion. Find your next favourite pair at DK Shoes.</p>
-                <a href="{{ url_for('shop') }}" style="background:#f68b1e; color
-
+                <p style="letter-spacing:2px; font-size:12px; color:#f68b1e; font-weight:bold; margin:0;">WELCOME TO DK SHOES</p>
+                <h1 style="font-size:28px; line-height:1.2; margin:8px 0;">Step Into Quality.<br>Walk With Confidence.</h1>
+                <p style="font-size:14px; opacity:0.9; max-width:350px; margin:10px 0;">Discover quality footwear for every occasion. Find your next favourite pair at DK Shoes.</p>
+                <a href="{{ url_for('shop') }}" class="shop-button" style="background:#f68b1e; color:white; padding:10px 20px; border-radius:5px; text-decoration:none; display:inline-block; margin-top:10px; font-weight:bold; font-size:14px;">
+                    SHOP NOW →
+                </a>
+            </div>
+        </section>
         <!-- FEATURED PRODUCTS -->
         <section class="section">
 

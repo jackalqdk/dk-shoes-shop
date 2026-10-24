@@ -51,16 +51,16 @@
             {% endif %}
         {% endwith %}
 
-                    <!-- HERO BANNER - MEDIUM WITH SHOE IMAGE -->
-        <section class="hero" style="min-height:250px; padding:30px 5%; display:flex; align-items:center; background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 100%), url('https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1200&q=80') center 60% / cover no-repeat; color:white; border-radius:10px; margin-bottom:15px;">
+                          <!-- HERO BANNER -->
+        <section class="hero" style="background:#f68b1e; color:white; padding:40px 20px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-                <p style="letter-spacing:2px; font-size:12px; color:#f68b1e; font-weight:bold; margin:0;">WELCOME TO DK SHOES</p>
-                <h1 style="font-size:28px; line-height:1.2; margin:8px 0;">Step Into Quality.<br>Walk With Confidence.</h1>
-                <p style="font-size:14px; opacity:0.9; max-width:350px; margin:10px 0;">Discover quality footwear for every occasion. Find your next favourite pair at DK Shoes.</p>
-                <a href="{{ url_for('shop') }}" class="shop-button" style="background:#f68b1e; color:white; padding:10px 20px; border-radius:5px; text-decoration:none; display:inline-block; margin-top:10px; font-weight:bold; font-size:14px;">
+                <h1 style="font-size:32px; font-weight:800;">Up to 50% OFF<br>Shoes & Sandals</h1>
+                <p>Quality footwear, delivered across Nigeria!</p>
+                <a href="{{ url_for('shop') }}" class="shop-button" style="background:white; color:#f68b1e; margin-top:15px; display:inline-block; padding:12px 25px; border-radius:5px; font-weight:bold; text-decoration:none;">
                     SHOP NOW →
                 </a>
             </div>
+            <div style="font-size:80px;">👟</div>
         </section>
         <!-- FEATURED PRODUCTS -->
         <section class="section" style="background:#f5f5f5; padding:10px; margin-top:15px;">
@@ -81,9 +81,8 @@
                         {% else %}
                             <div style="width:100%; height:140px; display:flex; align-items:center; justify-content:center; font-size:40px;">👟</div>
                         {% endif %}
-                        <!-- heart like Jumia -->
-                        <span style="position:absolute; top:8px; right:8px; background:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,0.2); color:#f68b1e;">♡</span>
-                    </a>
+                                               <!-- heart like Jumia - FIXED -->
+                        <a href="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="position:absolute; top:8px; right:8px; background:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,0.2); color:#f68b1e; text-decoration:none; z-index:10;">♡</a>
 
                     <!-- NAME + PRICE IN BOTTOM (like Jumia) -->
                     <div style="padding:8px 8px 10px 8px; flex:1; display:flex; flex-direction:column;">
@@ -113,29 +112,29 @@
             </p>
         </section>
 
-        <!-- DELIVERY INFORMATION -->
-        <section class="section">
+                <!-- DELIVERY INFORMATION -->
+        <section class="section" id="categories">
             <h2 class="section-title">Why Shop With DK Shoes?</h2>
 
-            <div class="categories"section">
+            <div class="categories">
 
-                <div class="category"section">
+                <div class="category">
                     <h3>👟 Quality Footwear</h3>
                     <p>Explore our available shoe collection.</p>
                 </div>
 
-                <div class="category"section">
+                <div class="category">
                     <h3>🚚 Nationwide Delivery</h3>
                     <p>Delivery service across Nigeria.</p>
                 </div>
 
-                <div class="category"section">
+                <div class="category">
                     <h3>💬 Customer Support</h3>
                     <p>Contact us for help with your order.</p>
                 </div>
 
-                <div class="category"section">
-                    <h3>🛍️ Easy Shopping</h3>
+                <div class="category">
+                    <h3>🛍 Easy Shopping</h3>
                     <p>Browse products and add your favourites to your cart.</p>
                 </div>
 
@@ -182,4 +181,3 @@
 <div style="height:70px;"></div>
 </body>
 </html>
-

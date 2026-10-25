@@ -76,19 +76,23 @@
                 {% for product in products %}
                 <article class="product" style="background:white; border-radius:8px; overflow:hidden; padding:0; box-shadow:0 1px 3px rgba(0,0,0,0.08); display:flex; flex-direction:column; position:relative;">
 
-                    <!-- IMAGE -->
-                    <a href="{{ url_for('add_to_cart', product_id=product.id) }}" style="position:relative; display:block; background:#fff; padding:8px;">
-                        {% if product.image %}
+                     <!-- IMAGE - FIXED NO NESTED A -->
+                    <div style="position:relative; background:#fff; padding:8px;">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                            {% if product.image %}
                             <img class="product-image" src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" loading="lazy" style="width:100%; height:140px; object-fit:contain;">
-                        {% else %}
+                            {% else %}
                             <div style="width:100%; height:140px; display:flex; align-items:center; justify-content:center; font-size:40px;">👟</div>
-                        {% endif %}
+                            {% endif %}
+                        </a>
+                        <a href="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="position:absolute; top:8px; right:8px; background:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,0.2); color:#f68b1e; text-decoration:none; z-index:10;">♡</a>
+                    </div>    
                                                <!-- heart like Jumia - FIXED -->
                         <a href="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="position:absolute; top:8px; right:8px; background:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,0.2); color:#f68b1e; text-decoration:none; z-index:10;">♡</a>
 
                     <!-- NAME + PRICE IN BOTTOM (like Jumia) -->
                     <div style="padding:8px 8px 10px 8px; flex:1; display:flex; flex-direction:column;">
-                        <h3 style="font-size:12px; font-weight:400; line-height:1.3; height:32px; overflow:hidden; margin:0; color:#333; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">{{ product.name }}</h3>
+                    <h3 style="font-size:12px; font-weight:400; line-height:1.3; height:32px; overflow:hidden; margin:0; color:#333; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2;">{{ product.name }}</h3>
                         
                         <p class="price" style="font-size:14px; font-weight:700; margin:6px 0 2px 0; color:#000;">₦{{ "{:,.0f}".format(product.price) }}</p>
                         

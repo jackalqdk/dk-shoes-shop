@@ -14,18 +14,16 @@
 
 <body>
 
-    <!-- PROMOTION BAR -->
-    <header class="main-header">
-    <div class="top-bar">
-        Welcome to DK Shoes — Quality Footwear, Delivered Across Nigeria!
-    </div>
-    </header>
-    <!-- MAIN HEADER -->
-    <header class="main-header">
+    <!-- PROMOTION BAR - FIXED OUTSIDE HEADER -->
+<div class="top-bar" style="background:#f68b1e; color:white; text-align:center; padding:6px; font-size:12px;">
+    Welcome to DK Shoes — Quality Footwear, Delivered Across Nigeria!
+</div>
 
-        <a href="{{ url_for('home') }}" class="logo">
-            DK <span>SHOES</span>
-        </a>
+<!-- MAIN HEADER - LOGO TOP LEFT -->
+<header class="main-header" style="background:white; padding:10px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+    <a href="{{ url_for('home') }}" class="logo" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DK <span>SHOES</span></a>
+    <span style="font-weight:700; font-size:14px;">home</span>
+</header>
 
         <!-- SEARCH -->
         <form class="search-bar" action="{{ url_for('shop') }}" method="GET">

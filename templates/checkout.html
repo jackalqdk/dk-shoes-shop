@@ -1,295 +1,142 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Checkout | DK Shoes</title>
-
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}">
-
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <style>
-    .checkout-container {
-        max-width: 850px;
-        margin: 35px auto;
-        padding: 25px;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
-    }
-
-    .checkout-container h1,
-    .checkout-container h2 {
-        color: #654321;
-    }
-
-    .checkout-container h1 {
-        margin-bottom: 25px;
-    }
-
-    .checkout-container label {
-        display: block;
-        margin-top: 16px;
-        font-weight: bold;
-    }
-
-    .checkout-container input,
-    .checkout-container textarea,
-    .checkout-container select {
-        width: 100%;
-        padding: 12px;
-        margin-top: 6px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        box-sizing: border-box;
-        font-size: 15px;
-    }
-
-    .checkout-container input:focus,
-    .checkout-container textarea:focus,
-    .checkout-container select:focus {
-        outline: 2px solid #315b9b;
-        border-color: #315b9b;
-    }
-
-    .order-summary {
-        background: #f8f5f0;
-        padding: 20px;
-        margin-bottom: 25px;
-        border-radius: 10px;
-    }
-
-    .order-item {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        padding: 15px 0;
-        border-bottom: 1px solid #ddd;
-    }
-
-    .order-item img {
-        width: 100px;
-        height: 100px;
-        object-fit: contain;
-        background: #fff;
-        border-radius: 8px;
-    }
-
-    .order-item-details {
-        flex: 1;
-    }
-
-    .order-item-details h3 {
-        margin: 0 0 8px;
-        color: #333;
-    }
-
-    .order-item-details p {
-        margin: 5px 0;
-    }
-
-    .order-total {
-        color: #315b9b;
-        margin-top: 20px;
-        font-size: 24px;
-    }
-
-    .place-order-button {
-        width: 100%;
-        margin-top: 25px;
-        padding: 15px;
-        background: #654321;
-        color: #fff;
-        border: none;
-        border-radius: 6px;
-        font-size: 17px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .place-order-button:hover {
-        background: #315b9b;
-    }
-
-    .empty-cart {
-        padding: 25px;
-        text-align: center;
-    }
-
-    .continue-shopping {
-        display: inline-block;
-        margin-top: 15px;
-        color: #315b9b;
-        font-weight: bold;
-        text-decoration: none;
-    }
-
-    @media (max-width: 600px) {
-        .checkout-container {
-            margin: 15px;
-            padding: 18px;
-        }
-
-        .order-item {
-            gap: 12px;
-        }
-
-        .order-item img {
-            width: 75px;
-            height: 75px;
-        }
-
-        .order-total {
-            font-size: 21px;
-        }
-    }
+body { background:#f5f5f5; margin:0; font-family:Arial, sans-serif; }
+.checkout-header { background:white; padding:12px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; }
+.checkout-steps { font-size:12px; color:#75757a; }
+.checkout-layout { max-width:1200px; margin:15px auto; padding:0 5%; display:grid; grid-template-columns:1fr 320px; gap:15px; }
+@media(max-width:900px){ .checkout-layout { grid-template-columns:1fr; } .order-summary-sticky { position:static !important; } }
+.card { background:white; border-radius:8px; padding:15px; margin-bottom:10px; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+.card h3 { font-size:15px; margin:0 0 12px 0; display:flex; justify-content:space-between; }
+.card h3 span { font-weight:400; font-size:12px; color:#f68b1e; cursor:pointer; }
+.delivery-options { display:flex; gap:10px; margin-bottom:15px; }
+.delivery-option { flex:1; border:1px solid #ddd; border-radius:8px; padding:10px; text-align:center; cursor:pointer; font-size:12px; }
+.delivery-option.active { border-color:#f68b1e; background:#fff8f0; }
+.delivery-option input { display:none; }
+.help-row { display:flex; gap:15px; font-size:11px; color:#555; margin-top:10px; border-top:1px solid #f0f0f0; padding-top:10px; }
+.help-row div { text-align:center; }
+.pickup-item { border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:8px; font-size:12px; }
+.pickup-item.active { border-color:#f68b1e; background:#fff8f0; }
+.form-label { display:block; margin-top:12px; font-size:13px; font-weight:600; }
+.form-input, .form-textarea, .form-select { width:100%; padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-size:13px; box-sizing:border-box; }
+.whatsapp-note { font-size:11px; color:#666; background:#f0f8ff; padding:8px; border-radius:6px; margin-top:8px; }
+.order-summary-sticky { position:sticky; top:70px; height:fit-content; }
+.order-line { display:flex; justify-content:space-between; font-size:13px; margin:8px 0; }
+.order-total { font-weight:700; font-size:16px; border-top:1px solid #eee; padding-top:10px; margin-top:10px; }
+.confirm-btn { width:100%; background:#f68b1e; color:white; border:none; padding:14px; border-radius:6px; font-weight:700; font-size:14px; margin-top:15px; cursor:pointer; }
+.back-link { display:block; text-align:center; font-size:12px; color:#f68b1e; text-decoration:none; margin-top:10px; }
+.voucher-note { font-size:11px; color:#777; margin-top:8px; }
 </style>
-
-
 </head>
-
 <body>
 
-<header class="main-header">
-    <a href="{{ url_for('home') }}" class="logo">
-        DK <span>SHOES</span>
-    </a>
+<div class="top-bar" style="background:#f68b1e; color:white; text-align:center; padding:5px; font-size:11px;">Welcome to DK Shoes — Quality Footwear, Delivered Across Nigeria!</div>
 
-
-<nav>
-    <a href="{{ url_for('home') }}">Home</a>
-    <a href="{{ url_for('shop') }}">Shop</a>
-    <a href="{{ url_for('account') }}">Account</a>
-    <a href="{{ url_for('cart') }}">🛒 Cart</a>
-</nav>
-
-
+<header class="checkout-header">
+<a href="{{ url_for('home') }}" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:18px;">DK SHOES</a>
+<div class="checkout-steps">Secure Checkout</div>
 </header>
 
-<main class="checkout-container">
-
-
-<h1>Checkout</h1>
-
 {% if products %}
+<form method="POST" action="{{ url_for('checkout') }}" class="checkout-layout">
 
-    <section class="order-summary">
-        <h2>Your Order</h2>
+<!-- LEFT SIDE -->
+<div>
 
-        {% for item in products %}
+<div class="card">
+<h3>Delivery <span>Need Help? Contact us</span></h3>
+<div class="help-row">
+<div>✓ Easy<br>Returns</div>
+<div>✓ Secure<br>Payments</div>
+<div>✓ Delivery<br>Details</div>
+</div>
+</div>
 
-            <div class="order-item">
+<div class="card">
+<h3>Delivery Details <span style="font-size:11px; color:#666;">FOR FASTER DELIVERY, USE WHATSAPP NUMBER</span></h3>
 
-                {% if item.product.image %}
-                    <img
-                        src="{{ url_for('static', filename='images/' + item.product.image) }}"
-                        alt="{{ item.product.name }}"
-                    >
-                {% endif %}
+<div class="delivery-options">
+<label class="delivery-option active"><input type="radio" name="delivery_type" value="door" checked> 🚚<br>Door Delivery</label>
+<label class="delivery-option"><input type="radio" name="delivery_type" value="pickup"> 🏪<br>Pickup Station</label>
+</div>
 
-                <div class="order-item-details">
+<label class="form-label">Full Name</label>
+<input class="form-input" type="text" id="customer_name" name="customer_name" placeholder="Abdulqadir Abdul" required>
 
-                    <h3>{{ item.product.name }}</h3>
+<label class="form-label">Phone Number (WhatsApp-enabled)</label>
+<input class="form-input" type="tel" id="phone" name="phone" placeholder="+234 9072488838" required>
+<div class="whatsapp-note">Please use a WhatsApp-enabled number to receive faster delivery updates and support.</div>
 
-                    <p>
-                        Unit price:
-                        ₦{{ "{:,.2f}".format(item.product.price|float) }}
-                    </p>
+<label class="form-label">Delivery Address</label>
+<textarea class="form-textarea" id="address" name="address" rows="3" placeholder="House number, street, city, state - e.g. Kano, Zoo Road, Amana Plaza" required></textarea>
 
-                    <p>Quantity: {{ item.quantity }}</p>
+<label class="form-label">Pickup Stations (Optional)</label>
+<div class="pickup-item active">
+<strong>DK Shoes Pickup Station Kofar Kabuga</strong><br>
+Shop A|11 Khairat Plaza, Janbulo 3rd gate Kofar Kabuga, Gwarzo rd Kano., Opp NYSC Secretariat Kano<br>
+<strong>Abdulqadir Abdul | +234 9072488838</strong>
+<div style="margin-top:5px; font-size:11px; color:#f68b1e;">More information | Set as default | Add new pickup station</div>
+</div>
+<div class="pickup-item">
+<strong>DK Shoes Pickup - Zoo Road</strong><br>
+Amana Plaza, Opp Sufi Mart, Zoo Road Kano
+</div>
+</div>
 
-                    <strong>
-                        Subtotal:
-                        ₦{{ "{:,.2f}".format(item.subtotal|float) }}
-                    </strong>
+<div class="card">
+<h3>Payment method</h3>
+<label class="form-label">Select payment method</label>
+<select class="form-select" id="payment_method" name="payment_method" required>
+<option value="">Choose a payment method</option>
+<option value="Pay on Delivery" selected>Pay on Delivery</option>
+<option value="Bank Transfer">Bank Transfer</option>
+</select>
+<div class="whatsapp-note">You will be able to add a voucher when selecting your payment method.</div>
+</div>
 
-                </div>
+</div>
 
-            </div>
+<!-- RIGHT SIDE - ORDER SUMMARY LIKE JUMIA -->
+<div class="order-summary-sticky">
+<div class="card">
+<h3>Order summary</h3>
 
-        {% endfor %}
+{% for item in products %}
+<div class="order-line" style="font-size:12px;">
+<span>{{ item.product.name }} x{{ item.quantity }}</span>
+<span>₦{{ "{:,.0f}".format(item.subtotal|float) }}</span>
+</div>
+{% endfor %}
 
-        <h2 class="order-total">
-            Total: ₦{{ "{:,.2f}".format(total|float) }}
-        </h2>
+<div class="order-line"><span>Item's total ({{ products|length }})</span><span>₦{{ "{:,.0f}".format(total|float) }}</span></div>
+<div class="order-line order-total"><span>Total</span><span>₦{{ "{:,.0f}".format(total|float) }}</span></div>
 
-    </section>
+<button type="submit" class="confirm-btn">Confirm order</button>
 
-    <p>Enter your delivery details. DK Shoes delivers across Nigeria.</p>
+<div class="voucher-note">By proceeding, you are automatically accepting the Terms & Conditions</div>
+<a href="{{ url_for('shop') }}" class="back-link">Go back & continue shopping</a>
+</div>
 
-    <form method="POST" action="{{ url_for('checkout') }}">
+<div class="card" style="font-size:11px; color:#666;">
+Please use a WhatsApp-enabled number to receive faster delivery updates and support. Tap “Change” to update your number before checkout.
+</div>
+</div>
 
-        <label for="customer_name">Full Name</label>
-        <input
-            type="text"
-            id="customer_name"
-            name="customer_name"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            required
-        >
-
-        <label for="phone">Phone Number</label>
-        <input
-            type="tel"
-            id="phone"
-            name="phone"
-            placeholder="Enter your phone number"
-            autocomplete="tel"
-            required
-        >
-
-        <label for="address">Delivery Address</label>
-        <textarea
-            id="address"
-            name="address"
-            rows="4"
-            placeholder="House number, street, city and state"
-            autocomplete="street-address"
-            required
-        ></textarea>
-
-        <label for="payment_method">Payment Method</label>
-        <select
-            id="payment_method"
-            name="payment_method"
-            required
-        >
-            <option value="">Choose a payment method</option>
-            <option value="Pay on Delivery">Pay on Delivery</option>
-            <option value="Bank Transfer">Bank Transfer</option>
-        </select>
-
-        <button type="submit" class="place-order-button">
-            Place Order — ₦{{ "{:,.2f}".format(total|float) }}
-        </button>
-
-    </form>
-
+</form>
 {% else %}
-
-    <div class="empty-cart">
-        <h2>Your cart is empty!</h2>
-        <p>Add some shoes before proceeding to checkout.</p>
-
-        <a href="{{ url_for('shop') }}" class="continue-shopping">
-            ← Continue Shopping
-        </a>
-    </div>
-
+<div class="card" style="max-width:600px; margin:30px auto; text-align:center;">
+<h2>Your cart is empty!</h2><p>Add some shoes before checkout.</p>
+<a href="{{ url_for('shop') }}" style="display:inline-block; margin-top:15px; padding:10px 20px; background:#f68b1e; color:white; text-decoration:none; border-radius:6px;">Continue Shopping</a>
+</div>
 {% endif %}
 
-</main>
-
-<footer class="footer">
-    <h3>DK SHOES</h3>
-    <p>DAN KABO SHOES Nig. Ltd.</p>
-    <p>Kano, Zoo Road, Amana Plaza, Nigeria</p>
-    <p>WhatsApp: 09072488838</p>
-    <p>© 2026 DAN KABO SHOES Nig. Ltd.</p>
+<footer class="footer" style="margin-top:20px;">
+<p style="text-align:center; font-size:12px; color:#777;">© 2026 DAN KABO SHOES Nig. Ltd.</p>
 </footer>
 
 </body>

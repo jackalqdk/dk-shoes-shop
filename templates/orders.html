@@ -6,104 +6,63 @@
     <title>My Orders | DK Shoes</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
-        .orders-container {
-            max-width: 1000px;
-            margin: 35px auto;
-            padding: 20px;
-        }
-        .order-card {
-            background: white;
-            padding: 20px;
-            margin-bottom: 18px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        .order-card h3 {
-            color: #654321;
-        }
-        .order-status {
-            font-weight: bold;
-            color: #087f23;
-        }
-        .empty-orders {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-        }
+        .orders-container { max-width:1000px; margin:20px auto; padding:15px 5%; }
+        .order-card { background:white; padding:15px; margin-bottom:12px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+        .order-card h3 { color:#f68b1e; font-size:16px; margin:0 0 8px 0; }
+        .order-status { font-weight:bold; color:#087f23; background:#e8f5e9; padding:3px 8px; border-radius:4px; font-size:12px; }
+        .empty-orders { background:white; padding:30px; border-radius:10px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
     </style>
 </head>
 <body>
 
-<!-- PROMOTION BAR - FIXED OUTSIDE HEADER -->
 <div class="top-bar" style="background:#f68b1e; color:white; text-align:center; padding:6px; font-size:12px;">
     Welcome to DK Shoes — Quality Footwear, Delivered Across Nigeria!
 </div>
 
-<!-- MAIN HEADER - LOGO TOP LEFT -->
 <header class="main-header" style="background:white; padding:10px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
     <a href="{{ url_for('home') }}" class="logo" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DK <span>SHOES</span></a>
-    <span style="font-weight:700; font-size:14px;">my Orders</span>
+    <span style="font-weight:700; font-size:14px;">My Orders</span>
 </header>
 
-
 <main class="orders-container">
-    <h1>My Orders</h1>
+    <h1 style="font-size:20px; margin-bottom:15px;">My Orders</h1>
 
     {% if orders %}
         {% for order in orders %}
         <div class="order-card">
             <h3>Order #{{ order.id }}</h3>
-            <p><strong>Customer:</strong> {{ order.customer_name }}</p>
-            <p><strong>Phone:</strong> {{ order.phone }}</p>
-            <p><strong>Delivery Address:</strong> {{ order.address }}</p>
-            <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
-            <p><strong>Total:</strong> ₦{{ "{:,.2f}".format(order.total) }}</p>
-            <p><strong>Status:</strong>
-                <span class="order-status">{{ order.status }}</span>
-            </p>
+            <p style="font-size:13px; margin:5px 0;"><strong>Customer:</strong> {{ order.customer_name }}</p>
+            <p style="font-size:13px; margin:5px 0;"><strong>Phone:</strong> {{ order.phone }}</p>
+            <p style="font-size:13px; margin:5px 0;"><strong>Address:</strong> {{ order.address }}</p>
+            <p style="font-size:13px; margin:5px 0;"><strong>Payment:</strong> {{ order.payment_method }}</p>
+            <p style="font-size:14px; margin:8px 0;"><strong>Total:</strong> ₦{{ "{:,.2f}".format(order.total) }}</p>
+            <p style="font-size:13px;"><strong>Status:</strong> <span class="order-status">{{ order.status }}</span></p>
         </div>
         {% endfor %}
     {% else %}
         <div class="empty-orders">
             <h2>No orders yet</h2>
-            <p>Your orders will appear here after you place them.</p>
-            <a href="{{ url_for('shop') }}">Start Shopping</a>
+            <p style="font-size:13px; color:#777;">Your orders will appear here after you place them.</p>
+            <a href="{{ url_for('shop') }}" style="display:inline-block; margin-top:15px; padding:10px 20px; background:#f68b1e; color:white; text-decoration:none; border-radius:6px; font-weight:700;">Start Shopping</a>
         </div>
     {% endif %}
 </main>
- <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div>
-                <h3>DK SHOES</h3>
-                <p>DAN KABO SHOES Nig. Ltd.</p>
-                <p>Quality Hand Made for every occasion.</p>
-            </div>
-            <div>
-                <h3>Contact Us</h3>
-                <p>Nigeria , Kano, Zoo Road, Amana Plaza, opp Sufi Mart</p>
-                <p>
-                    WhatsApp:
-                    <a href="https://wa.me/0907 248 8838 , 0803 446 6999"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        0907 248 8838 , 0803 446 6999
-                    </a>
-                </p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 DAN KABO SHOES Nig. Ltd. All rights reserved.</p>
-        </div>
-  </footer>
-<!-- BOTTOM NAV - FIXED (Cart active orange) -->
+
+<footer class="footer" style="margin-bottom:70px;">
+    <div class="footer-content">
+        <div><h3>DK SHOES</h3><p>DAN KABO SHOES Nig. Ltd.</p><p>Quality Hand Made for every occasion.</p></div>
+        <div><h3>Contact Us</h3><p>Nigeria, Kano, Zoo Road, Amana Plaza, opp Sufi Mart</p><p>WhatsApp: <a href="https://wa.me/2349072488838" target="_blank">0907 248 8838</a></p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 DAN KABO SHOES Nig. Ltd. All rights reserved.</p></div>
+</footer>
+
+<!-- BOTTOM NAV - Account active orange (because My Orders is under Account) -->
 <nav style="position:fixed; bottom:0; left:0; right:0; background:white; display:flex; justify-content:space-around; padding:10px 0; border-top:1px solid #eee; box-shadow:0 -2px 10px rgba(0,0,0,0.1); z-index:1000;">
   <a href="/" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">🏠</div>Home</a>
   <a href="/categories" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">📂</div>Category</a>
-  <a href="/cart" style="text-align:center; text-decoration:none; color:#f68b1e; font-size:12px;"><div style="font-size:20px;">🛒</div>Cart</a>
+  <a href="/cart" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">🛒</div>Cart</a>
   <a href="/wishlist" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">❤</div>Wishlist</a>
-  <a href="/account" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">👤</div>Account</a>
+  <a href="/account" style="text-align:center; text-decoration:none; color:#f68b1e; font-size:12px;"><div style="font-size:20px;">👤</div>Account</a>
 </nav>
 <div style="height:70px;"></div>
 

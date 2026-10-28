@@ -1,134 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop Shoes | DK Shoes</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Shoes | DK Shoes</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <style>
-    * { box-sizing: border-box; }
-    body { margin:0; background:#f5f5f5; color:#333; font-family:Arial,sans-serif; }
-    .top-bar { background:#c45e1f; color:white; padding:10px 5%; text-align:center; font-size:12px; }
-    .header { background:#fff; padding:18px 5%; display:flex; align-items:center; justify-content:space-between; gap:25px; flex-wrap:wrap; border-bottom:1px solid #e8e3dd; }
-    .logo { color:#654321; font-size:36px; font-weight:900; letter-spacing:-2px; text-decoration:none; }
-    .logo span { color:#123b65; }
-    .search { display:flex; flex:1 1 400px; max-width:650px; height:42px; }
-    .search input { flex:1; padding:10px 14px; border:1px solid #ccc; border-right:none; border-radius:5px 0 0 5px; outline:none; }
-    .search button { flex:0 0 85px; border:none; border-radius:0 5px 5px 0; background:#123b65; color:white; font-weight:bold; cursor:pointer; }
-    .navigation { background:#654321; padding:15px 5%; display:flex; gap:30px; flex-wrap:wrap; }
-    .navigation a { color:white; text-decoration:none; font-size:13px; font-weight:bold; }
-    .luxury-banner { min-height:390px; padding:55px 7%; display:flex; align-items:center; background: linear-gradient(90deg, rgba(30,17,9,.97) 0%, rgba(30,17,9,.12) 100%), url("https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1800&q=85") center 55% / cover no-repeat; color:white; }
-    .container { width:94%; margin:20px auto 45px; }
-    .section-heading { background:white; padding:20px; margin-bottom:18px; display:flex; justify-content:space-between; border-bottom:2px solid #654321; }
-    .products { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:18px; }
-    .product { background:white; border:1px solid #eee; border-radius:8px; overflow:hidden; transition:.25s; }
-    .product:hover { box-shadow:0 6px 20px rgba(0,0,0,.12); transform:translateY(-3px); }
-    .product-image { height:230px; background:white; display:flex; align-items:center; justify-content:center; padding:12px; }
-    .product-image img { width:100%; height:100%; object-fit:contain; }
-    .product-details { padding:16px; }
-    .product-details h3 { font-size:15px; margin:0 0 10px; }
-    .price { color:#593d2b; font-size:19px; font-weight:bold; margin:15px 0; }
-    .add-button { display:block; width:100%; background:#123b65; color:white; padding:13px 8px; border:none; border-radius:3px; font-weight:bold; cursor:pointer; }
-    .add-button:hover { background:#654321; }
-    .footer { background:#211b17; color:white; text-align:center; padding:35px 15px; }
-    .cart-message { display:none; position:fixed; top:20px; right:20px; z-index:1000; background:#183f2a; color:white; padding:14px 20px; border-radius:5px; }
-    @media (max-width:950px) { .products { grid-template-columns: repeat(3,1fr); } }
-    @media (max-width:650px) { .products { grid-template-columns: repeat(2,1fr); } .search { order:3; flex-basis:100%; } }
-    @media (max-width:360px) { .products { grid-template-columns:1fr; } }
+* { box-sizing:border-box; }
+body { margin:0; background:#f5f5f5; font-family:Arial,sans-serif; }
+.top-bar { background:#f68b1e; color:white; padding:6px 5%; text-align:center; font-size:11px; }
+.search-header { background:white; padding:10px 5%; display:flex; align-items:center; gap:12px; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; }
+.logo { color:#f68b1e; font-size:20px; font-weight:900; text-decoration:none; letter-spacing:-1px; }
+.logo span { color:#1a3c6e; }
+.search { display:flex; flex:1; max-width:600px; }
+.search input { flex:1; padding:9px 12px; border:1px solid #ddd; border-right:none; border-radius:6px 0 0 6px; font-size:13px; outline:none; }
+.search button { flex:0 0 75px; border:none; border-radius:0 6px 6px 0; background:#f68b1e; color:white; font-weight:700; cursor:pointer; font-size:12px; }
+.luxury-banner { min-height:250px; padding:25px 5%; display:flex; align-items:center; background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 100%), url("https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1200&q=80") center 60% / cover no-repeat; color:white; border-radius:10px; margin:10px 5%; }
+.container { width:94%; margin:10px auto 45px; max-width:1200px; }
+.section-heading { background:white; padding:12px 15px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; border-radius:8px; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+.products { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+@media(min-width:700px){ .products { grid-template-columns:repeat(3,1fr); } }
+@media(min-width:1000px){ .products { grid-template-columns:repeat(4,1fr); } }
+.product { background:white; border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.08); display:flex; flex-direction:column; transition:0.2s; }
+.product:hover { box-shadow:0 4px 12px rgba(0,0,0,0.12); }
+.product-image { background:white; padding:8px; position:relative; }
+.product-image img { width:100%; height:140px; object-fit:contain; }
+.product-details { padding:8px 8px 10px 8px; flex:1; display:flex; flex-direction:column; }
+.product-details h3 { font-size:12px; font-weight:400; line-height:1.3; height:32px; overflow:hidden; margin:0; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; }
+.product-details h3 a { text-decoration:none; color:#333; }
+.price { color:#000; font-size:14px; font-weight:700; margin:6px 0 2px 0; }
+.add-button { width:100%; background:#f68b1e; color:white; padding:9px 0; border:none; border-radius:6px; font-weight:700; font-size:13px; cursor:pointer; margin-top:auto; }
+.add-button:hover { background:#e07a15; }
+.wishlist-btn { width:100%; background:white; color:#f68b1e; border:1px solid #f68b1e; padding:7px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; margin-top:6px; }
+.heart-icon { position:absolute; top:8px; right:8px; background:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,0.2); color:#f68b1e; text-decoration:none; z-index:5; }
+.cart-message { display:none; position:fixed; top:20px; right:20px; z-index:1000; background:#183f2a; color:white; padding:12px 18px; border-radius:6px; font-size:13px; }
+.footer { background:white; text-align:center; padding:20px; margin-top:15px; font-size:12px; color:#777; }
 </style>
 </head>
 <body>
+
 <div class="top-bar">WELCOME TO DK SHOES — QUALITY SHOES FOR EVERYONE</div>
-<header class="header">
-    <a href="{{ url_for('home') }}" class="logo">d<span>k</span></a>
-    <form action="{{ url_for('shop') }}" method="GET" class="search">
-        <input type="search" name="q" placeholder="Search for shoes..." value="{{ search }}">
-        <button type="submit">SEARCH</button>
-    </form>
+
+<header class="search-header">
+<a href="{{ url_for('home') }}" class="logo">DK <span>SHOES</span></a>
+<form action="{{ url_for('shop') }}" method="GET" class="search">
+<input type="search" name="q" placeholder="Search for shoes..." value="{{ search }}">
+<button type="submit">SEARCH</button>
+</form>
+<a href="{{ url_for('cart') }}" style="text-decoration:none; color:#333; font-size:18px;">🛒</a>
 </header>
-<nav class="navigation">
-    <a href="{{ url_for('home') }}">Home</a>
-    <a href="{{ url_for('shop') }}">All Shoes</a>
-    <a href="{{ url_for('categories') }}">Categories</a>
-    <a href="{{ url_for('cart') }}">My Cart</a>
-    <a href="{{ url_for('wishlist_page') }}">Wishlist</a>
-    <a href="{{ url_for('account') }}">My Account</a>
-</nav>
 
 <div class="cart-message" id="cartMessage"></div>
 
 <section class="luxury-banner">
-    <div>
-        <p style="color:#d8ad72; letter-spacing:3px; font-size:11px;">THE DK PREMIUM COLLECTION</p>
-        <h1 style="font-family:Georgia; font-size:50px;">Classic Style.<br><span style="color:#d8ad72;">Modern Comfort.</span></h1>
-        <a href="#products" style="display:inline-block; padding:14px 25px; background:#d8ad72; color:#21170f; text-decoration:none; font-weight:bold; margin-top:15px;">SHOP NOW →</a>
-    </div>
+<div>
+<p style="color:#f68b1e; letter-spacing:2px; font-size:11px; font-weight:700; margin:0;">WELCOME TO DK SHOES</p>
+<h1 style="font-size:26px; line-height:1.2; margin:8px 0;">Step Into Quality.<br>Walk With Confidence.</h1>
+<p style="font-size:13px; opacity:0.9; max-width:300px;">Discover quality footwear for every occasion.</p>
+<a href="#products" style="display:inline-block; padding:10px 20px; background:#f68b1e; color:white; text-decoration:none; font-weight:700; border-radius:5px; margin-top:10px; font-size:13px;">SHOP NOW →</a>
+</div>
 </section>
 
 <main class="container" id="products">
-    <div class="section-heading">
-        <h2>{% if search %}Search Results{% else %}Shop All Shoes{% endif %}</h2>
-        <span>{{ products|length }} products</span>
-    </div>
+<div class="section-heading">
+<h2 style="font-size:16px; margin:0;">{% if search %}Search Results{% else %}Shop All Shoes{% endif %}</h2>
+<span style="font-size:12px; color:#777;">{{ products|length }} products</span>
+</div>
 
-    <div class="products">
-        {% for product in products %}
-        <article class="product">
-            <div class="product-image">
-                <a href="{{ url_for('product_detail', product_id=product.id) }}">
-                    {% if product.image %}
-                    <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}" loading="lazy">
-                    {% else %}
-                    <span style="font-size:65px;">👞</span>
-                    {% endif %}
-                </a>
-            </div>
-            <div class="product-details">
-                <h3><a href="{{ url_for('product_detail', product_id=product.id) }}" style="text-decoration:none; color:black;">{{ product.name }}</a></h3>
-                <div style="color:#777; font-size:12px;">{{ product.description or 'Quality shoes for everyday comfort' }}</div>
-                <div class="price">₦{{ "{:,.2f}".format(product.price|float) }}</div>
-                <button type="button" class="add-button" data-add-url="{{ url_for('add_to_cart', product_id=product.id) }}" onclick="addToCart(this)">ADD TO CART 🛒</button>
-                <form method="POST" action="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="margin-top:8px;">
-                    <button type="submit" style="width:100%; background:white; color:#123b65; border:1px solid #123b65; padding:10px; border-radius:3px; font-size:11px; font-weight:bold; cursor:pointer;">♡ WISHLIST</button>
-                </form>
-            </div>
-        </article>
-        {% else %}
-        <div style="grid-column:1/-1; background:white; text-align:center; padding:55px;">
-            <h2>No shoes found</h2>
-            <p>Try different search</p>
-            <a href="{{ url_for('shop') }}" style="display:inline-block; background:#593d2b; color:white; padding:13px 20px; text-decoration:none; margin-top:15px;">VIEW ALL SHOES</a>
-        </div>
-        {% endfor %}
-    </div>
+<div class="products">
+{% for product in products %}
+<article class="product">
+<div class="product-image">
+<a href="{{ url_for('product_detail', product_id=product.id) }}">
+{% if product.image %}
+<img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}" loading="lazy">
+{% else %}
+<span style="font-size:50px; display:flex; justify-content:center; align-items:center; height:140px;">👞</span>
+{% endif %}
+</a>
+<a href="{{ url_for('add_to_wishlist', product_id=product.id) }}" class="heart-icon">♡</a>
+</div>
+<div class="product-details">
+<h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>
+<div style="font-size:11px; color:#75757a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ product.description or 'Quality shoes for everyday comfort' }}</div>
+<div class="price">₦{{ "{:,.0f}".format(product.price|float) }}</div>
+<button type="button" class="add-button" data-add-url="{{ url_for('add_to_cart', product_id=product.id) }}" onclick="addToCart(this)">ADD TO CART</button>
+<form method="POST" action="{{ url_for('add_to_wishlist', product_id=product.id) }}">
+<button type="submit" class="wishlist-btn">♡ WISHLIST</button>
+</form>
+</div>
+</article>
+{% else %}
+<div style="grid-column:1/-1; background:white; text-align:center; padding:40px; border-radius:8px;">
+<h2>No shoes found</h2><p style="font-size:13px; color:#777;">Try different search</p>
+<a href="{{ url_for('shop') }}" style="display:inline-block; background:#f68b1e; color:white; padding:10px 20px; text-decoration:none; border-radius:6px; margin-top:10px; font-size:13px;">VIEW ALL SHOES</a>
+</div>
+{% endfor %}
+</div>
 </main>
 
 <footer class="footer">
-    <p>DAN KABO SHOES Nig. Ltd.</p>
-    <p>Kano, Zoo Road, Amana Plaza</p>
-    <p>© 2026 DK Shoes</p>
+<p>DAN KABO SHOES Nig. Ltd. | Kano, Zoo Road, Amana Plaza<br>WhatsApp: 09072488838<br>© 2026 DK Shoes</p>
 </footer>
+
+<!-- BOTTOM NAV - UPDATED LIKE OTHER PAGES -->
+<nav style="position:fixed; bottom:0; left:0; right:0; background:white; display:flex; justify-content:space-around; padding:10px 0; border-top:1px solid #eee; box-shadow:0 -2px 10px rgba(0,0,0,0.1); z-index:1000;">
+<a href="/" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">🏠</div>Home</a>
+<a href="/categories" style="text-align:center; text-decoration:none; color:#f68b1e; font-size:12px;"><div style="font-size:20px;">📂</div>Category</a>
+<a href="/cart" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">🛒</div>Cart</a>
+<a href="/wishlist" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">❤</div>Wishlist</a>
+<a href="/account" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">👤</div>Account</a>
+</nav>
+<div style="height:70px;"></div>
 
 <script>
 let cartMessageTimer;
 async function addToCart(button){
-    const originalText = button.textContent.trim();
-    const productUrl = button.dataset.addUrl;
-    const message = document.getElementById("cartMessage");
-    button.disabled = true; button.textContent = "Adding...";
-    try{
-        const response = await fetch(productUrl, {method:"POST", headers:{"X-Requested-With":"XMLHttpRequest","Accept":"application/json"}, credentials:"same-origin"});
-        if(!response.ok) throw new Error("Server error");
-        const result = await response.json();
-        if(!result.success) throw new Error(result.message);
-        button.textContent = "✓ Added!";
-        message.textContent = result.message; message.style.display="block";
-        clearTimeout(cartMessageTimer); cartMessageTimer=setTimeout(()=>{message.style.display="none";},3000);
-    }catch(error){
-        button.textContent="Try Again"; message.textContent=error.message; message.style.display="block";
-    }finally{
-        setTimeout(()=>{button.textContent=originalText; button.disabled=false;},1800);
-    }
+const originalText = button.textContent.trim();
+const productUrl = button.dataset.addUrl;
+const message = document.getElementById("cartMessage");
+button.disabled = true; button.textContent = "Adding...";
+try{
+const response = await fetch(productUrl, {method:"POST", headers:{"X-Requested-With":"XMLHttpRequest","Accept":"application/json"}, credentials:"same-origin"});
+if(!response.ok) throw new Error("Server error");
+const result = await response.json();
+if(!result.success) throw new Error(result.message);
+button.textContent = "✓ Added!";
+message.textContent = result.message; message.style.display="block";
+clearTimeout(cartMessageTimer); cartMessageTimer=setTimeout(()=>{message.style.display="none";},3000);
+}catch(error){
+button.textContent="Try Again"; message.textContent=error.message; message.style.display="block";
+}finally{
+setTimeout(()=>{button.textContent=originalText; button.disabled=false;},1800);
+}
 }
 </script>
 </body>

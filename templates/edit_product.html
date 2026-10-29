@@ -1,206 +1,107 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Edit Product | DK Shoes</title>
-
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product | DK Shoes</title>
 <style>
-    body {
-        background: #f5f5f5;
-        font-family: Arial, sans-serif;
-    }
-
-    .edit-container {
-        max-width: 650px;
-        margin: 40px auto;
-        padding: 30px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
-    }
-
-    .edit-container h1 {
-        color: #654321;
-        margin-bottom: 10px;
-    }
-
-    .edit-container p {
-        color: #555;
-    }
-
-    .form-group {
-        margin-bottom: 20px;
-    }
-
-    .form-group label {
-        display: block;
-        font-weight: bold;
-        margin-bottom: 8px;
-    }
-
-    .form-group input,
-    .form-group textarea {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        box-sizing: border-box;
-        font-size: 16px;
-    }
-
-    .form-group textarea {
-        min-height: 120px;
-        resize: vertical;
-    }
-
-    .current-image {
-        width: 180px;
-        height: 180px;
-        object-fit: contain;
-        display: block;
-        margin: 10px 0;
-        border: 1px solid #eee;
-        border-radius: 8px;
-        padding: 8px;
-    }
-
-    .save-button,
-    .cancel-button {
-        display: inline-block;
-        padding: 12px 20px;
-        border: none;
-        border-radius: 6px;
-        text-decoration: none;
-        cursor: pointer;
-        font-size: 16px;
-    }
-
-    .save-button {
-        background: #654321;
-        color: white;
-    }
-
-    .save-button:hover {
-        background: #463017;
-    }
-
-    .cancel-button {
-        background: #ddd;
-        color: #222;
-        margin-left: 8px;
-    }
-
-    @media (max-width: 700px) {
-        .edit-container {
-            margin: 20px 12px;
-            padding: 20px;
-        }
-    }
+body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
+.edit-container { max-width:650px; margin:30px auto; padding:25px; background:white; border-radius:12px; box-shadow:0 3px 15px rgba(0,0,0,0.1); }
+.edit-container h1 { color:#f68b1e; margin-bottom:8px; font-size:20px; }
+.edit-container p { color:#555; font-size:13px; }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-weight:700; margin-bottom:6px; font-size:13px; }
+.form-group input, .form-group textarea, .form-group select { width:100%; padding:11px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box; font-size:14px; outline:none; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:#f68b1e; }
+.form-group textarea { min-height:100px; resize:vertical; }
+.current-image { width:180px; height:180px; object-fit:contain; display:block; margin:10px 0; border:1px solid #eee; border-radius:8px; padding:8px; background:#f9f9f9; }
+.save-button, .cancel-button { display:inline-block; padding:11px 20px; border:none; border-radius:6px; text-decoration:none; cursor:pointer; font-size:14px; font-weight:700; }
+.save-button { background:#f68b1e; color:white; }
+.save-button:hover { background:#e07a15; }
+.cancel-button { background:#eee; color:#333; margin-left:8px; }
+.flash { padding:10px; border-radius:6px; margin-bottom:12px; font-size:13px; background:#fef3e9; color:#a35a00; border:1px solid #ffe0b3; }
 </style>
-
 </head>
-
 <body>
 
-<header class="main-header">
-    <div class="logo">DK SHOES</div>
+<div style="background:#f68b1e; color:white; text-align:center; padding:5px; font-size:11px;">DK Shoes Admin Panel</div>
 
-
-<nav>
-    <a href="{{ url_for('home') }}">Home</a>
-    <a href="{{ url_for('shop') }}">Shop</a>
-    <a href="{{ url_for('account') }}">Account</a>
-    <a href="{{ url_for('admin') }}">Admin Dashboard</a>
-</nav>
-
+<header style="background:white; padding:10px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 4px rgba(0,0,0,0.05);">
+<a href="/" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DK SHOES ADMIN</a>
+<a href="/admin" style="text-decoration:none; color:#333; font-size:13px; font-weight:700;">← Dashboard</a>
 </header>
 
 <main class="edit-container">
 
-    <h1>Edit Product</h1>
-<p>Update the product information for your DK Shoes store.</p>
+<h1>Edit Product</h1>
+<p>Update the product information for your DK Shoes store. ID: {{ product.id }}</p>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for m in messages %}
+<div class="flash">{{ m }}</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
 
 <form method="POST" enctype="multipart/form-data">
 
-    <div class="form-group">
-        <label for="name">Product Name</label>
-        <input
-            type="text"
-            id="name"
-            name="name"
-            value="{{ product.name }}"
-            required
-        >
-    </div>
+<div class="form-group">
+<label for="name">Product Name</label>
+<input type="text" id="name" name="name" value="{{ product.name }}" required>
+</div>
 
-    <div class="form-group">
-        <label for="price">Price (₦)</label>
-        <input
-            type="number"
-            id="price"
-            name="price"
-            min="0"
-            step="0.01"
-            value="{{ product.price }}"
-            required
-        >
-    </div>
+<div class="form-group">
+<label for="price">Price (₦)</label>
+<input type="number" id="price" name="price" min="0" step="0.01" value="{{ product.price }}" required>
+</div>
 
-    <div class="form-group">
-        <label for="description">Product Description</label>
-        <textarea
-            id="description"
-            name="description"
-        >{{ product.description or '' }}</textarea>
-    </div>
+<div class="form-group">
+<label>Old Price (₦) - For -% badge</label>
+<input type="number" name="old_price" step="0.01" value="{{ product.old_price if product.old_price is defined else product.price*1.4 }}">
+</div>
 
-    <div class="form-group">
-        <label>Current Product Image</label>
+<div class="form-group">
+<label>Category</label>
+<select name="category">
+<option value="men" {% if product.category == 'men' %}selected{% endif %}>Men Shoes</option>
+<option value="women" {% if product.category == 'women' %}selected{% endif %}>Women Shoes</option>
+<option value="kids" {% if product.category == 'kids' %}selected{% endif %}>Kids Shoes</option>
+<option value="sports" {% if product.category == 'sports' %}selected{% endif %}>Sports</option>
+<option value="casual" {% if product.category == 'casual' %}selected{% endif %}>Casual</option>
+<option value="formal" {% if product.category == 'formal' %}selected{% endif %}>Formal</option>
+</select>
+</div>
 
-        {% if product.image %}
-            <img
-                class="current-image"
-                src="{{ url_for('static', filename='images/' + product.image) }}"
-                alt="{{ product.name }}"
-            >
-        {% else %}
-            <p>No image uploaded for this product.</p>
-        {% endif %}
-    </div>
+<div class="form-group">
+<label for="description">Product Description</label>
+<textarea id="description" name="description">{{ product.description or '' }}</textarea>
+</div>
 
-    <div class="form-group">
-        <label for="image">Choose a New Image (Optional)</label>
-        <input
-            type="file"
-            id="image"
-            name="image"
-            accept=".jpg,.jpeg,.png,.webp"
-        >
-        <small>Leave this empty to keep the current image.</small>
-    </div>
+<div class="form-group">
+<label>Current Product Image</label>
+{% if product.image %}
+<img class="current-image" src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+{% else %}
+<p style="font-size:13px; color:#777;">No image uploaded for this product.</p>
+{% endif %}
+</div>
 
-    <button type="submit" class="save-button">
-        Save Changes
-    </button>
+<div class="form-group">
+<label for="image">Choose a New Image (Optional)</label>
+<input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp">
+<small style="font-size:11px; color:#777;">Leave this empty to keep the current image.</small>
+</div>
 
-    <a href="{{ url_for('admin') }}" class="cancel-button">
-        Cancel
-    </a>
+<button type="submit" class="save-button">Save Changes</button>
+<a href="{{ url_for('admin') }}" class="cancel-button">Cancel</a>
 
 </form>
 
 </main>
 
-<footer>
-    <h3>DK Shoes</h3>
-    <p>Kano, Zoo Road, Amana Plaza</p>
-    <p>WhatsApp: 09072488838</p>
-    <p>© 2026 DAN KABO SHOES Nig. Ltd.</p>
+<footer style="text-align:center; padding:15px; color:#666; font-size:11px; background:white; margin-top:15px;">
+© 2026 DK Shoes Admin - Kano, Zoo Road, Amana Plaza<br>WhatsApp: 09072488838
 </footer>
 
 </body>

@@ -1,322 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Manage Orders | DK Shoes</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #f4f5f7;
-            font-family: Arial, sans-serif;
-            color: #333;
-        }
-
-        .topbar {
-            background: #654321;
-            color: white;
-            padding: 17px 5%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        .navigation {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .navigation a {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .navigation a:hover {
-            color: #ffd699;
-        }
-
-        .page {
-            max-width: 1150px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-
-        .welcome {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-        }
-
-        .welcome h1 {
-            color: #654321;
-            margin-top: 0;
-        }
-
-        .order-card {
-            background: white;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 22px;
-            box-shadow: 0 2px 8px #ddd;
-            overflow-wrap: anywhere;
-        }
-
-        .order-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 15px;
-        }
-
-        .order-heading h2 {
-            color: #654321;
-            margin: 0;
-        }
-
-        .status {
-            display: inline-block;
-            background: #fff0cc;
-            color: #805500;
-            padding: 7px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .order-details {
-            line-height: 1.9;
-            margin-top: 15px;
-        }
-
-        .order-total {
-            font-size: 21px;
-            font-weight: bold;
-            color: #654321;
-        }
-
-        .status-form {
-            margin-top: 20px;
-            padding-top: 18px;
-            border-top: 1px solid #eee;
-        }
-
-        .status-form label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .status-form select {
-            padding: 12px;
-            width: 100%;
-            max-width: 300px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            margin-right: 8px;
-            margin-bottom: 10px;
-        }
-
-        .update-button {
-            padding: 12px 18px;
-            background: #654321;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .update-button:hover {
-            background: #4a3018;
-        }
-
-        .empty-orders {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 25px;
-            margin-top: 40px;
-        }
-
-        @media (max-width: 600px) {
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .navigation {
-                gap: 14px;
-            }
-
-            .page {
-                padding: 12px;
-            }
-
-            .order-card {
-                padding: 17px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Orders | DK Shoes</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; background:#f5f5f5; font-family:Arial,sans-serif; color:#333; }
+.topbar { background:#f68b1e; color:white; padding:12px 5%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.logo { font-size:20px; font-weight:900; }
+.navigation { display:flex; flex-wrap:wrap; gap:14px; }
+.navigation a { color:white; text-decoration:none; font-size:12px; font-weight:700; background:rgba(255,255,255,0.2); padding:5px 10px; border-radius:4px; }
+.navigation a:hover { background:white; color:#f68b1e; }
+.page { max-width:1100px; margin:20px auto; padding:0 15px; }
+.welcome { background:white; padding:18px; border-radius:10px; margin-bottom:15px; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+.welcome h1 { color:#333; margin:0 0 5px 0; font-size:18px; }
+.welcome p { margin:0; font-size:13px; color:#777; }
+.order-card { background:white; border-radius:10px; padding:18px; margin-bottom:15px; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+.order-heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid #eee; padding-bottom:12px; }
+.order-heading h2 { color:#333; margin:0; font-size:16px; }
+.status { display:inline-block; padding:5px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.status-Pending { background:#fff0cc; color:#805500; }
+.status-Processing { background:#e3f2fd; color:#1565c0; }
+.status-Shipped { background:#fff3e0; color:#e65100; }
+.status-Delivered { background:#e8f5e9; color:#2e7d32; }
+.status-Cancelled { background:#ffebee; color:#c62828; }
+.order-details { line-height:1.7; margin-top:12px; font-size:13px; }
+.order-total { font-size:18px; font-weight:700; color:#f68b1e; }
+.status-form { margin-top:15px; padding-top:12px; border-top:1px solid #eee; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.status-form label { font-weight:700; font-size:12px; }
+.status-form select { padding:8px 10px; border:1px solid #ccc; border-radius:5px; font-size:13px; min-width:150px; }
+.status-form select:focus { border-color:#f68b1e; outline:none; }
+.update-button { padding:8px 15px; background:#f68b1e; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:700; font-size:12px; }
+.update-button:hover { background:#e07a15; }
+.empty-orders { background:white; padding:30px; border-radius:10px; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+.flash { padding:10px; border-radius:6px; margin-bottom:12px; font-size:13px; background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9; }
+</style>
 </head>
-
 <body>
 
 <header class="topbar">
-    <div class="logo">DK SHOES</div>
-
-    <nav class="navigation">
-        <a href="/">Home</a>
-        <a href="/shop">Shop</a>
-        <a href="/categories">Categories</a>
-        <a href="/cart">Cart</a>
-        <a href="/account">My Account</a>
-        <a href="/admin">Dashboard</a>
-    </nav>
+<div class="logo">DK SHOES ADMIN</div>
+<nav class="navigation">
+<a href="/">Home</a>
+<a href="/shop">Shop</a>
+<a href="/categories">Categories</a>
+<a href="/cart">Cart</a>
+<a href="/account">My Account</a>
+<a href="/admin">Dashboard</a>
+</nav>
 </header>
 
 <main class="page">
 
-    <section class="welcome">
-        <h1>Customer Orders</h1>
-        <p>View customer purchases and manage their order status.</p>
-    </section>
+<section class="welcome">
+<h1>Customer Orders ({{ orders|length if orders else 0 }})</h1>
+<p>View customer purchases and manage their order status.</p>
+</section>
 
-    {% for order in orders %}
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for m in messages %}
+<div class="flash">{{ m }}</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
 
-    <section class="order-card">
+{% for order in orders %}
 
-        <div class="order-heading">
-            <h2>Order #{{ order.id }}</h2>
+<section class="order-card">
 
-            <span class="status">
-                {{ order.status or "Pending" }}
-            </span>
-        </div>
+<div class="order-heading">
+<h2>Order #{{ order.id }}</h2>
+<span class="status status-{{ order.status or 'Pending' }}">{{ order.status or "Pending" }}</span>
+</div>
 
-        <div class="order-details">
-            <p>
-                <strong>Customer:</strong>
-                {{ order.customer_name }}
-            </p>
+<div class="order-details">
+<p><strong>Customer:</strong> {{ order.customer_name }}</p>
+<p><strong>Phone:</strong> {{ order.phone }}</p>
+<p><strong>Delivery Address:</strong> {{ order.address }}</p>
+<p><strong>Items:</strong> {{ order.items }}</p>
+<p class="order-total">Total: ₦{{ "{:,.0f}".format(order.total|float) }}</p>
+<p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+<p><strong>Current Status:</strong> {{ order.status or "Pending" }}</p>
+</div>
 
-            <p>
-                <strong>Phone:</strong>
-                {{ order.phone }}
-            </p>
+<form class="status-form" method="POST" action="/admin/orders/{{ order.id }}/status">
+<label for="status-{{ order.id }}">Update Status:</label>
+<select id="status-{{ order.id }}" name="status" required>
+<option value="Pending" {% if order.status == "Pending" %}selected{% endif %}>Pending</option>
+<option value="Processing" {% if order.status == "Processing" %}selected{% endif %}>Processing</option>
+<option value="Shipped" {% if order.status == "Shipped" %}selected{% endif %}>Shipped</option>
+<option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>Delivered</option>
+<option value="Cancelled" {% if order.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+</select>
+<button class="update-button" type="submit">Update Status</button>
+</form>
 
-            <p>
-                <strong>Delivery Address:</strong>
-                {{ order.address }}
-            </p>
+</section>
 
-            <p>
-                <strong>Items:</strong>
-                {{ order.items }}
-            </p>
+{% else %}
 
-            <p class="order-total">
-                Total: ₦{{ "{:,.2f}".format(order.total|float) }}
-            </p>
+<section class="empty-orders">
+<h2 style="margin:0 0 8px 0; font-size:18px;">No Orders Yet</h2>
+<p style="font-size:13px; color:#777; margin:0;">Customer orders will appear here when customers purchase shoes.</p>
+</section>
 
-            <p>
-                <strong>Payment Method:</strong>
-                {{ order.payment_method }}
-            </p>
-
-            <p>
-                <strong>Current Status:</strong>
-                {{ order.status or "Pending" }}
-            </p>
-        </div>
-
-        <form class="status-form"
-              method="POST"
-              action="/admin/orders/{{ order.id }}/status">
-
-            <label for="status-{{ order.id }}">
-                Update Order Status
-            </label>
-
-            <select id="status-{{ order.id }}" name="status" required>
-                <option value="Pending"
-                    {% if order.status == "Pending" %}selected{% endif %}>
-                    Pending
-                </option>
-
-                <option value="Processing"
-                    {% if order.status == "Processing" %}selected{% endif %}>
-                    Processing
-                </option>
-
-                <option value="Shipped"
-                    {% if order.status == "Shipped" %}selected{% endif %}>
-                    Shipped
-                </option>
-
-                <option value="Delivered"
-                    {% if order.status == "Delivered" %}selected{% endif %}>
-                    Delivered
-                </option>
-
-                <option value="Cancelled"
-                    {% if order.status == "Cancelled" %}selected{% endif %}>
-                    Cancelled
-                </option>
-            </select>
-
-            <button class="update-button" type="submit">
-                Update Status
-            </button>
-
-        </form>
-
-    </section>
-
-    {% else %}
-
-    <section class="empty-orders">
-        <h2>No Orders Yet</h2>
-        <p>Customer orders will appear here when customers purchase shoes.</p>
-    </section>
-
-    {% endfor %}
+{% endfor %}
 
 </main>
 
-<footer>
-    <h3>DAN KABO SHOES Nig. Ltd.</h3>
-    <p>Kano, Zoo Road, Amana Plaza</p>
-    <p>WhatsApp: 09072488838</p>
-    <p>&copy; 2026 DK Shoes. All rights reserved.</p>
+<footer style="background:#222; color:white; text-align:center; padding:15px; margin-top:20px; font-size:11px;">
+<h3 style="margin:0 0 5px 0; color:#f68b1e;">DAN KABO SHOES Nig. Ltd.</h3>
+Kano, Zoo Road, Amana Plaza<br>WhatsApp: 09072488838<br>© 2026 DK Shoes
 </footer>
 
 </body>

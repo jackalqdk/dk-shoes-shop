@@ -1,370 +1,118 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login | DK Shoes</title>
-
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}">
-
 <style>
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        background: #f5f3ef;
-        font-family: Arial, sans-serif;
-        color: #333;
-    }
-
-    .login-box {
-        width: calc(100% - 30px);
-        max-width: 450px;
-        margin: 40px auto;
-        padding: 30px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 5px 22px rgba(0,0,0,0.09);
-    }
-
-    .brand {
-        text-align: center;
-        font-size: 32px;
-        font-weight: bold;
-        color: #654321;
-    }
-
-    .brand span {
-        color: #315b9b;
-    }
-
-    h1 {
-        text-align: center;
-        font-size: 25px;
-        margin-bottom: 8px;
-    }
-
-    .subtitle {
-        text-align: center;
-        color: #777;
-        margin-bottom: 25px;
-    }
-
-    .login-box label {
-        display: block;
-        margin: 16px 0 7px;
-        font-weight: bold;
-    }
-
-    .login-box input[type="email"],
-    .login-box input[type="password"],
-
-    .login-box input[type="text"] {
-        width: 100%;
-        padding: 13px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        font-size: 15px;
-    }
-
-    .password-wrap {
-        position: relative;
-    }
-
-    .password-wrap input {
-        padding-right: 65px !important;
-    }
-
-    .show-password {
-        position: absolute;
-        right: 10px;
-        top: 50%;
-        transform: translateY(-50%);
-        border: none;
-        background: transparent;
-        color: #315b9b;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .login-options {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        margin-top: 16px;
-        font-size: 13px;
-    }
-
-    .remember {
-        display: flex !important;
-        align-items: center;
-        gap: 6px;
-        margin: 0 !important;
-        font-weight: normal !important;
-    }
-
-    a {
-        color: #315b9b;
-        text-decoration: none;
-    }
-
-    a:hover {
-        text-decoration: underline;
-    }
-
-    .login-button {
-        width: 100%;
-        padding: 14px;
-        margin-top: 22px;
-        background: #654321;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .login-button:hover {
-        background: #4d3219;
-    }
-
-    .divider {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin: 24px 0 18px;
-        color: #777;
-        font-size: 12px;
-    }
-
-    .divider::before,
-    .divider::after {
-        content: "";
-        height: 1px;
-        flex: 1;
-        background: #ddd;
-    }
-
-    .social-login {
-        display: grid;
-        gap: 12px;
-    }
-
-    .social-button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        width: 100%;
-        min-height: 48px;
-        padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 7px;
-        background: white;
-        color: #333;
-        font-size: 14px;
-        font-weight: bold;
-        text-decoration: none;
-    }
-
-    .social-button:hover {
-        background: #f4f4f4;
-        text-decoration: none;
-    }
-
-    .social-icon {
-        font-size: 22px;
-        font-weight: bold;
-    }
-
-    .google-icon {
-        color: #4285F4;
-    }
-
-    .facebook-icon {
-        color: #1877F2;
-    }
-
-    .apple-icon {
-        color: #000;
-    }
-
-    .register-link {
-        text-align: center;
-        margin-top: 22px;
-        line-height: 1.8;
-    }
-
-    .messages {
-        margin: 15px 0;
-    }
-
-    .message {
-        padding: 12px;
-        margin-bottom: 8px;
-        border-radius: 6px;
-        background: #fff0f0;
-        color: #a12626;
-    }
-
-    footer {
-        text-align: center;
-        padding: 20px 15px;
-        color: #666;
-        font-size: 14px;
-    }
-
-    @media (max-width: 500px) {
-        .login-box {
-            padding: 22px;
-            margin: 25px auto;
-        }
-    }
+* { box-sizing:border-box; }
+body { margin:0; background:#f5f5f5; font-family:Arial,sans-serif; color:#333; }
+.login-box { width:calc(100% - 30px); max-width:450px; margin:30px auto; padding:25px; background:white; border-radius:12px; box-shadow:0 5px 22px rgba(0,0,0,0.08); }
+.brand { text-align:center; font-size:32px; font-weight:900; color:#f68b1e; }
+.brand span { color:#1a3c6e; }
+h1 { text-align:center; font-size:22px; margin:10px 0 5px 0; }
+.subtitle { text-align:center; color:#777; margin-bottom:20px; font-size:13px; }
+.login-box label { display:block; margin:14px 0 6px; font-weight:700; font-size:13px; }
+.login-box input[type="email"], .login-box input[type="password"], .login-box input[type="text"] { width:100%; padding:12px; border:1px solid #ddd; border-radius:6px; font-size:14px; outline:none; }
+.login-box input:focus { border-color:#f68b1e; }
+.password-wrap { position:relative; }
+.password-wrap input { padding-right:65px !important; }
+.show-password { position:absolute; right:10px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:#f68b1e; font-weight:700; cursor:pointer; font-size:13px; }
+.login-options { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; font-size:12px; }
+.remember { display:flex !important; align-items:center; gap:6px; margin:0 !important; font-weight:400 !important; }
+a { color:#f68b1e; text-decoration:none; font-weight:700; }
+a:hover { text-decoration:underline; }
+.login-button { width:100%; padding:13px; margin-top:20px; background:#f68b1e; color:white; border:none; border-radius:6px; font-size:15px; font-weight:700; cursor:pointer; }
+.login-button:hover { background:#e07a15; }
+.divider { display:flex; align-items:center; gap:12px; margin:22px 0 16px; color:#777; font-size:11px; }
+.divider::before, .divider::after { content:""; height:1px; flex:1; background:#ddd; }
+.social-login { display:grid; gap:10px; }
+.social-button { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:44px; padding:10px; border:1px solid #ddd; border-radius:6px; background:white; color:#333; font-size:13px; font-weight:700; text-decoration:none; }
+.social-button:hover { background:#f9f9f9; text-decoration:none; }
+.social-icon { font-size:18px; font-weight:900; }
+.google-icon { color:#4285F4; }
+.facebook-icon { color:#1877F2; }
+.apple-icon { color:#000; }
+.register-link { text-align:center; margin-top:20px; line-height:1.8; font-size:13px; }
+.messages { margin:12px 0; }
+.message { padding:10px; margin-bottom:8px; border-radius:6px; background:#fff0f0; color:#a12626; font-size:13px; border:1px solid #fcc; }
 </style>
-
 </head>
-
 <body>
 
-<header class="main-header">
-    <a href="{{ url_for('home') }}" class="logo">
-        DK <span>SHOES</span>
-    </a>
+<div style="background:#f68b1e; color:white; text-align:center; padding:5px; font-size:11px;">Welcome to DK Shoes — Quality Footwear, Delivered Across Nigeria!</div>
 
-
-<nav>
-    <a href="{{ url_for('home') }}">Home</a>
-    <a href="{{ url_for('shop') }}">Shop</a>
-    <a href="{{ url_for('cart') }}">🛒 Cart</a>
-</nav>
-
-
+<header style="background:white; padding:10px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100;">
+<a href="/" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DK SHOES</a>
+<form action="/shop" method="GET" style="flex:1; display:flex; max-width:500px; margin:0 15px;">
+<input type="search" name="q" placeholder="Search products, brands and categories" style="flex:1; padding:7px 10px; border:1px solid #ddd; border-radius:6px 0 0 6px; font-size:12px;">
+<button type="submit" style="background:#f68b1e; color:white; border:none; padding:7px 12px; border-radius:0 6px 6px 0; font-weight:700; font-size:12px;">Search</button>
+</form>
+<a href="/shop" style="text-decoration:none; color:#333; font-size:13px; font-weight:700;">Shop</a>
 </header>
 
 <main class="login-box">
 
-
 <div class="brand">DK <span>SHOES</span></div>
-
 <h1>Welcome Back!</h1>
-
 <p class="subtitle">Log in to continue shopping.</p>
 
 {% with messages = get_flashed_messages() %}
-    {% if messages %}
-        <div class="messages">
-            {% for message in messages %}
-                <div class="message">{{ message }}</div>
-            {% endfor %}
-        </div>
-    {% endif %}
+{% if messages %}
+<div class="messages">
+{% for message in messages %}
+<div class="message">{{ message }}</div>
+{% endfor %}
+</div>
+{% endif %}
 {% endwith %}
 
 <form method="POST" action="{{ url_for('login') }}">
+<label for="email">Email Address</label>
+<input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
 
-    <label for="email">Email Address</label>
+<label for="password">Password</label>
+<div class="password-wrap">
+<input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+<button type="button" class="show-password" id="togglePassword">Show</button>
+</div>
 
-    <input
-        type="email"
-        id="email"
-        name="email"
-        placeholder="Enter your email address"
-        autocomplete="email"
-        required
-    >
+<div class="login-options">
+<label class="remember"><input type="checkbox" name="remember" value="yes"> Remember me</label>
+<a href="/forgot-password">Forgot password?</a>
+</div>
 
-    <label for="password">Password</label>
-
-    <div class="password-wrap">
-        <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required
-        >
-
-        <icon
-            type="icon"
-            class="show-password"
-            id="togglePassword"
-        >Show</icon>
-    </div>
-
-    <div class="login-options">
-        <label class="remember">
-            <input type="checkbox" name="remember" value="yes">
-            Remember me
-        </label>
-
-        <a href="/forgot-password">Forgot password?</a>
-    </div>
-
-    <button type="submit" class="login-button">
-        LOGIN
-    </button>
-
+<button type="submit" class="login-button">LOGIN</button>
 </form>
 
 <div class="divider">OR CONTINUE WITH</div>
 
 <div class="social-login">
-
-    <a href="/login/google" class="social-button">
-        <span class="social-icon google-icon">G</span>
-        <span>Continue with Google</span>
-    </a>
-
-    <a href="/login/facebook" class="social-button">
-        <span class="social-icon facebook-icon">f</span>
-        <span>Continue with Facebook</span>
-    </a>
-
-    <a href="/login/apple" class="social-button">
-        <span class="social-icon apple-icon">●</span>
-        <span>Continue with Apple</span>
-    </a>
-
+<a href="/login/google" class="social-button"><span class="social-icon google-icon">G</span><span>Continue with Google</span></a>
+<a href="/login/facebook" class="social-button"><span class="social-icon facebook-icon">f</span><span>Continue with Facebook</span></a>
+<a href="/login/apple" class="social-button"><span class="social-icon apple-icon">●</span><span>Continue with 【entity-Apple¦canonical_name=Apple】</span></a>
 </div>
 
 <div class="register-link">
-    <p>
-        Don't have an account?
-        <a href="/register"><strong>Create one</strong></a>
-    </p>
-
-    <p><a href="/">← Back to Home</a></p>
+<p>Don't have an account? <a href="/register"><strong>Create one</strong></a></p>
+<p><a href="/" style="color:#75757a; font-weight:400;">← Back to Home</a></p>
 </div>
 
 </main>
 
-<footer>
-    <h3>DK SHOES</h3>
-    <p>DAN KABO SHOES Nig. Ltd.</p>
-    <p>Kano, Zoo Road, Amana Plaza, Nigeria</p>
-    <p>WhatsApp: 09072488838</p>
-    <p>© 2026 DK Shoes</p>
+<footer style="text-align:center; padding:20px 15px; color:#666; font-size:12px; background:white; margin-top:20px;">
+<h3 style="margin:0; color:#f68b1e;">DK SHOES</h3>
+<p style="margin:5px 0;">DAN KABO SHOES Nig. Ltd.<br>Kano, Zoo Road, Amana Plaza, Nigeria<br>WhatsApp: 09072488838<br>© 2026 DK Shoes</p>
 </footer>
 
 <script>
-    const passwordInput = document.getElementById("password");
-    const toggleButton = document.getElementById("togglePassword");
-
-    toggleButton.addEventListener("click", function () {
-        const hidden = passwordInput.type === "password";
-
-        passwordInput.type = hidden ? "text" : "password";
-        toggleButton.textContent = hidden ? "Hide" : "Show";
-    });
+const passwordInput = document.getElementById("password");
+const toggleButton = document.getElementById("togglePassword");
+toggleButton.addEventListener("click", function () {
+const hidden = passwordInput.type === "password";
+passwordInput.type = hidden ? "text" : "password";
+toggleButton.textContent = hidden ? "Hide" : "Show";
+});
 </script>
 
 </body>

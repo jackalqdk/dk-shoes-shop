@@ -16,7 +16,7 @@ body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
 .disc { background:#fef3e9; color:#f68b1e; padding:3px 6px; border-radius:4px; font-size:12px; font-weight:700; }
 .btn-cart { width:100%; background:#f68b1e; color:white; border:none; padding:13px; border-radius:6px; font-weight:700; font-size:14px; cursor:pointer; margin-top:10px; }
 .btn-wish { width:100%; background:white; color:#f68b1e; border:1px solid #f68b1e; padding:10px; border-radius:6px; font-weight:700; font-size:13px; cursor:pointer; margin-top:8px; }
-.delivery-item { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid #eee; font-size:12px; }
+.delivery-item { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid #eee; font-size:12px; line-height:1.5; }
 .breadcrumb { max-width:1200px; margin:10px auto 0; padding:0 5%; font-size:12px; color:#75757a; }
 .review-card { border-bottom:1px solid #eee; padding:12px 0; }
 .flash { background:#e8f5e9; padding:10px; border-radius:5px; margin:10px 0; font-size:13px; }
@@ -39,7 +39,6 @@ body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
 
 <div class="detail-layout">
 
-<!-- LEFT IMAGE -->
 <div class="card">
 {% if product.image %}
 <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" class="img-main">
@@ -52,7 +51,6 @@ body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
 </div>
 </div>
 
-<!-- MIDDLE INFO + REVIEWS (KEEP YOUR OLD REVIEWS CODE) -->
 <div class="card">
 <div style="font-size:11px; color:#75757a;">Brand: DK Shoes | Similar products from DK Shoes</div>
 <h1 style="font-size:18px; margin:8px 0;">{{ product.name }}</h1>
@@ -78,8 +76,6 @@ body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
 </form>
 
 <hr style="margin:20px 0;">
-
-<!-- KEEP YOUR REVIEWS FEATURE - UPGRADED -->
 <h3 style="font-size:15px;">Customer Reviews</h3>
 
 {% with messages = get_flashed_messages() %}
@@ -119,31 +115,49 @@ body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
 {% endfor %}
 </div>
 
-<!-- RIGHT DELIVERY LIKE JUMIA -->
+<!-- FIXED ADDRESS - ZOO ROAD AMANA PLAZA OPP SUFI MART KABO SHOES -->
 <div>
 <div class="card" style="margin-bottom:10px;">
 <h3 style="font-size:13px; margin:0 0 10px 0;">DELIVERY & RETURNS</h3>
-<div class="delivery-item"><div>🚚</div><div><strong>Delivery</strong><br>Delivered between ... and ... days<br><br><strong>Pickup Station</strong>DK Shoes Pickup - Zoo Road</strong><br>
-Amana Plaza, Opp Sufi Mart, Zoo Road Kano<br>
-<strong>DAN KABO SHOES | +234 9072488838 , 08034466999<br><br><br><strong>Door Delivery</strong><br>Fee from  in Kano</div></div>
-<div class="delivery-item"><div>🔄</div><div><strong>Return Policy</strong><br>Free return within 7 days</div></div>
+<div class="delivery-item">
+<div>🚚</div>
+<div>
+<strong>Delivery Information</strong><br>
+Delivered between tomorrow and next 2 days.<br><br>
+<strong>Pickup Station</strong><br>
+Zoo Road, Amana Plaza, Opp Sufi Mart, Kabo Shoes, Kano<br>
+DAN KABO SHOES Nig. Ltd.<br>
+📞 +234 9072488838, 08034466999<br><br>
+<strong>Door Delivery</strong><br>
+Delivery fee from ₦1,500 in Kano
 </div>
+</div>
+<div class="delivery-item">
+<div>🔄</div>
+<div><strong>Return Policy</strong><br>Free return within 7 days for eligible items</div>
+</div>
+</div>
+
 <div class="card">
 <h3 style="font-size:13px; margin:0 0 10px 0;">SELLER INFORMATION</h3>
-<strong style="font-size:13px;">DK SHOES</strong><br><span style="font-size:11px; color:#75757a;">95% Seller Score | 500 Followers</span><br><br>
+<strong style="font-size:13px;">DK SHOES - Kabo Shoes</strong><br>
+<span style="font-size:11px; color:#75757a;">Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</span><br>
+<span style="font-size:11px; color:#75757a;">95% Seller Score | 500 Followers</span><br><br>
 <a href="#" style="background:#f68b1e; color:white; padding:6px 12px; border-radius:4px; text-decoration:none; font-size:12px; font-weight:700;">Follow</a>
 </div>
 </div>
-<footer class="footer" style="margin-top:20px; background:white; padding:20px 5%;">
+
+</div>
+
+<footer style="margin-top:20px; background:white; padding:20px 5%;">
 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:20px; font-size:12px; color:#555;">
 <div><strong>Need Help?</strong><br>Chat with us<br>Help Center<br>Contact Us</div>
-<div><strong>Useful Links</strong><br>How to shop<br>Delivery options<br>Return Policy<br>Pickup Stations</div>
-<div><strong>ABOUT DK SHOES</strong><br>About us<br>Terms and Conditions<br>Official Stores<br>DK Shoes Blog</div>
-<div><strong>Contact us</strong><br>Business: DAN KABO SHOES Nig. Ltd.<br>Address: Zoo Road, Amana Plaza, Kano<br>WhatsApp: 09072488838</div>
+<div><strong>Useful Links</strong><br>How to shop<br>Delivery options<br>Return Policy</div>
+<div><strong>ABOUT DK SHOES</strong><br>About us<br>Terms and Conditions<br>Official Stores</div>
+<div><strong>Contact us</strong><br>Business: DAN KABO SHOES Nig. Ltd.<br>Address: Zoo Road, Amana Plaza, Opp Sufi Mart, Kabo Shoes, Kano<br>WhatsApp: 09072488838</div>
 </div>
 <p style="text-align:center; font-size:11px; color:#777; margin-top:20px;">© 2026 DAN KABO SHOES Nig. Ltd. All rights reserved.</p>
 </footer>
-</div>
 
 <nav style="position:fixed; bottom:0; left:0; right:0; background:white; display:flex; justify-content:space-around; padding:10px 0; border-top:1px solid #eee; box-shadow:0 -2px 10px rgba(0,0,0,0.1); z-index:1000;">
 <a href="/" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">🏠</div>Home</a>

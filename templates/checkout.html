@@ -92,9 +92,9 @@ Amana Plaza, Opp Sufi Mart, Zoo Road Kano<br>
 <div class="whatsapp-note">You will be able to add a voucher when selecting your payment method.</div>
 <div id="paystackDiv" style="display:none;margin-top:15px">
   <button type="button" onclick="payWithPaystack()" style="width:100%;padding:14px;background:#f68b1e;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer">
-    💳 Pay Now with Paystack - ₦{{ "{:,.0f}".format(total|float) }}
+    💳 Pay Now with Paystack - ₦{{ total }}
   </button>
-  <p style="font-size:11px;color:#666;text-align:center;margin-top:6px">Secure by Paystack - Cards, Bank Transfer, USSD</p>
+  <p style="font-size:11px;color:#666;text-align:center;margin-top:6px">Secure by Paystack</p>
 </div>
 </div>
 </div>
@@ -171,8 +171,13 @@ function payWithPaystack(){
   var email = document.getElementById('email').value || 'customer@dkshoes.com';
   var name = document.getElementById('customer_name').value || 'DK Customer';
   var totalText = "{{ total }}";
-  var amount = parseFloat(totalText) * 100;
-  if(isNaN(amount) || amount < 100){ amount = 500000; }
+  // Remove commas and non-numbers: "43,001" -> "43001"
+  totalText = totalText.toString().replace(/[^0-9]/g,'');
+  var amount = parseInt(totalText) * 100;
+  if(isNaN(amount) || amount < 100){ 
+    alert('Invalid amount: ' + totalText);
+    return;
+  }
   var handler = PaystackPop.setup({
     key: 'pk_test_13a32f8763e307843f27f267211b9f34b08fa6f8',
     email: email,
@@ -182,7 +187,7 @@ function payWithPaystack(){
     callback: function(response){
       window.location.href = '/paystack/callback?reference=' + response.reference;
     },
-    onClose: function(){ alert('Payment window closed'); }
+    onClose: function(){ alert('Payment closed'); }
   });
   handler.openIframe();
 }

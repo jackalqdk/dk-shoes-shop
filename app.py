@@ -1,6 +1,46 @@
 import os
 import uuid
 
+# PAYSTACK CALLBACK - Verify payment after Paystack popup
+@app.route('/paystack/callback')
+def paystack_callback():
+    reference = request.args.get('reference')
+    if not reference:
+        flash('Payment reference not found!', 'danger')
+        return redirect(url_for('checkout'))
+    
+    # Verify with Paystack API
+    headers = {'Authorization': f'Bearer {PAYSTACK_SECRET_KEY}'}
+    try:
+        r = requests.get(f'https://api.paystack.co/transaction/verify/{reference}', headers=headers)
+        data = r.json()
+        if data['status'] and data['data']['status'] == 'success':
+            # Payment success - create order
+            flash(f"Payment successful! Reference: {reference}", 'success')
+            # Clear cart and redirect to orders
+            # You can add your order creation logic here
+            return redirect(url_for('orders'))
+        else:
+            flash('Payment verification failed!', 'danger')
+            return redirect(url_for('checkout'))
+    except Exception as e:
+        flash(f'Error verifying payment: {str(e)}', 'danger')
+        return redirect(url_for('checkout'))
+
+# PAYSTACK WEBHOOK - Paystack sends payment notification here
+@app.route('/paystack/webhook', methods=['POST'])
+def paystack_webhook():
+    # Paystack will POST here when payment happens
+    data = request.json
+    print("Paystack webhook:", data)
+    # You can add logic to confirm order from webhook
+    return jsonify({'status': 'success'}), 200
+
+# Make public key available to all templates
+@app.context_processor
+def inject_paystack_key():
+    return dict(paystack_public_key=PAYSTACK_PUBLIC_KEY)
+
 from dotenv import load_dotenv
 from authlib.integrations.flask_client import OAuth
 from flask import (

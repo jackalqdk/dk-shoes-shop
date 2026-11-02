@@ -87,55 +87,68 @@ Amana Plaza, Opp Sufi Mart, Zoo Road Kano<br>
 <h3>Payment method</h3>
 <label class="form-label">Select payment method</label>
 <select class="form-select" id="payment_method" name="payment_method" required>
+  <option value="Pay on Delivery" selected>Pay on Delivery</option>
   <option value="Bank Transfer">Bank Transfer</option>
   <option value="Paystack">💳 Pay with Paystack (Card/Bank/USSD)</option>
 </select>
 <div class="whatsapp-note">You will be able to add a voucher when selecting your payment method.</div>
 
-<!-- PAYSTACK BUTTON - Shows only when Paystack selected -->
+<!-- Email for Paystack - hidden but required -->
+<input type="hidden" id="customer_email" name="email" value="customer@dkshoes.com">
 <div id="paystackDiv" style="display:none;margin-top:15px">
   <button type="button" onclick="payWithPaystack()" style="width:100%;padding:14px;background:#f68b1e;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer">
-    💳 Pay Now with Paystack - ₦{{ total_price if total_price else '0' }}
+    💳 Pay Now with Paystack - ₦{{ "{:,.0f}".format(total|float) }}
   </button>
   <p style="font-size:11px;color:#666;text-align:center;margin-top:6px">Secure by Paystack - Cards, Bank Transfer, USSD</p>
 </div>
 </div>
 
-<!-- PAYSTACK SCRIPT -->
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
-document.getElementById('payment_method').addEventListener('change', function(){
-  var payDiv = document.getElementById('paystackDiv');
-  var normalBtn = document.querySelector('button[type="submit"]');
+var payMethod = document.getElementById('payment_method');
+var payDiv = document.getElementById('paystackDiv');
+var confirmBtn = document.querySelector('.confirm-btn');
+
+payMethod.addEventListener('change', function(){
   if(this.value === 'Paystack'){
     payDiv.style.display = 'block';
-    if(normalBtn) normalBtn.style.display = 'none';
+    if(confirmBtn) confirmBtn.style.display = 'none';
   } else {
     payDiv.style.display = 'none';
-    if(normalBtn) normalBtn.style.display = 'block';
+    if(confirmBtn) confirmBtn.style.display = 'block';
   }
 });
 
 function payWithPaystack(){
-  var emailField = document.querySelector('input[name="email"]');
-  var email = emailField ? emailField.value : 'customer@dkshoes.com';
-  if(!email || email === ''){ email = 'customer@dkshoes.com'; }
+  var name = document.getElementById('customer_name').value || 'DK Customer';
+  var emailInput = document.getElementById('customer_email');
+  // Use name to create email if no email
+  var email = name.replace(/\s/g,'').toLowerCase() + '@dkshoes.com';
+  if(emailInput && emailInput.value) email = emailInput.value;
   
-  var amountText = "{{ total_price if total_price else '0' }}";
-  var amount = parseInt(amountText.replace(/[^0-9]/g,'')) * 100;
-  if(amount < 100){ alert('Invalid amount'); return; }
+  var amountText = "{{ total }}";
+  var amount = parseFloat(amountText) * 100;
+  if(isNaN(amount) || amount < 100){
+    amount = 500000; // fallback 5000 naira = 500000 kobo
+  }
   
   var handler = PaystackPop.setup({
-    key: '{{ paystack_public_key if paystack_public_key else "pk_test_13a32f8763e307843f27f267211b9f34b08fa6f8" }}',
+    key: 'pk_test_13a32f8763e307843f27f267211b9f34b08fa6f8',
     email: email,
     amount: amount,
     currency: 'NGN',
-    ref: 'DK_' + Math.floor(Math.random()*1000000000),
+    ref: 'DK_'+Math.floor(Math.random()*1000000000),
+    metadata: {
+      custom_fields: [
+        { display_name: "Customer Name", variable_name: "customer_name", value: name },
+        { display_name: "Phone", variable_name: "phone", value: document.getElementById('phone').value }
+      ]
+    },
     callback: function(response){
       window.location.href = '/paystack/callback?reference=' + response.reference;
     },
     onClose: function(){
-      alert('Payment cancelled - you can try again');
+      alert('Payment window closed');
     }
   });
   handler.openIframe();

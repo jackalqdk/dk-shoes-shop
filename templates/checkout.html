@@ -87,14 +87,60 @@ Amana Plaza, Opp Sufi Mart, Zoo Road Kano<br>
 <h3>Payment method</h3>
 <label class="form-label">Select payment method</label>
 <select class="form-select" id="payment_method" name="payment_method" required>
-<option value="">Choose a payment method</option>
-<option value="Pay on Delivery" selected>Pay on Delivery</option>
-<option value="Bank Transfer">Bank Transfer</option>
+  <option value="Bank Transfer">Bank Transfer</option>
+  <option value="Paystack">💳 Pay with Paystack (Card/Bank/USSD)</option>
 </select>
 <div class="whatsapp-note">You will be able to add a voucher when selecting your payment method.</div>
+
+<!-- PAYSTACK BUTTON - Shows only when Paystack selected -->
+<div id="paystackDiv" style="display:none;margin-top:15px">
+  <button type="button" onclick="payWithPaystack()" style="width:100%;padding:14px;background:#f68b1e;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer">
+    💳 Pay Now with Paystack - ₦{{ total_price if total_price else '0' }}
+  </button>
+  <p style="font-size:11px;color:#666;text-align:center;margin-top:6px">Secure by Paystack - Cards, Bank Transfer, USSD</p>
+</div>
 </div>
 
-</div>
+<!-- PAYSTACK SCRIPT -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+document.getElementById('payment_method').addEventListener('change', function(){
+  var payDiv = document.getElementById('paystackDiv');
+  var normalBtn = document.querySelector('button[type="submit"]');
+  if(this.value === 'Paystack'){
+    payDiv.style.display = 'block';
+    if(normalBtn) normalBtn.style.display = 'none';
+  } else {
+    payDiv.style.display = 'none';
+    if(normalBtn) normalBtn.style.display = 'block';
+  }
+});
+
+function payWithPaystack(){
+  var emailField = document.querySelector('input[name="email"]');
+  var email = emailField ? emailField.value : 'customer@dkshoes.com';
+  if(!email || email === ''){ email = 'customer@dkshoes.com'; }
+  
+  var amountText = "{{ total_price if total_price else '0' }}";
+  var amount = parseInt(amountText.replace(/[^0-9]/g,'')) * 100;
+  if(amount < 100){ alert('Invalid amount'); return; }
+  
+  var handler = PaystackPop.setup({
+    key: '{{ paystack_public_key if paystack_public_key else "pk_test_13a32f8763e307843f27f267211b9f34b08fa6f8" }}',
+    email: email,
+    amount: amount,
+    currency: 'NGN',
+    ref: 'DK_' + Math.floor(Math.random()*1000000000),
+    callback: function(response){
+      window.location.href = '/paystack/callback?reference=' + response.reference;
+    },
+    onClose: function(){
+      alert('Payment cancelled - you can try again');
+    }
+  });
+  handler.openIframe();
+}
+</script>
 
 <!-- RIGHT SIDE - ORDER SUMMARY LIKE JUMIA -->
 <div class="order-summary-sticky">

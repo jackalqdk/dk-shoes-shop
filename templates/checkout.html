@@ -4,152 +4,108 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Checkout | DK Shoes</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <style>
-body { background:#f5f5f5; margin:0; font-family:Arial, sans-serif; }
-.checkout-header { background:white; padding:12px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; }
-.checkout-steps { font-size:12px; color:#75757a; }
-.checkout-layout { max-width:1200px; margin:15px auto; padding:0 5%; display:grid; grid-template-columns:1fr 320px; gap:15px; }
-@media(max-width:900px){ .checkout-layout { grid-template-columns:1fr; } .order-summary-sticky { position:static !important; } }
-.card { background:white; border-radius:8px; padding:15px; margin-bottom:10px; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
-.card h3 { font-size:15px; margin:0 0 12px 0; display:flex; justify-content:space-between; }
-.card h3 span { font-weight:400; font-size:12px; color:#f68b1e; cursor:pointer; }
-.delivery-options { display:flex; gap:10px; margin-bottom:15px; }
-.delivery-option { flex:1; border:1px solid #ddd; border-radius:8px; padding:10px; text-align:center; cursor:pointer; font-size:12px; }
-.delivery-option.active { border-color:#f68b1e; background:#fff8f0; }
-.delivery-option input { display:none; }
-.help-row { display:flex; gap:15px; font-size:11px; color:#555; margin-top:10px; border-top:1px solid #f0f0f0; padding-top:10px; }
-.help-row div { text-align:center; }
-.pickup-item { border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:8px; font-size:12px; }
-.pickup-item.active { border-color:#f68b1e; background:#fff8f0; }
-.form-label { display:block; margin-top:12px; font-size:13px; font-weight:600; }
-.form-input, .form-textarea, .form-select { width:100%; padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-size:13px; box-sizing:border-box; }
-.whatsapp-note { font-size:11px; color:#666; background:#f0f8ff; padding:8px; border-radius:6px; margin-top:8px; }
-.order-summary-sticky { position:sticky; top:70px; height:fit-content; }
-.order-line { display:flex; justify-content:space-between; font-size:13px; margin:8px 0; }
-.order-total { font-weight:700; font-size:16px; border-top:1px solid #eee; padding-top:10px; margin-top:10px; }
-.confirm-btn { width:100%; background:#f68b1e; color:white; border:none; padding:14px; border-radius:6px; font-weight:700; font-size:14px; margin-top:15px; cursor:pointer; }
-.back-link { display:block; text-align:center; font-size:12px; color:#f68b1e; text-decoration:none; margin-top:10px; }
-.voucher-note { font-size:11px; color:#777; margin-top:8px; }
+body{background:#f5f5f5;margin:0;font-family:Arial,sans-serif}
+.checkout-header{background:white;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 4px rgba(0,0,0,0.05);position:sticky;top:0;z-index:100}
+.card{background:white;border-radius:8px;padding:15px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,0.05)}
+.card h3{font-size:15px;margin:0 0 12px 0;display:flex;justify-content:space-between}
+.delivery-options{display:flex;gap:10px;margin-bottom:15px}
+.delivery-option{flex:1;border:1px solid #ddd;border-radius:8px;padding:10px;text-align:center;cursor:pointer;font-size:12px}
+.delivery-option.active{border-color:#f68b1e;background:#fff8f0}
+.delivery-option input{display:none}
+.help-row{display:flex;gap:15px;font-size:11px;color:#555;margin-top:10px;border-top:1px solid #f0f0f0;padding-top:10px}
+.form-label{display:block;margin-top:12px;font-size:13px;font-weight:600}
+.form-input{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:6px;font-size:13px;box-sizing:border-box}
+.whatsapp-note{font-size:11px;color:#666;background:#f0f8ff;padding:8px;border-radius:6px;margin-top:8px}
+.checkout-layout{max-width:1200px;margin:15px auto;padding:0 5%;display:grid;grid-template-columns:1fr 320px;gap:15px}
+@media(max-width:900px){.checkout-layout{grid-template-columns:1fr}}
+.order-summary-sticky{position:sticky;top:70px;height:fit-content}
+.order-line{display:flex;justify-content:space-between;font-size:13px;margin:8px 0}
+.order-total{font-weight:700;font-size:16px;border-top:1px solid #eee;padding-top:10px;margin-top:10px}
+.confirm-btn{width:100%;background:#f68b1e;color:white;border:none;padding:14px;border-radius:6px;font-weight:700;font-size:14px;margin-top:15px;cursor:pointer}
+.float-btn{position:fixed;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,0.25);z-index:999;text-decoration:none;border:none;cursor:pointer}
+#backBtn{bottom:80px;left:15px;background:white;color:#333;border:1px solid #ddd}
+#topBtn{bottom:135px;right:15px;background:#333;color:white;display:none}
+#callBtn{bottom:80px;right:75px;background:#007bff;color:white}
+#whatsappBtn{bottom:80px;right:15px;background:#25D366;color:white;font-size:22px}
 </style>
 </head>
 <body>
-<div class="top-bar" style="background:#f68b1e; color:white; text-align:center; padding:5px; font-size:11px;">Welcome to DK Shoes — Quality Footwear, Delivered Across Nigeria!</div>
+<div style="background:#f68b1e;color:white;text-align:center;padding:5px;font-size:11px">Welcome to DK Shoes — Quality Footwear, Delivered Across Nigeria!</div>
 <header class="checkout-header">
-<a href="{{ url_for('home') }}" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:18px;">DK SHOES</a>
-<div class="checkout-steps">Secure Checkout</div>
+<a href="/" style="text-decoration:none;color:#f68b1e;font-weight:900;font-size:18px">DK SHOES</a>
+<div style="font-size:12px;color:#75757a">Secure Checkout - Step 1 of 2</div>
 </header>
 
 {% if products %}
-<form method="POST" action="{{ url_for('checkout') }}" class="checkout-layout">
+<form method="POST" action="/payment" class="checkout-layout">
 <div>
 <div class="card">
 <h3>Delivery <span>Need Help? Contact us</span></h3>
-<div class="help-row">
-<div>✓ Easy<br>Returns</div>
-<div>✓ Secure<br>Payments</div>
-<div>✓ Delivery<br>Details</div>
-</div>
+<div class="help-row"><div>✓ Easy<br>Returns</div><div>✓ Secure<br>Payments</div><div>✓ Delivery<br>Details</div></div>
 </div>
 
 <div class="card">
-<h3>Delivery Details <span style="font-size:11px; color:#666;">FOR FASTER DELIVERY, USE WHATSAPP NUMBER</span></h3>
+<h3>Delivery Details <span style="font-size:11px;color:#666">FOR FASTER DELIVERY, USE WHATSAPP NUMBER</span></h3>
 <div class="delivery-options">
 <label class="delivery-option active"><input type="radio" name="delivery_type" value="door" checked> 🚚<br>Door Delivery</label>
 <label class="delivery-option"><input type="radio" name="delivery_type" value="pickup"> 🏪<br>Pickup Station</label>
 </div>
 
-<label class="form-label">Full Name</label>
-<input class="form-input" type="text" id="customer_name" name="customer_name" placeholder="Your full name" required>
+<label class="form-label">Full Name *</label>
+<input class="form-input" type="text" name="customer_name" placeholder="Your full name" required>
 
-<label class="form-label">Phone Number (WhatsApp-enabled)</label>
-<input class="form-input" type="tel" id="phone" name="phone" placeholder="09072488838" required>
-<div class="whatsapp-note">Please use a WhatsApp-enabled number to receive faster delivery updates and support.</div>
+<label class="form-label">Phone Number (WhatsApp-enabled) *</label>
+<input class="form-input" type="tel" name="phone" placeholder="09072488838" required>
+<div class="whatsapp-note">Please use a WhatsApp-enabled number for faster delivery updates.</div>
 
-<label class="form-label">Email (for Paystack receipt)</label>
-<input class="form-input" type="email" id="email" name="email" placeholder="your@email.com" value="customer@dkshoes.com" required>
+<label class="form-label">Email *</label>
+<input class="form-input" type="email" name="email" placeholder="your@email.com" required>
 
-<label class="form-label">Delivery Address</label>
-<textarea class="form-textarea" id="address" name="address" rows="3" placeholder="House number, street, city, state - e.g. Kano, Zoo Road, Amana Plaza" required></textarea>
+<label class="form-label">Delivery Address *</label>
+<textarea class="form-input" name="address" rows="3" placeholder="Zoo Road, Amana Plaza, Opp Sufi Mart, Kano" required style="min-height:80px"></textarea>
 
 <label class="form-label">Pickup Stations (Optional)</label>
-<div class="pickup-item active">
-<strong>DK Shoes Pickup - Zoo Road</strong><br>
-Amana Plaza, Opp Sufi Mart, Zoo Road Kano<br>
-<strong>DAN KABO SHOES | +234 9072488838 , 08034466999</strong>
-<div style="margin-top:5px; font-size:11px; color:#f68b1e;">More information | Set as default | Add new pickup station</div>
+<div style="border:1px solid #ddd;border-radius:8px;padding:10px;font-size:12px;background:#fff8f0;border-color:#f68b1e">
+<strong>DK Shoes Pickup - Zoo Road</strong><br>Amana Plaza, Opp Sufi Mart, Zoo Road Kano<br><strong>DAN KABO SHOES | +234 9072488838</strong>
+</div>
 </div>
 </div>
 
+<div class="order-summary-sticky">
 <div class="card">
-<h3>Payment method</h3>
-<label class="form-label">Select payment method</label>
-<select class="form-select" id="payment_method" name="payment_method" required>
-  <option value="Pay on Delivery" selected>Pay on Delivery</option>
-  <option value="Bank Transfer">Bank Transfer</option>
-  <option value="Paystack">💳 Pay with Paystack (Card/Bank/USSD)</option>
-</select>
-<div class="whatsapp-note">You will be able to add a voucher when selecting your payment method.</div>
-<div id="paystackDiv" style="display:none;margin-top:15px">
-  <button type="button" id="paystackBtn" onclick="payWithPaystack()" style="width:100%;padding:14px;background:#f68b1e;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer">
-    💳 Pay Now with Paystack
-  </button>
-  <p style="font-size:11px;color:#666;text-align:center;margin-top:6px">Secure by Paystack</p>
+<h3>Order summary</h3>
+{% for item in products %}
+<div class="order-line"><span>{{ item.product.name }} x{{ item.quantity }}</span><span>₦{{ item.subtotal }}</span></div>
+{% endfor %}
+<div class="order-line"><span>Item's total ({{ products|length }})</span><span>₦{{ total }}</span></div>
+<div class="order-line order-total"><span>Total</span><span>₦{{ total }}</span></div>
+
+<!-- CONFIRM BUTTON GOES TO PAYMENT PAGE -->
+<button type="submit" class="confirm-btn">Confirm order - Go to Payment →</button>
+
+<div style="font-size:11px;color:#777;margin-top:8px">By proceeding, you accept Terms & Conditions. Next step: Choose payment method.</div>
+<a href="/shop" style="display:block;text-align:center;font-size:12px;color:#f68b1e;text-decoration:none;margin-top:10px">Go back & continue shopping</a>
 </div>
+</div>
+</form>
+{% else %}
+<div class="card" style="max-width:600px;margin:30px auto;text-align:center"><h2>Your cart is empty!</h2><a href="/shop" style="display:inline-block;margin-top:15px;padding:10px 20px;background:#f68b1e;color:white;text-decoration:none;border-radius:6px">Continue Shopping</a></div>
+{% endif %}
 
-<script src="https://js.paystack.co/v1/inline.js"></script>
-<script>
-// Auto-fix amount on page load
-document.addEventListener('DOMContentLoaded', function(){
-  var totalEl = document.querySelector('.order-total span:last-child');
-  var btn = document.getElementById('paystackBtn');
-  if(totalEl && btn){
-    var totalText = totalEl.innerText; // Gets "₦43,001" from order summary
-    btn.innerHTML = '💳 Pay Now with Paystack - ' + totalText;
-  }
-});
+<button id="backBtn" class="float-btn" onclick="history.back()">←</button>
+<button id="topBtn" class="float-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a id="callBtn" class="float-btn" href="tel:+2349072488838">📞</a>
+<a id="whatsappBtn" class="float-btn" href="https://wa.me/2349072488838" target="_blank">💬</a>
+<script>window.addEventListener('scroll',function(){var t=document.getElementById('topBtn');if(t)t.style.display=window.scrollY>300?'flex':'none'});</script>
 
-var payMethod = document.getElementById('payment_method');
-var payDiv = document.getElementById('paystackDiv');
-var confirmBtn = document.querySelector('.confirm-btn');
-if(payMethod){
-  payMethod.addEventListener('change', function(){
-    if(this.value === 'Paystack'){
-      payDiv.style.display='block';
-      if(confirmBtn) confirmBtn.style.display='none';
-    } else {
-      payDiv.style.display='none';
-      if(confirmBtn) confirmBtn.style.display='block';
-    }
-  });
-}
-
-function payWithPaystack(){
-  var email = document.getElementById('email') ? document.getElementById('email').value : 'customer@dkshoes.com';
-  var totalEl = document.querySelector('.order-total span:last-child');
-  var totalText = totalEl ? totalEl.innerText : "{{ total }}";
-  // Clean: "₦43,001" -> "43001"
-  totalText = totalText.replace(/[^0-9]/g,'');
-  var amount = parseInt(totalText) * 100;
-  console.log('Paystack amount:', amount, 'from', totalText);
-  if(isNaN(amount) || amount < 100){
-    alert('Invalid amount: ' + totalText + ' - Using 5000');
-    amount = 500000;
-  }
-  var handler = PaystackPop.setup({
-    key: 'pk_test_13a32f8763e307843f27f267211b9f34b08fa6f8',
-    email: email,
-    amount: amount,
-    currency: 'NGN',
-    ref: 'DK_'+Math.floor(Math.random()*1000000000),
-    callback: function(response){
-      window.location.href = '/paystack/callback?reference=' + response.reference;
-    },
-    onClose: function(){ alert('Payment window closed'); }
-  });
-  handler.openIframe();
-}
-</script>
-</script>
+<nav style="position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:1000">
+<a href="/" style="text-align:center;text-decoration:none;color:#333;font-size:12px"><div style="font-size:20px">🏠</div>Home</a>
+<a href="/categories" style="text-align:center;text-decoration:none;color:#333;font-size:12px"><div style="font-size:20px">📂</div>Category</a>
+<a href="/cart" style="text-align:center;text-decoration:none;color:#f68b1e;font-size:12px"><div style="font-size:20px">🛒</div>Cart</a>
+<a href="/wishlist" style="text-align:center;text-decoration:none;color:#333;font-size:12px"><div style="font-size:20px">❤</div>Wishlist</a>
+<a href="/account" style="text-align:center;text-decoration:none;color:#333;font-size:12px"><div style="font-size:20px">👤</div>Account</a>
+</nav>
+<div style="height:70px"></div>
 </body>
 </html>

@@ -2,33 +2,29 @@ import os
 import uuid
 import requests
 from dotenv import load_dotenv
-from authlib.integrations.flask_client import OAuth
-from flask import (
-    Flask,
-    render_template,
-    redirect,
-    url_for,
-    session,
-    request,
-    flash,
-    jsonify,
+load_dotenv()
+
+import cloudinary
+import cloudinary.uploader
+
+cloudinary.config(
+    cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME', 'ml7hxgkq'),
+    api_key=os.environ.get('CLOUDINARY_API_KEY', '368432527469431'),
+    api_secret=os.environ.get('CLOUDINARY_API_SECRET', 'myieRSLl8e_Ku9feAbk5k8LWnL8'),
+    secure=True
 )
+
+from authlib.integrations.flask_client import OAuth
+from flask import Flask, render_template, redirect, url_for, session, request, flash, jsonify
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 from models import db, Product, User, Order, Wishlist, Review
 
-# ==========================================
-# APPLICATION CONFIGURATION
-# ==========================================
-load_dotenv()
-
 app = Flask(__name__)
-
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dk-shoes-secret-key-2024")
 
 database_url = os.environ.get("DATABASE_URL")
-
 if database_url:
     if database_url.startswith("postgres://"):
         database_url = database_url.replace("postgres://", "postgresql+psycopg2://", 1)
@@ -42,15 +38,12 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["ADMIN_EMAIL"] = os.environ.get("ADMIN_EMAIL", "").strip().lower()
 app.config["UPLOAD_FOLDER"] = os.path.join(app.root_path, "static", "images")
 
-# PAYSTACK KEYS - Jumia payment integration
 PAYSTACK_SECRET_KEY = os.environ.get('PAYSTACK_SECRET_KEY', 'sk_test_003593a7a64ac636f298b88b0fe4f11f795775f2')
 PAYSTACK_PUBLIC_KEY = os.environ.get('PAYSTACK_PUBLIC_KEY', 'pk_test_13a32f8763e307843f27f267211b9f34b08fa6f8')
 
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
-
 db.init_app(app)
 
-# Google OAuth configuration
 oauth = OAuth(app)
 google = oauth.register(
     name="google",
@@ -60,32 +53,9 @@ google = oauth.register(
     client_kwargs={"scope": "openid email profile"}
 )
 
-# ==========================================
-# DATABASE INITIALIZATION
-# ==========================================
 with app.app_context():
     db.create_all()
-    try:
-        from sqlalchemy import inspect, text
-        inspector = inspect(db.engine)
-        if 'order' in inspector.get_table_names():
-            cols = [c['name'] for c in inspector.get_columns('order')]
-            if 'user_id' not in cols:
-                with db.engine.connect() as conn:
-                    conn.execute(text('ALTER TABLE "order" ADD COLUMN user_id INTEGER'))
-                    conn.commit()
-                print("FIXED: Added user_id column to order table")
-            if 'status' not in cols:
-                with db.engine.connect() as conn:
-                    conn.execute(text('ALTER TABLE "order" ADD COLUMN status VARCHAR(20) DEFAULT "Pending"'))
-                    conn.commit()
-                print("FIXED: Added status column to order table")
-    except Exception as e:
-        print(f"Migration check failed: {e}")
 
-# ==========================================
-# HELPER FUNCTIONS
-# ==========================================
 def current_user():
     user_id = session.get("user_id")
     if not user_id:
@@ -128,10 +98,15 @@ def save_image(image):
     extension = image.filename.rsplit(".", 1)[1].lower()
     if extension not in ALLOWED_EXTENSIONS:
         return None
-    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
-    filename = secure_filename(f"{uuid.uuid4().hex}.{extension}")
-    image.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
-    return filename
+    try:
+        result = cloudinary.uploader.upload(image, folder="dk-shoes")
+        return result['secure_url']
+    except Exception as e:
+        print(f"Cloudinary failed: {e}")
+        os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+        filename = secure_filename(f"{uuid.uuid4().hex}.{extension}")
+        image.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
+        return filename
 
 def get_cart_products():
     cart_items = session.get("cart", {})
@@ -141,7 +116,7 @@ def get_cart_products():
         try:
             product_id = int(product_id)
             quantity = int(quantity)
-        except (ValueError, TypeError):
+        except:
             continue
         if quantity < 1:
             continue
@@ -152,9 +127,6 @@ def get_cart_products():
             total += subtotal
     return products, total
 
-# ==========================================
-# WISHLIST ROUTES
-# ==========================================
 @app.route("/wishlist")
 def wishlist_page():
     user = current_user()
@@ -195,17 +167,11 @@ def remove_from_wishlist(product_id):
         flash("Removed from wishlist.")
     return redirect(url_for("wishlist_page"))
 
-# ==========================================
-# HOME PAGE
-# ==========================================
 @app.route("/")
 def home():
     products = Product.query.order_by(Product.id.desc()).all()
     return render_template("index.html", products=products)
 
-# ==========================================
-# SHOP PAGE
-# ==========================================
 @app.route("/shop")
 def shop():
     search = request.args.get("q", "").strip()
@@ -245,9 +211,6 @@ def categories():
     cats.update(["Sneakers", "Boots", "Formal", "Sandals", "Slippers"])
     return render_template("categories.html", products=products, categories=sorted(cats), selected_category=category, search=search)
 
-# ==========================================
-# SHOPPING CART
-# ==========================================
 @app.route("/cart")
 def cart():
     products, total = get_cart_products()
@@ -266,7 +229,7 @@ def add_to_cart(product_id):
     key = str(product_id)
     try:
         quantity = int(cart_items.get(key, 0))
-    except (ValueError, TypeError):
+    except:
         quantity = 0
     cart_items[key] = max(0, quantity) + 1
     session["cart"] = cart_items
@@ -285,41 +248,29 @@ def remove_from_cart(product_id):
     flash("Item removed from cart.")
     return redirect(url_for("cart"))
 
-# ==========================================
-# CHECKOUT - NOW GOES TO PAYMENT PAGE
-# ==========================================
 @app.route("/checkout", methods=["GET", "POST"])
 def checkout():
     products, total = get_cart_products()
     if not products:
         flash("Your cart is empty.")
         return redirect(url_for("shop"))
-    
     if request.method == "POST":
         name = request.form.get("customer_name", "").strip()
         phone = request.form.get("phone", "").strip()
         address = request.form.get("address", "").strip()
         email = request.form.get("email", "").strip()
-        
         if not name or not phone or not address:
             flash("Please complete all delivery details.")
             return render_template("checkout.html", products=products, total=total)
-        
-        # Save to session and go to payment page (Jumia flow)
         session['delivery_name'] = name
         session['delivery_phone'] = phone
         session['delivery_email'] = email
         session['delivery_address'] = address
         session['delivery_type'] = request.form.get("delivery_type", "door")
         session['cart_total'] = total
-        
         return redirect(url_for("payment_page"))
-    
     return render_template("checkout.html", products=products, total=total)
 
-# ==========================================
-# NEW PAYMENT PAGE - JUMIA STYLE
-# ==========================================
 @app.route("/payment", methods=["GET", "POST"])
 def payment_page():
     if request.method == "POST":
@@ -328,28 +279,23 @@ def payment_page():
         session['delivery_email'] = request.form.get('email', '')
         session['delivery_address'] = request.form.get('address', '')
         session['delivery_type'] = request.form.get('delivery_type', 'door')
-    
     products, total = get_cart_products()
     if not products:
         flash("Your cart is empty.")
         return redirect(url_for("shop"))
-    
     return render_template("payment.html", products=products, total=total)
 
-# PAYSTACK CALLBACK
 @app.route('/paystack/callback')
 def paystack_callback():
     reference = request.args.get('reference')
     if not reference:
         flash('Payment reference not found!', 'danger')
         return redirect(url_for('payment_page'))
-    
     headers = {'Authorization': f'Bearer {PAYSTACK_SECRET_KEY}'}
     try:
         r = requests.get(f'https://api.paystack.co/transaction/verify/{reference}', headers=headers, timeout=10)
         data = r.json()
         if data.get('status') and data.get('data', {}).get('status') == 'success':
-            # Create order from session
             name = session.get('delivery_name', 'Customer')
             phone = session.get('delivery_phone', '')
             address = session.get('delivery_address', '')
@@ -384,9 +330,6 @@ def paystack_webhook():
     print("Paystack webhook:", data)
     return jsonify({'status': 'success'}), 200
 
-# ==========================================
-# AUTH ROUTES
-# ==========================================
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
@@ -519,9 +462,6 @@ def orders():
         all_orders = Order.query.filter_by(user_id=user.id).order_by(Order.id.desc()).all()
     return render_template("orders.html", orders=all_orders)
 
-# ==========================================
-# ADMIN DASHBOARD
-# ==========================================
 @app.route("/admin", methods=["GET", "POST"])
 def admin():
     if not is_admin():
@@ -652,9 +592,6 @@ def update_order_status(order_id):
     flash(f"Order #{order.id} status updated to {new_status}.")
     return redirect(url_for("admin_orders"))
 
-# ==========================================
-# SOCIAL LOGIN
-# ==========================================
 @app.route("/login/google")
 def google_login():
     if not os.environ.get("GOOGLE_CLIENT_ID") or not os.environ.get("GOOGLE_CLIENT_SECRET"):
@@ -691,14 +628,11 @@ def google_callback():
         flash("Google sign-in failed. Please try again.")
         return redirect(url_for("login"))
 
-@app.route("/login/apple")
+@app.route("/login/【entity-apple¦canonical_name=Apple】")
 def apple_login():
-    flash("Apple sign-in has not been configured yet.")
+    flash("【entity-Apple¦canonical_name=Apple】 sign-in has not been configured yet.")
     return redirect(url_for("login"))
 
-# ==========================================
-# PRODUCT DETAIL + REVIEWS
-# ==========================================
 @app.route("/product/<int:product_id>")
 def product_detail(product_id):
     product = Product.query.get_or_404(product_id)
@@ -729,23 +663,8 @@ def add_review(product_id):
     db.session.commit()
     return redirect(url_for("product_detail", product_id=product_id))
 
-# Startup
 with app.app_context():
     db.create_all()
-    try:
-        db.session.execute(db.text("""
-            CREATE TABLE IF NOT EXISTS wishlist (
-                id SERIAL PRIMARY KEY,
-                user_id INTEGER NOT NULL REFERENCES users(id),
-                product_id INTEGER NOT NULL REFERENCES products(id),
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            );
-        """))
-        db.session.commit()
-        print("Wishlist table ensured on startup!")
-    except Exception as e:
-        print(f"Startup wishlist check: {e}")
-        db.session.rollback()
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

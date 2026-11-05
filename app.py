@@ -283,6 +283,7 @@ def payment_page():
     if not products:
         flash("Your cart is empty.")
         return redirect(url_for("shop"))
+    session['cart_total'] = total
     return render_template("payment.html", products=products, total=total)
 
 @app.route('/paystack/callback')

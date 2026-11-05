@@ -81,7 +81,7 @@ body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
 <div class="form-group">
 <label>Current Product Image</label>
 {% if product.image %}
-<img class="current-image" src="{% if product.image.startswith('http') %}{{ product.image }}{% else %}{{ url_for('static', filename='images/' + product.image) }}{% endif %}" alt="{{ product.name }}">
+<img class="current-image" src="{% if product.image.startswith('http') %}{{ product.image }}{% else %}{{ product.image }}{% endif %}" alt="{{ product.name }}">
 {% else %}
 <p style="font-size:13px; color:#777;">No image uploaded for this product.</p>
 {% endif %}

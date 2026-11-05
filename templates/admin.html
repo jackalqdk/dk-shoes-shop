@@ -98,7 +98,7 @@ body { background:#f5f5f5; color:#222; font-family:Arial,sans-serif; margin:0; }
 
 {% for product in products %}
 <div class="product-row">
-<img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+<img src="{% if product.image.startswith('http') %}{{ product.image }}{% else %}{{ url_for('static', filename='images/' + product.image) }}{% endif %}" alt="{{ product.name }}">
 <div style="flex:1;">
 <h3 style="margin:0; font-size:14px;">{{ product.name }}</h3>
 <p style="margin:3px 0; font-size:13px; font-weight:700;">₦{{ "{:,.0f}".format(product.price) }}</p>

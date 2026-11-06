@@ -72,13 +72,11 @@ body { margin:0; background:#f5f5f5; font-family:Arial,sans-serif; }
 <article class="product">
 <div class="product-image">
 <a href="{{ url_for('product_detail', product_id=product.id) }}">
-{% if product.image.startswith('http') %}
+{% if product.image and product.image.startswith('http') %}
 <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
 {% else %}
 <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" loading="lazy">
 {% endif %}
-</a>
-<a href="{{ url_for('add_to_wishlist', product_id=product.id) }}" class="heart-icon">♡</a>
 </div>
 <div class="product-details">
 <h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>

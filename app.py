@@ -355,7 +355,7 @@ def register():
         try:
             db.session.add(user)        # <-- HERE!
             db.session.commit()         # <-- HERE!
-             session.permanent = True   # <-- HERE!
+            session.permanent = True   # <-- HERE!
             session["user_id"] = user.id  # <-- HERE!
             flash("Your account was created successfully.")
             return redirect(url_for("account"))

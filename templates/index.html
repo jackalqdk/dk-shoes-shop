@@ -98,6 +98,10 @@
             Add To Cart
         </button>
     </form>
+    <button type="button" class="add-button" data-add-url="{{ url_for('add_to_cart', product_id=product.id) }}" onclick="addToCart(this)">ADD TO CART</button>
+<form method="POST" action="{{ url_for('add_to_wishlist', product_id=product.id) }}">
+<button type="submit" class="wishlist-btn">♡ WISHLIST</button>
+</form>
                     </div>
                 </article>
                 {% else %}

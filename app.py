@@ -1,9 +1,9 @@
 import os
 import uuid
 import requests
+from datetime import timedelta
 from dotenv import load_dotenv
 load_dotenv()
-
 import cloudinary
 import cloudinary.uploader
 
@@ -23,6 +23,10 @@ from models import db, Product, User, Order, Wishlist, Review
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dk-shoes-secret-key-2024")
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
+app.config["SESSION_PERMANENT"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_HTTPONLY"] = True
 
 database_url = os.environ.get("DATABASE_URL")
 if database_url:
@@ -366,8 +370,12 @@ def login():
         password = request.form.get("password", "")
         user = User.query.filter_by(email=email).first()
         if user and check_password_hash(user.password, password):
+            saved_cart = session.get("cart", {})
             session.clear()
+            session.permanent = True
             session["user_id"] = user.id
+            session["cart"] = saved_cart
+            session.modified = True
             flash("Login successful.")
             return redirect(url_for("account"))
         flash("Incorrect email or password.")
@@ -448,7 +456,9 @@ def profile():
 
 @app.route("/logout")
 def logout():
+    saved_cart = session.get("cart", {})
     session.clear()
+    session["cart"] = saved_cart
     flash("You have logged out.")
     return redirect(url_for("home"))
 
@@ -619,8 +629,11 @@ def google_callback():
             user = User(name=name, email=email, password=generate_password_hash(uuid.uuid4().hex + uuid.uuid4().hex))
             db.session.add(user)
             db.session.commit()
+        saved_cart = session.get("cart", {})
         session.clear()
         session["user_id"] = user.id
+        session["cart"] = saved_cart
+        session.modified = True
         flash("You signed in with Google successfully.")
         return redirect(url_for("account"))
     except Exception:

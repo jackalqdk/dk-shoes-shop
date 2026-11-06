@@ -563,12 +563,16 @@ def delete_product(product_id):
         flash("Product not found.")
         return redirect(url_for("admin"))
     try:
+        # Delete related reviews and wishlist first!
+        Review.query.filter_by(product_id=product_id).delete()
+        Wishlist.query.filter_by(product_id=product_id).delete()
         db.session.delete(product)
         db.session.commit()
         flash("Product deleted successfully!")
-    except Exception:
+    except Exception as e:
         db.session.rollback()
-        flash("Could not delete the product.")
+        print(f"Delete error: {e}")
+        flash(f"Could not delete: {str(e)}")
     return redirect(url_for("admin"))
 
 @app.route("/admin/orders")

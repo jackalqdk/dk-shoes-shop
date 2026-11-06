@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,145 +6,88 @@
 <title>Payment | DK Shoes</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#f5f5f5;font-family:Arial,sans-serif;color:#333}
-.top-orange{background:#f68b1e;color:white;padding:10px 5%;display:flex;align-items:center;gap:15px;position:sticky;top:0;z-index:100}
+body{background:#f5f5f5;font-family:Arial,sans-serif}
+.top-orange{background:#f68b1e;color:white;padding:12px 5%;display:flex;align-items:center;gap:15px;position:sticky;top:0;z-index:100}
 .top-orange a{color:white;text-decoration:none;font-size:22px}
-.logo{font-weight:900;font-size:20px;flex:1;text-align:center}
+.logo{font-weight:900;font-size:18px;flex:1;text-align:center}
 .container{max-width:480px;margin:15px auto;padding:0 10px}
-.card{background:white;border-radius:10px;padding:15px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
-.order-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #eee}
-.order-head b{font-size:14px}
-.order-head a{color:#f68b1e;font-size:12px;text-decoration:none;font-weight:700}
-.total-label{font-size:12px;color:#666;margin-top:12px}
-.total-amount{font-size:28px;font-weight:900;color:#222;margin:5px 0}
-.total-note{font-size:11px;color:#777}
-.section-title{font-size:13px;font-weight:700;margin-bottom:10px;color:#222}
-.pay-option{border:1px solid #e0e0e0;border-radius:8px;padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;transition:0.2s}
-.pay-option:hover{border-color:#f68b1e;background:#fff8f0}
+.card{background:white;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.order-total{font-size:28px;font-weight:900;margin:8px 0}
+.pay-option{border:1.5px solid #e0e0e0;border-radius:8px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:10px;cursor:pointer}
 .pay-option.active{border-color:#f68b1e;background:#fff8f0}
-.pay-icon{width:40px;height:40px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.pay-text{flex:1}
-.pay-text strong{font-size:13px;display:block}
-.pay-text span{font-size:11px;color:#666}
-.arrow{color:#bbb;font-size:18px}
-.saved-card{border:1px solid #e0e0e0;border-radius:8px;padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.saved-card.active{border-color:#f68b1e;background:#fff8f0}
-.dot{width:22px;height:22px;border-radius:50%;border:2px solid #ccc;margin-left:auto}
-.dot.active{border-color:#f68b1e;background:#f68b1e;position:relative}
-.dot.active:after{content:'';width:8px;height:8px;background:white;border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
-.input-field{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;margin:8px 0;font-size:13px}
-.pay-btn{width:100%;background:#f68b1e;color:white;border:none;padding:15px;border-radius:8px;font-weight:900;font-size:14px;cursor:pointer;margin-top:15px}
-.pay-btn:hover{background:#e07a15}
-.terms{font-size:10px;color:#777;text-align:center;margin:12px 0;line-height:1.4}
-.terms a{color:#f68b1e;text-decoration:none}
-.footer-link{display:block;text-align:center;font-size:11px;color:#666;margin-top:15px;text-decoration:none}
+.pay-icon{width:40px;height:40px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.pay-text strong{font-size:14px;display:block}
+.pay-text span{font-size:12px;color:#666}
+.input-field{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;margin:8px 0;font-size:14px}
+.pay-btn{width:100%;background:#f68b1e;color:white;border:none;padding:15px;border-radius:8px;font-weight:900;font-size:15px;cursor:pointer}
+.bank-box{display:none;margin-top:12px;background:#fff8f0;border:1px solid #ffcc80;padding:14px;border-radius:8px;font-size:13px}
 </style>
 </head>
 <body>
 <div class="top-orange">
 <a href="/checkout">←</a>
-<div class="logo">DK SHOES <span style="font-size:12px">★</span></div>
-<a href="#" style="font-size:20px">?</a>
+<div class="logo">DK SHOES</div>
+<a href="/cart">🛒</a>
 </div>
 <div class="container">
-<!-- ORDER SUMMARY -->
 <div class="card">
-<div class="order-head">
-<b>ORDER SUMMARY</b>
-<a href="/cart">SEE DETAILS ></a>
+<b style="font-size:13px">ORDER SUMMARY</b>
+<div style="margin-top:10px;color:#666;font-size:12px">TOTAL TO PAY</div>
+<div class="order-total">₦ {{ "{:,.2f}".format(total|float) }}</div>
+<div style="font-size:11px;color:#777">Zoo Road, Amana Plaza, Kano</div>
 </div>
-<div class="total-label">TOTAL TO PAY</div>
-<div class="total-amount">₦ {{ "{:,.2f}".format(total|float) if total else "43,001.00" }}</div>
-<div class="total-note">Includes VAT and delivery fee - Zoo Road, Amana Plaza</div>
-</div>
-<!-- PREVIOUSLY USED -->
 <div class="card">
-<div class="section-title">PREVIOUSLY USED PAYMENT METHODS</div>
-<div class="saved-card active" onclick="selectPay('【entity-mastercard¦canonical_name=Mastercard】')">
-<div style="width:40px;height:26px;background:#ff5f00;border-radius:4px;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:10px">MC</div>
-<div class="pay-text"><strong>【entity-Mastercard¦canonical_name=Mastercard】 •••• 4589</strong><span>Expires 12/27 - DK Shoes</span></div>
-<div class="dot active"></div>
-</div>
-<div class="saved-card" onclick="selectPay('【entity-visa¦canonical_name=VISA】')">
-<div style="width:40px;height:26px;background:#1a1f71;color:white;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px">【entity-VISA¦canonical_name=VISA】</div>
-<div class="pay-text"><strong>【entity-Visa¦canonical_name=VISA】 •••• 2103</strong><span>Expires 08/26</span></div>
-<div class="dot"></div>
-</div>
-</div>
-<!-- CHOOSE NEW PAYMENT METHOD -->
-<div class="card">
-<div class="section-title">CHOOSE A NEW PAYMENT METHOD</div>
-<div class="pay-option" onclick="selectPay('bank_transfer')">
-<div class="pay-icon">🏦</div>
-<div class="pay-text"><strong>Pay with Bank Transfer</strong><span>Direct transfer from your bank to DK Shoes</span></div>
-<div class="arrow">›</div>
-</div>
-<div class="pay-option" onclick="selectPay('ussd')">
-<div class="pay-icon">📱</div>
-<div class="pay-text"><strong>Pay with USSD or Bank Transfer</strong><span>Dial *737# or use bank app - Instant confirmation</span></div>
-<div class="arrow">›</div>
-</div>
-<div class="pay-option active" onclick="selectPay('card')">
+<div style="font-weight:700;margin-bottom:12px">CHOOSE PAYMENT METHOD</div>
+<div class="pay-option active" onclick="selectMethod(this,'card')">
 <div class="pay-icon">💳</div>
-<div class="pay-text"><strong>Pay with Bank Cards</strong><span>Debit/Credit card • Secure by Paystack</span></div>
-<div class="arrow">›</div>
+<div class="pay-text"><strong>Pay with Card</strong><span>Secure by Paystack</span></div>
 </div>
-<!-- BANK TRANSFER DETAILS -->
-<div id="bankDetails" style="display:none;margin-top:12px;background:#fff8f0;border:1px solid #ffe0b3;padding:12px;border-radius:8px">
-<p style="font-size:12px"><strong>Bank:</strong> 【entity-Opay¦canonical_name=Opay】 / 【entity-Moniepoint¦canonical_name=Moniepoint】</p>
-<p style="font-size:13px;margin:5px 0"><strong>Account Name:</strong> DAN KABO SHOES Nig Ltd</p>
-<p style="font-size:15px;margin:5px 0;color:#f68b1e;font-weight:bold"><strong>Account No:</strong> 09072488838</p>
-<p style="font-size:10px;color:#666;margin-top:8px">Send proof to WhatsApp after transfer</p>
+<div class="pay-option" onclick="selectMethod(this,'bank')">
+<div class="pay-icon">🏦</div>
+<div class="pay-text"><strong>Bank Transfer</strong><span>Transfer to DK Shoes</span></div>
 </div>
-<!-- EMAIL & PHONE FOR PAYSTACK -->
-<div id="cardForm" style="margin-top:12px">
-<input type="email" id="payEmail" class="input-field" placeholder="Email - e.g. you@email.com" value="customer@dkshoes.com">
-<input type="tel" id="payPhone" class="input-field" placeholder="Mobile Phone Number - 09072488838">
+<div id="bankDetails" class="bank-box">
+Bank: <b>OPay</b><br>
+Name: <b>DAN KABO SHOES Nig Ltd</b><br>
+No: <b>09072488838</b><br>
+Send proof to WhatsApp after transfer
 </div>
-<button class="pay-btn" onclick="payNow()">PAY NOW: ₦ {{ "{:,.2f}".format(total|float) if total else "43,001.00" }}</button>
-<div class="terms">
-By tapping "PAY NOW" I accept the <a href="#">General Terms & Conditions</a> and <a href="#">Privacy and Cookie Notice</a>.<br><br>
-Please note: we will never ask you for your password, PIN, CVV or full card details over the phone or via email.
+<div id="cardForm">
+<input type="email" id="payEmail" class="input-field" placeholder="Email" value="{{ session.get('delivery_email','') }}">
+<input type="tel" id="payPhone" class="input-field" placeholder="Phone" value="{{ session.get('delivery_phone','') }}">
 </div>
-<a href="/contact" class="footer-link">Need help? Contact us</a>
-<a href="/" class="footer-link" style="margin-top:5px">BACK TO DK SHOES NIGERIA</a>
+<button class="pay-btn" onclick="payNow()">PAY NOW: ₦ {{ "{:,.2f}".format(total|float) }}</button>
 </div>
 </div>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
-let selectedMethod = 'card';
-function selectPay(method){
-  selectedMethod = method;
-  document.querySelectorAll('.pay-option, .saved-card').forEach(el=>el.classList.remove('active'));
-  event.currentTarget.classList.add('active');
-  document.querySelectorAll('.dot').forEach(d=>d.classList.remove('active'));
-  let dot = event.currentTarget.querySelector('.dot');
-  if(dot) dot.classList.add('active');
-  document.getElementById('bankDetails').style.display = method==='bank_transfer' || method==='ussd' ? 'block' : 'none';
-  document.getElementById('cardForm').style.display = method==='card' || method==='mastercard' || method==='visa' ? 'block' : 'none';
+let selected='card';
+function selectMethod(el,m){
+ selected=m;
+ document.querySelectorAll('.pay-option').forEach(o=>o.classList.remove('active'));
+ el.classList.add('active');
+ document.getElementById('bankDetails').style.display=(m==='bank')?'block':'none';
 }
 function payNow(){
-  if(selectedMethod === 'bank_transfer' || selectedMethod === 'ussd'){
-    alert('Please transfer to account 09072488838 and send proof to WhatsApp. Order will be confirmed!');
-    window.location.href = '/orders';
-    return;
-  }
-  let email = document.getElementById('payEmail').value || 'customer@dkshoes.com';
-  let phone = document.getElementById('payPhone').value || '09072488838';
-  let totalText = "{{ total }}";
-  let amount = parseInt(totalText.toString().replace(/[^0-9]/g,'')) * 100;
-  if(isNaN(amount) || amount < 100) amount = 4300100;
-  var handler = PaystackPop.setup({
-    key: 'pk_test_13a32f8763e307843f27f267211b9f34b08fa6f8',
-    email: email,
-    amount: amount,
-    currency: 'NGN',
-    channels: ['card', 'bank', 'ussd', 'mobile_money', 'bank_transfer'],
-    metadata: { custom_fields: [{display_name:"Phone", variable_name:"phone", value:phone}] },
-    callback: function(res){ window.location.href = '/paystack/callback?reference=' + res.reference; },
-    onClose: function(){ alert('Payment cancelled'); }
-  });
-  handler.openIframe();
+ if(selected==='bank'){
+  alert('Transfer to 09072488838 and send proof to WhatsApp');
+  window.location.href='/orders';
+  return;
+ }
+ let email=document.getElementById('payEmail').value.trim();
+ if(!email){alert('Enter email');return;}
+ let totalText=document.querySelector('.order-total').textContent;
+ let total=parseFloat(totalText.replace(/[^0-9.]/g,''));
+ let amount=Math.round(total*100);
+ var handler=PaystackPop.setup({
+  key:'{{ paystack_public_key }}',
+  email:email,
+  amount:amount,
+  currency:'NGN',
+  callback:function(res){window.location.href='/paystack/callback?reference='+res.reference;},
+  onClose:function(){}
+ });
+ handler.openIframe();
 }
 </script>
 </body>

@@ -140,7 +140,7 @@ def wishlist_page():
     items = Wishlist.query.filter_by(user_id=user.id).order_by(Wishlist.id.desc()).all()
     return render_template("wishlist.html", items=items)
 
-@app.route("/add-to-wishlist/<int:product_id>", methods=["POST"])
+@app.route("/add-to-wishlist/<int:product_id>", methods=["GET", "POST"])
 def add_to_wishlist(product_id):
     user = current_user()
     if not user:
@@ -159,7 +159,7 @@ def add_to_wishlist(product_id):
         flash("Already in wishlist.")
     return redirect(request.referrer or url_for("shop"))
 
-@app.route("/remove-from-wishlist/<int:product_id>", methods=["POST"])
+@app.route("/remove-from-wishlist/<int:product_id>", methods=["GET", "POST"])
 def remove_from_wishlist(product_id):
     user = current_user()
     if not user:
@@ -243,7 +243,7 @@ def add_to_cart(product_id):
     flash(f"{product.name} added to your cart.")
     return redirect(request.referrer or url_for("shop"))
 
-@app.route("/remove-from-cart/<int:product_id>", methods=["POST"])
+@app.route("/remove-from-cart/<int:product_id>", methods=["GET", "POST"])
 def remove_from_cart(product_id):
     cart_items = session.get("cart", {})
     cart_items.pop(str(product_id), None)
@@ -353,9 +353,10 @@ def register():
             return redirect(url_for("register"))
         user = User(name=name, email=email, password=generate_password_hash(password))
         try:
-            db.session.add(user)
-            db.session.commit()
-            session["user_id"] = user.id
+            db.session.add(user)        # <-- HERE!
+            db.session.commit()         # <-- HERE!
+             session.permanent = True   # <-- HERE!
+            session["user_id"] = user.id  # <-- HERE!
             flash("Your account was created successfully.")
             return redirect(url_for("account"))
         except Exception:
@@ -635,6 +636,7 @@ def google_callback():
             db.session.commit()
         saved_cart = session.get("cart", {})
         session.clear()
+        session.permanent = True
         session["user_id"] = user.id
         session["cart"] = saved_cart
         session.modified = True

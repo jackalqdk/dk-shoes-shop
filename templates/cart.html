@@ -83,11 +83,14 @@ body { background:#f5f5f5; margin:0; font-family:Arial, sans-serif; }
 <button type="submit" class="remove-btn">🗑 Remove</button>
 </form>
 </div>
-
-<div class="qty-control">
-<a href="{{ url_for('remove_from_cart', product_id=item.product.id) }}" style="text-decoration:none;"><button class="qty-btn">-</button></a>
+<div class="qty-control" style="display:flex; align-items:center; gap:8px;">
+<form method="POST" action="{{ url_for('remove_from_cart', product_id=item.product.id) }}" style="margin:0;">
+<button type="submit" class="qty-btn">-</button>
+</form>
 <span class="qty-num">{{ item.quantity }}</span>
-<a href="{{ url_for('add_to_cart', product_id=item.product.id) }}" style="text-decoration:none;"><button class="qty-btn">+</button></a>
+<form method="POST" action="{{ url_for('add_to_cart', product_id=item.product.id) }}" style="margin:0;">
+<button type="submit" class="qty-btn">+</button>
+</form>
 </div>
 </div>
 {% endfor %}

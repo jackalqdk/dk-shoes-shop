@@ -83,10 +83,10 @@
                             <div style="width:100%; height:140px; display:flex; align-items:center; justify-content:center; font-size:40px;">👟</div>
                             {% endif %}
                         </a>
-                        <a href="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="position:absolute; top:8px; right:8px; background:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,0.2); color:#f68b1e; text-decoration:none; z-index:10;">♡</a>
-                    </div>    
-                                               <!-- heart like Jumia - FIXED -->
-                        <a href="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="position:absolute; top:8px; right:8px; background:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,0.2); color:#f68b1e; text-decoration:none; z-index:10;">♡</a>
+                       <form method="POST" action="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="position:absolute; top:8px; right:8px; z-index:10; margin:0;">
+            <button type="submit" style="background:white; border:none; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,0.2); color:#f68b1e; cursor:pointer; font-size:16px;">♡</button>
+                        </form>
+                    </div>
 
                     <!-- NAME + PRICE IN BOTTOM (like Jumia) -->
                     <div style="padding:8px 8px 10px 8px; flex:1; display:flex; flex-direction:column;">

@@ -123,5 +123,11 @@ document.querySelectorAll('.delivery-option').forEach(opt=>{
 <a href="/account" style="text-align:center;text-decoration:none;color:#333;font-size:12px"><div style="font-size:20px">👤</div>Account</a>
 </nav>
 <div style="height:70px"></div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/static/sw.js');
+}
+</script>
 </body>
 </html>

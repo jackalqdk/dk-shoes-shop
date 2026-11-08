@@ -55,3 +55,10 @@ class Review(db.Model):
 
     user = db.relationship('User', backref='reviews')
     product = db.relationship('Product', backref=db.backref('reviews', lazy=True, cascade="all, delete-orphan"))
+
+class ProductImage(db.Model):
+    __tablename__ = 'product_image'
+    id = db.Column(db.Integer, primary_key=True)
+    product_id = db.Column(db.Integer, db.ForeignKey('product.id'), nullable=False)
+    image_url = db.Column(db.String(500), nullable=False)
+    product = db.relationship('Product', backref='extra_images')

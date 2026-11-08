@@ -19,7 +19,7 @@ from flask import Flask, render_template, redirect, url_for, session, request, f
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
-from models import db, Product, User, Order, Wishlist, Review
+from models import db, Product, User, Order, Wishlist, Review, ProductImage
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dk-shoes-secret-key-2024")
@@ -503,6 +503,14 @@ def admin():
         try:
             db.session.add(product)
             db.session.commit()
+            # Save extra images - MANY PHOTOS!
+            extra_files = request.files.getlist('extra_images')
+            for f in extra_files:
+                if f and f.filename:
+                    url = save_image(f)
+                    if url:
+                        db.session.add(ProductImage(product_id=product.id, image_url=url))
+            db.session.commit()
             flash("Product published successfully!")
         except Exception:
             db.session.rollback()
@@ -544,6 +552,13 @@ def edit_product(product_id):
                 flash("Use a JPG, JPEG, PNG, or WEBP image.")
                 return redirect(url_for("edit_product", product_id=product.id))
             product.image = filename
+        # Add extra images on edit too!
+        extra_files = request.files.getlist('extra_images')
+        for f in extra_files:
+            if f and f.filename:
+                url = save_image(f)
+                if url:
+                    db.session.add(ProductImage(product_id=product.id, image_url=url))
         try:
             db.session.commit()
             flash("Product updated successfully!")
@@ -567,6 +582,7 @@ def delete_product(product_id):
         # Delete related reviews and wishlist first!
         Review.query.filter_by(product_id=product_id).delete()
         Wishlist.query.filter_by(product_id=product_id).delete()
+        ProductImage.query.filter_by(product_id=product_id).delete()
         db.session.delete(product)
         db.session.commit()
         flash("Product deleted successfully!")

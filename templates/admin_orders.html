@@ -5,61 +5,86 @@
 <meta name="theme-color" content="#f68b1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DK Shoes">
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manage Orders | DK Shoes</title>
+<title>Admin Dashboard | DK Shoes</title>
 <style>
-* { box-sizing:border-box; }
-body { margin:0; background:#f5f5f5; font-family:Arial,sans-serif; color:#333; }
-.topbar { background:#f68b1e; color:white; padding:12px 5%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-.logo { font-size:20px; font-weight:900; }
-.navigation { display:flex; flex-wrap:wrap; gap:14px; }
-.navigation a { color:white; text-decoration:none; font-size:12px; font-weight:700; background:rgba(255,255,255,0.2); padding:5px 10px; border-radius:4px; }
-.navigation a:hover { background:white; color:#f68b1e; }
-.page { max-width:1100px; margin:20px auto; padding:0 15px; }
-.welcome { background:white; padding:18px; border-radius:10px; margin-bottom:15px; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
-.welcome h1 { color:#333; margin:0 0 5px 0; font-size:18px; }
-.welcome p { margin:0; font-size:13px; color:#777; }
-.order-card { background:white; border-radius:10px; padding:18px; margin-bottom:15px; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
-.order-heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid #eee; padding-bottom:12px; }
-.order-heading h2 { color:#333; margin:0; font-size:16px; }
-.status { display:inline-block; padding:5px 10px; border-radius:20px; font-size:11px; font-weight:700; }
-.status-Pending { background:#fff0cc; color:#805500; }
-.status-Processing { background:#e3f2fd; color:#1565c0; }
-.status-Shipped { background:#fff3e0; color:#e65100; }
-.status-Delivered { background:#e8f5e9; color:#2e7d32; }
-.status-Cancelled { background:#ffebee; color:#c62828; }
-.order-details { line-height:1.7; margin-top:12px; font-size:13px; }
-.order-total { font-size:18px; font-weight:700; color:#f68b1e; }
-.status-form { margin-top:15px; padding-top:12px; border-top:1px solid #eee; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-.status-form label { font-weight:700; font-size:12px; }
-.status-form select { padding:8px 10px; border:1px solid #ccc; border-radius:5px; font-size:13px; min-width:150px; }
-.status-form select:focus { border-color:#f68b1e; outline:none; }
-.update-button { padding:8px 15px; background:#f68b1e; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:700; font-size:12px; }
-.update-button:hover { background:#e07a15; }
-.empty-orders { background:white; padding:30px; border-radius:10px; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
-.flash { padding:10px; border-radius:6px; margin-bottom:12px; font-size:13px; background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9; }
+*{box-sizing:border-box}
+body{margin:0;background:#f1f1f2;font-family:Arial,sans-serif;color:#333;padding-bottom:30px}
+.topbar{background:linear-gradient(135deg,#f68b1e,#ff6b00);color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px}
+.logo span{font-size:11px;display:block;font-weight:400;opacity:.9;letter-spacing:1px}
+.navigation{display:flex;flex-wrap:wrap;gap:8px}
+.navigation a{color:white;text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);padding:7px 14px;border-radius:20px}
+.navigation a:hover{background:white;color:#f68b1e}
+.navigation a.active{background:white;color:#f68b1e}
+.page{max-width:1100px;margin:20px auto;padding:0 15px}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
+.stat{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);text-align:center}
+.stat b{font-size:26px;color:#f68b1e;display:block}
+.stat span{font-size:12px;color:#777}
+/* MANAGE PRODUCTS BUTTON */
+.manage-box{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-left:5px solid #f68b1e}
+.manage-box h2{margin:0;font-size:18px}
+.manage-box p{margin:4px 0 0 0;font-size:13px;color:#777}
+.manage-btn{background:#f68b1e;color:white;padding:12px 24px;border-radius:25px;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(246,139,30,.4)}
+.manage-btn:hover{background:#e07a15;transform:translateY(-1px)}
+.welcome{background:white;padding:18px;border-radius:12px;margin-bottom:15px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.welcome h1{margin:0 0 5px 0;font-size:18px}
+.welcome p{margin:0;font-size:13px;color:#777}
+.order-card{background:white;border-radius:12px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.05);border-top:3px solid #f68b1e}
+.order-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #eee;padding-bottom:12px}
+.order-heading h2{margin:0;font-size:16px}
+.status{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.status-Pending{background:#fff0cc;color:#805500}
+.status-Processing{background:#e3f2fd;color:#1565c0}
+.status-Shipped{background:#fff3e0;color:#e65100}
+.status-Delivered{background:#e8f5e9;color:#2e7d32}
+.status-Cancelled{background:#ffebee;color:#c62828}
+.order-details{line-height:1.7;margin-top:12px;font-size:13px}
+.order-total{font-size:18px;font-weight:700;color:#f68b1e}
+.status-form{margin-top:15px;padding-top:12px;border-top:1px solid #eee;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status-form label{font-weight:700;font-size:12px}
+.status-form select{padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;min-width:150px}
+.status-form select:focus{border-color:#f68b1e;outline:none}
+.update-button{padding:9px 18px;background:#f68b1e;color:white;border:none;border-radius:20px;cursor:pointer;font-weight:700;font-size:12px}
+.update-button:hover{background:#e07a15}
+.empty-orders{background:white;padding:30px;border-radius:12px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.flash{padding:10px;border-radius:8px;margin-bottom:12px;font-size:13px;background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9}
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}.manage-box{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
-<div class="logo">DK SHOES ADMIN</div>
+<div class="logo">DK SHOES ADMIN<span>DAN KABO SHOES Nig. Ltd.</span></div>
 <nav class="navigation">
-<a href="/">Home</a>
-<a href="/shop">Shop</a>
 <a href="/categories">Categories</a>
 <a href="/cart">Cart</a>
 <a href="/account">My Account</a>
-<a href="/admin">Dashboard</a>
+<a href="/admin" class="active">Dashboard</a>
 </nav>
 </header>
 
 <main class="page">
+
+<!-- STATS -->
+<div class="stats">
+<div class="stat"><b>{{ orders|length if orders else 0 }}</b><span>Total Orders</span></div>
+<div class="stat"><b>₦{{ "{:,.0f}".format(orders|sum(attribute='total')|float) if orders else 0 }}</b><span>Total Sales</span></div>
+<div class="stat"><b>{{ orders|selectattr('status','equalto','Pending')|list|length if orders else 0 }}</b><span>Pending</span></div>
+<div class="stat"><b>{{ orders|selectattr('status','equalto','Delivered')|list|length if orders else 0 }}</b><span>Delivered</span></div>
+</div>
+
+<!-- MANAGE PRODUCTS BUTTON - CLICK TO EDIT/DELETE -->
+<div class="manage-box">
+<div>
+<h2>📦 Manage Your Products</h2>
+<p>Add new shoes, edit price, add many photos, or delete products.</p>
+</div>
+<a href="/admin" class="manage-btn">Manage Products →</a>
+</div>
 
 <section class="welcome">
 <h1>Customer Orders ({{ orders|length if orders else 0 }})</h1>
@@ -75,14 +100,11 @@ body { margin:0; background:#f5f5f5; font-family:Arial,sans-serif; color:#333; }
 {% endwith %}
 
 {% for order in orders %}
-
 <section class="order-card">
-
 <div class="order-heading">
 <h2>Order #{{ order.id }}</h2>
 <span class="status status-{{ order.status or 'Pending' }}">{{ order.status or "Pending" }}</span>
 </div>
-
 <div class="order-details">
 <p><strong>Customer:</strong> {{ order.customer_name }}</p>
 <p><strong>Phone:</strong> {{ order.phone }}</p>
@@ -92,10 +114,9 @@ body { margin:0; background:#f5f5f5; font-family:Arial,sans-serif; color:#333; }
 <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
 <p><strong>Current Status:</strong> {{ order.status or "Pending" }}</p>
 </div>
-
 <form class="status-form" method="POST" action="/admin/orders/{{ order.id }}/status">
-<label for="status-{{ order.id }}">Update Status:</label>
-<select id="status-{{ order.id }}" name="status" required>
+<label>Update Status:</label>
+<select name="status" required>
 <option value="Pending" {% if order.status == "Pending" %}selected{% endif %}>Pending</option>
 <option value="Processing" {% if order.status == "Processing" %}selected{% endif %}>Processing</option>
 <option value="Shipped" {% if order.status == "Shipped" %}selected{% endif %}>Shipped</option>
@@ -104,55 +125,19 @@ body { margin:0; background:#f5f5f5; font-family:Arial,sans-serif; color:#333; }
 </select>
 <button class="update-button" type="submit">Update Status</button>
 </form>
-
 </section>
-
 {% else %}
-
 <section class="empty-orders">
-<h2 style="margin:0 0 8px 0; font-size:18px;">No Orders Yet</h2>
-<p style="font-size:13px; color:#777; margin:0;">Customer orders will appear here when customers purchase shoes.</p>
+<h2 style="margin:0 0 8px 0;font-size:18px">No Orders Yet</h2>
+<p style="font-size:13px;color:#777;margin:0">Customer orders will appear here when customers purchase shoes.</p>
 </section>
-
 {% endfor %}
-
 </main>
 
-<footer style="background:#222; color:white; text-align:center; padding:15px; margin-top:20px; font-size:11px;">
-<h3 style="margin:0 0 5px 0; color:#f68b1e;">DAN KABO SHOES Nig. Ltd.</h3>
+<footer style="background:#222;color:white;text-align:center;padding:15px;margin-top:20px;font-size:11px">
+<h3 style="margin:0 0 5px 0;color:#f68b1e">DAN KABO SHOES Nig. Ltd.</h3>
 Kano, Zoo Road, Amana Plaza<br>WhatsApp: 09072488838<br>© 2026 DK Shoes
 </footer>
-<!-- ALL FLOATING BUTTONS - DK SHOES -->
-<style>
-.float-btn { position:fixed; width:45px; height:45px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 4px 12px rgba(0,0,0,0.25); z-index:999; text-decoration:none; border:none; cursor:pointer; transition:0.2s; }
-.float-btn:hover { transform:scale(1.1); }
-#backBtn { bottom:80px; left:15px; background:white; color:#333; border:1px solid #ddd; }
-#topBtn { bottom:135px; right:15px; background:#333; color:white; display:none; }
-#callBtn { bottom:80px; right:75px; background:#007bff; color:white; }
-#whatsappBtn { bottom:80px; right:15px; background:#25D366; color:white; font-size:22px; }
-@media(max-width:600px){ #callBtn { bottom:80px; right:70px; } }
-</style>
-
-<!-- Back Arrow - Go to Previous Page -->
-<button id="backBtn" class="float-btn" onclick="history.back()" title="Go Back">←</button>
-
-<!-- Scroll to Top Arrow -->
-<button id="topBtn" class="float-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Go to Top">↑</button>
-
-<!-- Call Button -->
-<a id="callBtn" class="float-btn" href="tel:+2349072488838" title="Call Us">📞</a>
-
-<!-- WhatsApp Button -->
-<a id="whatsappBtn" class="float-btn" href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20want%20to%20buy%20shoes%20from%20your%20website" target="_blank" title="Chat on WhatsApp">💬</a>
-
-<script>
-// Show Top button when scroll down 300px
-window.addEventListener('scroll', function(){
-  var topBtn = document.getElementById('topBtn');
-  if(window.scrollY > 300){ topBtn.style.display='flex'; } else { topBtn.style.display='none'; }
-});
-</script>
-<!-- END FLOATING BUTTONS -->
 
 <script>
 if ('serviceWorker' in navigator) {

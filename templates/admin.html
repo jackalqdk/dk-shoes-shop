@@ -93,6 +93,10 @@ body { background:#f5f5f5; color:#222; font-family:Arial,sans-serif; margin:0; }
 
 <label for="image">Product Photo</label>
 <input type="file" id="image" name="image" accept="image/*">
+<input type="file" name="image" required>
+<label style="display:block;margin-top:10px;font-weight:700">More Photos (Optional - Select Many):</label>
+<input type="file" name="extra_images" multiple accept="image/*">
+<p style="font-size:11px;color:#777">Hold Ctrl to select many photos at once!</p>
 <p class="admin-note">Use a clear photo of the shoe. Make sure you have permission to use the image in your shop.</p>
 
 <button type="submit">＋ ADD PRODUCT TO SHOP</button>

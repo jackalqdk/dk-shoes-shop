@@ -131,11 +131,12 @@ body{background:#f1f1f2}
 <p>Quality Shoes • Fast Delivery • Pay on Delivery</p>
 <a href="/shop">SHOP NOW →</a>
 </div>
+<!-- HERO ARROW REMOVED 
+
 <div class="hero-dots">
 <span class="dot active" onclick="showSlide(0)"></span>
 <span class="dot" onclick="showSlide(1)"></span>
 <span class="dot" onclick="showSlide(2)"></span>
-</div>
 </div>
 </div>
 
@@ -146,7 +147,7 @@ body{background:#f1f1f2}
 <a href="/shop" style="color:white">See All →</a>
 </div>
 <div class="slider-wrap">
-<button class="arrow left" onclick="scrollSlider(this,-1)">‹</button>
+
 <div class="slider">
 {% for p in products[:12] %}
 <a href="{{ url_for('product_detail', product_id=p.id) }}" class="card">
@@ -161,7 +162,7 @@ body{background:#f1f1f2}
 </a>
 {% endfor %}
 </div>
-<button class="arrow right" onclick="scrollSlider(this,1)">›</button>
+
 </div>
 </div>
 
@@ -169,7 +170,7 @@ body{background:#f1f1f2}
 <div class="section">
 <div class="section-head"><h2>Recently Viewed</h2><a href="/shop">See All →</a></div>
 <div class="slider-wrap">
-<button class="arrow left" onclick="scrollSlider(this,-1)">‹</button>
+
 <div class="slider">
 {% for p in products[2:14] %}
 <a href="{{ url_for('product_detail', product_id=p.id) }}" class="card">
@@ -182,7 +183,7 @@ body{background:#f1f1f2}
 </a>
 {% endfor %}
 </div>
-<button class="arrow right" onclick="scrollSlider(this,1)">›</button>
+
 </div>
 </div>
 
@@ -190,7 +191,7 @@ body{background:#f1f1f2}
 <div class="section">
 <div class="section-head"><h2>Based on your search</h2><a href="/shop">See All →</a></div>
 <div class="slider-wrap">
-<button class="arrow left" onclick="scrollSlider(this,-1)">‹</button>
+
 <div class="slider">
 {% for p in products[4:16] %}
 <a href="{{ url_for('product_detail', product_id=p.id) }}" class="card">
@@ -203,7 +204,7 @@ body{background:#f1f1f2}
 </a>
 {% endfor %}
 </div>
-<button class="arrow right" onclick="scrollSlider(this,1)">›</button>
+
 </div>
 </div>
 
@@ -219,7 +220,7 @@ body{background:#f1f1f2}
 <div class="section">
 <div class="section-head"><h2>⭐ Top Sellers <span>Up to 50% Off</span></h2><a href="/shop">See All →</a></div>
 <div class="slider-wrap">
-<button class="arrow left" onclick="scrollSlider(this,-1)">‹</button>
+
 <div class="slider">
 {% for p in products[:10] %}
 <a href="{{ url_for('product_detail', product_id=p.id) }}" class="card">
@@ -232,7 +233,7 @@ body{background:#f1f1f2}
 </a>
 {% endfor %}
 </div>
-<button class="arrow right" onclick="scrollSlider(this,1)">›</button>
+
 </div>
 </div>
 
@@ -240,7 +241,7 @@ body{background:#f1f1f2}
 <div class="section">
 <div class="section-head"><h2>🔥 Black Friday Deals <span>Up to 70% Off</span></h2><a href="/shop">See All →</a></div>
 <div class="slider-wrap">
-<button class="arrow left" onclick="scrollSlider(this,-1)">‹</button>
+
 <div class="slider">
 {% for p in products[6:18] %}
 <a href="{{ url_for('product_detail', product_id=p.id) }}" class="card">
@@ -253,7 +254,7 @@ body{background:#f1f1f2}
 </a>
 {% endfor %}
 </div>
-<button class="arrow right" onclick="scrollSlider(this,1)">›</button>
+
 </div>
 </div>
 
@@ -261,7 +262,7 @@ body{background:#f1f1f2}
 <div class="section">
 <div class="section-head"><h2>Deals Made For You</h2><a href="/shop">See All →</a></div>
 <div class="slider-wrap">
-<button class="arrow left" onclick="scrollSlider(this,-1)">‹</button>
+
 <div class="slider">
 {% for p in products[8:20] %}
 <a href="{{ url_for('product_detail', product_id=p.id) }}" class="card">
@@ -274,7 +275,7 @@ body{background:#f1f1f2}
 </a>
 {% endfor %}
 </div>
-<button class="arrow right" onclick="scrollSlider(this,1)">›</button>
+
 </div>
 </div>
 
@@ -301,14 +302,12 @@ function showSlide(n){
   let slides = document.querySelectorAll('.hero-slide');
   let dots = document.querySelectorAll('.dot');
   if(slides.length===0) return;
-  currentSlide = n % slides.length;
+  if(n < 0) n = slides.length - 1;
+  if(n >= slides.length) n = 0;
+  currentSlide = n;
   slides.forEach((s,i)=> s.classList.toggle('active', i===currentSlide));
   dots.forEach((d,i)=> d.classList.toggle('active', i===currentSlide));
 }
-setInterval(()=>{
-  let slides = document.querySelectorAll('.hero-slide');
-  if(slides.length>0) showSlide(currentSlide+1);
-}, 4000);
 
 function scrollSlider(btn, dir){
   let slider = btn.parentElement.querySelector('.slider');

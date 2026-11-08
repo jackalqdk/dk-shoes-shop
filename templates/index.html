@@ -308,7 +308,10 @@ function showSlide(n){
   slides.forEach((s,i)=> s.classList.toggle('active', i===currentSlide));
   dots.forEach((d,i)=> d.classList.toggle('active', i===currentSlide));
 }
-
+setInterval(()=>{
+  let slides = document.querySelectorAll('.hero-slide');
+  if(slides.length>0) showSlide(currentSlide+1);
+}, 4000);
 function scrollSlider(btn, dir){
   let slider = btn.parentElement.querySelector('.slider');
   slider.scrollBy({left: dir*340, behavior:'smooth'});

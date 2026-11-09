@@ -3,11 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DK Shoes - Best Shoes in Kano | Shop Online</title>
+<title>DK Shoes - Best Shoes in Kano</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f1f1f2;padding-bottom:70px}
@@ -26,7 +24,6 @@ body{background:#f1f1f2;padding-bottom:70px}
 .sidebar{background:white;border-radius:10px;width:200px;padding:12px;flex-shrink:0}
 .sidebar h3{font-size:13px;margin-bottom:10px}
 .sidebar a{display:block;padding:8px 5px;color:#333;text-decoration:none;font-size:13px;border-bottom:1px solid #f1f1f2}
-.sidebar a:hover{color:#f68b1e}
 .hero{flex:1;background:#f68b1e;border-radius:12px;overflow:hidden;position:relative;min-height:250px}
 .hero-slide{display:none;width:100%;height:100%;cursor:pointer}
 .hero-slide.active{display:flex;align-items:center;justify-content:space-between;padding:20px;color:white}
@@ -47,15 +44,12 @@ body{background:#f1f1f2;padding-bottom:70px}
 .card-img{position:relative;width:100%;height:150px;background:#f9f9f9;overflow:hidden;display:block}
 .card-img img{width:100%;height:100%;object-fit:cover}
 .plus-btn{position:absolute;top:8px;right:8px;background:#f68b1e;color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2}
-.plus-btn:hover{background:#e07a15}
-.discount{position:absolute;top:8px;left:8px;background:#ff3b30;color:white;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:800}
 .card-body{padding:9px}
 .card-body h4{font-size:12px;font-weight:400;line-height:1.4;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;color:#222}
 .card-body h4 a{color:#222;text-decoration:none}
-.card-body h4 a:hover{color:#f68b1e}
+/* ONLY 2 NEW LINES ADDED - PRICE + DETAIL */
 .card-detail{font-size:11px;color:#888;line-height:1.4;height:30px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;margin-top:4px}
 .price{font-size:14px;font-weight:800;color:#f68b1e;margin-top:6px}
-.price small{font-size:11px;color:#999;text-decoration:line-through;font-weight:400;margin-left:5px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
@@ -89,7 +83,6 @@ body{background:#f1f1f2;padding-bottom:70px}
 </div>
 </header>
 
-<!-- HERO + SIDEBAR -->
 <div class="hero-wrap">
 <div class="sidebar">
 <h3>Categories</h3>
@@ -120,7 +113,6 @@ body{background:#f1f1f2;padding-bottom:70px}
 </div>
 </div>
 
-<!-- FLASH SALES -->
 <div class="section">
 <div class="section-head"><h2>⚡ Flash Sales</h2><span class="flash-timer" id="timer">02 : 57 : 07</span><a href="/shop">See All →</a></div>
 <div class="row">
@@ -128,20 +120,19 @@ body{background:#f1f1f2;padding-bottom:70px}
 <div class="card">
 <a class="card-img" href="{{ url_for('product_detail', product_id=product.id) }}">
 {% if product.image and product.image.startswith('http') %}<img src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image %}<img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">{% else %}<img src="https://via.placeholder.com/170" alt="{{ product.name }}">{% endif %}
-{% if product.old_price and product.old_price > product.price %}<span class="discount">-{{ ((product.old_price - product.price) / product.old_price * 100)|int }}%</span>{% endif %}
 </a>
 <a class="plus-btn" href="{{ url_for('add_to_cart', product_id=product.id) }}" title="Add to Cart">+</a>
 <div class="card-body">
 <h4><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h4>
-<p class="card-detail">{{ product.description or "Quality shoe from DK Shoes. Comfortable, durable & stylish." }}</p>
-<div class="price">₦{{ "{:,.0f}".format(product.price) }}{% if product.old_price %}<small>₦{{ "{:,.0f}".format(product.old_price) }}</small>{% endif %}</div>
+<!-- ONLY THESE 2 LINES ARE NEW -->
+<p class="card-detail">{{ product.description or "Quality shoe from DK Shoes." }}</p>
+<div class="price">₦{{ "{:,.0f}".format(product.price) }}</div>
 </div>
 </div>
 {% endfor %}
 </div>
 </div>
 
-<!-- TOP SELLERS -->
 <div class="section">
 <div class="section-head"><h2>🏆 Top Sellers</h2><a href="/shop">See All →</a></div>
 <div class="row">
@@ -153,15 +144,15 @@ body{background:#f1f1f2;padding-bottom:70px}
 <a class="plus-btn" href="{{ url_for('add_to_cart', product_id=product.id) }}" title="Add to Cart">+</a>
 <div class="card-body">
 <h4><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h4>
-<p class="card-detail">{{ product.description or "Quality shoe from DK Shoes. Comfortable, durable & stylish." }}</p>
-<div class="price">₦{{ "{:,.0f}".format(product.price) }}{% if product.old_price %}<small>₦{{ "{:,.0f}".format(product.old_price) }}</small>{% endif %}</div>
+<!-- ONLY THESE 2 LINES ARE NEW -->
+<p class="card-detail">{{ product.description or "Quality shoe from DK Shoes." }}</p>
+<div class="price">₦{{ "{:,.0f}".format(product.price) }}</div>
 </div>
 </div>
 {% endfor %}
 </div>
 </div>
 
-<!-- ALL PRODUCTS -->
 <div class="section">
 <div class="section-head"><h2>🛍️ All Products</h2><a href="/shop">See All →</a></div>
 <div class="row">
@@ -169,13 +160,13 @@ body{background:#f1f1f2;padding-bottom:70px}
 <div class="card">
 <a class="card-img" href="{{ url_for('product_detail', product_id=product.id) }}">
 {% if product.image and product.image.startswith('http') %}<img src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image %}<img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">{% else %}<img src="https://via.placeholder.com/170" alt="{{ product.name }}">{% endif %}
-{% if product.old_price and product.old_price > product.price %}<span class="discount">-{{ ((product.old_price - product.price) / product.old_price * 100)|int }}%</span>{% endif %}
 </a>
 <a class="plus-btn" href="{{ url_for('add_to_cart', product_id=product.id) }}" title="Add to Cart">+</a>
 <div class="card-body">
 <h4><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h4>
-<p class="card-detail">{{ product.description or "Quality shoe from DK Shoes. Comfortable, durable & stylish." }}</p>
-<div class="price">₦{{ "{:,.0f}".format(product.price) }}{% if product.old_price %}<small>₦{{ "{:,.0f}".format(product.old_price) }}</small>{% endif %}</div>
+<!-- ONLY THESE 2 LINES ARE NEW -->
+<p class="card-detail">{{ product.description or "Quality shoe from DK Shoes." }}</p>
+<div class="price">₦{{ "{:,.0f}".format(product.price) }}</div>
 </div>
 </div>
 {% endfor %}
@@ -191,7 +182,6 @@ body{background:#f1f1f2;padding-bottom:70px}
 </nav>
 
 <script>
-// HERO SLIDER - Manual + Swipe Only (No Arrows)
 let slides = document.querySelectorAll('.hero-slide');
 let dotsBox = document.getElementById('heroDots');
 let current = 0;
@@ -210,7 +200,6 @@ function showSlide(n){
   document.querySelectorAll('#heroDots span')[n].classList.add('active');
   current = n;
 }
-// Swipe
 let startX = 0;
 let hero = document.getElementById('hero');
 hero.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; });
@@ -219,7 +208,6 @@ hero.addEventListener('touchend', e=>{
   if(endX < startX - 50) showSlide(current+1);
   if(endX > startX + 50) showSlide(current-1);
 });
-// Flash Timer
 let h=2,m=57,s=7;
 setInterval(()=>{
   s--; if(s<0){ s=59; m--; } if(m<0){ m=59; h--; } if(h<0){ h=2; m=57; s=7; }

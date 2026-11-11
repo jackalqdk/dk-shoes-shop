@@ -3,45 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Checkout | DK Shoes</title>
+<title>{{ product.name }} | DK Shoes</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f1f2;padding-bottom:80px}
+body{background:#f1f1f2;padding-bottom:140px}
 .header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
 .back{font-size:22px;text-decoration:none;color:#333}
 .logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none;white-space:nowrap}
 .logo span{color:#000}
 .container{max-width:900px;margin:12px auto;padding:0 10px}
-.card{background:white;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card h3{font-size:16px;margin-bottom:12px}
-/* ORDER SUMMARY AT TOP - NO PRODUCTS */
-.summary-row{display:flex;justify-content:space-between;font-size:13px;margin:7px 0}
-.summary-row.total{border-top:1px dashed #ddd;padding-top:9px;font-weight:800;font-size:16px}
-.summary-row.total span:last-child{color:#f68b1e}
-.free{color:#008000;font-weight:700}
-/* ADDRESS */
-.card label{display:block;font-size:12px;color:#666;margin:10px 0 4px}
-.card input,.card select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;outline:none;font-size:13px;background:white}
-.card input:focus{border-color:#f68b1e}
-/* PAYMENT */
-.pay-option{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid #eee;border-radius:10px;margin-bottom:8px;cursor:pointer}
-.pay-option.selected{border-color:#f68b1e;background:#fef3e9}
-.pay-option input{width:18px;height:18px;accent-color:#f68b1e;margin-left:auto}
-.pay-icon{width:36px;height:36px;background:#f9f9f9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.pay-option b{font-size:14px}
-.pay-option small{display:block;font-size:11px;color:#888}
-/* PLACE ORDER + PHONE SAME LINE */
-.order-row{display:flex;gap:10px;margin-top:4px}
-.place-btn{flex:1;background:#f68b1e;color:white;border:none;padding:14px;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer}
+.card{background:white;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+/* 1 - PRODUCT NAME AT TOP */
+.prod-name{font-size:18px;line-height:1.3;margin-bottom:12px}
+/* 2 - PRODUCT IMAGE */
+.main-img-wrap{width:100%;height:340px;border-radius:10px;overflow:hidden;background:#f9f9f9;position:relative}
+.main-img-wrap img{width:100%;height:100%;object-fit:cover}
+.main-img-wrap .badge{position:absolute;top:10px;left:10px;background:#f68b1e;color:white;padding:5px 10px;border-radius:15px;font-size:11px;font-weight:700}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.thumbs img{width:65px;height:65px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex-shrink:0}
+.thumbs img.active{border-color:#f68b1e}
+/* 3 - DESCRIPTION RIGHT BELOW IMAGE */
+.desc-title{font-size:15px;font-weight:800;margin:14px 0 6px}
+.desc{font-size:13px;color:#555;line-height:1.6}
+/* 4 - PRICE BELOW DESCRIPTION */
+.price-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+.price{font-size:24px;font-weight:900;color:#f68b1e}
+.old-price{font-size:14px;color:#999;text-decoration:line-through}
+.discount{background:#f68b1e;color:white;font-size:12px;font-weight:800;padding:3px 7px;border-radius:4px}
+/* 5 - RANK + HEART + SHARE IN SAME LINE */
+.rank-row{display:flex;align-items:center;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
+.rating{color:#f68b1e;font-size:13px}
+.rank-actions{margin-left:auto;display:flex;gap:8px}
+.heart-btn{width:38px;height:38px;border:1.5px solid #f68b1e;background:white;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer}
+.share-btn{width:38px;height:38px;border:1.5px solid #ddd;background:white;color:#333;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+/* 6 - SIZE - ONLY IF YOU ADDED IT IN ADMIN */
+.size-title{font-size:15px;font-weight:800;margin:14px 0 8px}
+.size-row{display:flex;gap:8px;flex-wrap:wrap}
+.size-btn{padding:9px 16px;border:1.5px solid #333;background:white;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px}
+.size-btn.selected{background:#f68b1e;border-color:#f68b1e;color:white}
+/* 7 - ADDRESS / DELIVERY */
+.delivery{background:#f9f9f9;border-radius:8px;padding:12px;margin-top:14px;font-size:12px;line-height:1.9}
+.delivery b{color:#333}
+.reviews{background:white;border-radius:12px;padding:15px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.reviews h3{font-size:16px;margin-bottom:10px}
+.review{border-bottom:1px solid #eee;padding:10px 0;font-size:13px}
+.review:last-child{border:none}
+.sticky-bar{position:fixed;bottom:58px;left:0;right:0;background:white;padding:10px 12px;display:flex;gap:10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:150;max-width:900px;margin:0 auto}
 .phone-btn{width:50px;height:48px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;flex-shrink:0}
-/* PRODUCTS AT BOTTOM */
-.prod-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0}
-.prod-item:last-child{border-bottom:none}
-.prod-item img{width:65px;height:65px;object-fit:cover;border-radius:8px;background:#f9f9f9}
-.prod-item p{font-size:13px;line-height:1.3}
-.prod-item b{font-size:13px;color:#f68b1e}
+.add-cart{flex:1;background:#f68b1e;color:white;padding:13px;border:none;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;display:block}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
@@ -56,108 +67,149 @@ body{background:#f1f1f2;padding-bottom:80px}
 </header>
 
 <div class="container">
-<form method="POST" action="/checkout">
-
-<!-- TOP - ORDER SUMMARY ONLY - NO PRODUCTS -->
 <div class="card">
-<h3>Order Summary</h3>
-<div class="summary-row"><span>Items ({{ products|length if products else 0 }})</span><span>₦{{ "{:,.0f}".format(total) if total else "0" }}</span></div>
-<div class="summary-row"><span>Subtotal</span><span>₦{{ "{:,.0f}".format(total) if total else "0" }}</span></div>
-<div class="summary-row"><span>Delivery Fee</span><span>{% if total and total >= 50000 %}<span class="free">FREE</span>{% elif total and total >= 20000 %}₦1,000{% else %}₦2,500{% endif %}</span></div>
-<div class="summary-row total"><span>Total</span><span>₦{{ "{:,.0f}".format((total + (0 if total and total >= 50000 else (1000 if total and total >= 20000 else 2500)))) if total else "0" }}</span></div>
-<p style="font-size:11px;color:#888;margin-top:6px">Kano ₦1,000 Same Day • Outside Kano ₦2,500 2-3 Days • FREE above ₦50,000</p>
-</div>
 
-<!-- DELIVERY ADDRESS -->
-<div class="card">
-<h3>Delivery Address 📍</h3>
-<label>Full Name</label>
-<input type="text" name="name" placeholder="Enter your full name" value="{{ user.name if user else '' }}" required>
-<label>Phone Number</label>
-<input type="tel" name="phone" placeholder="080 1234 5678" required>
-<label>Delivery Address</label>
-<input type="text" name="address" placeholder="House No, Street, Area, Kano" required>
-<label>City</label>
-<select name="city" required>
-<option value="Kano">Kano - ₦1,000 Same Day</option>
-<option value="Lagos">Lagos - ₦2,500 2-3 Days</option>
-<option value="Abuja">Abuja - ₦2,500 2-3 Days</option>
-<option value="Kaduna">Kaduna - ₦2,500 2-3 Days</option>
-<option value="Other">Other - ₦2,500 2-3 Days</option>
-</select>
-</div>
+<!-- 1 - PRODUCT NAME AT TOP -->
+<h1 class="prod-name">{{ product.name }}</h1>
 
-<!-- PAYMENT METHOD -->
-<div class="card">
-<h3>Payment Method 🛡️</h3>
-<label class="pay-option selected" onclick="selectPay(this)">
-<span class="pay-icon">💵</span>
-<div><b>Pay on Delivery</b><small>Cash on delivery</small></div>
-<input type="radio" name="payment_method" value="pay_on_delivery" checked>
-</label>
-<label class="pay-option" onclick="selectPay(this)">
-<span class="pay-icon">💳</span>
-<div><b>Card Payment</b><small>Debit / Credit card - Paystack</small></div>
-<input type="radio" name="payment_method" value="card">
-</label>
-<label class="pay-option" onclick="selectPay(this)">
-<span class="pay-icon">🏦</span>
-<div><b>Bank Transfer</b><small>Transfer via your bank app</small></div>
-<input type="radio" name="payment_method" value="transfer">
-</label>
-
-<!-- PLACE ORDER + PHONE SAME LINE -->
-<div class="order-row">
-<button type="submit" class="place-btn">Place Order</button>
-<a href="tel:+2349072488838" class="phone-btn">📞</a>
-</div>
-<p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Secure checkout • Pay on Delivery available • Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</p>
-</div>
-
-</form>
-
-<!-- BOTTOM - PRODUCTS IN THIS ORDER -->
-<div class="card">
-<h3>Products in this Order</h3>
-{% if products %}
-{% for item in products %}
-{% if item.product %}
-<div class="prod-item">
-{% if item.product.image and item.product.image.startswith('http') %}
-<img src="{{ item.product.image }}" alt="{{ item.product.name }}">
-{% elif item.product.image %}
-<img src="{{ url_for('static', filename='images/' + item.product.image) }}" alt="{{ item.product.name }}">
+<!-- 2 - PRODUCT IMAGE -->
+<div class="main-img-wrap">
+{% if product.image and product.image.startswith('http') %}
+<img id="mainImage" src="{{ product.image }}" alt="{{ product.name }}">
+{% elif product.image %}
+<img id="mainImage" src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
 {% else %}
-<img src="https://via.placeholder.com/65" alt="{{ item.product.name }}">
+<img id="mainImage" src="https://via.placeholder.com/500" alt="{{ product.name }}">
 {% endif %}
-<div>
-<p>{{ item.product.name }}</p>
-<p style="font-size:11px;color:#888;margin:3px 0">Qty: {{ item.quantity }} {% if item.product.size %} | Size: {{ item.product.size }}{% endif %}</p>
-<b>₦{{ "{:,.0f}".format(item.product.price|float) }}</b>
+<span class="badge">DK SHOES</span>
 </div>
-</div>
+<div class="thumbs">
+{% if product.image and product.image.startswith('http') %}
+<img src="{{ product.image }}" class="thumb active" onclick="changeImage(this.src, this)">
+{% elif product.image %}
+<img src="{{ url_for('static', filename='images/' + product.image) }}" class="thumb active" onclick="changeImage(this.src, this)">
+{% endif %}
+{% if product.extra_images %}
+{% for img in product.extra_images %}
+{% if img.image_url and img.image_url.startswith('http') %}
+<img src="{{ img.image_url }}" class="thumb" onclick="changeImage(this.src, this)">
+{% elif img.image_url %}
+<img src="{{ url_for('static', filename='images/' + img.image_url) }}" class="thumb" onclick="changeImage(this.src, this)">
 {% endif %}
 {% endfor %}
-{% else %}
-<p style="font-size:13px;color:#777">Your cart is empty.</p>
 {% endif %}
 </div>
+<p style="font-size:11px;color:#888;margin-top:6px;text-align:center">👆 Click any small photo to see it big!</p>
 
+<!-- 3 - DESCRIPTION RIGHT BELOW IMAGE -->
+<div class="desc-title">Description</div>
+<p class="desc">{{ product.description or "Quality product from DK Shoes. Comfortable, durable and stylish. Perfect for everyday wear and special occasions." }}</p>
+
+<!-- 4 - PRICE BELOW DESCRIPTION -->
+<div class="price-row">
+<span class="price">₦{{ "{:,.0f}".format(product.price) }}</span>
+<span class="old-price">₦{{ "{:,.0f}".format((product.price*1.5)) }}</span>
+<span class="discount">-33%</span>
+</div>
+
+<!-- 5 - RANK + HEART + SHARE IN SAME LINE -->
+<div class="rank-row">
+<span class="rating">⭐⭐⭐⭐⭐ {{ "%.1f"|format(avg_rating) if avg_rating else "4.8" }} • {{ reviews|length }} ratings | In Stock ✅</span>
+<div class="rank-actions">
+<form method="POST" action="/add_to_wishlist/{{ product.id }}" style="margin:0">
+<button type="submit" class="heart-btn" title="Add to Wishlist">♡</button>
+</form>
+<button type="button" class="share-btn" onclick="shareProduct()" title="Share">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg>
+</button>
+</div>
+</div>
+
+<!-- 6 - SIZE - ONLY SHOW IF YOU ADDED SIZE IN ADMIN -->
+{% if product.size %}
+<div class="size-title">Size: {{ product.size }}</div>
+<div class="size-row">
+{% for s in product.size.split(',') %}
+<button type="button" class="size-btn {% if loop.first %}selected{% endif %}" onclick="selectSize(this)">{{ s.strip() }}</button>
+{% endfor %}
+</div>
+{% endif %}
+
+<!-- 7 - ADDRESS / DELIVERY INFORMATION -->
+<div class="delivery">
+<b>🚚 Delivery to Kano</b><br>
+📍 Kano — ₦1,000 • Same Day Delivery<br>
+🚚 Outside Kano — ₦2,500 • 2-3 Day Delivery<br>
+<b>💰 Payment:</b> Pay on Delivery, Card, Bank Transfer<br>
+<b>↩ Returns:</b> Free returns within 7 days<br>
+<b>📍 Store Address:</b> Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>
+<b>📞 Phone:</b> 0907 248 8838 / 0803 446 6999
+</div>
+
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews">
+<h3>Customer Reviews ({{ reviews|length }})</h3>
+{% if reviews %}
+{% for r in reviews %}
+<div class="review">
+<b>⭐ {{ r.rating }}/5</b> - {{ r.comment or "Good product!" }}
+</div>
+{% endfor %}
+{% else %}
+<p style="font-size:13px;color:#777">No reviews yet. Be the first to review!</p>
+{% endif %}
+{% if session.get('user_id') %}
+<form method="POST" action="/add_review/{{ product.id }}" style="margin-top:15px;display:flex;gap:8px;flex-wrap:wrap">
+<select name="rating" required style="padding:10px;border:1px solid #ddd;border-radius:8px">
+<option value="">Rate...</option>
+<option value="5">⭐⭐⭐⭐⭐ 5</option>
+<option value="4">⭐⭐⭐⭐ 4</option>
+<option value="3">⭐⭐⭐ 3</option>
+<option value="2">⭐⭐ 2</option>
+<option value="1">⭐ 1</option>
+</select>
+<input type="text" name="comment" placeholder="Write your review..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;min-width:200px">
+<button type="submit" style="background:#f68b1e;color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer">Post Review</button>
+</form>
+{% endif %}
+</div>
+</div>
+
+<!-- STICKY BAR - PHONE + ADD TO CART -->
+<div class="sticky-bar">
+<a href="tel:+2349072488838" class="phone-btn">📞</a>
+<a href="/add_to_cart/{{ product.id }}" class="add-cart">🛒 Add to Cart</a>
 </div>
 
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories"><span>📂</span>Categories</a>
 <a href="/shop"><span>🛍</span>Shop</a>
-<a href="/cart" class="active"><span>🛒</span>Cart</a>
+<a href="/cart"><span>🛒</span>Cart</a>
 <a href="/account"><span>👤</span>Account</a>
 </nav>
 
 <script>
-function selectPay(el){
-  document.querySelectorAll('.pay-option').forEach(o=> o.classList.remove('selected'));
+function changeImage(src, el){
+  document.getElementById('mainImage').src = src;
+  document.querySelectorAll('.thumb').forEach(t=> t.classList.remove('active'));
+  el.classList.add('active');
+}
+function selectSize(el){
+  document.querySelectorAll('.size-btn').forEach(b=> b.classList.remove('selected'));
   el.classList.add('selected');
-  el.querySelector('input').checked = true;
+}
+function shareProduct(){
+  var url = window.location.href;
+  var text = "{{ product.name }} - DK Shoes";
+  if(navigator.share){
+    navigator.share({title:text, url:url});
+  } else {
+    navigator.clipboard.writeText(url);
+    alert("Link copied! Share it with your friends!");
+  }
 }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/static/sw.js');

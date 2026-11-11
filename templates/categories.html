@@ -76,14 +76,14 @@ body{background:#f1f1f2;padding-bottom:80px}
 
 <div class="categories">
 
-<!-- 1. SHOES - ORANGE SELECTED LIKE PICTURE -->
-<div class="category active" onclick="toggleShoes(this)">
+<!-- 1. SHOES -->
+<div class="category active" onclick="toggleSub('shoes-sub', this)">
 <span class="arrow">↓</span>
 <span class="emoji">👟</span>
 <h3>Shoes ↓</h3>
-<p>slipper, Cover shoe, Herlf cover, , Sandals</p>
+<p>Slipper, Cover shoe, Half cover, Sandals</p>
 <span class="shop-btn">View Options ↓</span>
-</div><div class="shop-box" id="shoes-sub" onclick="event.stopPropagation()">
+<div class="sub-box shoes-2col" id="shoes-sub" onclick="event.stopPropagation()">
 <a href="/shop?category=Men"><b>👨</b> Male <span>→</span></a>
 <a href="/shop?category=Women"><b>👩</b> Female <span>→</span></a>
 <a href="/shop?category=Kids"><b>👶</b> Kids <span>→</span></a>
@@ -256,14 +256,6 @@ body{background:#f1f1f2;padding-bottom:80px}
 <h3 style="color:white">All Products</h3>
 <p style="color:#fff">See Everything!</p>
 <span class="shop-btn" style="background:white;color:#f68b1e">Shop All →</span>
-</div>
-
-<!-- SHOES PILLS - LIKE PICTURE, BELOW GRID -->
-<div class="pills show" id="shoes-pills">
-<a href="/shop?category=Men">Male</a>
-<a href="/shop?category=Women">Female</a>
-<a href="/shop?category=Kids">Kids</a>
-<a href="/shop?category=Sandals">Sandals</a>
 </div>
 
 </div>

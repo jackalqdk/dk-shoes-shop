@@ -8,17 +8,11 @@
 <meta name="theme-color" content="#f68b1e">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f1f2;padding-bottom:75px}
-.topbar{background:#f68b1e;color:white;text-align:center;padding:6px;font-size:12px;font-weight:700}
-.header{background:white;padding:10px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.1)}
-.logo{font-size:20px;font-weight:900;color:#f68b1e;text-decoration:none;white-space:nowrap}
+body{background:#f1f1f2;padding-bottom:140px}
+.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.back{font-size:22px;text-decoration:none;color:#333}
+.logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none;white-space:nowrap}
 .logo span{color:#000}
-.search{flex:0 1 420px;display:flex;background:#f1f1f2;border-radius:20px;overflow:hidden;margin:0 auto}
-.search input{flex:1;border:none;background:transparent;padding:9px 12px;outline:none;font-size:13px;min-width:0}
-.search button{background:#f68b1e;color:white;border:none;padding:0 12px;cursor:pointer;font-weight:700;font-size:12px}
-.header-icons{display:flex;gap:12px;margin-left:auto}
-.header-icons a{color:#333;text-decoration:none;font-size:11px;text-align:center}
-.header-icons span{font-size:19px;display:block}
 .container{max-width:1000px;margin:12px auto;padding:0 10px;display:flex;gap:15px}
 .gallery{background:white;border-radius:12px;padding:12px;flex:1;max-width:520px}
 .main-img-wrap{width:100%;height:420px;border-radius:10px;overflow:hidden;background:#f9f9f9;position:relative}
@@ -27,56 +21,51 @@ body{background:#f1f1f2;padding-bottom:75px}
 .thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
 .thumbs img{width:70px;height:70px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex-shrink:0}
 .thumbs img.active{border-color:#f68b1e}
-.thumbs img:hover{border-color:#f68b1e}
 .info{background:white;border-radius:12px;padding:18px;flex:1}
 .info h1{font-size:20px;line-height:1.3;margin-bottom:8px}
 .rating{color:#f68b1e;font-size:13px;margin-bottom:10px}
-.price{font-size:26px;font-weight:900;color:#f68b1e;margin:8px 0}
-.price small{font-size:13px;color:#999;text-decoration:line-through;font-weight:400;margin-left:8px}
-.desc{font-size:13px;color:#555;line-height:1.6;margin:12px 0}
-.btn-row{display:flex;gap:10px;margin-top:15px}
-.add-cart{flex:1;background:#f68b1e;color:white;padding:13px;border:none;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;display:block}
-.add-cart:hover{background:#e07a15}
-.wish-btn{background:white;color:#f68b1e;border:2px solid #f68b1e;padding:11px 16px;border-radius:25px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
-.delivery{background:#f9f9f9;border-radius:8px;padding:12px;margin-top:15px;font-size:12px;line-height:1.8}
+.price-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.price{font-size:26px;font-weight:900;color:#f68b1e}
+.old-price{font-size:15px;color:#999;text-decoration:line-through}
+.discount{background:#f68b1e;color:white;font-size:12px;font-weight:800;padding:3px 7px;border-radius:4px}
+.desc-title{font-size:15px;font-weight:800;margin:14px 0 6px}
+.desc{font-size:13px;color:#555;line-height:1.6}
+.size-title{font-size:15px;font-weight:800;margin:14px 0 8px}
+.size-row{display:flex;gap:8px;flex-wrap:wrap}
+.size-btn{padding:9px 16px;border:1.5px solid #333;background:white;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px}
+.size-btn.selected{background:#f68b1e;border-color:#f68b1e;color:white}
+.delivery{background:#f9f9f9;border-radius:8px;padding:12px;margin-top:15px;font-size:12px;line-height:1.9}
 .delivery b{color:#333}
+.wish-link{display:inline-block;margin-top:12px;color:#f68b1e;text-decoration:none;font-weight:700;font-size:13px;border:1.5px solid #f68b1e;padding:8px 14px;border-radius:20px}
 .reviews{background:white;border-radius:12px;padding:15px;max-width:1000px;margin:12px auto}
 .reviews h3{font-size:16px;margin-bottom:10px}
 .review{border-bottom:1px solid #eee;padding:10px 0;font-size:13px}
 .review:last-child{border:none}
+/* STICKY BOTTOM - PHONE + ADD TO CART SAME LINE - LIKE PIC */
+.sticky-bar{position:fixed;bottom:58px;left:0;right:0;background:white;padding:10px 12px;display:flex;gap:10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:150;max-width:1000px;margin:0 auto}
+.phone-btn{width:50px;height:48px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;flex-shrink:0}
+.add-cart{flex:1;background:#f68b1e;color:white;padding:13px;border:none;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;display:block}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
 .bottom-nav span{font-size:22px;display:block;line-height:1}
 @media(max-width:768px){
  .container{flex-direction:column}
- .header-icons{display:none}
- .search{flex:1;max-width:60%}
  .main-img-wrap{height:320px}
  .gallery{max-width:100%}
+ .sticky-bar{bottom:58px}
 }
 </style>
 </head>
 <body>
 
-<div class="topbar">🔥 Free Delivery in Kano on orders above ₦20,000</div>
-
 <header class="header">
+<a href="javascript:history.back()" class="back">←</a>
 <a href="/" class="logo">DK <span>SHOES</span></a>
-<form class="search" action="/shop" method="GET">
-<input type="text" name="q" placeholder="Search shoes...">
-<button type="submit">Search</button>
-</form>
-<div class="header-icons">
-<a href="/shop"><span>🛍️</span>Shop</a>
-<a href="/categories"><span>📂</span>Categories</a>
-<a href="/cart"><span>🛒</span>Cart</a>
-<a href="/wishlist"><span>❤️</span>Wishlist</a>
-</div>
 </header>
 
 <div class="container">
-<!-- GALLERY - MULTIPLE IMAGES -->
+<!-- GALLERY - MULTIPLE IMAGES - YOUR OLD CODE -->
 <div class="gallery">
 <div class="main-img-wrap">
 {% if product.image and product.image.startswith('http') %}
@@ -88,15 +77,12 @@ body{background:#f1f1f2;padding-bottom:75px}
 {% endif %}
 <span class="badge">DK SHOES</span>
 </div>
-
-<!-- THUMBNAILS - Main + Extra Photos -->
 <div class="thumbs">
 {% if product.image and product.image.startswith('http') %}
 <img src="{{ product.image }}" class="thumb active" onclick="changeImage(this.src, this)">
 {% elif product.image %}
 <img src="{{ url_for('static', filename='images/' + product.image) }}" class="thumb active" onclick="changeImage(this.src, this)">
 {% endif %}
-
 {% if product.extra_images %}
 {% for img in product.extra_images %}
 {% if img.image_url and img.image_url.startswith('http') %}
@@ -110,28 +96,43 @@ body{background:#f1f1f2;padding-bottom:75px}
 <p style="font-size:11px;color:#888;margin-top:6px;text-align:center">👆 Click any small photo to see it big!</p>
 </div>
 
-<!-- INFO -->
+<!-- INFO - LIKE PIC -->
 <div class="info">
 <h1>{{ product.name }}</h1>
-<div class="rating">⭐ {{ "%.1f"|format(avg_rating) if avg_rating else "4.5" }} | {{ reviews|length }} Reviews | In Stock ✅</div>
-<div class="price">₦{{ "{:,.0f}".format(product.price) }}</div>
-<p class="desc">{{ product.description or "Quality shoe from DK Shoes. Comfortable, durable and stylish. Perfect for everyday wear and special occasions." }}</p>
-
-<div class="btn-row">
-<a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="add-cart">🛒 ADD TO CART</a>
-<a href="{{ url_for('add_to_wishlist', product_id=product.id) }}" class="wish-btn">♡ Wishlist</a>
+<div class="rating">⭐⭐⭐⭐⭐ {{ "%.1f"|format(avg_rating) if avg_rating else "4.8" }} • {{ reviews|length }} ratings | In Stock ✅</div>
+<div class="price-row">
+<span class="price">₦{{ "{:,.0f}".format(product.price) }}</span>
+<span class="old-price">₦{{ "{:,.0f}".format((product.price*1.5)) }}</span>
+<span class="discount">-33%</span>
 </div>
 
+<!-- SIZE SELECTOR - NEW -->
+<div class="size-title">Size</div>
+<div class="size-row">
+<button type="button" class="size-btn" onclick="selectSize(this)">40</button>
+<button type="button" class="size-btn selected" onclick="selectSize(this)">41</button>
+<button type="button" class="size-btn" onclick="selectSize(this)">42</button>
+<button type="button" class="size-btn" onclick="selectSize(this)">43</button>
+<button type="button" class="size-btn" onclick="selectSize(this)">44</button>
+</div>
+
+<div class="desc-title">Description</div>
+<p class="desc">{{ product.description or "Quality shoe from DK Shoes. Comfortable, durable and stylish. Perfect for everyday wear and special occasions." }}</p>
+
+<a href="{{ url_for('add_to_wishlist', product_id=product.id) }}" class="wish-link">♡ Add to Wishlist</a>
+
 <div class="delivery">
-<b>🚚 Delivery:</b> Kano 1-2 days, Lagos/Abuja 2-4 days, Nationwide 3-5 days<br>
-<b>💰 Payment:</b> Pay on Delivery, Card, Bank Transfer, USSD<br>
-<b>↩️ Returns:</b> Free returns within 7 days<br>
+<b>🚚 Delivery to Kano</b><br>
+📍 Kano — ₦1,000 • Same Day Delivery<br>
+🚚 Outside Kano — ₦2,500 • 2-3 Day Delivery<br>
+<b>💰 Payment:</b> Pay on Delivery, Card, Bank Transfer<br>
+<b>↩ Returns:</b> Free returns within 7 days<br>
 <b>📍 Store:</b> Zoo Road, Amana Plaza, Opp Sufi Mart, Kano
 </div>
 </div>
 </div>
 
-<!-- REVIEWS -->
+<!-- REVIEWS - YOUR OLD CODE -->
 <div class="reviews">
 <h3>Customer Reviews ({{ reviews|length }})</h3>
 {% if reviews %}
@@ -159,10 +160,16 @@ body{background:#f1f1f2;padding-bottom:75px}
 {% endif %}
 </div>
 
+<!-- STICKY BAR - PHONE + ADD TO CART SAME LINE -->
+<div class="sticky-bar">
+<a href="tel:+2349072488838" class="phone-btn">📞</a>
+<a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="add-cart">🛒 Add to Cart</a>
+</div>
+
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories"><span>📂</span>Categories</a>
-<a href="/shop"><span>🛍️</span>Shop</a>
+<a href="/shop"><span>🛍</span>Shop</a>
 <a href="/cart"><span>🛒</span>Cart</a>
 <a href="/account"><span>👤</span>Account</a>
 </nav>
@@ -172,6 +179,10 @@ function changeImage(src, el){
   document.getElementById('mainImage').src = src;
   document.querySelectorAll('.thumb').forEach(t=> t.classList.remove('active'));
   el.classList.add('active');
+}
+function selectSize(el){
+  document.querySelectorAll('.size-btn').forEach(b=> b.classList.remove('selected'));
+  el.classList.add('selected');
 }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/static/sw.js');

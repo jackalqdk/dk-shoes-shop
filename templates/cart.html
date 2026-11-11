@@ -34,6 +34,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 .item-name{font-size:13px;line-height:1.3;height:32px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;margin:0}
 .item-name a{text-decoration:none;color:#333}
 .stock{font-size:11px;color:#008000;margin:4px 0}
+.item-desc{font-size:11px;color:#888;line-height:1.4;margin:3px 0;height:28px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2}
 .stock.out{color:#ff3b30;font-weight:800}
 .sold-badge{background:#ff3b30;color:white;font-size:10px;font-weight:800;padding:3px 7px;border-radius:10px;display:inline-block;margin:4px 0}
 .price-row{display:flex;align-items:center;gap:8px;margin:5px 0}
@@ -118,7 +119,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 <div class="item-details">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
 <p class="item-name">{{ item.product.name }}</p>
-</a>
+<p class="item-desc">{{ item.product.description or "Quality shoe from DK Shoes. Comfortable, durable & stylish." }}</p>
 <p class="stock">In Stock ✅</p>
 <p style="font-size:11px;color:#666;margin:2px 0">Size: {{ item.product.category if item.product.category else '41' }}</p>
 <div class="price-row">

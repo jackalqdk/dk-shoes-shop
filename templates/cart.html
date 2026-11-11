@@ -1,68 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-<meta name="theme-color" content="#f68b1e">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DK Shoes">
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shopping Cart | DK Shoes</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<title>Cart | DK Shoes</title>
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="theme-color" content="#f68b1e">
 <style>
-body { background:#f5f5f5; margin:0; font-family:Arial, sans-serif; }
-.cart-layout { max-width:1200px; margin:15px auto; padding:0 5%; display:grid; grid-template-columns:1fr 320px; gap:15px; }
-@media(max-width:900px){ .cart-layout { grid-template-columns:1fr; } .summary-sticky { position:static !important; } }
-.cart-card { background:white; border-radius:8px; padding:0; margin-bottom:10px; box-shadow:0 1px 2px rgba(0,0,0,0.05); overflow:hidden; }
-.cart-header { padding:12px 15px; border-bottom:1px solid #eee; font-weight:700; font-size:16px; }
-.cart-item { display:flex; gap:12px; padding:12px 15px; border-bottom:1px solid #f0f0f0; position:relative; }
-.cart-item img { width:80px; height:80px; object-fit:contain; background:#fff; border-radius:6px; }
-.item-details { flex:1; }
-.item-name { font-size:13px; line-height:1.3; height:32px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; margin:0; }
-.stock { font-size:11px; color:#ff9900; margin:4px 0; }
-.stock.in { color:#008000; }
-.price-row { display:flex; align-items:center; gap:8px; margin:5px 0; }
-.current-price { font-weight:700; font-size:16px; }
-.old-price { font-size:12px; color:#75757a; text-decoration:line-through; }
-.discount { background:#fef3e9; color:#f68b1e; font-size:11px; padding:2px 5px; border-radius:3px; font-weight:700; }
-.remove-btn { background:none; border:none; color:#f68b1e; font-size:12px; cursor:pointer; padding:0; margin-top:6px; display:flex; align-items:center; gap:4px; }
-.qty-control { display:flex; align-items:center; gap:8px; position:absolute; right:15px; bottom:12px; }
-.qty-btn { width:28px; height:28px; border:1px solid #ddd; background:white; border-radius:4px; cursor:pointer; font-weight:700; }
-.qty-num { font-size:14px; font-weight:700; min-width:20px; text-align:center; }
-.summary-sticky { position:sticky; top:70px; height:fit-content; }
-.summary-card { background:white; border-radius:8px; padding:15px; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
-.summary-line { display:flex; justify-content:space-between; font-size:14px; margin:10px 0; }
-.summary-total { font-weight:700; font-size:16px; border-top:1px solid #eee; padding-top:10px; }
-.checkout-btn { width:100%; background:#f68b1e; color:white; border:none; padding:12px; border-radius:6px; font-weight:700; font-size:14px; margin-top:10px; cursor:pointer; display:block; text-align:center; text-decoration:none; }
-.continue-btn { display:block; text-align:center; font-size:12px; color:#f68b1e; text-decoration:none; margin-top:8px; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f1f2;padding-bottom:80px}
+.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.back{font-size:22px;text-decoration:none;color:#333}
+.logo{color:#f68b1e;font-size:22px;font-weight:900;text-decoration:none;line-height:.9;white-space:nowrap}
+.logo span{display:block}
+.cart-icon{margin-left:auto;position:relative;text-decoration:none;font-size:24px}
+.cart-badge{position:absolute;top:-6px;right:-8px;background:#f68b1e;color:white;font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px}
+.container{max-width:900px;margin:12px auto;padding:0 10px}
+/* CART SUMMARY AT TOP - NEW */
+.summary-top{background:white;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:12px}
+.summary-top h2{font-size:22px;margin-bottom:2px}
+.summary-top p{font-size:12px;color:#777}
+.summary-row{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}
+.summary-row.total{border-top:1px dashed #ddd;padding-top:8px;font-weight:800;font-size:15px}
+.summary-row.total span:last-child{color:#f68b1e}
+/* CART ITEMS */
+.cart-card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:12px}
+.cart-header{padding:12px 15px;border-bottom:1px solid #eee;font-weight:700;font-size:15px}
+.cart-item{display:flex;gap:12px;padding:12px 15px;border-bottom:1px solid #f0f0f0;position:relative}
+.cart-item:last-child{border-bottom:none}
+.cart-item.soldout{opacity:.55;background:#f9f9f9}
+.cart-item img{width:80px;height:80px;object-fit:cover;background:#f9f9f9;border-radius:8px}
+.item-details{flex:1;min-width:0}
+.item-name{font-size:13px;line-height:1.3;height:32px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;margin:0}
+.item-name a{text-decoration:none;color:#333}
+.stock{font-size:11px;color:#008000;margin:4px 0}
+.stock.out{color:#ff3b30;font-weight:800}
+.sold-badge{background:#ff3b30;color:white;font-size:10px;font-weight:800;padding:3px 7px;border-radius:10px;display:inline-block;margin:4px 0}
+.price-row{display:flex;align-items:center;gap:8px;margin:5px 0}
+.current-price{font-weight:800;font-size:16px}
+.old-price{font-size:12px;color:#999;text-decoration:line-through}
+.discount{background:#fef3e9;color:#f68b1e;font-size:11px;padding:2px 5px;border-radius:3px;font-weight:700}
+.remove-btn{background:none;border:none;color:#f68b1e;font-size:12px;cursor:pointer;padding:0;margin-top:6px}
+.qty-control{display:flex;align-items:center;gap:8px;position:absolute;right:15px;bottom:12px}
+.qty-btn{width:28px;height:28px;border:1px solid #ddd;background:white;border-radius:50%;cursor:pointer;font-weight:700;font-size:16px}
+.qty-num{font-size:14px;font-weight:700;min-width:20px;text-align:center}
+/* CHECKOUT ROW - CHECKOUT + PHONE IN SAME LINE */
+.checkout-row{display:flex;gap:10px;margin-top:12px}
+.checkout-btn{flex:1;background:#f68b1e;color:white;border:none;padding:13px;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;display:block}
+.phone-btn{background:#25D366;color:white;width:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;flex-shrink:0}
+.delivery-info{background:white;border-radius:12px;padding:14px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.delivery-info h3{font-size:15px;margin-bottom:10px}
+.delivery-info label{display:block;font-size:12px;color:#666;margin:8px 0 4px}
+.delivery-info input{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;outline:none;font-size:13px}
+/* RECENTLY VIEWED AT BOTTOM */
+.recent{background:white;border-radius:12px;padding:14px;margin-top:15px}
+.recent h3{font-size:15px;margin-bottom:10px}
+.recent-row{display:flex;gap:10px;overflow-x:auto}
+.recent-card{min-width:130px;max-width:130px;text-decoration:none;color:#333}
+.recent-card img{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#f9f9f9}
+.recent-card p{font-size:11px;line-height:1.3;margin-top:5px;height:28px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2}
+.recent-card b{font-size:12px;color:#f68b1e}
+.empty{background:white;text-align:center;padding:35px;border-radius:12px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
+.bottom-nav a.active{color:#f68b1e;font-weight:700}
+.bottom-nav span{font-size:22px;display:block;line-height:1}
 </style>
 </head>
 <body>
 
-<div class="top-bar" style="background:#f68b1e; color:white; text-align:center; padding:5px; font-size:11px;">Welcome to DK Shoes — Quality Footwear, Delivered Across Nigeria!</div>
-
-<header style="background:white; padding:10px 5%; display:flex; align-items:center; gap:15px; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100;">
-<a href="{{ url_for('home') }}" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DK SHOES</a>
-<form action="{{ url_for('shop') }}" method="GET" style="flex:1; display:flex; max-width:600px;">
-<input type="search" name="q" placeholder="Search products, brands and categories" style="flex:1; padding:8px 12px; border:1px solid #ddd; border-radius:6px 0 0 6px; font-size:13px;">
-<button type="submit" style="background:#f68b1e; color:white; border:none; padding:8px 15px; border-radius:0 6px 6px 0; font-weight:700; font-size:13px;">Search</button>
-</form>
-<a href="/cart" style="text-decoration:none; color:#333; font-size:14px; font-weight:700;">Cart ({{ products|length if products else 0 }})</a>
+<header class="header">
+<a href="javascript:history.back()" class="back">←</a>
+<a href="/" class="logo">DK <span>SHOES</span></a>
+<a href="/cart" class="cart-icon">🛒<span class="cart-badge">{{ products|length if products else 0 }}</span></a>
 </header>
 
-{% if products %}
-<div class="cart-layout">
+<div class="container">
 
-<!-- LEFT - CART ITEMS LIKE JUMIA -->
-<div>
+{% if products %}
+<!-- CART SUMMARY AT TOP -->
+<div class="summary-top">
+<h2>Cart</h2>
+<p>{{ products|length }} items • Ready for checkout</p>
+<div class="summary-row"><span>Subtotal</span><span>₦{{ "{:,.0f}".format(total|float) }}</span></div>
+<div class="summary-row"><span>Delivery Fee</span><span>{% if total >= 20000 %}FREE{% else %}₦2,500{% endif %}</span></div>
+<div class="summary-row total"><span>Total</span><span>₦{{ "{:,.0f}".format((total + (0 if total >= 20000 else 2500))|float) }}</span></div>
+</div>
+
+<!-- CART ITEMS -->
 <div class="cart-card">
 <div class="cart-header">Cart ({{ products|length }})</div>
-
 {% for item in products %}
+{% if not item.product %}
+<!-- SOLD OUT - Product Deleted / No Longer Available -->
+<div class="cart-item soldout">
+<div style="width:80px;height:80px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:30px;border-radius:8px">👟</div>
+<div class="item-details">
+<p class="item-name">This product is no longer available</p>
+<span class="sold-badge">SOLD OUT</span>
+<p class="stock out">No longer available - Removed from total</p>
+<form action="{{ url_for('remove_from_cart', product_id=item.product_id if item.product_id is defined else 0) }}" method="POST">
+<button type="submit" class="remove-btn">🗑 Remove from Cart</button>
+</form>
+</div>
+</div>
+{% else %}
 <div class="cart-item">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
 {% if item.product.image and item.product.image.startswith('http') %}
@@ -70,115 +112,94 @@ body { background:#f5f5f5; margin:0; font-family:Arial, sans-serif; }
 {% elif item.product.image %}
 <img src="{{ url_for('static', filename='images/' + item.product.image) }}" alt="{{ item.product.name }}">
 {% else %}
-<div style="width:80px; height:80px; background:#f5f5f5; display:flex; align-items:center; justify-content:center; font-size:30px; border-radius:6px;">👟</div>
+<img src="https://via.placeholder.com/80" alt="{{ item.product.name }}">
 {% endif %}
 </a>
-
 <div class="item-details">
-<a href="{{ url_for('product_detail', product_id=item.product.id) }}" style="text-decoration:none; color:#333;">
-<p class="item-name">{{ item.product.name }} - {{ item.product.description }}</p>
+<a href="{{ url_for('product_detail', product_id=item.product.id) }}">
+<p class="item-name">{{ item.product.name }}</p>
 </a>
-<p class="stock in">In Stock</p>
-<p style="font-size:11px; color:#666; margin:2px 0;">Size: {{ item.product.category if item.product.category else '41' }}</p>
-
+<p class="stock">In Stock ✅</p>
+<p style="font-size:11px;color:#666;margin:2px 0">Size: {{ item.product.category if item.product.category else '41' }}</p>
 <div class="price-row">
 <span class="current-price">₦{{ "{:,.0f}".format(item.product.price|float) }}</span>
-<span class="old-price">₦{{ "{:,.0f}".format((item.product.price*1.5)|float) }}</span>
+{% if item.product.old_price %}<span class="old-price">₦{{ "{:,.0f}".format(item.product.old_price|float) }}</span>{% else %}<span class="old-price">₦{{ "{:,.0f}".format((item.product.price*1.5)|float) }}</span>{% endif %}
 <span class="discount">33%</span>
 </div>
-
 <form action="{{ url_for('remove_from_cart', product_id=item.product.id) }}" method="POST">
 <button type="submit" class="remove-btn">🗑 Remove</button>
 </form>
 </div>
-<div class="qty-control" style="display:flex; align-items:center; gap:8px;">
-<form method="POST" action="{{ url_for('remove_from_cart', product_id=item.product.id) }}" style="margin:0;">
+<div class="qty-control">
+<form method="POST" action="{{ url_for('remove_from_cart', product_id=item.product.id) }}" style="margin:0">
 <button type="submit" class="qty-btn">-</button>
 </form>
 <span class="qty-num">{{ item.quantity }}</span>
-<form method="POST" action="{{ url_for('add_to_cart', product_id=item.product.id) }}" style="margin:0;">
+<form method="POST" action="{{ url_for('add_to_cart', product_id=item.product.id) }}" style="margin:0">
 <button type="submit" class="qty-btn">+</button>
 </form>
 </div>
 </div>
+{% endif %}
+{% endfor %}
+</div>
+
+<!-- DELIVERY INFO -->
+<form class="delivery-info" action="{{ url_for('checkout') }}" method="GET">
+<h3>Delivery Information 📍</h3>
+<label>Name</label>
+<input type="text" name="name" placeholder="Enter your full name">
+<label>Phone</label>
+<input type="tel" name="phone" placeholder="080 1234 5678">
+<label>Address</label>
+<input type="text" name="address" placeholder="123 Zoo Road, Kano, Nigeria">
+<!-- CHECKOUT + PHONE IN SAME LINE -->
+<div class="checkout-row">
+<button type="submit" class="checkout-btn">🔒 CHECKOUT • Pay on Delivery, Card, Transfer</button>
+<a href="tel:+2349072488838" class="phone-btn" title="Call DK Shoes">📞</a>
+</div>
+<p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Secure checkout • You can pay on delivery • Delivery estimated: 2-3 days</p>
+</form>
+
+<!-- RECENTLY VIEWED AT BOTTOM -->
+<div class="recent">
+<h3>Recently Viewed - See All →</h3>
+<div class="recent-row">
+{% for item in products %}
+{% if item.product %}
+<a href="{{ url_for('product_detail', product_id=item.product.id) }}" class="recent-card">
+{% if item.product.image and item.product.image.startswith('http') %}
+<img src="{{ item.product.image }}" alt="{{ item.product.name }}">
+{% elif item.product.image %}
+<img src="{{ url_for('static', filename='images/' + item.product.image) }}" alt="{{ item.product.name }}">
+{% else %}
+<img src="https://via.placeholder.com/130" alt="{{ item.product.name }}">
+{% endif %}
+<p>{{ item.product.name }}</p>
+<b>₦{{ "{:,.0f}".format(item.product.price|float) }}</b>
+</a>
+{% endif %}
 {% endfor %}
 </div>
 </div>
 
-<!-- RIGHT - CART SUMMARY LIKE JUMIA -->
-<div class="summary-sticky">
-<div class="summary-card">
-<h3 style="font-size:15px; margin:0 0 10px 0;">CART SUMMARY</h3>
-<div class="summary-line"><span>Subtotal</span><span>₦{{ "{:,.0f}".format(total|float) }}</span></div>
-<div class="summary-line summary-total"><span>Total</span><span>₦{{ "{:,.0f}".format(total|float) }}</span></div>
-<a href="{{ url_for('checkout') }}" class="checkout-btn">Checkout (₦{{ "{:,.0f}".format(total|float) }})</a>
-<a href="{{ url_for('shop') }}" class="continue-btn">Continue Shopping</a>
-</div>
-
-<div class="summary-card" style="margin-top:10px; font-size:12px; color:#555;">
-<strong>Recently Viewed</strong> - See All<br>
-<p style="font-size:11px; margin-top:8px;">Customers who viewed this also viewed DK Shoes collection</p>
-</div>
-</div>
-
-</div>
 {% else %}
-<div class="cart-card" style="max-width:600px; margin:30px auto; text-align:center; padding:30px;">
+<div class="empty">
 <h2>Your cart is empty!</h2>
-<p style="font-size:13px; color:#777;">You haven't added any shoes to your cart yet.</p>
-<a href="{{ url_for('shop') }}" style="display:inline-block; margin-top:15px; padding:10px 20px; background:#f68b1e; color:white; text-decoration:none; border-radius:6px; font-weight:700;">Start Shopping</a>
+<p style="font-size:13px;color:#777;margin:8px 0">You haven't added any shoes to your cart yet.</p>
+<a href="{{ url_for('shop') }}" style="display:inline-block;margin-top:15px;padding:10px 20px;background:#f68b1e;color:white;text-decoration:none;border-radius:20px;font-weight:700">Start Shopping</a>
 </div>
 {% endif %}
 
-<footer class="footer" style="margin-top:20px; background:white; padding:20px 5%;">
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:20px; font-size:12px; color:#555;">
-<div><strong>Need Help?</strong><br>Chat with us<br>Help Center<br>Contact Us</div>
-<div><strong>Useful Links</strong><br>How to shop<br>Delivery options<br>Return Policy<br>Pickup Stations</div>
-<div><strong>ABOUT DK SHOES</strong><br>About us<br>Terms and Conditions<br>Official Stores<br>DK Shoes Blog</div>
-<div><strong>Contact us</strong><br>Business: DAN KABO SHOES Nig. Ltd.<br>Address: Zoo Road, Amana Plaza, Kano<br>WhatsApp: 09072488838</div>
 </div>
-<p style="text-align:center; font-size:11px; color:#777; margin-top:20px;">© 2026 DAN KABO SHOES Nig. Ltd. All rights reserved.</p>
-</footer>
 
-<nav style="position:fixed; bottom:0; left:0; right:0; background:white; display:flex; justify-content:space-around; padding:10px 0; border-top:1px solid #eee; box-shadow:0 -2px 10px rgba(0,0,0,0.1); z-index:1000;">
-<a href="/" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">🏠</div>Home</a>
-<a href="/categories" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">📂</div>Category</a>
-<a href="/cart" style="text-align:center; text-decoration:none; color:#f68b1e; font-size:12px;"><div style="font-size:20px;">🛒</div>Cart</a>
-<a href="/wishlist" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">❤</div>Wishlist</a>
-<a href="/account" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">👤</div>Account</a>
+<nav class="bottom-nav">
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>📂</span>Categories</a>
+<a href="/shop"><span>🛍</span>Shop</a>
+<a href="/cart" class="active"><span>🛒</span>Cart</a>
+<a href="/account"><span>👤</span>Account</a>
 </nav>
-<div style="height:70px;"></div>
-<!-- ALL FLOATING BUTTONS - DK SHOES -->
-<style>
-.float-btn { position:fixed; width:45px; height:45px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 4px 12px rgba(0,0,0,0.25); z-index:999; text-decoration:none; border:none; cursor:pointer; transition:0.2s; }
-.float-btn:hover { transform:scale(1.1); }
-#backBtn { bottom:80px; left:15px; background:white; color:#333; border:1px solid #ddd; }
-#topBtn { bottom:135px; right:15px; background:#333; color:white; display:none; }
-#callBtn { bottom:80px; right:75px; background:#007bff; color:white; }
-#whatsappBtn { bottom:80px; right:15px; background:#25D366; color:white; font-size:22px; }
-@media(max-width:600px){ #callBtn { bottom:80px; right:70px; } }
-</style>
-
-<!-- Back Arrow - Go to Previous Page -->
-<button id="backBtn" class="float-btn" onclick="history.back()" title="Go Back">←</button>
-
-<!-- Scroll to Top Arrow -->
-<button id="topBtn" class="float-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Go to Top">↑</button>
-
-<!-- Call Button -->
-<a id="callBtn" class="float-btn" href="tel:+2349072488838" title="Call Us">📞</a>
-
-<!-- WhatsApp Button -->
-<a id="whatsappBtn" class="float-btn" href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20want%20to%20buy%20shoes%20from%20your%20website" target="_blank" title="Chat on WhatsApp">💬</a>
-
-<script>
-// Show Top button when scroll down 300px
-window.addEventListener('scroll', function(){
-  var topBtn = document.getElementById('topBtn');
-  if(window.scrollY > 300){ topBtn.style.display='flex'; } else { topBtn.style.display='none'; }
-});
-</script>
-<!-- END FLOATING BUTTONS -->
 
 <script>
 if ('serviceWorker' in navigator) {

@@ -36,6 +36,8 @@ body{background:#f1f1f2;padding-bottom:80px}
 .sub-box{display:none;background:#fff8f0;border:1px solid #ffe0b3;border-radius:10px;padding:12px;margin-top:10px;text-align:left}
 .sub-box.show{display:block}
 .sub-box a{display:block;background:white;padding:10px 12px;border-radius:8px;text-decoration:none;color:#333;font-size:13px;margin-bottom:6px;border:1px solid #eee}
+.shoes-2col.show{display:grid !important;grid-template-columns:1fr 1fr;gap:8px}
+.shoes-2col a{margin-bottom:0 !important}
 .sub-box a:hover{border-color:#f68b1e;color:#f68b1e}
 .sub-box a b{margin-right:6px}
 .sub-box a span{float:right;color:#f68b1e;font-weight:700}
@@ -277,18 +279,6 @@ function toggleSub(id, el){
   });
   let box = document.getElementById(id);
   if(box) box.classList.toggle('show');
-  // Hide shoes pills when other category opens
-  document.getElementById('shoes-pills').classList.remove('show');
-}
-function toggleShoes(el){
-  // Close others
-  document.querySelectorAll('.sub-box').forEach(box=> box.classList.remove('show'));
-  // Show pills like picture
-  document.getElementById('shoes-pills').classList.toggle('show');
-  // Scroll to pills
-  if(document.getElementById('shoes-pills').classList.contains('show')){
-    document.getElementById('shoes-pills').scrollIntoView({behavior:'smooth', block:'nearest'});
-  }
 }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/static/sw.js');

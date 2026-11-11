@@ -99,17 +99,6 @@ body{background:#f1f1f2;padding-bottom:70px}
 <input type="text" name="q" placeholder="Search shoes...">
 <button type="submit">Search</button>
 </form>
-<div class="header-icons">
-<a href="/shop"><span>🛍</span>Shop</a>
-<a href="/categories"><span>📂</span>Categories</a>
-<a href="/cart"><span>🛒</span>Cart</a>
-<a href="/wishlist"><span>❤</span>Wishlist</a>
-{% if session.get('user_id') %}
-<a href="/account"><span>👤</span>Account</a>
-{% else %}
-<a href="/login"><span>👤</span>Login</a>
-{% endif %}
-</div>
 </header>
 
 <!-- HERO + CATEGORIES -->
@@ -144,6 +133,8 @@ body{background:#f1f1f2;padding-bottom:70px}
 <span class="dot active" onclick="showSlide(0)"></span>
 <span class="dot" onclick="showSlide(1)"></span>
 <span class="dot" onclick="showSlide(2)"></span>
+<span class="dot" onclick="showSlide(3)"></span>
+<span class="dot" onclick="showSlide(4)"></span>
 </div>
 </div>
 </div>
@@ -151,7 +142,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 <!-- FLASH SALES -->
 <div class="section" style="background:#e61601;color:white">
 <div class="section-head">
-<h2>⚡ Flash Sales <span id="countdown" class="countdown">02h : 57m : 07s</span></h2>
+<h2>⚡ Flash Sales <span id="countdown" class="countdown">24h : 57m : 07s</span></h2>
 <a href="/shop" style="color:white">See All →</a>
 </div>
 <div class="slider">

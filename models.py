@@ -10,6 +10,7 @@ class Product(db.Model):
     price = db.Column(db.Float, nullable=False)
     description = db.Column(db.Text)
     image = db.Column(db.String(200))
+    size = db.Column(db.String(100), nullable=True)
 
 class User(db.Model):
     __tablename__ = 'user'

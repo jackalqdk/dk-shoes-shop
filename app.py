@@ -7,10 +7,11 @@ load_dotenv()
 import cloudinary
 import cloudinary.uploader
 
+# NO HARDCODED SECRETS - ALL FROM RENDER ENVIRONMENT ONLY!
 cloudinary.config(
-    cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME', 'ml7hxgkq'),
-    api_key=os.environ.get('CLOUDINARY_API_KEY', '368432527469431'),
-    api_secret=os.environ.get('CLOUDINARY_API_SECRET', 'myieRSLl8e_Ku9feAbk5k8LWnL8'),
+    cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME'),
+    api_key=os.environ.get('CLOUDINARY_API_KEY'),
+    api_secret=os.environ.get('CLOUDINARY_API_SECRET'),
     secure=True
 )
 
@@ -42,8 +43,8 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["ADMIN_EMAIL"] = os.environ.get("ADMIN_EMAIL", "").strip().lower()
 app.config["UPLOAD_FOLDER"] = os.path.join(app.root_path, "static", "images")
 
-PAYSTACK_SECRET_KEY = os.environ.get('PAYSTACK_SECRET_KEY', 'sk_test_003593a7a64ac636f298b88b0fe4f11f795775f2')
-PAYSTACK_PUBLIC_KEY = os.environ.get('PAYSTACK_PUBLIC_KEY', 'pk_test_13a32f8763e307843f27f267211b9f34b08fa6f8')
+PAYSTACK_SECRET_KEY = os.environ.get('PAYSTACK_SECRET_KEY', '')
+PAYSTACK_PUBLIC_KEY = os.environ.get('PAYSTACK_PUBLIC_KEY', '')
 
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 db.init_app(app)
@@ -86,6 +87,14 @@ def inject_wishlist_and_admin():
 @app.context_processor
 def inject_paystack_key():
     return dict(paystack_public_key=PAYSTACK_PUBLIC_KEY)
+
+@app.route('/health')
+def health():
+    try:
+        db.session.execute(db.text("SELECT 1"))
+        return "OK", 200
+    except Exception as e:
+        return f"DB Error: {e}", 500
 
 @app.route('/googledc57c5c4d08a9272.html')
 def google_verify():
@@ -259,19 +268,39 @@ def checkout():
         flash("Your cart is empty.")
         return redirect(url_for("shop"))
     if request.method == "POST":
-        name = request.form.get("customer_name", "").strip()
+        name = request.form.get("customer_name", request.form.get("name", "")).strip()
         phone = request.form.get("phone", "").strip()
         address = request.form.get("address", "").strip()
-        email = request.form.get("email", "").strip()
+        city = request.form.get("city", "Kano").strip()
+        email = request.form.get("email", session.get("delivery_email", "")).strip()
+        payment_method = request.form.get("payment_method", "pay_on_delivery")
         if not name or not phone or not address:
             flash("Please complete all delivery details.")
             return render_template("checkout.html", products=products, total=total)
         session['delivery_name'] = name
         session['delivery_phone'] = phone
         session['delivery_email'] = email
-        session['delivery_address'] = address
+        session['delivery_address'] = address + ", " + city
         session['delivery_type'] = request.form.get("delivery_type", "door")
+        session['payment_method'] = payment_method
         session['cart_total'] = total
+        if payment_method == "pay_on_delivery":
+            user = current_user()
+            order = Order(
+                user_id=user.id if user else None,
+                customer_name=name,
+                phone=phone,
+                address=address + ", " + city,
+                payment_method='Pay on Delivery',
+                items=str(session.get('cart', {})),
+                total=total
+            )
+            db.session.add(order)
+            db.session.commit()
+            session['cart'] = {}
+            session.modified = True
+            flash("Order placed! Pay on delivery. Thank you!")
+            return redirect(url_for("orders"))
         return redirect(url_for("payment_page"))
     return render_template("checkout.html", products=products, total=total)
 
@@ -353,10 +382,10 @@ def register():
             return redirect(url_for("register"))
         user = User(name=name, email=email, password=generate_password_hash(password))
         try:
-            db.session.add(user)        # <-- HERE!
-            db.session.commit()         # <-- HERE!
-            session.permanent = True   # <-- HERE!
-            session["user_id"] = user.id  # <-- HERE!
+            db.session.add(user)
+            db.session.commit()
+            session.permanent = True
+            session["user_id"] = user.id
             flash("Your account was created successfully.")
             return redirect(url_for("account"))
         except Exception:
@@ -484,6 +513,7 @@ def admin():
         name = request.form.get("name", "").strip()
         description = request.form.get("description", "").strip()
         price_text = request.form.get("price", "").strip()
+        size = request.form.get("size", "").strip()
         image = request.files.get("image")
         if not name or not price_text:
             flash("Product name and price are required.")
@@ -499,11 +529,10 @@ def admin():
         if not filename:
             flash("Upload a valid JPG, JPEG, PNG, or WEBP image.")
             return redirect(url_for("admin"))
-        product = Product(name=name, description=description, price=price, image=filename)
+        product = Product(name=name, description=description, price=price, image=filename, size=size)
         try:
             db.session.add(product)
             db.session.commit()
-            # Save extra images - MANY PHOTOS!
             extra_files = request.files.getlist('extra_images')
             for f in extra_files:
                 if f and f.filename:
@@ -546,13 +575,13 @@ def edit_product(product_id):
         product.name = name
         product.description = description
         product.price = price
+        product.size = request.form.get("size", "").strip()
         if image and image.filename:
             filename = save_image(image)
             if not filename:
                 flash("Use a JPG, JPEG, PNG, or WEBP image.")
                 return redirect(url_for("edit_product", product_id=product.id))
             product.image = filename
-        # Add extra images on edit too!
         extra_files = request.files.getlist('extra_images')
         for f in extra_files:
             if f and f.filename:
@@ -579,7 +608,6 @@ def delete_product(product_id):
         flash("Product not found.")
         return redirect(url_for("admin"))
     try:
-        # Delete related reviews and wishlist first!
         Review.query.filter_by(product_id=product_id).delete()
         Wishlist.query.filter_by(product_id=product_id).delete()
         ProductImage.query.filter_by(product_id=product_id).delete()

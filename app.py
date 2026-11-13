@@ -748,6 +748,20 @@ def add_review(product_id):
 
 with app.app_context():
     db.create_all()
+    # AUTO-MIGRATION: Add size column if missing (for old Neon / Render DB)
+    try:
+        from sqlalchemy import text
+        result = db.session.execute(text("SELECT size FROM product LIMIT 1"))
+        result.close()
+    except Exception:
+        db.session.rollback()
+        try:
+            db.session.execute(text("ALTER TABLE product ADD COLUMN size VARCHAR(100)"))
+            db.session.commit()
+            print("✅ Added missing size column to product table!")
+        except Exception as e:
+            print(f"Migration note: {e}")
+            db.session.rollback()
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

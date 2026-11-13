@@ -67,7 +67,6 @@ body{background:#f1f1f2;padding-bottom:80px}
 <input type="search" name="q" placeholder="Search sneakers, brands..." value="{{ search or '' }}">
 <button type="submit">🔍</button>
 </form>
-<a href="{{ url_for('wishlist_page') }}" class="cart-icon">❤️</a>
 </header>
 <div class="cart-message" id="cartMessage"></div>
 <!-- FILTER - Size | Price | Brand - ONE LINE, NO SCROLL, NO CATEGORIES -->
@@ -169,7 +168,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories"><span>📂</span>Categories</a>
-<a href="/shop" class="active"><span>🛍</span>Shop</a>
+<a href="{{ url_for('wishlist_page') }}" class="cart-icon">❤️</a>
 <a href="/cart"><span>🛒</span>Cart</a>
 <a href="/account"><span>👤</span>Account</a>
 </nav>

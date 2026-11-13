@@ -67,7 +67,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 <input type="search" name="q" placeholder="Search sneakers, brands..." value="{{ search or '' }}">
 <button type="submit">🔍</button>
 </form>
-<a href="{{ url_for('cart') }}" class="cart-icon">🛒</a>
+<a href="{{ url_for('wishlist_page') }}" class="cart-icon">❤️</a>
 </header>
 <div class="cart-message" id="cartMessage"></div>
 <!-- FILTER - Size | Price | Brand - ONE LINE, NO SCROLL, NO CATEGORIES -->
@@ -212,9 +212,8 @@ document.querySelectorAll('[data-slider]').forEach(function(slider){
   var startX = 0;
   track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
   track.addEventListener('touchend', function(e){ var dx = e.changedTouches[0].clientX - startX; if(dx < -30) go((idx+1)%imgs.length); if(dx > 30) go((idx-1+imgs.length)%imgs.length); resetTimer(); }, {passive:true});
-  // Auto every 3 sec
-  var timer = setInterval(function(){ go((idx+1)%imgs.length); }, 3000);
-  function resetTimer(){ clearInterval(timer); timer = setInterval(function(){ go((idx+1)%imgs.length); }, 3000); }
+  // MANUAL ONLY - No Auto Slide
+  function resetTimer(){}
 });
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/static/sw.js');

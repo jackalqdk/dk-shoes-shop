@@ -271,6 +271,19 @@ def add_to_cart(product_id):
     flash(f"{product.name} added to your cart.")
     return redirect(request.referrer or url_for("shop"))
 
+@app.route("/decrease-cart/<int:product_id>", methods=["POST", "GET"])
+def decrease_cart(product_id):
+    cart_items = session.get("cart", {})
+    key = str(product_id)
+    qty = int(cart_items.get(key, 0))
+    if qty <= 1:
+        cart_items.pop(key, None)
+    else:
+        cart_items[key] = qty - 1
+    session["cart"] = cart_items
+    session.modified = True
+    return redirect(request.referrer or url_for("wishlist_page"))
+
 @app.route("/remove-from-cart/<int:product_id>", methods=["GET", "POST"])
 def remove_from_cart(product_id):
     cart_items = session.get("cart", {})

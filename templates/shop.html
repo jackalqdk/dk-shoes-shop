@@ -11,7 +11,6 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f1f1f2;padding-bottom:80px}
-/* HEADER - Like Picture */
 .header{background:white;padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
 .logo{color:#f68b1e;font-size:22px;font-weight:900;text-decoration:none;line-height:.9;white-space:nowrap}
 .logo span{display:block}
@@ -20,86 +19,89 @@ body{background:#f1f1f2;padding-bottom:80px}
 .search button{background:transparent;border:none;padding:0 10px;cursor:pointer;font-size:16px}
 .cart-icon{position:relative;text-decoration:none;font-size:24px}
 .cart-badge{position:absolute;top:-6px;right:-8px;background:#f68b1e;color:white;font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px}
-/* FILTER BAR - Like Picture */
-.filter-bar{background:white;display:flex;gap:8px;padding:10px 12px;overflow-x:auto;position:sticky;top:60px;z-index:99;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.filter-bar::-webkit-scrollbar{display:none}
-.filter-btn{background:#f1f1f2;border:none;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:#333;text-decoration:none;display:inline-block}
-.filter-btn.active{background:#f68b1e;color:white}
-.filter-btn select{border:none;background:transparent;font-size:13px;font-weight:600;outline:none;cursor:pointer;color:inherit}
-.filter-btn.active select{color:white}
-.filter-btn.active select option{color:#333}
-/* RESULTS TEXT */
-.results{padding:12px;font-size:13px;color:#333}
-.results b{color:#000}
-/* GRID - 2 Columns Like Picture */
-.container{max-width:1200px;margin:0 auto;padding:0 10px}
+/* FILTER BAR - Size, Price, Brand IN ONE LINE - NO SCROLL */
+.filter-bar{background:white;display:flex;gap:6px;padding:10px 8px;position:sticky;top:60px;z-index:99;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.filter-bar label{flex:1;background:#f1f1f2;border-radius:10px;padding:8px 6px;font-size:12px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden}
+.filter-bar select{border:none;background:transparent;font-size:12px;font-weight:600;outline:none;cursor:pointer;width:100%;text-align:center}
+.container{max-width:1200px;margin:0 auto;padding:12px 10px 0 10px}
 .products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:700px){ .products{grid-template-columns:repeat(3,1fr)} }
 @media(min-width:1000px){ .products{grid-template-columns:repeat(4,1fr)} }
 .product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-direction:column}
-.product-image{position:relative;background:#f9f9f9;padding:10px}
-.product-image img{width:100%;height:170px;object-fit:cover;border-radius:8px;background:#f1f1f2}
-.discount{position:absolute;top:16px;left:16px;background:#ff3b30;color:white;padding:3px 7px;border-radius:4px;font-size:10px;font-weight:800}
+/* SLIDER - Multi Image */
+.slider{position:relative;background:#f9f9f9;overflow:hidden}
+.slider-track{display:flex;transition:transform .4s ease}
+.slider-track img{width:100%;height:170px;object-fit:cover;flex-shrink:0;background:#f1f1f2}
+.slider-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.slider-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid #ddd;cursor:pointer}
+.slider-dots span.active{background:#f68b1e;border-color:#f68b1e}
+.discount{position:absolute;top:10px;left:10px;background:#ff3b30;color:white;padding:3px 7px;border-radius:4px;font-size:10px;font-weight:800;z-index:2}
 .product-details{padding:12px;flex:1;display:flex;flex-direction:column}
 .product-details h3{font-size:14px;font-weight:700;line-height:1.3;margin:0}
 .product-details h3 a{text-decoration:none;color:#111}
 .product-desc{font-size:12px;color:#666;line-height:1.4;margin-top:4px;height:32px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2}
-.price-row{display:flex;align-items:center;gap:6px;margin-top:8px}
-.price{color:#f68b1e;font-size:15px;font-weight:800}
+.ranks{font-size:12px;color:#f68b1e;margin-top:6px;letter-spacing:1px}
+.ranks span{color:#999;font-size:11px}
+/* PRICE IN BLACK - BELOW RANKS */
+.price-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+.price{color:#000;font-size:15px;font-weight:800}
 .old-price{font-size:12px;color:#999;text-decoration:line-through}
-.plus-btn{margin-left:auto;background:#f68b1e;color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;border:none;cursor:pointer;flex-shrink:0;text-decoration:none}
-.plus-btn:hover{background:#e07a15}
+/* BUTTONS ROW - Add to Cart + Heart CLOSE */
+.btn-row{display:flex;gap:6px;margin-top:10px;align-items:center}
+.add-btn{flex:1;background:#f68b1e;color:white;border:none;padding:9px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none;text-align:center}
+.heart-btn{width:36px;height:36px;border-radius:50%;border:1px solid #eee;background:white;font-size:18px;cursor:pointer;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}
+.heart-btn.orange{color:#f68b1e}
 .cart-message{display:none;position:fixed;top:20px;right:20px;z-index:1000;background:#183f2a;color:white;padding:12px 18px;border-radius:6px;font-size:13px}
 .empty{background:white;text-align:center;padding:40px;border-radius:12px;grid-column:1/-1}
-/* BOTTOM NAV - Like Picture */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
 .bottom-nav span{font-size:22px;display:block;line-height:1}
-@media(max-width:600px){
- .logo{font-size:18px}
- .product-image img{height:140px}
-}
+@media(max-width:600px){ .logo{font-size:18px} .slider-track img{height:140px} }
 </style>
 </head>
 <body>
-
-<!-- HEADER LIKE PICTURE -->
 <header class="header">
 <a href="{{ url_for('home') }}" class="logo">DK <span>SHOES</span></a>
 <form action="{{ url_for('shop') }}" method="GET" class="search">
 <input type="search" name="q" placeholder="Search sneakers, brands..." value="{{ search or '' }}">
 <button type="submit">🔍</button>
 </form>
-<a href="{{ url_for('cart') }}" class="cart-icon">🛒<span class="cart-badge">{{ cart_count if cart_count is defined else 2 }}</span></a>
+<a href="{{ url_for('cart') }}" class="cart-icon">🛒</a>
 </header>
-
 <div class="cart-message" id="cartMessage"></div>
-
-<!-- FILTER BAR LIKE PICTURE -->
+<!-- FILTER - Size | Price | Brand - ONE LINE, NO SCROLL, NO CATEGORIES -->
 <form class="filter-bar" action="{{ url_for('shop') }}" method="GET" id="filterForm">
 <input type="hidden" name="q" value="{{ search or '' }}">
-<a class="filter-btn {% if not request.args.get('category') %}active{% endif %}" href="{{ url_for('shop') }}{% if search %}?q={{ search }}{% endif %}">🔍 Category</a>
-<label class="filter-btn">Price
-<select name="price" onchange="document.getElementById('filterForm').submit()">
-<option value="">All Prices</option>
-<option value="0-20000" {% if request.args.get('price')=='0-20000' %}selected{% endif %}>Under ₦20,000</option>
-<option value="20000-35000" {% if request.args.get('price')=='20000-35000' %}selected{% endif %}>₦20,000 - ₦35,000</option>
-<option value="35000-999999" {% if request.args.get('price')=='35000-999999' %}selected{% endif %}>Above ₦35,000</option>
-</select>
-</label>
-<label class="filter-btn">Size
+<label>Size
 <select name="size" onchange="document.getElementById('filterForm').submit()">
 <option value="">All Sizes</option>
-<option value="40">40</option>
-<option value="41">41</option>
-<option value="42">42</option>
-<option value="43">43</option>
-<option value="44">44</option>
-<option value="45">45</option>
+<option value="40" {% if request.args.get('size')=='40' %}selected{% endif %}>40</option>
+<option value="41" {% if request.args.get('size')=='41' %}selected{% endif %}>41</option>
+<option value="42" {% if request.args.get('size')=='42' %}selected{% endif %}>42</option>
+<option value="43" {% if request.args.get('size')=='43' %}selected{% endif %}>43</option>
+<option value="44" {% if request.args.get('size')=='44' %}selected{% endif %}>44</option>
+<option value="45" {% if request.args.get('size')=='45' %}selected{% endif %}>45</option>
 </select>
 </label>
-<label class="filter-btn active">Sort:
+<label>Price
+<select name="price" onchange="document.getElementById('filterForm').submit()">
+<option value="">All Prices</option>
+<option value="0-20000" {% if request.args.get('price')=='0-20000' %}selected{% endif %}>Under ₦20k</option>
+<option value="20000-35000" {% if request.args.get('price')=='20000-35000' %}selected{% endif %}>₦20k-₦35k</option>
+<option value="35000-999999" {% if request.args.get('price')=='35000-999999' %}selected{% endif %}>Above ₦35k</option>
+</select>
+</label>
+<label>Brand
+<select name="brand" onchange="document.getElementById('filterForm').submit()">
+<option value="">All Brands</option>
+<option value="【entity-Nike¦canonical_name=Nike】" {% if request.args.get('brand')=='【entity-Nike¦canonical_name=Nike】' %}selected{% endif %}>【entity-Nike¦canonical_name=Nike】</option>
+<option value="【entity-Adidas¦canonical_name=Adidas】" {% if request.args.get('brand')=='【entity-Adidas¦canonical_name=Adidas】' %}selected{% endif %}>【entity-Adidas¦canonical_name=Adidas】</option>
+<option value="DK" {% if request.args.get('brand')=='DK' %}selected{% endif %}>DK</option>
+<option value="【entity-Puma¦canonical_name=Puma】" {% if request.args.get('brand')=='【entity-Puma¦canonical_name=Puma】' %}selected{% endif %}>【entity-Puma¦canonical_name=Puma】</option>
+</select>
+</label>
+<label>Sort
 <select name="sort" onchange="document.getElementById('filterForm').submit()">
 <option value="low" {% if request.args.get('sort')=='low' or not request.args.get('sort') %}selected{% endif %}>Low to High</option>
 <option value="high" {% if request.args.get('sort')=='high' %}selected{% endif %}>High to Low</option>
@@ -107,15 +109,14 @@ body{background:#f1f1f2;padding-bottom:80px}
 </select>
 </label>
 </form>
-
-<div class="results">Showing <b>{{ products|length }} results</b> for <b>"{{ search or 'Sneakers' }}"</b></div>
-
 <main class="container">
 <div class="products">
 {% for product in products %}
 <article class="product">
-<div class="product-image">
-<a href="{{ url_for('product_detail', product_id=product.id) }}">
+<!-- PHOTO SLIDER - AUTO + MANUAL -->
+<div class="slider" data-slider>
+<div class="slider-track">
+<a href="{{ url_for('product_detail', product_id=product.id) }}" style="display:contents;">
 {% if product.image and product.image.startswith('http') %}
 <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
 {% elif product.image %}
@@ -124,6 +125,13 @@ body{background:#f1f1f2;padding-bottom:80px}
 <img src="https://via.placeholder.com/300" alt="{{ product.name }}">
 {% endif %}
 </a>
+{% if product.extra_images %}
+{% for img in product.extra_images %}
+<a href="{{ url_for('product_detail', product_id=product.id) }}" style="display:contents;"><img src="{{ img.image_url }}" alt="{{ product.name }}" loading="lazy"></a>
+{% endfor %}
+{% endif %}
+</div>
+{% if product.extra_images %}<div class="slider-dots"></div>{% endif %}
 {% if product.old_price and product.old_price > product.price %}
 <span class="discount">-{{ ((product.old_price - product.price) / product.old_price * 100)|int }}%</span>
 {% endif %}
@@ -131,10 +139,21 @@ body{background:#f1f1f2;padding-bottom:80px}
 <div class="product-details">
 <h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>
 <div class="product-desc">{{ product.description or 'Quality shoe for everyday comfort' }}</div>
+<!-- RANKS BELOW DESCRIPTION -->
+<div class="ranks">★★★★★ <span>(4.8)</span></div>
+<!-- PRICE BELOW RANKS - BLACK -->
 <div class="price-row">
 <span class="price">₦{{ "{:,.0f}".format(product.price|float) }}</span>
 {% if product.old_price %}<span class="old-price">₦{{ "{:,.0f}".format(product.old_price|float) }}</span>{% endif %}
-<button type="button" class="plus-btn" data-add-url="{{ url_for('add_to_cart', product_id=product.id) }}" onclick="addToCart(this)" title="Add to Cart">+</button>
+</div>
+<!-- ADD TO CART + HEART CLOSE TOGETHER -->
+<div class="btn-row">
+<button type="button" class="add-btn" data-add-url="{{ url_for('add_to_cart', product_id=product.id) }}" onclick="addToCart(this)">Add to Cart</button>
+{% if product.id in wishlist_ids %}
+<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=product.id) }}" style="display:inline;"><button type="submit" class="heart-btn orange" title="Remove from Wishlist">🧡</button></form>
+{% else %}
+<form method="POST" action="{{ url_for('add_to_wishlist', product_id=product.id) }}" style="display:inline;"><button type="submit" class="heart-btn" title="Add to Wishlist">🤍</button></form>
+{% endif %}
 </div>
 </div>
 </article>
@@ -146,20 +165,17 @@ body{background:#f1f1f2;padding-bottom:80px}
 {% endfor %}
 </div>
 </main>
-
-<!-- BOTTOM NAV LIKE PICTURE -->
+<!-- BOTTOM NAV - Home / Categories / Shop / Cart / Account - NO Search, NO Orders -->
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
-<a href="/shop" class="active"><span>🔍</span>Search</a>
-<a href="/wishlist"><span>♡</span>Wishlist</a>
-<a href="/admin/orders"><span>📦</span>Orders</a>
+<a href="/categories"><span>📂</span>Categories</a>
+<a href="/shop" class="active"><span>🛍</span>Shop</a>
+<a href="/cart"><span>🛒</span>Cart</a>
 <a href="/account"><span>👤</span>Account</a>
 </nav>
-
 <script>
 let cartMessageTimer;
 async function addToCart(button){
-const originalText = button.textContent.trim();
 const productUrl = button.dataset.addUrl;
 const message = document.getElementById("cartMessage");
 button.disabled = true; button.textContent = "...";
@@ -168,15 +184,38 @@ const response = await fetch(productUrl, {method:"POST", headers:{"X-Requested-W
 if(!response.ok) throw new Error("Server error");
 const result = await response.json();
 if(!result.success) throw new Error(result.message);
-button.textContent = "✓";
+button.textContent = "✓ Added";
 message.textContent = result.message; message.style.display="block";
 clearTimeout(cartMessageTimer); cartMessageTimer=setTimeout(()=>{message.style.display="none";},3000);
 }catch(error){
-button.textContent="+"; message.textContent=error.message; message.style.display="block";
+button.textContent="Add to Cart"; message.textContent=error.message; message.style.display="block";
 }finally{
-setTimeout(()=>{button.textContent="+"; button.disabled=false;},1200);
+setTimeout(()=>{button.textContent="Add to Cart"; button.disabled=false;},1200);
 }
 }
+// SLIDER - AUTO + MANUAL (Dots)
+document.querySelectorAll('[data-slider]').forEach(function(slider){
+  var track = slider.querySelector('.slider-track');
+  var imgs = track.querySelectorAll('img');
+  var dotsBox = slider.querySelector('.slider-dots');
+  if(!dotsBox || imgs.length <= 1) return;
+  var idx = 0;
+  imgs.forEach(function(_, i){
+    var d = document.createElement('span');
+    if(i===0) d.classList.add('active');
+    d.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); go(i); resetTimer(); });
+    dotsBox.appendChild(d);
+  });
+  var dots = dotsBox.querySelectorAll('span');
+  function go(i){ idx = i; track.style.transform = 'translateX(-' + (idx*100) + '%)'; dots.forEach(function(d,j){ d.classList.toggle('active', j===idx); }); }
+  // Swipe manual
+  var startX = 0;
+  track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', function(e){ var dx = e.changedTouches[0].clientX - startX; if(dx < -30) go((idx+1)%imgs.length); if(dx > 30) go((idx-1+imgs.length)%imgs.length); resetTimer(); }, {passive:true});
+  // Auto every 3 sec
+  var timer = setInterval(function(){ go((idx+1)%imgs.length); }, 3000);
+  function resetTimer(){ clearInterval(timer); timer = setInterval(function(){ go((idx+1)%imgs.length); }, 3000); }
+});
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/static/sw.js');
 }

@@ -202,10 +202,43 @@ def remove_from_wishlist(product_id):
 @app.route("/")
 def home():
     products = Product.query.order_by(Product.id.desc()).all()
-    return render_template("index.html", products=products)
+    wishlist_ids = set()
+    if session.get("user_id"):
+        wishlist_ids = {w.product_id for w in Wishlist.query.filter_by(user_id=session["user_id"]).all()}
+    return render_template("index.html", products=products, wishlist_ids=wishlist_ids)
 
 @app.route("/shop")
 def shop():
+    search = request.args.get("q", "").strip()
+    price_filter = request.args.get("price", "").strip()
+    size_filter = request.args.get("size", "").strip()
+    brand_filter = request.args.get("brand", "").strip()
+    sort = request.args.get("sort", "low").strip()
+    query = Product.query
+    if search:
+        query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
+    if size_filter:
+        query = query.filter(Product.size.ilike(f"%{size_filter}%"))
+    if brand_filter:
+        query = query.filter(Product.name.ilike(f"%{brand_filter}%"))
+    if price_filter and "-" in price_filter:
+        try:
+            low, high = price_filter.split("-")
+            query = query.filter(Product.price >= float(low), Product.price <= float(high))
+        except:
+            pass
+    if sort == "high":
+        query = query.order_by(Product.price.desc())
+    elif sort == "new":
+        query = query.order_by(Product.id.desc())
+    else:
+        query = query.order_by(Product.price.asc())
+    products = query.all()
+    wishlist_ids = set()
+    if session.get("user_id"):
+        wishlist_ids = {w.product_id for w in Wishlist.query.filter_by(user_id=session["user_id"]).all()}
+    return render_template("shop.html", products=products, search=search, wishlist_ids=wishlist_ids)
+
     search = request.args.get("q", "").strip()
     category = request.args.get("category", "").strip()
     query = Product.query
@@ -214,7 +247,10 @@ def shop():
     if category:
         query = query.filter(db.or_(Product.name.ilike(f"%{category}%"), Product.description.ilike(f"%{category}%")))
     products = query.order_by(Product.id.desc()).all()
-    return render_template("shop.html", products=products, search=search, selected_category=category)
+    wishlist_ids = set()
+    if session.get("user_id"):
+        wishlist_ids = {w.product_id for w in Wishlist.query.filter_by(user_id=session["user_id"]).all()}
+    return render_template("shop.html", products=products, search=search, selected_category=category, wishlist_ids=wishlist_ids)
 
 @app.route("/categories")
 def categories():

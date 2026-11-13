@@ -88,6 +88,25 @@ def inject_wishlist_and_admin():
 def inject_paystack_key():
     return dict(paystack_public_key=PAYSTACK_PUBLIC_KEY)
 
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+@app.route("/contact", methods=["GET", "POST"])
+def contact():
+    if request.method == "POST":
+        flash("Message sent! We will reply on WhatsApp soon. Thank you!")
+        return redirect(url_for("contact"))
+    return render_template("contact.html")
+
+@app.route("/privacy")
+def privacy():
+    return render_template("privacy.html")
+
+@app.route("/terms")
+def terms():
+    return render_template("terms.html")
+
 @app.route('/health')
 def health():
     try:

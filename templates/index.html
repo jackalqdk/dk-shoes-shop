@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DK SHOP - Quality Shoes in Nigeria</title>
+<title>DK SHOP - Quality Products in Nigeria</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f1f1f2;padding-bottom:70px}
-/* TOP BAR - KABO white + SHOP blue black */
 .topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
 .topbar .kabo{color:white}
 .topbar .shop{color:#0a1a3a}
@@ -19,17 +18,29 @@ body{background:#f1f1f2;padding-bottom:70px}
 .search{flex:0 1 420px;display:flex;background:#f1f1f2;border-radius:20px;overflow:hidden;margin:0 auto}
 .search input{flex:1;border:none;background:transparent;padding:9px 12px;outline:none;font-size:13px;min-width:0}
 .search button{background:#f68b1e;color:white;border:none;padding:0 12px;cursor:pointer;font-weight:700;font-size:12px}
-/* HERO - Jumia style, NO zoom, ONLY image + SHOP NOW button */
+.header-icons{display:flex;gap:12px;align-items:center;position:relative}
+.bell{font-size:22px;text-decoration:none;color:#333;position:relative;cursor:pointer}
+.bell-dot{position:absolute;top:-2px;right:-2px;background:#e61601;color:white;font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.dots-btn{font-size:22px;background:none;border:none;cursor:pointer;color:#333;letter-spacing:2px}
+.notif-box{display:none;position:absolute;top:35px;right:0;background:white;border-radius:10px;box-shadow:0 5px 20px rgba(0,0,0,.2);width:260px;padding:12px;z-index:300}
+.notif-box.open{display:block}
+.notif-box p{font-size:12px;padding:8px 0;border-bottom:1px solid #f1f1f1}
+.menu-box{display:none;position:absolute;top:35px;right:0;background:white;border-radius:10px;box-shadow:0 5px 20px rgba(0,0,0,.2);width:200px;padding:6px;z-index:300}
+.menu-box.open{display:block}
+.menu-box a{display:block;padding:10px;text-decoration:none;color:#333;font-size:13px;border-bottom:1px solid #f9f9f9}
 .hero-wrap{max-width:1200px;margin:10px auto;display:flex;gap:10px;padding:0 10px}
-.hero{flex:1;border-radius:8px;overflow:hidden;position:relative;background:#000;min-height:300px}
+.hero{flex:1;border-radius:12px;overflow:hidden;position:relative;background:#000;min-height:300px}
 .hero-slide{display:none;width:100%;height:300px;object-fit:cover}
 .hero-slide.active{display:block}
-.hero-text{position:absolute;bottom:20px;left:0;right:0;text-align:center;z-index:2}
+.hero-caption{position:absolute;left:16px;bottom:48px;color:white;z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.hero-caption small{font-size:11px;letter-spacing:1px}
+.hero-caption b{font-size:24px;display:block;line-height:1.2;margin:4px 0}
+.hero-caption span{font-size:12px}
+.hero-text{position:absolute;bottom:16px;left:16px;z-index:2}
 .hero-text a{background:#f68b1e;color:white;padding:11px 28px;border-radius:20px;text-decoration:none;font-weight:800;font-size:13px;display:inline-block;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .hero-dots{position:absolute;bottom:10px;right:15px;display:flex;gap:5px;z-index:2}
 .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);cursor:pointer}
 .dot.active{background:#f68b1e}
-/* CATEGORY SAMPLE BOXES - SQUARE, SLIDE AUTO + MANUAL */
 .cat-slider-wrap{max-width:1200px;margin:12px auto;background:white;border-radius:8px;padding:12px;overflow:hidden}
 .cat-slider-wrap h2{font-size:16px;margin-bottom:10px}
 .cat-slider{display:flex;gap:10px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:2px}
@@ -38,16 +49,15 @@ body{background:#f1f1f2;padding-bottom:70px}
 .cat-box-img{width:120px;height:120px;border-radius:10px;overflow:hidden;background:#f5f5f5}
 .cat-box-img img{width:100%;height:100%;object-fit:cover}
 .cat-box p{font-size:12px;font-weight:700;margin-top:6px}
-/* SECTION */
 .section{max-width:1200px;margin:12px auto;background:white;border-radius:8px;padding:12px 12px 14px}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .section-head h2{font-size:16px}
 .section-head h2 span{color:#f68b1e}
 .section-head a{color:#f68b1e;text-decoration:none;font-size:13px;font-weight:700}
 .countdown{background:#e61601;color:white;padding:4px 10px;border-radius:15px;font-size:13px;font-weight:700}
-.slider{display:flex;gap:10px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:2px}
-.slider::-webkit-scrollbar{display:none}
-.card{flex:0 0 160px;text-decoration:none;color:#333;display:block;position:relative;background:white}
+/* 2 PRODUCTS IN ONE LINE ONLY */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{text-decoration:none;color:#333;display:block;position:relative;background:white}
 .card-img-wrap{position:relative;width:100%;height:160px;border-radius:8px;overflow:hidden;background:#f5f5f5}
 .card-img-wrap img{width:100%;height:100%;object-fit:cover}
 .card-name{font-size:13px;font-weight:700;line-height:1.3;margin-top:6px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
@@ -58,7 +68,6 @@ body{background:#f1f1f2;padding-bottom:70px}
 .card-btns{display:flex;gap:6px;margin-top:8px;align-items:center}
 .add-btn{flex:1;background:#f68b1e;color:white;border:none;padding:8px;border-radius:20px;font-weight:800;font-size:11px;cursor:pointer;text-decoration:none;text-align:center}
 .heart-btn{width:32px;height:32px;border-radius:50%;border:1px solid #eee;background:white;font-size:16px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-/* DEALS - Product Pictures by Category */
 .deal-grid{max-width:1200px;margin:12px auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px}
 .deal-box{border-radius:8px;overflow:hidden;position:relative;min-height:130px;text-decoration:none;display:block;background:#eee}
 .deal-box img{width:100%;height:130px;object-fit:cover;display:block}
@@ -77,11 +86,9 @@ body{background:#f1f1f2;padding-bottom:70px}
  .search{flex:1;max-width:55%}
  .search input{font-size:12px;padding:8px 8px}
  .search button{font-size:11px;padding:0 8px}
- .hero-slide{height:200px}
- .hero{ min-height:200px}
- .card{flex:0 0 135px}
+ .hero-slide{height:220px}
+ .hero{ min-height:220px}
  .card-img-wrap{height:135px}
- .deal-grid{grid-template-columns:1fr 1fr}
  .cat-box{flex:0 0 100px}
  .cat-box-img{width:100px;height:100px}
 }
@@ -92,23 +99,43 @@ body{background:#f1f1f2;padding-bottom:70px}
 <header class="header">
 <a href="/" class="logo">DK <span>SHOP</span></a>
 <form class="search" action="/shop" method="GET">
-<input type="text" name="q" placeholder="Search shoes...">
+<input type="text" name="q" placeholder="Search shoes, bags, accessories...">
 <button type="submit">Search</button>
 </form>
-<a href="{{ url_for('wishlist_page') }}" style="text-decoration:none;font-size:22px;">❤️</a>
+<div class="header-icons">
+<a href="{{ url_for('wishlist_page') }}" style="text-decoration:none;font-size:22px;">❤</a>
+<span class="bell" onclick="toggleNotif(event)">🔔<span class="bell-dot">3</span></span>
+<button class="dots-btn" onclick="toggleMenu(event)">⋮</button>
+<div class="notif-box" id="notifBox">
+<b style="font-size:14px;">Notifications</b>
+<p>🔥 New Arrivals - Up to 30% OFF!</p>
+<p>📦 Your order is on the way!</p>
+<p>💰 Flash Sales ends in 2 hours!</p>
+<p style="border:none;text-align:center;"><a href="/orders" style="color:#f68b1e;font-weight:700;text-decoration:none;">View All Orders →</a></p>
+</div>
+<div class="menu-box" id="menuBox">
+<a href="/account">👤 My Account</a>
+<a href="/orders">📦 My Orders</a>
+<a href="/wishlist">❤️ Wishlist</a>
+<a href="/contact">💬 Help / Contact</a>
+<a href="/about">ℹ️ About</a>
+<a href="/terms">📄 Terms</a>
+<a href="/privacy">🛡️ Privacy</a>
+</div>
+</div>
 </header>
-<!-- HERO - ONLY IMAGE + SHOP NOW - AUTO 4sec + MANUAL -->
 <div class="hero-wrap">
 <div class="hero" id="heroBox">
 {% if products %}
 {% for p in products[:5] %}
 {% if p.image and p.image.startswith('http') %}
-<img src="{{ p.image }}" class="hero-slide {% if loop.first %}active{% endif %}" onclick="window.location.href='{{ url_for('product_detail', product_id=p.id) }}'" style="cursor:pointer">
+<img src="{{ p.image }}" class="hero-slide {% if loop.first %}active{% endif %}" onclick="window.location.href='{{ url_for('product_detail', product_id=p.id) }}'" style="cursor:pointer" alt="{{ p.name }}">
 {% elif p.image %}
-<img src="{{ url_for('static', filename='images/' + p.image) }}" class="hero-slide {% if loop.first %}active{% endif %}" onclick="window.location.href='{{ url_for('product_detail', product_id=p.id) }}'" style="cursor:pointer">
+<img src="{{ url_for('static', filename='images/' + p.image) }}" class="hero-slide {% if loop.first %}active{% endif %}" onclick="window.location.href='{{ url_for('product_detail', product_id=p.id) }}'" style="cursor:pointer" alt="{{ p.name }}">
 {% endif %}
 {% endfor %}
 {% endif %}
+<div class="hero-caption"><small>DK SHOES</small><b>Step Up Your<br>Style</b><span>New Collection • Up to 30% OFF</span></div>
 <div class="hero-text"><a href="/shop">SHOP NOW →</a></div>
 <div class="hero-dots">
 <span class="dot active" onclick="showSlide(0);resetHeroTimer()"></span>
@@ -119,32 +146,29 @@ body{background:#f1f1f2;padding-bottom:70px}
 </div>
 </div>
 </div>
-<!-- CATEGORY SAMPLE BOXES - SQUARE - AUTO + MANUAL SLIDE -->
 <div class="cat-slider-wrap">
 <h2>Shop by Category</h2>
 <div class="cat-slider" id="catSlider">
-<a href="/shop?category=Sneakers" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300"></div><p>Sneakers</p></a>
-<a href="/shop?category=Boots" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=300"></div><p>Boots</p></a>
-<a href="/shop?category=Sandals" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=300"></div><p>Sandals</p></a>
-<a href="/shop?category=Formal" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=300"></div><p>Formal</p></a>
-<a href="/shop?category=Running" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=300"></div><p>Running</p></a>
-<a href="/shop?category=Bags" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300"></div><p>Bags</p></a>
-<a href="/shop?category=Watches" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300"></div><p>Watches</p></a>
-<a href="/shop?category=Caps" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=300"></div><p>Caps</p></a>
-<a href="/shop?category=Perfumes" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=300"></div><p>Perfumes</p></a>
-<a href="/shop?category=Clothing" class="cat-box"><div class="cat-box-img"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300"></div><p>Clothing</p></a>
+{% set cats = [('Shoes','shoes'),('Bags','bags'),('Caps','caps'),('Wears','wears'),('Watches','watches'),('Textiles','textiles'),('Clothing','clothing'),('Baby Products','baby'),('Perfumes','perfumes'),('Skin Care','skin-care'),('Jewelry','jewelry')] %}
+{% for name, slug in cats %}
+<a href="/shop?category={{ slug }}" class="cat-box">
+<div class="cat-box-img">
+{% if products and loop.index0 < products|length and products[loop.index0].image %}
+{% if products[loop.index0].image.startswith('http') %}<img src="{{ products[loop.index0].image }}" alt="{{ name }}">{% else %}<img src="{{ url_for('static', filename='images/' + products[loop.index0].image) }}" alt="{{ name }}">{% endif %}
+{% else %}<img src="https://via.placeholder.com/120?text={{ name }}" alt="{{ name }}">{% endif %}
+</div><p>{{ name }}</p></a>
+{% endfor %}
 </div>
 </div>
-<!-- FLASH SALES -->
-<div class="section" style="background:#e61601;color:white">
-<div class="section-head"><h2>⚡ Flash Sales <span id="countdown" class="countdown">24h : 57m : 07s</span></h2><a href="/shop" style="color:white">See All →</a></div>
-<div class="slider">
-{% for p in products[:12] %}
+<div class="section" style="background:#fff;">
+<div class="section-head"><h2>⚡ Flash Sales <span id="countdown" class="countdown">24h : 57m : 07s</span></h2><a href="/shop">See All →</a></div>
+<div class="grid2">
+{% for p in products[:8] %}
 <div class="card">
 <a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
 <div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% else %}<img src="https://via.placeholder.com/160" alt="{{ p.name }}">{% endif %}</div>
 <div class="card-name">{{ p.name }}</div>
-<div class="card-detail">{{ p.description or "Quality shoe from DK Shoes." }}</div>
+<div class="card-detail">{{ p.description or "Quality product from DK Shoes." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
 <div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
 </a>
@@ -156,52 +180,15 @@ body{background:#f1f1f2;padding-bottom:70px}
 {% endfor %}
 </div>
 </div>
-<!-- RECENTLY VIEWED -->
-<div class="section" style="background:#373834;color:white">
-<div class="section-head"><h2>Recently Viewed</h2><a href="/shop">See All →</a></div>
-<div class="slider">
-{% for p in products[2:14] %}
-<div class="card">
-<a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
-<div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
-<div class="card-name">{{ p.name }}</div>
-<div class="card-detail">{{ p.description or "Quality shoe from DK Shoes." }}</div>
-<div class="card-ranks">★★★★★ <span>(4.8)</span></div>
-<div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
-</a>
-<div class="card-btns"><a href="{{ url_for('add_to_cart', product_id=p.id) }}" class="add-btn">Add to Cart</a>{% if p.id in wishlist_ids %}<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn" style="color:#f68b1e;">🧡</button></form>{% else %}<form method="POST" action="{{ url_for('add_to_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn">🤍</button></form>{% endif %}</div>
-</div>
-{% endfor %}
-</div>
-</div>
-<!-- BASED ON YOUR SEARCH -->
-<div class="section" style="background:#bdfb03;color:white">
-<div class="section-head"><h2>Based on your search</h2><a href="/shop">See All →</a></div>
-<div class="slider">
-{% for p in products[4:16] %}
-<div class="card">
-<a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
-<div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
-<div class="card-name">{{ p.name }}</div>
-<div class="card-detail">{{ p.description or "Quality shoe from DK Shoes." }}</div>
-<div class="card-ranks">★★★★★ <span>(4.8)</span></div>
-<div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
-</a>
-<div class="card-btns"><a href="{{ url_for('add_to_cart', product_id=p.id) }}" class="add-btn">Add to Cart</a>{% if p.id in wishlist_ids %}<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn" style="color:#f68b1e;">🧡</button></form>{% else %}<form method="POST" action="{{ url_for('add_to_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn">🤍</button></form>{% endif %}</div>
-</div>
-{% endfor %}
-</div>
-</div>
-<!-- TOP SELLERS -->
-<div class="section" style="background:#01ffcc;color:white"></div>
+<div class="section">
 <div class="section-head"><h2>⭐ Top Sellers <span>Up to 50% Off</span></h2><a href="/shop">See All →</a></div>
-<div class="slider">
-{% for p in products[:10] %}
+<div class="grid2">
+{% for p in products[:8] %}
 <div class="card">
 <a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
 <div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
 <div class="card-name">{{ p.name }}</div>
-<div class="card-detail">{{ p.description or "Quality shoe from DK Shoes." }}</div>
+<div class="card-detail">{{ p.description or "Quality product from DK Shoes." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
 <div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
 </a>
@@ -210,16 +197,15 @@ body{background:#f1f1f2;padding-bottom:70px}
 {% endfor %}
 </div>
 </div>
-<!-- DEALS MADE FOR YOU - PRODUCT PICTURES BY CATEGORY -->
-<div class="section" style="background:#1803fb;color:white">
-<div class="section-head"><h2>Deals Made For You</h2><a href="/shop">See All →</a></div>
-<div class="slider">
-{% for p in products[8:20] %}
+<div class="section">
+<div class="section-head"><h2>Popular Products</h2><a href="/shop">See All →</a></div>
+<div class="grid2">
+{% for p in products[2:10] %}
 <div class="card">
 <a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
 <div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
 <div class="card-name">{{ p.name }}</div>
-<div class="card-detail">{{ p.description or "Quality shoe from DK Shoes." }}</div>
+<div class="card-detail">{{ p.description or "Quality product from DK Shoes." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
 <div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
 </a>
@@ -228,17 +214,19 @@ body{background:#f1f1f2;padding-bottom:70px}
 {% endfor %}
 </div>
 </div>
-<!-- CATEGORY DEALS - WITH PRODUCT PICTURES -->
-<div class="deal-grid" style="background:#ec01fd;color:white"></div>
-<a href="/shop?category=Sneakers" class="deal-box"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"><div class="deal-box-info"><h3>Sneakers Deals</h3><p>Up to 50% Off</p><span>SHOP NOW</span></div></a>
-<a href="/shop?category=Boots" class="deal-box"><img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=600"><div class="deal-box-info"><h3>Boots Deals</h3><p>Premium Quality</p><span>SHOP NOW</span></div></a>
-<a href="/shop?category=Sandals" class="deal-box"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600"><div class="deal-box-info"><h3>Sandals Deals</h3><p>Comfort For All</p><span>SHOP NOW</span></div></a>
-<a href="/shop?category=Formal" class="deal-box"><img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600"><div class="deal-box-info"><h3>Formal Deals</h3><p>Look Sharp</p><span>SHOP NOW</span></div></a>
+<div class="deal-grid">
+{% for name, slug, off in [('Shoes Deals','shoes','Up to 50% Off'),('Bags Deals','bags','Premium Quality'),('Caps Deals','caps','New Styles'),('Wears Deals','wears','Comfort For All'),('Watches Deals','watches','Look Sharp'),('Perfumes Deals','perfumes','Fresh Scents')] %}
+<a href="/shop?category={{ slug }}" class="deal-box">
+{% if products and loop.index0 < products|length and products[loop.index0].image %}
+{% if products[loop.index0].image.startswith('http') %}<img src="{{ products[loop.index0].image }}" alt="{{ name }}">{% else %}<img src="{{ url_for('static', filename='images/' + products[loop.index0].image) }}" alt="{{ name }}">{% endif %}
+{% else %}<img src="https://via.placeholder.com/600?text={{ name }}" alt="{{ name }}">{% endif %}
+<div class="deal-box-info"><h3>{{ name }}</h3><p>{{ off }}</p><span>SHOP NOW</span></div></a>
+{% endfor %}
 </div>
 <div class="section" style="text-align:center;padding:20px">
-<h3 style="margin-bottom:8px">DK Shoes - Nigeria's Quality Shoe Store</h3>
-<p style="font-size:12px;color:#666;line-height:1.6;max-width:800px;margin:auto">Shop for quality shoes in Kano and across Nigeria. Sneakers, Boots, Sandals, Formal Shoes and more. Fast delivery, Pay on Delivery, Easy Returns.</p><br>
-<a href="/shop" style="background:#f68b1e;color:white;padding:12px 30px;border-radius:20px;text-decoration:none;font-weight:700">SHOP ALL SHOES →</a>
+<h3 style="margin-bottom:8px">DK Shoes - Nigeria's Quality Store</h3>
+<p style="font-size:12px;color:#666;line-height:1.6;max-width:800px;margin:auto">Shop for quality Shoes, Bags, Caps, Wears, Watches and more in Kano and across Nigeria. Fast delivery, Easy Returns.</p><br>
+<a href="/shop" style="background:#f68b1e;color:white;padding:12px 30px;border-radius:20px;text-decoration:none;font-weight:700">SHOP ALL →</a>
 </div>
 <footer class="footer"><a href="/about">About</a> | <a href="/contact">Contact</a> | <a href="/terms">Delivery</a> | <a href="/privacy">Privacy</a><br>© 2026 DK Shoes - DAN KABO SHOES Nig. Ltd.</footer>
 <nav class="bottom-nav">
@@ -249,6 +237,9 @@ body{background:#f1f1f2;padding-bottom:70px}
 {% if session.get('user_id') %}<a href="/account"><span>👤</span>Account</a>{% else %}<a href="/login"><span>👤</span>Login</a>{% endif %}
 </nav>
 <script>
+function toggleNotif(e){ e.stopPropagation(); document.getElementById('notifBox').classList.toggle('open'); document.getElementById('menuBox').classList.remove('open'); }
+function toggleMenu(e){ e.stopPropagation(); document.getElementById('menuBox').classList.toggle('open'); document.getElementById('notifBox').classList.remove('open'); }
+document.addEventListener('click', function(){ document.getElementById('notifBox').classList.remove('open'); document.getElementById('menuBox').classList.remove('open'); });
 let currentSlide = 0;
 let heroTimer;
 function showSlide(n){
@@ -263,14 +254,12 @@ function showSlide(n){
 }
 function resetHeroTimer(){ clearInterval(heroTimer); heroTimer = setInterval(()=>{ showSlide(currentSlide+1); }, 4000); }
 resetHeroTimer();
-// Swipe Hero Manual
 let heroBox = document.getElementById('heroBox');
 let startX = 0;
 if(heroBox){
   heroBox.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; }, {passive:true});
   heroBox.addEventListener('touchend', e=>{ let dx = e.changedTouches[0].clientX - startX; if(dx < -30) showSlide(currentSlide+1); if(dx > 30) showSlide(currentSlide-1); resetHeroTimer(); }, {passive:true});
 }
-// Category Boxes - Auto + Manual
 let catSlider = document.getElementById('catSlider');
 if(catSlider){
   setInterval(()=>{ if(catSlider.scrollLeft + catSlider.clientWidth >= catSlider.scrollWidth - 5){ catSlider.scrollTo({left:0, behavior:'smooth'}); } else { catSlider.scrollBy({left:130, behavior:'smooth'}); } }, 3000);

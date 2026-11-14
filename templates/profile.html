@@ -8,60 +8,59 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DK Shoes">
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Profile - DK Shoes</title>
 <style>
-body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
-.layout { max-width:1200px; margin:15px auto; padding:0 5%; display:grid; grid-template-columns:220px 1fr; gap:15px; }
-@media(max-width:800px){ .layout { grid-template-columns:1fr; } .sidebar { display:none; } }
-.sidebar { background:white; border-radius:8px; padding:0; box-shadow:0 1px 2px rgba(0,0,0,0.05); height:fit-content; }
-.sidebar h3 { padding:15px; margin:0; border-bottom:1px solid #eee; font-size:14px; }
-.sidebar a { display:block; padding:10px 15px; text-decoration:none; color:#333; font-size:13px; border-bottom:1px solid #f8f8f8; }
-.sidebar a.active { background:#fef3e9; color:#f68b1e; font-weight:700; border-left:3px solid #f68b1e; }
-.card { background:white; border-radius:8px; padding:20px; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
-.input { width:100%; padding:11px; border:1px solid #ddd; border-radius:6px; margin:6px 0; font-size:14px; box-sizing:border-box; outline:none; }
+* { box-sizing:border-box; }
+body { background:#f1f1f2; margin:0; font-family:Arial,sans-serif; color:#333; padding-bottom:80px; }
+.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
+.topbar .kabo{color:white}
+.topbar .shop{color:#0a1a3a}
+.profile-head{background:#f68b1e;color:white;padding:18px 16px 20px;display:flex;gap:14px;align-items:center}
+.avatar{width:70px;height:70px;min-width:70px;background:white;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;border:3px solid rgba(255,255,255,.6)}
+.profile-head h2{margin:0;font-size:19px}
+.profile-head p{margin:4px 0 0;font-size:13px;opacity:.95}
+.edit-btn{display:inline-block;margin-top:10px;background:white;color:#f68b1e;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;text-decoration:none}
+.wrap{max-width:480px;margin:0 auto;padding:14px}
+.card { background:white; border-radius:14px; padding:6px 14px; box-shadow:0 2px 10px rgba(0,0,0,0.06); margin-bottom:14px; }
+.menu a{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;text-decoration:none;color:#333;font-size:14px;border-bottom:1px solid #f1f1f1}
+.menu a:last-child{border-bottom:none}
+.menu a span{color:#999}
+.input { width:100%; padding:11px; border:1px solid #ddd; border-radius:8px; margin:6px 0; font-size:14px; outline:none; }
 .input:focus { border-color:#f68b1e; }
-.btn { background:#f68b1e; color:white; border:none; padding:11px 18px; border-radius:6px; font-weight:700; font-size:13px; cursor:pointer; }
+.btn { background:#f68b1e; color:white; border:none; padding:11px 18px; border-radius:25px; font-weight:800; font-size:13px; cursor:pointer; }
 .btn:hover { background:#e07a15; }
-.btn-outline { background:white; color:#f68b1e; border:1px solid #f68b1e; padding:11px 18px; border-radius:6px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; display:inline-block; }
+.btn-outline { background:white; color:#f68b1e; border:1px solid #f68b1e; padding:11px 18px; border-radius:25px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; display:inline-block; }
 .flash { padding:10px; border-radius:6px; margin-bottom:12px; font-size:13px; }
 .flash-success { background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9; }
+.help-box{display:flex;gap:8px;margin-top:4px}
+.help-box a{flex:1;text-align:center;padding:11px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:800}
+.help-wa{background:#25D366;color:white !important}
+.help-call{background:#007bff;color:white !important}
+.logout{display:block;text-align:center;background:#e53935;color:white !important;padding:13px;border-radius:25px;font-weight:800;text-decoration:none;margin-top:4px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
+.bottom-nav a.active{color:#f68b1e;font-weight:700}
+.bottom-nav span{font-size:22px;display:block;line-height:1}
 </style>
 </head>
 <body>
-
-<div style="background:#f68b1e; color:white; text-align:center; padding:5px; font-size:11px;">Welcome to DK Shoes — Quality Footwear, Delivered Across Nigeria!</div>
-
-<header style="background:white; padding:10px 5%; display:flex; align-items:center; gap:15px; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100;">
+<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
+<header style="background:white; padding:10px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100;">
 <a href="/" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DK SHOES</a>
-<form action="/shop" method="GET" style="flex:1; display:flex; max-width:600px;">
-<input type="search" name="q" placeholder="Search products, brands and categories" style="flex:1; padding:8px 12px; border:1px solid #ddd; border-radius:6px 0 0 6px; font-size:13px;">
-<button type="submit" style="background:#f68b1e; color:white; border:none; padding:8px 15px; border-radius:0 6px 6px 0; font-weight:700;">Search</button>
-</form>
-<a href="/cart" style="text-decoration:none; color:#333; font-size:18px;">🛒</a>
+<a href="/shop" style="text-decoration:none; color:#333; font-size:13px; font-weight:700;">Shop</a>
 </header>
-
-<div class="layout">
-
-<!-- SIDEBAR LIKE JUMIA -->
-<div class="sidebar">
-<h3>My DK Account</h3>
-<a href="/account">Account Overview</a>
-<a href="/orders">Orders</a>
-<a href="/wishlist">Wishlist</a>
-<a href="/profile" class="active">My Profile</a>
-<a href="#">Address Book</a>
-<a href="#">Newsletter</a>
-<a href="/logout" style="color:#ff4444;">Logout</a>
+<div class="profile-head">
+<div class="avatar">{{ user.name[0] if user.name else 'D' }}</div>
+<div>
+<h2>{{ user.name }}</h2>
+<p>📞 {{ user.phone if user.phone is defined else '' }}</p>
+<p style="font-size:12px;">{{ user.email }}</p>
+<a href="#edit" class="edit-btn">Edit Profile</a>
 </div>
-
-<!-- MAIN PROFILE - KEEP YOUR OLD user.name + user.email + UPGRADED -->
-<div class="card">
-
-<h2 style="font-size:18px; margin:0 0 15px 0;">My Profile</h2>
-
+</div>
+<div class="wrap">
 {% with messages = get_flashed_messages() %}
 {% if messages %}
 {% for m in messages %}
@@ -69,87 +68,52 @@ body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
 {% endfor %}
 {% endif %}
 {% endwith %}
-
-<div style="display:flex; gap:15px; align-items:center; margin-bottom:20px; padding:15px; background:#fef3e9; border-radius:8px;">
-<div style="width:60px; height:60px; background:#f68b1e; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900;">{{ user.name[0] if user.name else 'D' }}</div>
-<div>
-<h3 style="margin:0; font-size:16px;">{{ user.name }}</h3>
-<p style="margin:3px 0 0 0; font-size:13px; color:#555;">{{ user.email }}</p>
-<span style="font-size:11px; background:#e8f5e9; color:#2e7d32; padding:2px 6px; border-radius:10px;">Verified Account</span>
+<div class="card menu">
+<a href="/orders">📦 My Orders <span>›</span></a>
+<a href="/wishlist">❤️ Wishlist <span>›</span></a>
+<a href="#edit">📍 Addresses <span>›</span></a>
+<a href="/forgot-password">🔑 Change Password <span>›</span></a>
 </div>
+<div class="card menu">
+<a href="/about">ℹ️ About <span>›</span></a>
+<a href="/contact">💬 Contact <span>›</span></a>
+<a href="/terms">📄 Terms <span>›</span></a>
+<a href="/privacy">🛡️ Privacy <span>›</span></a>
 </div>
-
-<form method="POST" action="{{ url_for('profile') if 'profile' in url_for.__globals__ else '/profile' }}">
+<div class="card" id="edit">
+<h2 style="font-size:16px;margin:10px 0;">Edit Profile</h2>
+<form method="POST" action="/profile">
 <label style="font-size:13px; font-weight:700;">Full Name</label>
 <input type="text" name="name" value="{{ user.name }}" class="input">
-
 <label style="font-size:13px; font-weight:700;">Email Address</label>
 <input type="email" name="email" value="{{ user.email }}" class="input">
-
 <label style="font-size:13px; font-weight:700;">Phone Number</label>
 <input type="tel" name="phone" value="{{ user.phone if user.phone is defined else '' }}" placeholder="e.g 09072488838" class="input">
-
 <label style="font-size:13px; font-weight:700;">Address</label>
 <input type="text" name="address" value="{{ user.address if user.address is defined else '' }}" placeholder="Kano, Zoo Road, Amana Plaza" class="input">
-
-<div style="display:flex; gap:10px; margin-top:15px;">
+<div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
 <button type="submit" class="btn">SAVE CHANGES</button>
 <a href="/account" class="btn-outline">BACK TO ACCOUNT</a>
 </div>
 </form>
-
-<hr style="margin:20px 0; border:none; border-top:1px solid #eee;">
-
-<h3 style="font-size:14px;">Security</h3>
-<div style="display:flex; gap:10px; flex-wrap:wrap;">
-<a href="/forgot-password" class="btn-outline">Change Password</a>
-<a href="/orders" class="btn-outline">My Orders</a>
 </div>
-
+<div class="card">
+<p style="text-align:center;color:#888;font-size:12px;margin:8px 0;">Help</p>
+<div class="help-box">
+<a href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20need%20help" target="_blank" class="help-wa">💬 WhatsApp</a>
+<a href="tel:+2349072488838" class="help-call">📞 Call</a>
 </div>
-
 </div>
-
-<nav style="position:fixed; bottom:0; left:0; right:0; background:white; display:flex; justify-content:space-around; padding:10px 0; border-top:1px solid #eee; box-shadow:0 -2px 10px rgba(0,0,0,0.1); z-index:1000;">
-<a href="/" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">🏠</div>Home</a>
-<a href="/categories" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">📂</div>Category</a>
-<a href="/cart" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">🛒</div>Cart</a>
-<a href="/wishlist" style="text-align:center; text-decoration:none; color:#333; font-size:12px;"><div style="font-size:20px;">❤</div>Wishlist</a>
-<a href="/account" style="text-align:center; text-decoration:none; color:#f68b1e; font-size:12px;"><div style="font-size:20px;">👤</div>Account</a>
+<a href="/logout" class="logout">🚪 Logout</a>
+<div style="text-align:center;padding:12px;font-size:12px;color:#888;">© 2026 DK Shoes - DAN KABO SHOES Nig. Ltd.</div>
+</div>
+<nav class="bottom-nav">
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>📂</span>Categories</a>
+<a href="/shop"><span>🛍</span>Shop</a>
+<a href="/cart"><span>🛒</span>Cart</a>
+<a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
-<div style="height:70px;"></div>
-<!-- ALL FLOATING BUTTONS - DK SHOES -->
-<style>
-.float-btn { position:fixed; width:45px; height:45px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 4px 12px rgba(0,0,0,0.25); z-index:999; text-decoration:none; border:none; cursor:pointer; transition:0.2s; }
-.float-btn:hover { transform:scale(1.1); }
-#backBtn { bottom:80px; left:15px; background:white; color:#333; border:1px solid #ddd; }
-#topBtn { bottom:135px; right:15px; background:#333; color:white; display:none; }
-#callBtn { bottom:80px; right:75px; background:#007bff; color:white; }
-#whatsappBtn { bottom:80px; right:15px; background:#25D366; color:white; font-size:22px; }
-@media(max-width:600px){ #callBtn { bottom:80px; right:70px; } }
-</style>
-
-<!-- Back Arrow - Go to Previous Page -->
-<button id="backBtn" class="float-btn" onclick="history.back()" title="Go Back">←</button>
-
-<!-- Scroll to Top Arrow -->
-<button id="topBtn" class="float-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Go to Top">↑</button>
-
-<!-- Call Button -->
-<a id="callBtn" class="float-btn" href="tel:+2349072488838" title="Call Us">📞</a>
-
-<!-- WhatsApp Button -->
-<a id="whatsappBtn" class="float-btn" href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20want%20to%20buy%20shoes%20from%20your%20website" target="_blank" title="Chat on WhatsApp">💬</a>
-
-<script>
-// Show Top button when scroll down 300px
-window.addEventListener('scroll', function(){
-  var topBtn = document.getElementById('topBtn');
-  if(window.scrollY > 300){ topBtn.style.display='flex'; } else { topBtn.style.display='none'; }
-});
-</script>
-<!-- END FLOATING BUTTONS -->
-
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/static/sw.js');

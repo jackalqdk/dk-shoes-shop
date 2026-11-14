@@ -11,274 +11,124 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f1f1f2;padding-bottom:80px}
+.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
+.topbar .kabo{color:white}
+.topbar .shop{color:#0a1a3a}
 .header{background:white;padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
 .logo{color:#f68b1e;font-size:22px;font-weight:900;text-decoration:none;line-height:.9;white-space:nowrap}
 .logo span{display:block}
 .search{flex:1;display:flex;background:#f1f1f2;border-radius:20px;overflow:hidden;max-width:500px;margin:0 auto}
 .search input{flex:1;border:none;background:transparent;padding:10px 12px;outline:none;font-size:13px;min-width:0}
 .search button{background:transparent;border:none;padding:0 10px;cursor:pointer;font-size:16px}
-.cart-icon{position:relative;text-decoration:none;font-size:24px}
-.cart-badge{position:absolute;top:-6px;right:-8px;background:#f68b1e;color:white;font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px}
 .container{max-width:1200px;margin:auto;padding:0 12px}
 .section{padding:15px 0}
 .section h1{font-size:22px;margin-bottom:4px}
 .section p.sub{font-size:13px;color:#666;margin-bottom:15px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.category{background:white;padding:18px 12px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer;transition:.2s;border:2px solid transparent;position:relative}
+/* 2 IN ONE LINE ONLY */
+.categories{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.category{background:white;padding:14px 12px 16px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer;transition:.2s;border:2px solid transparent;position:relative}
 .category:hover{transform:translateY(-2px);box-shadow:0 6px 15px rgba(0,0,0,.1)}
-.category.active{background:#ffe8cc;border-color:#f68b1e}
-.category.active h3{color:#d96a00}
-.category .emoji{font-size:36px;display:block;margin-bottom:8px}
-.category h3{font-size:14px;margin-bottom:4px}
+.category .cat-img{width:100%;height:110px;border-radius:10px;object-fit:cover;background:#f9f9f9;margin-bottom:8px}
+.category .emoji{font-size:30px;display:block;margin-bottom:6px}
+.category h3{font-size:15px;margin-bottom:4px}
 .category p{font-size:11px;color:#888;margin-bottom:10px}
-.category .shop-btn{background:#f68b1e;color:white;padding:8px 15px;border-radius:20px;text-decoration:none;display:inline-block;font-size:12px;font-weight:700}
-.category .arrow{position:absolute;top:8px;right:10px;font-size:12px;color:#aaa}
-.sub-box{display:none;background:#fff8f0;border:1px solid #ffe0b3;border-radius:10px;padding:12px;margin-top:10px;text-align:left}
-.sub-box.show{display:block}
-.sub-box a{display:block;background:white;padding:10px 12px;border-radius:8px;text-decoration:none;color:#333;font-size:13px;margin-bottom:6px;border:1px solid #eee}
-.shoes-2col.show{display:grid !important;grid-template-columns:1fr 1fr;gap:8px}
-.shoes-2col a{margin-bottom:0 !important}
-.sub-box a:hover{border-color:#f68b1e;color:#f68b1e}
-.sub-box a b{margin-right:6px}
-.sub-box a span{float:right;color:#f68b1e;font-weight:700}
-/* EXPANDED PILLS LIKE PICTURE - For Shoes */
-.pills{display:none;background:#ffe8cc;border-radius:12px;padding:14px;margin-top:15px;grid-column:1/-1}
-.pills.show{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.pills a{background:#fff0dd;border:1px solid #f68b1e;color:#d96a00;padding:10px 5px;border-radius:10px;text-decoration:none;text-align:center;font-size:13px;font-weight:700}
-.pills a:hover{background:#f68b1e;color:white}
+.category .shop-btn{background:#f68b1e;color:white;padding:8px 15px;border-radius:20px;display:inline-block;font-size:12px;font-weight:700;border:none;cursor:pointer}
+/* MIDDLE PAGE - HIDDEN OPTIONS */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.sheet{background:white;width:100%;max-width:480px;border-radius:16px;padding:18px;max-height:85vh;overflow-y:auto}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-head h2{font-size:18px}
+.close-btn{width:36px;height:36px;border-radius:50%;border:1px solid #eee;background:#f9f9f9;font-size:18px;cursor:pointer}
+.view-all{display:block;text-align:center;background:#f68b1e;color:white;padding:13px;border-radius:25px;font-weight:800;text-decoration:none;margin-bottom:12px;font-size:14px}
+.opt{display:flex;justify-content:space-between;align-items:center;background:#f9f9f9;padding:13px;border-radius:10px;text-decoration:none;color:#333;font-size:14px;margin-bottom:8px;border:1px solid #eee}
+.opt:hover{border-color:#f68b1e;color:#f68b1e}
+.opt span{color:#f68b1e;font-weight:700}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
 .bottom-nav span{font-size:22px;display:block;line-height:1}
-@media(max-width:768px){
- .categories{grid-template-columns:repeat(3,1fr);gap:8px}
- .logo{font-size:18px}
- .search{max-width:60%}
- .category{padding:14px 6px}
- .category .emoji{font-size:28px}
- .pills{grid-template-columns:repeat(2,1fr)}
-}
+@media(max-width:768px){ .logo{font-size:18px} .search{max-width:60%} }
 </style>
 </head>
 <body>
-
+<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="header">
 <a href="{{ url_for('home') }}" class="logo">DK <span>SHOES</span></a>
 <form class="search" action="{{ url_for('shop') }}" method="GET">
-<input type="search" name="q" placeholder="Search products, brands, categories...">
+<input type="search" name="q" placeholder="Search categories...">
 <button type="submit">🔍</button>
 </form>
-<a href="{{ url_for('cart') }}" class="cart-icon">🛒<span class="cart-badge">2</span></a>
+<a href="/wishlist" style="text-decoration:none;font-size:22px;">❤️</a>
 </header>
-
 <main class="container">
 <section class="section">
-<h1>All Categories</h1>
-<p class="sub">Everything you need in one place - Click any box to see more 👇</p>
-
+<h1>Categories</h1>
+<p class="sub">Browse collections • 12 categories • Tap any box 👇</p>
 <div class="categories">
-
-<!-- 1. SHOES -->
-<div class="category active" onclick="toggleSub('shoes-sub', this)">
-<span class="arrow">↓</span>
-<span class="emoji">👟</span>
-<h3>Shoes ↓</h3>
-<p>Slipper, Cover shoe, Half cover, Sandals</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box shoes-2col" id="shoes-sub" onclick="event.stopPropagation()">
-<a href="/shop?category=Men"><b>👨</b> Male <span>→</span></a>
-<a href="/shop?category=Women"><b>👩</b> Female <span>→</span></a>
-<a href="/shop?category=Kids"><b>👶</b> Kids <span>→</span></a>
-<a href="/shop?category=Sandals"><b>👡</b> Sandals <span>→</span></a>
-</div>
-</div>
-
-<!-- 2. WEARS -->
-<div class="category" onclick="toggleSub('wears-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">👕</span>
-<h3>Wears</h3>
-<p>Shirts, Trousers, Gowns</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="wears-sub" onclick="event.stopPropagation()">
-<a href="/shop?category=Men"><b>👨</b> Men's Wears <span>→</span></a>
-<a href="/shop?category=Women"><b>👩</b> Women's Wears <span>→</span></a>
-<a href="/shop?category=Kids"><b>👶</b> Kids Wears <span>→</span></a>
-<a href="/shop"><b>👔</b> Shirts & Tops <span>→</span></a>
-<a href="/shop"><b>👖</b> Trousers & Jeans <span>→</span></a>
-<a href="/shop"><b>👗</b> Gowns & Dresses <span>→</span></a>
-</div>
-</div>
-
-<!-- 3. BAGS -->
-<div class="category" onclick="toggleSub('bags-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">👜</span>
-<h3>Bags</h3>
-<p>Handbags, Backpacks</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="bags-sub" onclick="event.stopPropagation()">
-<a href="/shop"><b>👜</b> Handbags <span>→</span></a>
-<a href="/shop"><b>🎒</b> Backpacks <span>→</span></a>
-</div>
-</div>
-
-<!-- 4. CAPS - NEW -->
-<div class="category" onclick="toggleSub('caps-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">🧢</span>
-<h3>Caps</h3>
-<p>Zannah, Zeeta, Dara</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="caps-sub" onclick="event.stopPropagation()">
-<a href="/shop"><b>🧢</b> Zannah <span>→</span></a>
-<a href="/shop"><b>🎩</b> Zeeta <span>→</span></a>
-<a href="/shop"><b>🧶</b> Dara <span>→</span></a>
-<a href="/shop"><b>🧢</b> Others <span>→</span></a>
-</div>
-</div>
-
-<!-- 5. WATCHES - NEW -->
-<div class="category" onclick="toggleSub('watches-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">⌚</span>
-<h3>Watches</h3>
-<p>Smart, Luxury, Classic, Jewelry</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="watches-sub" onclick="event.stopPropagation()">
-<a href="/shop"><b>⌚</b> Wrist Watches <span>→</span></a>
-<a href="/shop"><b>📱</b> Smart Watches <span>→</span></a>
-<a href="/shop"><b>💎</b> Luxury Watches <span>→</span></a>
-<a href="/shop"><b>🕰</b> Jewelry <span>→</span></a>
-</div>
-</div>
-
-<!-- 6. TEXTILES - NEW -->
-<div class="category" onclick="toggleSub('textiles-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">🧵</span>
-<h3>Textiles</h3>
-<p>Yadds, Shadda, Men Lace, Atamfa</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="textiles-sub" onclick="event.stopPropagation()">
-<a href="/shop"><b>🎨</b> Yadds <span>→</span></a>
-<a href="/shop"><b>✨</b> Men Lace <span>→</span></a>
-<a href="/shop"><b>🧵</b> Atamfa <span>→</span></a>
-<a href="/shop"><b>👘</b> Guinea Brocade <span>→</span></a>
-<a href="/shop"><b>🧶</b> Kufta <span>→</span></a>
-</div>
-</div>
-
-<!-- 7. CLOTHING - NEW -->
-<div class="category" onclick="toggleSub('clothing-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">👔</span>
-<h3>Clothing</h3>
-<p>Kaftan, Monogram, Abaya</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="clothing-sub" onclick="event.stopPropagation()">
-<a href="/shop"><b>👕</b> Kaftan <span>→</span></a>
-<a href="/shop"><b>🧥</b> Monogram <span>→</span></a>
-<a href="/shop"><b>👗</b> Abaya <span>→</span></a>
-<a href="/shop"><b>👔</b> Sarauta <span>→</span></a>
-<a href="/shop"><b>👖</b> Others <span>→</span></a>
-</div>
-</div>
-
-<!-- BABY PRODUCTS - NEW -->
-<div class="category" onclick="toggleSub('baby-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">👶</span>
-<h3>Baby Products</h3>
-<p>Feeding, Diapers, Toys</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="baby-sub" onclick="event.stopPropagation()">
-<a href="/shop"><b>🍼</b> Feeding <span>→</span></a>
-<a href="/shop"><b>🧷</b> Diapering <span>→</span></a>
-<a href="/shop"><b>🧸</b> Baby & Toddler Toys <span>→</span></a>
-<a href="/shop"><b>🛒</b> Baby Gear <span>→</span></a>
-<a href="/shop"><b>🛁</b> Bathing & Skin Care <span>→</span></a>
-<a href="/shop"><b>🚽</b> Potty Training <span>→</span></a>
-<a href="/shop"><b>🛡</b> Safety <span>→</span></a>
-</div>
-</div>
-
-<!-- PERFUMES - NEW -->
-<div class="category" onclick="toggleSub('perfumes-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">🌸</span>
-<h3>Perfumes</h3>
-<p>Men, Women, Oud</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="perfumes-sub" onclick="event.stopPropagation()">
-<a href="/shop"><b>👨</b> Men's Perfumes <span>→</span></a>
-<a href="/shop"><b>👩</b> Women's Perfumes <span>→</span></a>
-<a href="/shop"><b>🌸</b> Body Sprays <span>→</span></a>
-<a href="/shop"><b>🕌</b> Oud & Musk <span>→</span></a>
-<a href="/shop"><b>💎</b> Luxury Perfumes <span>→</span></a>
-</div>
-</div>
-
-<!-- SKIN CARE - NEW -->
-<div class="category" onclick="toggleSub('skincare-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">🧴</span>
-<h3>Skin Care</h3>
-<p>Lotion, Face, Hair</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="skincare-sub" onclick="event.stopPropagation()">
-<a href="/shop"><b>🧴</b> Body Lotion <span>→</span></a>
-<a href="/shop"><b>😊</b> Face Care <span>→</span></a>
-<a href="/shop"><b>💇</b> Hair Care <span>→</span></a>
-<a href="/shop"><b>🧼</b> Soaps & Wash <span>→</span></a>
-<a href="/shop"><b>💄</b> Beauty & Makeup <span>→</span></a>
-</div>
-</div>
-
-<!-- JEWELRY - NEW -->
-<div class="category" onclick="toggleSub('jewelry-sub', this)">
-<span class="arrow">▼</span>
-<span class="emoji">💍</span>
-<h3>Jewelry</h3>
-<p>Necklace, Rings, Gold</p>
-<span class="shop-btn">View Options ↓</span>
-<div class="sub-box" id="jewelry-sub" onclick="event.stopPropagation()">
-<a href="/shop"><b>📿</b> Necklaces <span>→</span></a>
-<a href="/shop"><b>💍</b> Rings <span>→</span></a>
-<a href="/shop"><b>👂</b> Earrings <span>→</span></a>
-<a href="/shop"><b>💎</b> Gold Jewelry <span>→</span></a>
-<a href="/shop"><b>📿</b> Bracelets & Bangles <span>→</span></a>
-<a href="/shop"><b>⌚</b> Jewelry Sets <span>→</span></a>
-</div>
-</div>
-
-<!-- 5. ALL PRODUCTS -->
+<div class="category" onclick="openCat('Shoes','👟','/shop?category=Shoes', [['👨 Male','/shop?category=Men'],['👩 Female','/shop?category=Women'],['👶 Kids','/shop?category=Kids'],['👡 Sandals','/shop?category=Sandals'],['🩴 Slipper','/shop?category=Shoes'],['👞 Cover Shoe','/shop?category=Shoes'],['👟 Half Cover','/shop?category=Shoes']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Shoes" alt="Shoes"><span class="emoji">👟</span><h3>Shoes</h3><p>Slipper, Cover shoe, Half cover, Sandals</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Wears','👕','/shop?category=Wears', [['👨 Men\'s Wears','/shop?category=Men'],['👩 Women\'s Wears','/shop?category=Women'],['👶 Kids Wears','/shop?category=Kids'],['👔 Shirts & Tops','/shop'],['👖 Trousers & Jeans','/shop'],['👗 Gowns & Dresses','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Wears" alt="Wears"><span class="emoji">👕</span><h3>Wears</h3><p>Shirts, Trousers, Gowns</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Bags','👜','/shop?category=Bags', [['👜 Handbags','/shop'],['🎒 Backpacks','/shop'],['💼 School Bags','/shop'],['🧳 Travel Bags','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Bags" alt="Bags"><span class="emoji">👜</span><h3>Bags</h3><p>Handbags, Backpacks</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Caps','🧢','/shop?category=Caps', [['🧢 Zannah','/shop'],['🎩 Zeeta','/shop'],['🧶 Dara','/shop'],['🧢 Others','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Caps" alt="Caps"><span class="emoji">🧢</span><h3>Caps</h3><p>Zannah, Zeeta, Dara</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Watches','⌚','/shop?category=Watches', [['⌚ Wrist Watches','/shop'],['📱 Smart Watches','/shop'],['💎 Luxury Watches','/shop'],['🕰 Jewelry','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Watches" alt="Watches"><span class="emoji">⌚</span><h3>Watches</h3><p>Smart, Luxury, Classic</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Textiles','🧵','/shop?category=Textiles', [['🎨 Yadds','/shop'],['✨ Men Lace','/shop'],['🧵 Atamfa','/shop'],['👘 Guinea Brocade','/shop'],['🧶 Kufta','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Textiles" alt="Textiles"><span class="emoji">🧵</span><h3>Textiles</h3><p>Yadds, Shadda, Men Lace, Atamfa</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Clothing','👔','/shop?category=Clothing', [['👕 Kaftan','/shop'],['🧥 Monogram','/shop'],['👗 Abaya','/shop'],['👔 Sarauta','/shop'],['👖 Others','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Clothing" alt="Clothing"><span class="emoji">👔</span><h3>Clothing</h3><p>Kaftan, Monogram, Abaya</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Baby Products','👶','/shop?category=Baby', [['🍼 Feeding','/shop'],['🧷 Diapering','/shop'],['🧸 Baby & Toddler Toys','/shop'],['🛒 Baby Gear','/shop'],['🛁 Bathing & Skin Care','/shop'],['🚽 Potty Training','/shop'],['🛡 Safety','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Baby" alt="Baby"><span class="emoji">👶</span><h3>Baby Products</h3><p>Feeding, Diapers, Toys</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Perfumes','🌸','/shop?category=Perfumes', [['👨 Men\'s Perfumes','/shop'],['👩 Women\'s Perfumes','/shop'],['🌸 Body Sprays','/shop'],['🕌 Oud & Musk','/shop'],['💎 Luxury Perfumes','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Perfumes" alt="Perfumes"><span class="emoji">🌸</span><h3>Perfumes</h3><p>Men, Women, Oud</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Skin Care','🧴','/shop?category=Skin-Care', [['🧴 Body Lotion','/shop'],['😊 Face Care','/shop'],['💇 Hair Care','/shop'],['🧼 Soaps & Wash','/shop'],['💄 Beauty & Makeup','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Skin+Care" alt="Skin Care"><span class="emoji">🧴</span><h3>Skin Care</h3><p>Lotion, Face, Hair</p><button class="shop-btn">View Options ↓</button></div>
+<div class="category" onclick="openCat('Jewelry','💍','/shop?category=Jewelry', [['📿 Necklaces','/shop'],['💍 Rings','/shop'],['👂 Earrings','/shop'],['💎 Gold Jewelry','/shop'],['📿 Bracelets & Bangles','/shop'],['⌚ Jewelry Sets','/shop']])">
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=Jewelry" alt="Jewelry"><span class="emoji">💍</span><h3>Jewelry</h3><p>Necklace, Rings, Gold</p><button class="shop-btn">View Options ↓</button></div>
 <div class="category" onclick="window.location.href='/shop'" style="background:#f68b1e;color:white;border-color:#f68b1e">
-<span class="emoji">📦</span>
-<h3 style="color:white">All Products</h3>
-<p style="color:#fff">See Everything!</p>
-<span class="shop-btn" style="background:white;color:#f68b1e">Shop All →</span>
-</div>
-
+<img class="cat-img" src="https://via.placeholder.com/300x200?text=All+Products" alt="All"><span class="emoji">📦</span><h3 style="color:white">All Products</h3><p style="color:#fff">See Everything!</p><span class="shop-btn" style="background:white;color:#f68b1e">Shop All →</span></div>
 </div>
 </section>
 </main>
-
+<!-- MIDDLE PAGE -->
+<div class="overlay" id="catOverlay" onclick="if(event.target===this) closeCat()">
+<div class="sheet">
+<div class="sheet-head"><h2 id="catTitle">Shoes</h2><button class="close-btn" onclick="closeCat()">✕</button></div>
+<p id="catEmoji" style="font-size:40px;text-align:center;margin-bottom:10px;">👟</p>
+<a href="/shop" id="viewAllLink" class="view-all">View All Shoes →</a>
+<div id="catOptions"></div>
+</div>
+</div>
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories" class="active"><span>📂</span>Categories</a>
-<a href="/shop"><span>🛍</span>Shop</a>
+<a href="/wishlist"><span>❤️</span>Wishlist</a>
 <a href="/cart"><span>🛒</span>Cart</a>
 <a href="/account"><span>👤</span>Account</a>
 </nav>
-
 <script>
-function toggleSub(id, el){
-  document.querySelectorAll('.sub-box').forEach(box=>{
-    if(box.id !== id) box.classList.remove('show');
+function openCat(name, emoji, viewAllUrl, options){
+  document.getElementById('catTitle').textContent = name;
+  document.getElementById('catEmoji').textContent = emoji;
+  var viewAll = document.getElementById('viewAllLink');
+  viewAll.href = viewAllUrl;
+  viewAll.textContent = 'View All ' + name + ' →';
+  var box = document.getElementById('catOptions');
+  box.innerHTML = '';
+  options.forEach(function(o){
+    var a = document.createElement('a');
+    a.href = o[1];
+    a.className = 'opt';
+    a.innerHTML = '<b>' + o[0] + '</b><span>→</span>';
+    box.appendChild(a);
   });
-  let box = document.getElementById(id);
-  if(box) box.classList.toggle('show');
+  document.getElementById('catOverlay').classList.add('open');
+}
+function closeCat(){
+  document.getElementById('catOverlay').classList.remove('open');
 }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/static/sw.js');

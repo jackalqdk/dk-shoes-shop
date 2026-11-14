@@ -9,110 +9,68 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f1f1f2;padding-bottom:140px}
+.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
+.topbar .kabo{color:white}
+.topbar .shop{color:#0a1a3a}
 .header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
 .back{font-size:22px;text-decoration:none;color:#333}
 .logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none;white-space:nowrap}
 .logo span{color:#000}
 .container{max-width:900px;margin:12px auto;padding:0 10px}
 .card{background:white;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-/* 1 - PRODUCT NAME AT TOP */
-.prod-name{font-size:18px;line-height:1.3;margin-bottom:12px}
-/* 2 - PRODUCT IMAGE */
-.main-img-wrap{width:100%;height:340px;border-radius:10px;overflow:hidden;background:#f9f9f9;position:relative}
-.main-img-wrap img{width:100%;height:100%;object-fit:cover}
-.main-img-wrap .badge{position:absolute;top:10px;left:10px;background:#f68b1e;color:white;padding:5px 10px;border-radius:15px;font-size:11px;font-weight:700}
-.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
-.thumbs img{width:65px;height:65px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex-shrink:0}
-.thumbs img.active{border-color:#f68b1e}
-/* 3 - DESCRIPTION RIGHT BELOW IMAGE */
-.desc-title{font-size:15px;font-weight:800;margin:14px 0 6px}
-.desc{font-size:13px;color:#555;line-height:1.6}
-/* 4 - PRICE BELOW DESCRIPTION */
-.price-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
-.price{font-size:24px;font-weight:900;color:#f68b1e}
-.old-price{font-size:14px;color:#999;text-decoration:line-through}
-.discount{background:#f68b1e;color:white;font-size:12px;font-weight:800;padding:3px 7px;border-radius:4px}
-/* 5 - RANK + HEART + SHARE IN SAME LINE */
-.rank-row{display:flex;align-items:center;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
+.prod-name{font-size:19px;line-height:1.3;margin-bottom:8px}
+.rank-row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
 .rating{color:#f68b1e;font-size:13px}
 .rank-actions{margin-left:auto;display:flex;gap:8px}
 .heart-btn{width:38px;height:38px;border:1.5px solid #f68b1e;background:white;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer}
+.heart-btn.active{background:#f68b1e;color:white}
 .share-btn{width:38px;height:38px;border:1.5px solid #ddd;background:white;color:#333;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
-/* 6 - SIZE - ONLY IF YOU ADDED IT IN ADMIN */
-.size-title{font-size:15px;font-weight:800;margin:14px 0 8px}
-.size-row{display:flex;gap:8px;flex-wrap:wrap}
-.size-btn{padding:9px 16px;border:1.5px solid #333;background:white;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px}
-.size-btn.selected{background:#f68b1e;border-color:#f68b1e;color:white}
-/* 7 - ADDRESS / DELIVERY */
+.main-img-wrap{width:100%;height:340px;border-radius:10px;overflow:hidden;background:#f9f9f9;position:relative;cursor:zoom-in}
+.main-img-wrap img{width:100%;height:100%;object-fit:cover}
+.main-img-wrap .badge{position:absolute;top:10px;left:10px;background:#f68b1e;color:white;padding:5px 10px;border-radius:15px;font-size:11px;font-weight:700}
+.main-img-wrap .zoom-hint{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.6);color:white;padding:5px 10px;border-radius:15px;font-size:11px}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.thumbs img{width:65px;height:65px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex-shrink:0}
+.thumbs img.active{border-color:#f68b1e}
+.desc-title{font-size:15px;font-weight:800;margin:14px 0 6px}
+.desc{font-size:13px;color:#555;line-height:1.6}
+.price-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+.price{font-size:24px;font-weight:900;color:#000}
+.old-price{font-size:14px;color:#999;text-decoration:line-through}
+.discount{background:#f68b1e;color:white;font-size:12px;font-weight:800;padding:3px 7px;border-radius:4px}
 .delivery{background:#f9f9f9;border-radius:8px;padding:12px;margin-top:14px;font-size:12px;line-height:1.9}
 .delivery b{color:#333}
 .reviews{background:white;border-radius:12px;padding:15px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .reviews h3{font-size:16px;margin-bottom:10px}
 .review{border-bottom:1px solid #eee;padding:10px 0;font-size:13px}
 .review:last-child{border:none}
-.sticky-bar{position:fixed;bottom:58px;left:0;right:0;background:white;padding:10px 12px;display:flex;gap:10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:150;max-width:900px;margin:0 auto}
+.toggle-reviews{width:100%;background:#fef3e9;border:1px solid #f68b1e;color:#f68b1e;padding:11px;border-radius:20px;font-weight:800;font-size:13px;cursor:pointer;margin-top:4px}
+.hidden-reviews{display:none;margin-top:10px}
+.hidden-reviews.open{display:block}
+.sticky-bar{position:fixed;bottom:58px;left:0;right:0;background:white;padding:10px 12px;display:flex;gap:10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:150;max-width:900px;margin:0 auto;align-items:center}
 .phone-btn{width:50px;height:48px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;flex-shrink:0}
 .add-cart{flex:1;background:#f68b1e;color:white;padding:13px;border:none;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;display:block}
+.wish-btn{background:white;color:#f68b1e;border:1.5px solid #f68b1e;padding:12px 16px;border-radius:25px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
 .bottom-nav span{font-size:22px;display:block;line-height:1}
+/* FULL IMAGE */
+.fullscreen{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:999;align-items:center;justify-content:center}
+.fullscreen.open{display:flex}
+.fullscreen img{max-width:95%;max-height:85%;object-fit:contain;border-radius:8px}
+.close-full{position:absolute;top:16px;right:18px;color:white;font-size:32px;background:rgba(255,255,255,.2);width:44px;height:44px;border-radius:50%;border:none;cursor:pointer}
 </style>
 </head>
 <body>
-
+<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="header">
 <a href="javascript:history.back()" class="back">←</a>
 <a href="/" class="logo">DK <span>SHOES</span></a>
 </header>
-
 <div class="container">
 <div class="card">
-
-<!-- 1 - PRODUCT NAME AT TOP -->
 <h1 class="prod-name">{{ product.name }}</h1>
-
-<!-- 2 - PRODUCT IMAGE -->
-<div class="main-img-wrap">
-{% if product.image and product.image.startswith('http') %}
-<img id="mainImage" src="{{ product.image }}" alt="{{ product.name }}">
-{% elif product.image %}
-<img id="mainImage" src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
-{% else %}
-<img id="mainImage" src="https://via.placeholder.com/500" alt="{{ product.name }}">
-{% endif %}
-<span class="badge">DK SHOES</span>
-</div>
-<div class="thumbs">
-{% if product.image and product.image.startswith('http') %}
-<img src="{{ product.image }}" class="thumb active" onclick="changeImage(this.src, this)">
-{% elif product.image %}
-<img src="{{ url_for('static', filename='images/' + product.image) }}" class="thumb active" onclick="changeImage(this.src, this)">
-{% endif %}
-{% if product.extra_images %}
-{% for img in product.extra_images %}
-{% if img.image_url and img.image_url.startswith('http') %}
-<img src="{{ img.image_url }}" class="thumb" onclick="changeImage(this.src, this)">
-{% elif img.image_url %}
-<img src="{{ url_for('static', filename='images/' + img.image_url) }}" class="thumb" onclick="changeImage(this.src, this)">
-{% endif %}
-{% endfor %}
-{% endif %}
-</div>
-<p style="font-size:11px;color:#888;margin-top:6px;text-align:center">👆 Click any small photo to see it big!</p>
-
-<!-- 3 - DESCRIPTION RIGHT BELOW IMAGE -->
-<div class="desc-title">Description</div>
-<p class="desc">{{ product.description or "Quality product from DK Shoes. Comfortable, durable and stylish. Perfect for everyday wear and special occasions." }}</p>
-
-<!-- 4 - PRICE BELOW DESCRIPTION -->
-<div class="price-row">
-<span class="price">₦{{ "{:,.0f}".format(product.price) }}</span>
-<span class="old-price">₦{{ "{:,.0f}".format((product.price*1.5)) }}</span>
-<span class="discount">-33%</span>
-</div>
-
-<!-- 5 - RANK + HEART + SHARE IN SAME LINE -->
 <div class="rank-row">
 <span class="rating">⭐⭐⭐⭐⭐ {{ "%.1f"|format(avg_rating) if avg_rating else "4.8" }} • {{ reviews|length }} ratings | In Stock ✅</span>
 <div class="rank-actions">
@@ -124,33 +82,55 @@ body{background:#f1f1f2;padding-bottom:140px}
 </button>
 </div>
 </div>
-
-<!-- 6 - SIZE - ONLY SHOW IF YOU ADDED SIZE IN ADMIN -->
-{% if product.size %}
-<div class="size-title">Size: {{ product.size }}</div>
-<div class="size-row">
-{% for s in product.size.split(',') %}
-<button type="button" class="size-btn {% if loop.first %}selected{% endif %}" onclick="selectSize(this)">{{ s.strip() }}</button>
-{% endfor %}
-</div>
+<div class="main-img-wrap" onclick="openFull()">
+{% if product.image and product.image.startswith('http') %}
+<img id="mainImage" src="{{ product.image }}" alt="{{ product.name }}">
+{% elif product.image %}
+<img id="mainImage" src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+{% else %}
+<img id="mainImage" src="https://via.placeholder.com/500" alt="{{ product.name }}">
 {% endif %}
-
-<!-- 7 - ADDRESS / DELIVERY INFORMATION -->
+<span class="badge">DK SHOES</span>
+<span class="zoom-hint">👆 Tap to view full image</span>
+</div>
+<div class="thumbs">
+{% if product.image and product.image.startswith('http') %}
+<img src="{{ product.image }}" class="thumb active" onclick="changeImage(this.src, this, event)">
+{% elif product.image %}
+<img src="{{ url_for('static', filename='images/' + product.image) }}" class="thumb active" onclick="changeImage(this.src, this, event)">
+{% endif %}
+{% if product.extra_images %}
+{% for img in product.extra_images %}
+{% if img.image_url and img.image_url.startswith('http') %}
+<img src="{{ img.image_url }}" class="thumb" onclick="changeImage(this.src, this, event)">
+{% elif img.image_url %}
+<img src="{{ url_for('static', filename='images/' + img.image_url) }}" class="thumb" onclick="changeImage(this.src, this, event)">
+{% endif %}
+{% endfor %}
+{% endif %}
+</div>
+<p style="font-size:11px;color:#888;margin-top:6px;text-align:center">👆 Click small photo to see it big • Click big photo for FULL image!</p>
+<div class="desc-title">Description</div>
+<p class="desc">{{ product.description or "Quality product from DK Shoes. Comfortable, durable and stylish. Perfect for everyday wear and special occasions." }}</p>
+<div class="price-row">
+<span class="price">₦{{ "{:,.0f}".format(product.price) }}</span>
+<span class="old-price">₦{{ "{:,.0f}".format((product.price*1.5)) }}</span>
+<span class="discount">-33%</span>
+</div>
 <div class="delivery">
 <b>🚚 Delivery to Kano</b><br>
 📍 Kano — ₦1,000 • Same Day Delivery<br>
 🚚 Outside Kano — ₦2,500 • 2-3 Day Delivery<br>
-<b>💰 Payment:</b> Pay on Delivery, Card, Bank Transfer<br>
+<b>💰 Payment:</b> Card, Bank Transfer, WhatsApp Order<br>
 <b>↩ Returns:</b> Free returns within 7 days<br>
 <b>📍 Store Address:</b> Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>
-<b>📞 Phone:</b> 0907 248 8838 / 0803 446 6999
+<b>📞 Phone:</b> 0907 248 8838
 </div>
-
 </div>
-
-<!-- REVIEWS -->
 <div class="reviews">
 <h3>Customer Reviews ({{ reviews|length }})</h3>
+<button type="button" class="toggle-reviews" onclick="toggleReviews(this)">👁️ Show Reviews ↓</button>
+<div class="hidden-reviews" id="hiddenReviews">
 {% if reviews %}
 {% for r in reviews %}
 <div class="review">
@@ -170,19 +150,28 @@ body{background:#f1f1f2;padding-bottom:140px}
 <option value="2">⭐⭐ 2</option>
 <option value="1">⭐ 1</option>
 </select>
-<input type="text" name="comment" placeholder="Write your review..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;min-width:200px">
+<input type="text" name="comment" placeholder="Write your review..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;min-width:200px" required>
 <button type="submit" style="background:#f68b1e;color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer">Post Review</button>
 </form>
+{% else %}
+<p style="font-size:12px;color:#888;margin-top:10px"><a href="/login" style="color:#f68b1e;font-weight:700;">Login</a> to post a review</p>
 {% endif %}
 </div>
 </div>
-
-<!-- STICKY BAR - PHONE + ADD TO CART -->
+</div>
+<div class="fullscreen" id="fullscreen" onclick="closeFull()">
+<button class="close-full" onclick="closeFull()">✕</button>
+<img id="fullImage" src="" alt="Full Image">
+</div>
 <div class="sticky-bar">
 <a href="tel:+2349072488838" class="phone-btn">📞</a>
-<a href="/add_to_cart/{{ product.id }}" class="add-cart">🛒 Add to Cart</a>
+<form method="POST" action="/add_to_wishlist/{{ product.id }}" style="margin:0">
+<button type="submit" class="wish-btn">♡ Wishlist</button>
+</form>
+<form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}" style="flex:1;margin:0">
+<button type="submit" class="add-cart">🛒 Add to Cart</button>
+</form>
 </div>
-
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories"><span>📂</span>Categories</a>
@@ -190,16 +179,25 @@ body{background:#f1f1f2;padding-bottom:140px}
 <a href="/cart"><span>🛒</span>Cart</a>
 <a href="/account"><span>👤</span>Account</a>
 </nav>
-
 <script>
-function changeImage(src, el){
+function changeImage(src, el, e){
+  if(e) e.stopPropagation();
   document.getElementById('mainImage').src = src;
   document.querySelectorAll('.thumb').forEach(t=> t.classList.remove('active'));
   el.classList.add('active');
 }
-function selectSize(el){
-  document.querySelectorAll('.size-btn').forEach(b=> b.classList.remove('selected'));
-  el.classList.add('selected');
+function openFull(){
+  var src = document.getElementById('mainImage').src;
+  document.getElementById('fullImage').src = src;
+  document.getElementById('fullscreen').classList.add('open');
+}
+function closeFull(){
+  document.getElementById('fullscreen').classList.remove('open');
+}
+function toggleReviews(btn){
+  var box = document.getElementById('hiddenReviews');
+  var open = box.classList.toggle('open');
+  btn.textContent = open ? '🙈 Hide Reviews ↑' : '👁️ Show Reviews ↓';
 }
 function shareProduct(){
   var url = window.location.href;

@@ -89,7 +89,24 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 <p><b>Payment:</b> {{ order.payment_method }}</p>
 <p><b>Total:</b> <b style="color:#000;">₦{{ "{:,.0f}".format(order.total) }}</b></p>
 <p><b>Status:</b> {{ order.status or 'Pending' }}</p>
-<p><b>Order Items:</b> {{ order.items }}</p>
+<p><b>Order Products:</b></p>
+{% for item in order_products[order.id] %}
+<div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:center;">
+{% if item.product.image and item.product.image.startswith('http') %}
+<img src="{{ item.product.image }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
+{% elif item.product.image %}
+<img src="{{ url_for('static', filename='images/' + item.product.image) }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
+{% endif %}
+<div style="flex:1;">
+<div style="font-size:13px;font-weight:700;color:#111;">{{ item.product.name }}</div>
+<div style="font-size:11px;color:#888;margin:3px 0;">{{ item.product.description or 'Quality product from DK Shoes.' }}</div>
+<div style="font-size:12px;color:#333;">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b style="color:#000;">₦{{ "{:,.0f}".format(item.subtotal) }}</b></div>
+</div>
+</div>
+{% endfor %}
+{% if not order_products[order.id] %}
+<p style="font-size:12px;color:#888;">Old order - Product details not saved. Contact us on WhatsApp for details.</p>
+{% endif %}
 <a href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20want%20to%20ask%20about%20Order%20%23{{ order.id }}" target="_blank" style="display:inline-block;background:#25D366;color:white;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:700;font-size:12px;margin-top:8px;">💬 Ask About This Order</a>
 </div>
 <div style="text-align:center;margin-top:8px;"><span class="view-btn" id="btn-{{ order.id }}">View Details ▼</span></div>

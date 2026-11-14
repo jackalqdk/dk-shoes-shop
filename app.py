@@ -573,7 +573,22 @@ def orders():
     if status_filter and status_filter != "All":
         query = query.filter(Order.status == status_filter)
     all_orders = query.order_by(Order.id.desc()).all()
-    return render_template("orders.html", orders=all_orders, selected_status=status_filter)
+    # Build products for each order - Image, Description, Price
+    import ast
+    order_products = {}
+    for o in all_orders:
+        plist = []
+        try:
+            items_dict = ast.literal_eval(o.items) if o.items else {}
+            if isinstance(items_dict, dict):
+                for pid, qty in items_dict.items():
+                    p = db.session.get(Product, int(pid))
+                    if p:
+                        plist.append({"product": p, "qty": int(qty), "subtotal": p.price * int(qty)})
+        except:
+            pass
+        order_products[o.id] = plist
+    return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products)
     
     user = current_user()
     if not user:

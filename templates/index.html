@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DK Shoes - Quality Shoes in Nigeria</title>
+<title>DK SHOP - Quality Shoes in Nigeria</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <style>
@@ -90,7 +90,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 <body>
 <div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="header">
-<a href="/" class="logo">DK <span>SHOES</span></a>
+<a href="/" class="logo">DK <span>SHOP</span></a>
 <form class="search" action="/shop" method="GET">
 <input type="text" name="q" placeholder="Search shoes...">
 <button type="submit">Search</button>
@@ -157,7 +157,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 </div>
 </div>
 <!-- RECENTLY VIEWED -->
-<div class="section">
+<div class="section" style="background:#373834;color:white">
 <div class="section-head"><h2>Recently Viewed</h2><a href="/shop">See All →</a></div>
 <div class="slider">
 {% for p in products[2:14] %}
@@ -175,7 +175,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 </div>
 </div>
 <!-- BASED ON YOUR SEARCH -->
-<div class="section">
+<div class="section" style="background:#bdfb03;color:white">
 <div class="section-head"><h2>Based on your search</h2><a href="/shop">See All →</a></div>
 <div class="slider">
 {% for p in products[4:16] %}
@@ -193,7 +193,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 </div>
 </div>
 <!-- TOP SELLERS -->
-<div class="section">
+<div class="section" style="background:#01ffcc;color:white"></div>
 <div class="section-head"><h2>⭐ Top Sellers <span>Up to 50% Off</span></h2><a href="/shop">See All →</a></div>
 <div class="slider">
 {% for p in products[:10] %}
@@ -211,7 +211,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 </div>
 </div>
 <!-- DEALS MADE FOR YOU - PRODUCT PICTURES BY CATEGORY -->
-<div class="section">
+<div class="section" style="background:#1803fb;color:white">
 <div class="section-head"><h2>Deals Made For You</h2><a href="/shop">See All →</a></div>
 <div class="slider">
 {% for p in products[8:20] %}
@@ -229,7 +229,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 </div>
 </div>
 <!-- CATEGORY DEALS - WITH PRODUCT PICTURES -->
-<div class="deal-grid">
+<div class="deal-grid" style="background:#ec01fd;color:white"></div>
 <a href="/shop?category=Sneakers" class="deal-box"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"><div class="deal-box-info"><h3>Sneakers Deals</h3><p>Up to 50% Off</p><span>SHOP NOW</span></div></a>
 <a href="/shop?category=Boots" class="deal-box"><img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=600"><div class="deal-box-info"><h3>Boots Deals</h3><p>Premium Quality</p><span>SHOP NOW</span></div></a>
 <a href="/shop?category=Sandals" class="deal-box"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600"><div class="deal-box-info"><h3>Sandals Deals</h3><p>Comfort For All</p><span>SHOP NOW</span></div></a>

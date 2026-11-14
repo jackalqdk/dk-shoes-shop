@@ -565,6 +565,19 @@ def orders():
     user = current_user()
     if not user:
         return redirect(url_for("login"))
+    status_filter = request.args.get("status", "All")
+    if is_admin():
+        query = Order.query
+    else:
+        query = Order.query.filter_by(user_id=user.id)
+    if status_filter and status_filter != "All":
+        query = query.filter(Order.status == status_filter)
+    all_orders = query.order_by(Order.id.desc()).all()
+    return render_template("orders.html", orders=all_orders, selected_status=status_filter)
+    
+    user = current_user()
+    if not user:
+        return redirect(url_for("login"))
     if is_admin():
         all_orders = Order.query.order_by(Order.id.desc()).all()
     else:

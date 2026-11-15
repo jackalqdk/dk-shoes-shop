@@ -5,40 +5,41 @@
 <meta name="theme-color" content="#f68b1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DK Shoes">
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Profile - DK Shoes</title>
 <style>
-* { box-sizing:border-box; }
-body { background:#f1f1f2; margin:0; font-family:Arial,sans-serif; color:#333; padding-bottom:80px; }
+*{box-sizing:border-box}
+body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;color:#333;padding-bottom:80px}
 .topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
 .topbar .kabo{color:white}
 .topbar .shop{color:#0a1a3a}
-.profile-head{background:#f68b1e;color:white;padding:18px 16px 20px;display:flex;gap:14px;align-items:center}
-.avatar{width:70px;height:70px;min-width:70px;background:white;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;border:3px solid rgba(255,255,255,.6)}
-.profile-head h2{margin:0;font-size:19px}
-.profile-head p{margin:4px 0 0;font-size:13px;opacity:.95}
-.edit-btn{display:inline-block;margin-top:10px;background:white;color:#f68b1e;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;text-decoration:none}
+.header{background:white;padding:10px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header a{text-decoration:none;color:#f68b1e;font-weight:900;font-size:20px}
+.profile-head{background:#f68b1e;color:white;padding:18px 16px 20px;text-align:center}
+.avatar{width:90px;height:90px;background:white;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;border:3px solid rgba(255,255,255,.6);margin:0 auto;position:relative}
+.cam{position:absolute;right:0;bottom:0;width:30px;height:30px;background:#0a1a3a;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid white}
+.profile-head h2{margin:10px 0 2px;font-size:19px}
+.profile-head p{margin:2px 0;font-size:13px;opacity:.95}
+.profile-head a.change-photo{color:white;font-size:12px;font-weight:700}
+.head-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.head-btns button{flex:1;max-width:180px;padding:11px;border-radius:25px;font-weight:800;font-size:13px;cursor:pointer;border:none}
+.btn-edit{background:white;color:#f68b1e}
+.btn-addr{background:#0a1a3a;color:white}
 .wrap{max-width:480px;margin:0 auto;padding:14px}
-.card { background:white; border-radius:14px; padding:6px 14px; box-shadow:0 2px 10px rgba(0,0,0,0.06); margin-bottom:14px; }
-.menu a{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;text-decoration:none;color:#333;font-size:14px;border-bottom:1px solid #f1f1f1}
-.menu a:last-child{border-bottom:none}
-.menu a span{color:#999}
-.input { width:100%; padding:11px; border:1px solid #ddd; border-radius:8px; margin:6px 0; font-size:14px; outline:none; }
-.input:focus { border-color:#f68b1e; }
-.btn { background:#f68b1e; color:white; border:none; padding:11px 18px; border-radius:25px; font-weight:800; font-size:13px; cursor:pointer; }
-.btn:hover { background:#e07a15; }
-.btn-outline { background:white; color:#f68b1e; border:1px solid #f68b1e; padding:11px 18px; border-radius:25px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; display:inline-block; }
-.flash { padding:10px; border-radius:6px; margin-bottom:12px; font-size:13px; }
-.flash-success { background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9; }
-.help-box{display:flex;gap:8px;margin-top:4px}
-.help-box a{flex:1;text-align:center;padding:11px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:800}
-.help-wa{background:#25D366;color:white !important}
-.help-call{background:#007bff;color:white !important}
-.logout{display:block;text-align:center;background:#e53935;color:white !important;padding:13px;border-radius:25px;font-weight:800;text-decoration:none;margin-top:4px}
+.card{background:white;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f1f1;font-size:14px}
+.row:last-child{border-bottom:none}
+.row span{color:#888;font-size:13px}
+.row b{text-align:right}
+.input{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0;font-size:14px;outline:none}
+.input:focus{border-color:#f68b1e}
+.btn{background:#f68b1e;color:white;border:none;padding:12px;border-radius:25px;font-weight:800;font-size:13px;cursor:pointer;width:100%;margin-top:10px}
+.btn-outline{background:white;color:#f68b1e;border:1px solid #f68b1e;padding:11px;border-radius:25px;font-weight:700;font-size:13px;cursor:pointer;width:100%;margin-top:8px}
+.hidden{display:none}
+.flash{padding:10px;border-radius:6px;margin-bottom:12px;font-size:13px;background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9}
+.map-btn{display:block;text-align:center;background:#4285F4;color:white;padding:12px;border-radius:25px;text-decoration:none;font-weight:800;font-size:13px;margin:10px 0}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
@@ -47,77 +48,98 @@ body { background:#f1f1f2; margin:0; font-family:Arial,sans-serif; color:#333; p
 </head>
 <body>
 <div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
-<header style="background:white; padding:10px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100;">
-<a href="/" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DK SHOES</a>
-<a href="/shop" style="text-decoration:none; color:#333; font-size:13px; font-weight:700;">Shop</a>
-</header>
+<header class="header"><a href="/">DK SHOES</a><a href="/shop" style="color:#333;font-size:13px;font-weight:700">Shop</a></header>
 <div class="profile-head">
-<div class="avatar">{{ user.name[0] if user.name else 'D' }}</div>
-<div>
+<div class="avatar">{{ user.name[0] if user.name else 'D' }}<span class="cam">📷</span></div>
 <h2>{{ user.name }}</h2>
-<p>📞 {{ user.phone if user.phone is defined else '' }}</p>
-<p style="font-size:12px;">{{ user.email }}</p>
-<a href="#edit" class="edit-btn">Edit Profile</a>
+<p>{{ user.email }}</p>
+<p>📞 {{ user.phone if user.phone is defined and user.phone else 'No phone yet' }}</p>
+<a href="#" onclick="openEdit();return false;" class="change-photo">Change Photo</a>
+<div class="head-btns">
+<button class="btn-edit" onclick="openEdit()">✏️ Edit Profile</button>
+<button class="btn-addr" onclick="openAddress()">📍 Edit Address</button>
 </div>
 </div>
 <div class="wrap">
-{% with messages = get_flashed_messages() %}
-{% if messages %}
-{% for m in messages %}
-<div class="flash flash-success">{{ m }}</div>
-{% endfor %}
+{% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
+<!-- SHOW SAVED CUSTOMER DETAILS -->
+<div class="card">
+<h2>👤 My Details - Saved ✅</h2>
+<div class="row"><span>Full Name</span><b>{{ user.name }}</b></div>
+<div class="row"><span>Email</span><b>{{ user.email }}</b></div>
+<div class="row"><span>Phone</span><b>{{ user.phone if user.phone is defined and user.phone else 'Not added' }}</b></div>
+</div>
+<!-- SHOW SAVED ADDRESS -->
+<div class="card">
+<h2>📍 My Saved Address</h2>
+<p style="font-size:14px;line-height:1.6">{{ user.address if user.address is defined and user.address else 'No address saved yet. Tap Edit Address to add from Google Map.' }}</p>
+{% if user.address is defined and user.address %}
+<a href="https://www.google.com/maps/search/?api=1&query={{ user.address }}" target="_blank" class="map-btn">📍 Open in Google Map</a>
 {% endif %}
-{% endwith %}
-<div class="card menu">
-<a href="/orders">📦 My Orders <span>›</span></a>
-<a href="/wishlist">❤️ Wishlist <span>›</span></a>
-<a href="#edit">📍 Addresses <span>›</span></a>
-<a href="/forgot-password">🔑 Change Password <span>›</span></a>
+<button class="btn-outline" onclick="openAddress()">📍 Edit Address</button>
 </div>
-<div class="card menu">
-<a href="/about">ℹ️ About <span>›</span></a>
-<a href="/contact">💬 Contact <span>›</span></a>
-<a href="/terms">📄 Terms <span>›</span></a>
-<a href="/privacy">🛡️ Privacy <span>›</span></a>
-</div>
-<div class="card" id="edit">
-<h2 style="font-size:16px;margin:10px 0;">Edit Profile</h2>
+<!-- EDIT PROFILE - HIDDEN -->
+<div class="card hidden" id="editProfileCard">
+<h2>✏️ Edit Profile</h2>
 <form method="POST" action="/profile">
-<label style="font-size:13px; font-weight:700;">Full Name</label>
-<input type="text" name="name" value="{{ user.name }}" class="input">
-<label style="font-size:13px; font-weight:700;">Email Address</label>
+<label style="font-size:13px;font-weight:700">Full Name</label>
+<input type="text" name="name" value="{{ user.name }}" class="input" required>
+<label style="font-size:13px;font-weight:700">Email Address</label>
 <input type="email" name="email" value="{{ user.email }}" class="input">
-<label style="font-size:13px; font-weight:700;">Phone Number</label>
+<label style="font-size:13px;font-weight:700">Phone Number</label>
 <input type="tel" name="phone" value="{{ user.phone if user.phone is defined else '' }}" placeholder="e.g 09072488838" class="input">
-<label style="font-size:13px; font-weight:700;">Address</label>
-<input type="text" name="address" value="{{ user.address if user.address is defined else '' }}" placeholder="Kano, Zoo Road, Amana Plaza" class="input">
-<div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
-<button type="submit" class="btn">SAVE CHANGES</button>
-<a href="/account" class="btn-outline">BACK TO ACCOUNT</a>
-</div>
+<h3 style="font-size:14px;margin:14px 0 4px">🔑 Change Password</h3>
+<label style="font-size:12px;color:#888">New Password (leave empty if you don't want to change)</label>
+<input type="password" name="new_password" placeholder="New password - min 8 chars" class="input">
+<label style="font-size:12px;color:#888">Confirm New Password</label>
+<input type="password" name="confirm_password" placeholder="Confirm new password" class="input">
+<button type="submit" class="btn">💾 Save Changes</button>
+<button type="button" class="btn-outline" onclick="closeAll()">Cancel</button>
 </form>
 </div>
-<div class="card">
-<p style="text-align:center;color:#888;font-size:12px;margin:8px 0;">Help</p>
-<div class="help-box">
-<a href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20need%20help" target="_blank" class="help-wa">💬 WhatsApp</a>
-<a href="tel:+2349072488838" class="help-call">📞 Call</a>
+<!-- EDIT ADDRESS - HIDDEN - GOOGLE MAP -->
+<div class="card hidden" id="editAddressCard">
+<h2>📍 Edit Address - From Google Map</h2>
+<p style="font-size:13px;color:#555;line-height:1.6">Tap below to open Google Map, find your house, copy the address and paste it here. It will be saved as your address.</p>
+<a href="https://www.google.com/maps" target="_blank" class="map-btn">🗺️ Open Google Map - Pick My Address</a>
+<form method="POST" action="/profile">
+<input type="hidden" name="name" value="{{ user.name }}">
+<input type="hidden" name="email" value="{{ user.email }}">
+<input type="hidden" name="phone" value="{{ user.phone if user.phone is defined else '' }}">
+<label style="font-size:13px;font-weight:700">Your Address (from Google Map)</label>
+<input type="text" name="address" value="{{ user.address if user.address is defined else '' }}" placeholder="Paste address from Google Map - e.g Zoo Road, Amana Plaza, Kano" class="input" required>
+<label style="font-size:13px;font-weight:700">City</label>
+<input type="text" name="city" placeholder="Kano" class="input">
+<button type="submit" class="btn">💾 Save Address</button>
+<button type="button" class="btn-outline" onclick="closeAll()">Cancel</button>
+</form>
+<p style="font-size:12px;color:#888;margin-top:8px">You can edit this address later anytime by tapping Edit Address again.</p>
 </div>
-</div>
-<a href="/logout" class="logout">🚪 Logout</a>
-<div style="text-align:center;padding:12px;font-size:12px;color:#888;">© 2026 DK Shoes - DAN KABO SHOES Nig. Ltd.</div>
+<div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 DK Shoes - DAN KABO SHOES Nig. Ltd.</div>
 </div>
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories"><span>📂</span>Categories</a>
 <a href="/shop"><span>🛍</span>Shop</a>
-<a href="/cart"><span>🛒</span>Cart</a>
+<a href="/wishlist"><span>❤️</span>Wishlist</a>
 <a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/static/sw.js');
+function openEdit(){
+  document.getElementById('editProfileCard').classList.remove('hidden');
+  document.getElementById('editAddressCard').classList.add('hidden');
+  document.getElementById('editProfileCard').scrollIntoView({behavior:'smooth'});
 }
+function openAddress(){
+  document.getElementById('editAddressCard').classList.remove('hidden');
+  document.getElementById('editProfileCard').classList.add('hidden');
+  document.getElementById('editAddressCard').scrollIntoView({behavior:'smooth'});
+}
+function closeAll(){
+  document.getElementById('editProfileCard').classList.add('hidden');
+  document.getElementById('editAddressCard').classList.add('hidden');
+}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/static/sw.js'); }
 </script>
 </body>
 </html>

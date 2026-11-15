@@ -1,1 +1,115 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>Privacy Policy | DK Shoes</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f1f1f2;padding-bottom:80px}.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}.back{font-size:22px;text-decoration:none;color:#333}.logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none}.logo span{color:#000}.container{max-width:900px;margin:12px auto;padding:0 10px}.card{background:white;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}.card h1{font-size:20px;margin-bottom:10px}.card h3{font-size:15px;margin:14px 0 6px}.card p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}.bottom-nav span{font-size:22px;display:block;line-height:1}</style></head><body><header class="header"><a href="javascript:history.back()" class="back">←</a><a href="/" class="logo">DK <span>SHOES</span></a></header><div class="container"><div class="card"><h1>Privacy Policy 🔒</h1><p>Last updated: November 2026</p><h3>What We Collect</h3><p>We collect your name, phone, address and email - Only to deliver your order and contact you about it.</p><h3>What We DON'T Do</h3><p>We NEVER sell your data. We NEVER share your phone with others. Your payment is handled securely by Paystack.</p><h3>Cookies</h3><p>We use cookies to keep your cart and login working. You can clear them in your browser.</p><h3>Contact</h3><p>If you want your data deleted, WhatsApp us: 0907 248 8838 - We will delete it within 48 hours.</p></div></div><nav class="bottom-nav"><a href="/"><span>🏠</span>Home</a><a href="/categories"><span>📂</span>Categories</a><a href="/shop"><span>🛍</span>Shop</a><a href="/cart"><span>🛒</span>Cart</a><a href="/account"><span>👤</span>Account</a></nav></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Privacy Policy | DK Shoes</title>
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="theme-color" content="#f68b1e">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f1f2;padding-bottom:100px}
+.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
+.topbar .kabo{color:white}
+.topbar .shop{color:#0a1a3a}
+.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.back{font-size:22px;text-decoration:none;color:#333}
+.logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none}
+.logo span{color:#000}
+.container{max-width:900px;margin:12px auto;padding:0 10px}
+.hero{text-align:center;padding:10px 0}
+.hero h1{font-size:24px}
+.hero p{font-size:12px;color:#888}
+.card{background:white;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h1{font-size:20px;margin-bottom:8px}
+.card h2{font-size:16px;margin-bottom:8px}
+.card h3{font-size:15px;margin:14px 0 6px}
+.card p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}
+.card ul{margin-left:18px;font-size:13px;color:#555;line-height:1.7}
+.accept-bar{position:fixed;left:10px;right:10px;bottom:62px;background:white;border:1px solid #f68b1e;border-radius:12px;padding:12px;display:flex;gap:10px;z-index:190;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.accept-bar button{flex:1;padding:12px;border-radius:25px;font-weight:800;border:none;cursor:pointer}
+.btn-accept{background:#f68b1e;color:white}
+.btn-deny{background:white;color:#333;border:1px solid #ddd !important}
+/* POPUP LIKE EVERY APP - SHOWS AFTER LOGIN / REGISTER */
+.popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;align-items:flex-end;justify-content:center}
+.popup.show{display:flex}
+.popup-box{background:white;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow-y:auto}
+.popup-box h2{font-size:18px;margin-bottom:8px}
+.popup-box p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}
+.popup-btns{display:flex;gap:10px;margin-top:14px}
+.popup-btns button{flex:1;padding:13px;border-radius:25px;font-weight:800;border:none;cursor:pointer}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
+.bottom-nav a.active{color:#f68b1e;font-weight:700}
+.bottom-nav span{font-size:22px;display:block;line-height:1}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
+<header class="header"><a href="javascript:history.back()" class="back">←</a><a href="/" class="logo">DK <span>SHOES</span></a></header>
+<div class="container">
+<div class="hero"><div style="font-size:36px">🛡️</div><h1>Privacy Policy</h1><p>DK SHOES • Last updated: November 2026</p></div>
+<div class="card"><h1>Privacy Policy 🔒</h1><p>We value your privacy. This policy explains how DK SHOES - DAN KABO SHOES Nig. Ltd. collects, uses, and protects your personal data when you shop for Fashion - Shoes, Wears, Bags, Caps, Watches, Textiles, Clothing, Baby Products, Perfumes, Skin Care & Jewelry.</p><p>By using our website / app, you agree to this policy. Please read it well.</p></div>
+<div class="card"><h2>🔒 1. Data We Collect</h2><ul><li><b>Account information:</b> name, email, phone number, and password (encrypted)</li><li><b>Order information:</b> delivery address, city, orders, returns, products viewed</li><li><b>Payment info:</b> We do NOT store your card number. Payment is handled securely by Paystack.</li><li><b>Device information:</b> device model, operating system, IP address</li><li><b>Contact messages:</b> messages you send us on Contact page, 【entity-WhatsApp¦canonical_name=WhatsApp】, Email</li></ul></div>
+<div class="card"><h2>⚙️ 2. How We Use Your Data</h2><ul><li>To process and fulfill your orders</li><li>To deliver to your address or Pickup Station</li><li>To personalize product recommendations and shopping experience</li><li>To improve our app services and customer support</li><li>To communicate order updates and promotional offers (you can opt out)</li><li>To prevent fraud and keep our shop secure</li></ul></div>
+<div class="card"><h2>🚫 3. What We DON'T Do</h2><p>We NEVER sell your data. We NEVER share your phone with others. We NEVER share your address with anyone except delivery rider for your order only. Your payment is handled securely by Paystack.</p></div>
+<div class="card"><h2>🍪 4. Cookies & Tracking</h2><p>We use cookies and similar technologies to:</p><ul><li>✅ <b>Essential cookies</b> - keep the app functioning and cart working</li><li>✅ <b>Analytics cookies</b> - help analyze traffic and improve performance</li><li>✅ <b>Preference cookies</b> - remember your settings and preferences</li></ul><p>ⓘ You can manage cookie preferences in Settings → Privacy → Cookie Settings. You can clear them in your browser.</p></div>
+<div class="card"><h2>🤝 5. Who We Share With</h2><p>We only share your data with:</p><ul><li><b>Paystack</b> - to process your payment securely</li><li><b>Delivery rider</b> - only your name, phone & address for delivery</li><li><b>【entity-WhatsApp¦canonical_name=WhatsApp】</b> - only if you choose 【entity-WhatsApp¦canonical_name=WhatsApp】 Order</li></ul><p>We do NOT share with advertisers or strangers.</p></div>
+<div class="card"><h2>🔐 6. How We Protect Your Data</h2><p>Your password is encrypted. Your payment goes through Paystack 256-bit SSL. We store your data on secure servers. Only our team can see your order to deliver it.</p></div>
+<div class="card"><h2>👤 7. Your Rights</h2><ul><li>You can see your orders in Account → Orders</li><li>You can update your name / address in Edit Profile</li><li>You can ask us to delete your data - 【entity-WhatsApp¦canonical_name=WhatsApp】 us: 0907 248 8838 - We will delete it within 48 hours</li><li>You can stop receiving offers - Tell us on 【entity-WhatsApp¦canonical_name=WhatsApp】</li></ul></div>
+<div class="card"><h2>👶 8. Children</h2><p>Our shop is for 18+ or with parent permission. We do not knowingly collect data from children under 13 without parent consent.</p></div>
+<div class="card"><h2>📝 9. Changes To This Policy</h2><p>If we change this policy, we will update the date above and show you the popup again after login. Please check this page from time to time.</p></div>
+<div class="card"><h2>📞 10. Contact Us</h2><p>If you have any question about privacy:<br>📍 Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838 / 0803 446 6999<br>📧 abdulqadirmuhammadumar420@gmail.com<br>CEO: Abdulqadir Muhammad Umar - DAN KABO SHOES Nig. Ltd.</p></div>
+</div>
+<!-- ACCEPT / DENY AT BOTTOM -->
+<div class="accept-bar">
+<button class="btn-deny" onclick="denyPrivacy()">❌ Deny</button>
+<button class="btn-accept" onclick="acceptPrivacy()">✅ Accept & Continue</button>
+</div>
+<!-- POPUP - SHOWS AFTER LOGIN / REGISTER -->
+<div class="popup" id="privacyPopup">
+<div class="popup-box">
+<div style="font-size:36px;text-align:center">🛡️</div>
+<h2 style="text-align:center">Privacy Policy - DK SHOES</h2>
+<p>We value your privacy. This is how we use your data:</p>
+<p>• <b>We collect:</b> Name, Phone, Email, Address - Only to deliver your order & contact you.<br>• <b>We DON'T:</b> Sell your data. Share your phone. Store your card - Paystack handles payment.<br>• <b>Cookies:</b> To keep cart & login working.<br>• <b>Delete:</b> 【entity-WhatsApp¦canonical_name=WhatsApp】 0907 248 8838 - We delete within 48 hours.</p>
+<p>Tap <b>Accept</b> to continue shopping. Tap <b>Deny</b> if you don't agree.</p>
+<a href="/privacy" style="font-size:12px;color:#f68b1e">Read Full Privacy Policy →</a>
+<div class="popup-btns">
+<button onclick="denyPrivacy()" style="background:white;border:1px solid #ddd;color:#333">❌ Deny</button>
+<button onclick="acceptPrivacy()" style="background:#f68b1e;color:white">✅ Accept</button>
+</div>
+</div>
+</div>
+<nav class="bottom-nav"><a href="/"><span>🏠</span>Home</a><a href="/categories"><span>📂</span>Categories</a><a href="/shop"><span>🛍</span>Shop</a><a href="/wishlist"><span>❤️</span>Wishlist</a><a href="/account"><span>👤</span>Account</a></nav>
+<script>
+// SHOW POPUP AFTER LOGIN / REGISTER - LIKE EVERY APP
+function showPrivacyPopup(){
+  // Only show if not accepted before
+  if(!localStorage.getItem('dk_privacy_accepted')){
+    document.getElementById('privacyPopup').classList.add('show');
+  }
+}
+// Call this on privacy page - and also call it after login/register
+// In login.html / register.html, after successful login, add: localStorage.removeItem('dk_privacy_accepted'); window.location.href='/privacy?popup=1';
+if(window.location.search.includes('popup=1') || !localStorage.getItem('dk_privacy_accepted')){
+  // On privacy page, show popup after 1 sec like every app
+  setTimeout(showPrivacyPopup, 800);
+}
+function acceptPrivacy(){
+  localStorage.setItem('dk_privacy_accepted','yes');
+  document.getElementById('privacyPopup').classList.remove('show');
+  alert('Thank you! Privacy Accepted ✅ Welcome to DK Shoes!');
+  window.location.href='/';
+}
+function denyPrivacy(){
+  localStorage.removeItem('dk_privacy_accepted');
+  document.getElementById('privacyPopup').classList.remove('show');
+  alert('You denied Privacy Policy. You must Accept to continue shopping on DK Shoes.');
+  // Stay on privacy page - user must accept to continue
+  document.getElementById('privacyPopup').classList.add('show');
+}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/static/sw.js'); }
+</script>
+</body>
+</html>

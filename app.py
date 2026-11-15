@@ -17,6 +17,9 @@ cloudinary.config(
 
 from authlib.integrations.flask_client import OAuth
 from flask import Flask, render_template, redirect, url_for, session, request, flash, jsonify
+import smtplib
+from email.mime.text import MIMEText
+from itsdangerous import URLSafeTimedSerializer
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
@@ -28,7 +31,41 @@ app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 app.config["SESSION_PERMANENT"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_HTTPONLY"] = True
+# --- EMAIL FOR PASSWORD RESET ---
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME') # abdulqadirmuhammadumar420@gmail.com
+app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD') # Gmail App Password - NOT normal password!
+app.config['MAIL_DEFAULT_SENDER'] = os.environ.get('MAIL_USERNAME')
+serializer = URLSafeTimedSerializer(app.secret_key)
 
+def send_reset_email(to_email, reset_link):
+    try:
+        msg = MIMEText(f"""Hello from DK Shoes,
+
+You requested to reset your password.
+
+Click this link to reset (valid for 1 hour):
+{reset_link}
+
+If you did not request this, ignore this email.
+
+DK Shoes - Zoo Road, Amana Plaza, Kano
+WhatsApp: 0907 248 8838
+""")
+        msg['Subject'] = 'DK Shoes - Reset Your Password'
+        msg['From'] = app.config['MAIL_USERNAME']
+        msg['To'] = to_email
+        server = smtplib.SMTP('smtp.gmail.com', 587)
+        server.starttls()
+        server.login(app.config['MAIL_USERNAME'], app.config['MAIL_PASSWORD'])
+        server.send_message(msg)
+        server.quit()
+        return True
+    except Exception as e:
+        print("EMAIL ERROR:", e)
+        return False
+    
 database_url = os.environ.get("DATABASE_URL")
 if database_url:
     if database_url.startswith("postgres://"):
@@ -455,7 +492,7 @@ def register():
             session.permanent = True
             session["user_id"] = user.id
             flash("Your account was created successfully.")
-            return redirect(url_for("account"))
+            return redirect('/privacy?popup=1')
         except Exception:
             db.session.rollback()
             flash("Registration failed. Please try again.")
@@ -475,54 +512,51 @@ def login():
             session["cart"] = saved_cart
             session.modified = True
             flash("Login successful.")
-            return redirect(url_for("account"))
+            return redirect('/privacy?popup=1')
         flash("Incorrect email or password.")
     return render_template("login.html")
 
-@app.route("/forgot-password", methods=["GET", "POST"])
+@app.route('/forgot-password', methods=['GET', 'POST'])
 def forgot_password():
-    if request.method == "POST":
-        email = request.form.get("email", "").strip().lower()
+    if request.method == 'POST':
+        email = request.form.get('email', '').strip().lower()
         user = User.query.filter_by(email=email).first()
-        flash("If an account exists for that email, recovery instructions can be provided.")
-        if user:
-            token = password_reset_serializer().dumps(user.email, salt="dk-password-reset")
-            reset_link = url_for("reset_password", token=token, _external=True)
-            app.logger.info("Password reset link: %s", reset_link)
-        return redirect(url_for("login"))
-    return render_template("forgot_password.html")
+        if not user:
+            flash('If that email exists, we sent you a reset link. Check your inbox + Spam.')
+            return redirect(url_for('forgot_password'))
+        token = serializer.dumps(email, salt='password-reset')
+        reset_link = url_for('reset_password', token=token, _external=True)
+        sent = send_reset_email(email, reset_link)
+        if sent:
+            flash('Reset link sent! Check your email + Spam folder.')
+        else:
+            flash('Email failed to send. Please WhatsApp us on 0907 248 8838. Link: ' + reset_link)
+        return redirect(url_for('forgot_password'))
+    return render_template('forgot_password.html')
 
-@app.route("/reset-password/<token>", methods=["GET", "POST"])
+@app.route('/reset-password/<token>', methods=['GET', 'POST'])
 def reset_password(token):
     try:
-        email = password_reset_serializer().loads(token, salt="dk-password-reset", max_age=1800)
-    except SignatureExpired:
-        flash("Your reset link has expired. Request a new one.")
-        return redirect(url_for("forgot_password"))
-    except BadSignature:
-        flash("This reset link is invalid.")
-        return redirect(url_for("forgot_password"))
-    user = User.query.filter_by(email=email).first()
-    if not user:
-        flash("Account not found.")
-        return redirect(url_for("forgot_password"))
-    if request.method == "POST":
-        password = request.form.get("password", "")
-        confirm_password = request.form.get("confirm_password", "")
-        if len(password) < 8:
-            flash("Your password must contain at least 8 characters.")
-        elif password != confirm_password:
-            flash("The passwords do not match.")
-        else:
-            user.password = generate_password_hash(password)
-            try:
-                db.session.commit()
-                flash("Password changed successfully. You can now log in.")
-                return redirect(url_for("login"))
-            except Exception:
-                db.session.rollback()
-                flash("Could not change your password. Please try again.")
-    return render_template("reset_password.html")
+        email = serializer.loads(token, salt='password-reset', max_age=3600)
+    except:
+        flash('Reset link expired or invalid. Request a new one.')
+        return redirect(url_for('forgot_password'))
+    if request.method == 'POST':
+        new_password = request.form.get('password', '')
+        confirm = request.form.get('confirm_password', '')
+        if new_password != confirm:
+            flash('Passwords do not match.')
+            return redirect(url_for('reset_password', token=token))
+        if len(new_password) < 8:
+            flash('Password must be at least 8 characters.')
+            return redirect(url_for('reset_password', token=token))
+        user = User.query.filter_by(email=email).first()
+        if user:
+            user.password = generate_password_hash(new_password)
+            db.session.commit()
+            flash('Password changed! Now login with new password.')
+            return redirect(url_for('login'))
+    return render_template('reset_password.html', token=token)
 
 @app.route("/account")
 def account():
@@ -539,10 +573,24 @@ def profile():
         return redirect(url_for("login"))
     if request.method == "POST":
         name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip()
+        phone = request.form.get("phone", "").strip()
+        address = request.form.get("address", "").strip()
+        new_password = request.form.get("new_password", "").strip()
+        confirm_password = request.form.get("confirm_password", "").strip()
         if not name:
             flash("Name cannot be empty.")
+        elif new_password and new_password != confirm_password:
+            flash("Passwords do not match.")
+        elif new_password and len(new_password) < 8:
+            flash("Password must be at least 8 characters.")
         else:
             user.name = name
+            if email: user.email = email
+            if hasattr(user, 'phone'): user.phone = phone
+            if hasattr(user, 'address'): user.address = address
+            if new_password:
+                user.password = generate_password_hash(new_password)
             try:
                 db.session.commit()
                 flash("Profile updated successfully.")
@@ -781,7 +829,7 @@ def google_callback():
         session["cart"] = saved_cart
         session.modified = True
         flash("You signed in with Google successfully.")
-        return redirect(url_for("account"))
+        return redirect('/privacy?popup=1')
     except Exception:
         db.session.rollback()
         app.logger.exception("Google sign-in failed.")

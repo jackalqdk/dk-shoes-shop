@@ -1,1 +1,57 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>Terms & Delivery | DK Shoes</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f1f1f2;padding-bottom:80px}.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}.back{font-size:22px;text-decoration:none;color:#333}.logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none}.logo span{color:#000}.container{max-width:900px;margin:12px auto;padding:0 10px}.card{background:white;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}.card h1{font-size:20px;margin-bottom:10px}.card h3{font-size:15px;margin:14px 0 6px}.card p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}.bottom-nav span{font-size:22px;display:block;line-height:1}</style></head><body><header class="header"><a href="javascript:history.back()" class="back">←</a><a href="/" class="logo">DK <span>SHOES</span></a></header><div class="container"><div class="card"><h1>Terms, Delivery & Returns 📦</h1><h3>Delivery</h3><p>📍 Kano - ₦1,000 - Same Day Delivery<br>📍 Outside Kano - ₦2,500 - 2-3 Days Delivery<br>📍 FREE Delivery on orders above ₦50,000</p><h3>Payment</h3><p>💵 Pay on Delivery - Pay cash when you receive it<br>💳 Card - Pay securely with Paystack<br>🏦 Bank Transfer - Transfer to our account</p><h3>Returns</h3><p>↩ Free returns within 7 days if product is wrong or damaged. Product must be unused, in original box. WhatsApp us: 0907 248 8838 to start return.</p><h3>Orders</h3><p>By ordering, you agree to provide correct address and phone. If we cannot reach you after 2 tries, order may be cancelled.</p></div></div><nav class="bottom-nav"><a href="/"><span>🏠</span>Home</a><a href="/categories"><span>📂</span>Categories</a><a href="/shop"><span>🛍</span>Shop</a><a href="/cart"><span>🛒</span>Cart</a><a href="/account"><span>👤</span>Account</a></nav></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Terms & Delivery | DK Shoes</title>
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="theme-color" content="#f68b1e">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f1f2;padding-bottom:80px}
+.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
+.topbar .kabo{color:white}
+.topbar .shop{color:#0a1a3a}
+.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.back{font-size:22px;text-decoration:none;color:#333}
+.logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none}
+.logo span{color:#000}
+.container{max-width:900px;margin:12px auto;padding:0 10px}
+.hero{text-align:center;padding:10px 0}
+.hero h1{font-size:22px}
+.hero p{font-size:12px;color:#888}
+.card{background:white;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h1{font-size:20px;margin-bottom:10px}
+.card h2{font-size:16px;margin-bottom:8px}
+.card h3{font-size:15px;margin:14px 0 6px}
+.card p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}
+.card ul{margin-left:18px;font-size:13px;color:#555;line-height:1.7}
+.badge{display:inline-block;padding:4px 10px;border-radius:10px;font-size:11px;font-weight:800}
+.badge.green{background:#d4edda;color:#008000}
+.badge.blue{background:#dbeafe;color:#2b5cff}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px}
+.pay-box{border:1px solid #eee;border-radius:10px;padding:10px 4px;text-align:center;background:#f9f9f9}
+.pay-box span{font-size:20px;display:block}
+.pay-box b{font-size:11px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
+.bottom-nav a.active{color:#f68b1e;font-weight:700}
+.bottom-nav span{font-size:22px;display:block;line-height:1}
+@media(max-width:480px){.pay-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
+<header class="header"><a href="javascript:history.back()" class="back">←</a><a href="/" class="logo">DK <span>SHOES</span></a><a href="#" style="margin-left:auto;text-decoration:none;font-size:20px">❔</a></header>
+<div class="container">
+<div class="hero"><div style="font-size:36px">👟</div><h1>Terms, Delivery & Returns</h1><p>DK SHOES • E-commerce • Fashion & Apparel • Last updated: November 2026</p></div>
+<div class="card"><h2>📄 Terms of Service</h2><p>By using DK SHOES - DAN KABO SHOES Nig. Ltd., you agree to our terms. Please read carefully before placing an order.</p><ul><li>All orders are subject to stock availability and confirmation.</li><li>Prices are listed in NGN (₦) and include VAT where applicable.</li><li>We sell Fashion - Shoes, Wears, Bags, Caps, Watches, Textiles, Clothing, Baby Products, Perfumes, Skin Care & Jewelry - Not only shoes!</li><li>DK SHOES reserves the right to update terms at any time.</li><li>By ordering, you agree to provide correct address and phone. If we cannot reach you after 2 tries, order may be cancelled.</li></ul></div>
+<div class="card"><h2>🚚 Delivery Information</h2><p>📍 <b>Kano</b> <span class="badge green">Same day</span><br>Orders placed before 12pm delivered same day within Kano city. Delivery Fee: <b>₦1,000</b></p><p>📍 <b>Outside Kano</b> <span class="badge blue">2-3 days</span><br>Nationwide delivery to other states typically takes 2-3 business days. Delivery Fee: <b>₦2,500</b></p><p>📍 <b>FREE Delivery</b> on orders above <b>₦50,000</b></p><p>🏪 <b>Pickup Station - FREE</b><br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano. Come & Collect. Open Mon - Sat, 8am - 8pm.</p></div>
+<div class="card"><h2>↩️ Returns</h2><p>✅ <b>Returns within 7 days</b></p><p>Items can be returned within 7 days of delivery if unused and in original packaging. Free return pickup available in Kano; shipping fee applies outside Kano.</p><ul><li>Free returns if product is wrong or damaged.</li><li>Product must be unused, in original box.</li><li>WhatsApp us: <b>0907 248 8838</b> to start return.</li><li>Refund after we check product - 2-3 days.</li></ul></div>
+<div class="card"><h2>💳 Payment Methods</h2><p>We do NOT do Pay on Delivery. Pay securely before delivery:</p><div class="pay-grid"><div class="pay-box"><span>💚</span><b>Paystack</b></div><div class="pay-box"><span>💳</span><b>Card</b></div><div class="pay-box"><span>🏦</span><b>Bank Transfer</b></div><div class="pay-box"><span>💬</span><b>WhatsApp</b></div></div><p style="margin-top:10px">• <b>Paystack • Card:</b> Debit / Credit card - Secure by Paystack<br>• <b>Bank Transfer:</b> 【entity-OPay¦canonical_name=OPay】 - DAN KABO SHOES Nig Ltd - 09072488838 - Send proof to 【entity-WhatsApp¦canonical_name=WhatsApp】<br>• <b>【entity-WhatsApp¦canonical_name=WhatsApp】 Order:</b> Confirm & pay via 【entity-WhatsApp¦canonical_name=WhatsApp】 chat - 0907 248 8838</p></div>
+<div class="card"><h2>📦 Orders</h2><p>By ordering, you agree to provide correct address and phone. Please check your size / colour before ordering. If product is out of stock, we will call you to choose another or refund you.</p></div>
+<div class="card"><h2>📞 Contact Us</h2><p>📍 Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838 / 0803 446 6999<br>📧 abdulqadirmuhammadumar420@gmail.com<br>CEO: Abdulqadir Muhammad Umar</p></div>
+</div>
+<nav class="bottom-nav"><a href="/"><span>🏠</span>Home</a><a href="/categories"><span>📂</span>Categories</a><a href="/shop"><span>🛍</span>Shop</a><a href="/wishlist"><span>❤️</span>Wishlist</a><a href="/account"><span>👤</span>Account</a></nav>
+</body>
+</html>

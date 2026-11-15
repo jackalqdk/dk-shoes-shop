@@ -1,1 +1,91 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>Contact Us | DK Shoes</title><link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}"><meta name="theme-color" content="#f68b1e"><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f1f1f2;padding-bottom:80px}.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}.back{font-size:22px;text-decoration:none;color:#333}.logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none}.logo span{color:#000}.container{max-width:900px;margin:12px auto;padding:0 10px}.card{background:white;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}.card h1{font-size:20px;margin-bottom:10px}.card p{font-size:13px;color:#555;line-height:1.7;margin:8px 0}.btn{display:flex;gap:10px;margin-top:12px}.btn a{flex:1;text-align:center;padding:12px;border-radius:25px;text-decoration:none;font-weight:800;font-size:13px}.call{background:#007bff;color:white}.wa{background:#25D366;color:white}.card label{display:block;font-size:12px;color:#666;margin:10px 0 4px}.card input,.card textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;outline:none;font-size:13px}.send{background:#f68b1e;color:white;border:none;padding:13px;border-radius:25px;font-weight:800;width:100%;margin-top:12px;cursor:pointer}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}.bottom-nav span{font-size:22px;display:block;line-height:1}</style></head><body><header class="header"><a href="javascript:history.back()" class="back">←</a><a href="/" class="logo">DK <span>SHOES</span></a></header><div class="container"><div class="card"><h1>Contact Us 📞</h1><p>📍 <b>Store:</b> Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 <b>Phone:</b> 0907 248 8838 / 0803 446 6999<br>📧 <b>Email:</b> abdulqadirmuhammadumar420@gmail.com<br>🕒 <b>Open:</b> Mon - Sat, 8am - 8pm</p><div class="btn"><a href="tel:+2349072488838" class="call">📞 Call Us</a><a href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes" target="_blank" class="wa">💬 WhatsApp</a></div></div><div class="card"><h1>Send Us a Message</h1><form method="POST" action="/contact"><label>Your Name</label><input type="text" name="name" required placeholder="Your name"><label>Your Phone</label><input type="tel" name="phone" required placeholder="080..."><label>Message</label><textarea name="message" rows="4" required placeholder="How can we help you?"></textarea><button type="submit" class="send">Send Message</button></form></div></div><nav class="bottom-nav"><a href="/"><span>🏠</span>Home</a><a href="/categories"><span>📂</span>Categories</a><a href="/shop"><span>🛍</span>Shop</a><a href="/cart"><span>🛒</span>Cart</a><a href="/account"><span>👤</span>Account</a></nav></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Contact Us | DK Shoes</title>
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="theme-color" content="#f68b1e">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f1f2;padding-bottom:80px}
+.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
+.topbar .kabo{color:white}
+.topbar .shop{color:#0a1a3a}
+.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.back{font-size:22px;text-decoration:none;color:#333}
+.logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none}
+.logo span{color:#000}
+.container{max-width:900px;margin:12px auto;padding:0 10px}
+.card{background:white;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h1{font-size:20px;margin-bottom:6px}
+.card h2{font-size:16px;margin-bottom:10px}
+.card p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}
+.btn{display:flex;gap:10px;margin-top:12px}
+.btn a{flex:1;text-align:center;padding:12px;border-radius:25px;text-decoration:none;font-weight:800;font-size:13px}
+.call{background:#007bff;color:white}
+.wa{background:#25D366;color:white}
+.card label{display:block;font-size:12px;color:#666;margin:10px 0 4px}
+.card input,.card textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;outline:none;font-size:13px}
+.card input:focus,.card textarea:focus{border-color:#f68b1e}
+.send{background:#f68b1e;color:white;border:none;padding:13px;border-radius:25px;font-weight:800;width:100%;margin-top:12px;cursor:pointer}
+.email-btn{display:block;text-align:center;background:#0a1a3a;color:white;padding:12px;border-radius:25px;text-decoration:none;font-weight:800;font-size:13px;margin-top:10px}
+.social-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:10px}
+.social{border:1px solid #eee;border-radius:12px;padding:12px 6px;text-align:center;background:#f9f9f9}
+.social .icon{font-size:26px;display:block;margin-bottom:4px}
+.social b{font-size:12px;display:block}
+.social small{font-size:10px;color:#888;display:block;margin-bottom:8px}
+.follow{display:inline-block;background:#f68b1e;color:white;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800;text-decoration:none}
+.follow.green{background:#25D366}
+.follow.black{background:#000}
+.follow.blue{background:#1877F2}
+.follow.pink{background:#E1306C}
+.visit{display:block;text-align:center;background:#f68b1e;color:white;padding:13px;border-radius:25px;text-decoration:none;font-weight:800;font-size:14px;margin-top:10px}
+.pickup{background:#fef3e9;border:1px solid #f68b1e;border-radius:10px;padding:12px;font-size:13px;line-height:1.6;margin-top:10px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
+.bottom-nav a.active{color:#f68b1e;font-weight:700}
+.bottom-nav span{font-size:22px;display:block;line-height:1}
+@media(max-width:480px){.social-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
+<header class="header"><a href="javascript:history.back()" class="back">←</a><a href="/" class="logo">DK <span>SHOES</span></a><a href="#" style="margin-left:auto;text-decoration:none;font-size:20px">❔</a></header>
+<div class="container">
+<div class="card" style="text-align:center"><h1>👟 DK SHOES</h1><p style="text-align:center">E-commerce • Kano, Nigeria • Fashion - Shoes, Wears, Bags, Caps, Watches & More!</p></div>
+<div class="card"><h2>Get in touch</h2><p>We'd love to hear from you. Fill out the form or reach us directly.</p>
+<h2 style="margin-top:12px">Contact Form</h2>
+<form method="POST" action="/contact">
+<label>Name</label><input type="text" name="name" required placeholder="👤 Enter your name">
+<label>Email</label><input type="email" name="email" required placeholder="✉️ Enter your email">
+<label>Your Phone</label><input type="tel" name="phone" required placeholder="080...">
+<label>Message</label><textarea name="message" rows="4" required placeholder="💬 How can we help you?"></textarea>
+<button type="submit" class="send">Send Message ✈️</button>
+</form>
+<a href="mailto:abdulqadirmuhammadumar420@gmail.com?subject=Hello DK Shoes&body=Hello DK Shoes, I want to ask about..." class="email-btn">✉️ Send Email Message to Us</a>
+</div>
+<div class="card"><h2>Contact Information</h2>
+<p>📍 <b>Address:</b> Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 <b>Phone:</b> 0907 248 8838 / 0803 446 6999<br>📧 <b>Email:</b> abdulqadirmuhammadumar420@gmail.com<br>🕒 <b>Open:</b> Mon - Sat, 8am - 8pm</p>
+<div class="pickup"><b>🏪 Pickup Address - FREE Pickup</b><br>DAN KABO SHOES Nig. Ltd.<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838 • Come & Collect • Open today 8am - 8pm</div>
+<div class="btn"><a href="tel:+2349072488838" class="call">📞 Call Us</a><a href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes" target="_blank" class="wa">💬 WhatsApp</a></div>
+<a href="https://dk-shoes-shop.onrender.com" target="_blank" class="visit">🌐 Visit Our Website → dk-shoes-shop.onrender.com</a>
+</div>
+<div class="card"><h2>Follow Us - Stay Updated! 👇</h2><p>Follow us for new arrivals, flash sales & fashion updates!</p>
+<div class="social-grid">
+<div class="social"><span class="icon">📸</span><b>Instagram</b><small>@dk_shoes_shop</small><a href="https://instagram.com/abdoul_kabo" target="_blank" class="follow pink">Follow Us</a></div>
+<div class="social"><span class="icon">🎵</span><b>TikTok</b><small>@dkshoes</small><a href="https://tiktok.com/@dkshoes" target="_blank" class="follow black">Follow Us</a></div>
+<div class="social"><span class="icon">📘</span><b>Facebook</b><small>DK Shoes</small><a href="https://facebook.com/61565891613603" target="_blank" class="follow blue">Follow Us</a></div>
+<div class="social"><span class="icon">💬</span><b>WhatsApp Channel</b><small>DK Shoes Channel</small><a href="https://wa.me/2349072488838?text=Hello, add me to DK Shoes Channel" target="_blank" class="follow green">Follow Us</a></div>
+<div class="social"><span class="icon">👥</span><b>WhatsApp Group</b><small>DK Shoes Group</small><a href="https://wa.me/2349072488838?text=Hello, add me to DK Shoes WhatsApp Group" target="_blank" class="follow green">Join Group</a></div>
+<div class="social"><span class="icon">𝕏</span><b>X / Twitter</b><small>@dkshoes</small><a href="https://x.com/dkshoes" target="_blank" class="follow black">Follow Us</a></div>
+<div class="social"><span class="icon">▶️</span><b>YouTube</b><small>DK Shoes</small><a href="https://youtube.com/@dkshoes" target="_blank" class="follow" style="background:#FF0000">Subscribe</a></div>
+<div class="social"><span class="icon">✈️</span><b>Telegram</b><small>@dkshoes</small><a href="https://t.me/dkshoes" target="_blank" class="follow" style="background:#229ED9">Follow Us</a></div>
+</div>
+<p style="margin-top:12px;text-align:center">Or reach us directly:</p>
+<div class="btn"><a href="mailto:abdulqadirmuhammadumar420@gmail.com" style="background:#0a1a3a;color:white">✉️ Email</a><a href="https://wa.me/2349072488838" target="_blank" class="wa">💬 WhatsApp</a><a href="tel:+2349072488838" class="call">📞 Call</a></div>
+</div>
+</div>
+<nav class="bottom-nav"><a href="/"><span>🏠</span>Home</a><a href="/categories"><span>📂</span>Categories</a><a href="/shop"><span>🛍</span>Shop</a><a href="/wishlist"><span>❤️</span>Wishlist</a><a href="/account"><span>👤</span>Account</a></nav>
+</body>
+</html>

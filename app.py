@@ -903,14 +903,28 @@ with app.app_context():
     db.create_all()
     try:
         from sqlalchemy import text
-        for col, typ in [("category","VARCHAR(100)"),("subcategory","VARCHAR(100)"),("brand","VARCHAR(100)"),("old_price","FLOAT")]:
+        # List of ALL columns Product must have
+        cols = [
+            ("size", "VARCHAR(200)"),
+            ("category", "VARCHAR(100)"),
+            ("subcategory", "VARCHAR(100)"),
+            ("brand", "VARCHAR(100)"),
+            ("old_price", "FLOAT"),
+            ("created_at", "TIMESTAMP"),
+        ]
+        for col, typ in cols:
             try:
                 db.session.execute(text(f"SELECT {col} FROM product LIMIT 1"))
-                db.session.execute(text("COMMIT"))
-            except:
-                db.session.rollback()
-                db.session.execute(text(f"ALTER TABLE product ADD COLUMN {col} {typ}"))
                 db.session.commit()
+            except Exception:
+                db.session.rollback()
+                try:
+                    db.session.execute(text(f"ALTER TABLE product ADD COLUMN {col} {typ}"))
+                    db.session.commit()
+                    print(f"Added missing column: {col}")
+                except Exception as e:
+                    print(f"Could not add {col}: {e}")
+                    db.session.rollback()
     except Exception as e:
         print("Migration:", e)
         db.session.rollback()

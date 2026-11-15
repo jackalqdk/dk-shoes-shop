@@ -4,13 +4,17 @@ from datetime import datetime
 db = SQLAlchemy()
 
 class Product(db.Model):
-    __tablename__ = 'product'
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    price = db.Column(db.Float, nullable=False)
+    name = db.Column(db.String(200), nullable=False)
     description = db.Column(db.Text)
-    image = db.Column(db.String(200))
-    size = db.Column(db.String(100), nullable=True)
+    price = db.Column(db.Float, nullable=False)
+    old_price = db.Column(db.Float, default=0)
+    image = db.Column(db.String(500))
+    size = db.Column(db.String(200))  # e.g "38,39,40,41" or "M,L,XL"
+    category = db.Column(db.String(100), default="Shoes")  # Main: Shoes, Bags, Wears...
+    subcategory = db.Column(db.String(100), default="")  # Men, Women, Kids...
+    brand = db.Column(db.String(100), default="")  # Nike, Adidas, DK...
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class User(db.Model):
     __tablename__ = 'user'

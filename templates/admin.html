@@ -3,195 +3,186 @@
 <head>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>DK Shoes | Admin Dashboard</title>
 <style>
-body{background:#f5f5f5;color:#222;font-family:Arial,sans-serif;margin:0;padding-bottom:30px}
-.admin-header{background:#f68b1e;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-.admin-container{max-width:900px;margin:20px auto;padding:0 15px}
-.admin-card{background:white;padding:20px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin-bottom:20px}
-.admin-card h2{color:#333;margin:0 0 8px 0;font-size:18px}
-.admin-card label{display:block;margin:12px 0 6px;font-weight:700;font-size:13px}
-.admin-card input,.admin-card textarea,.admin-card select{display:block;width:100%;padding:11px;border:1px solid #ccc;border-radius:6px;background:#fff;box-sizing:border-box;outline:none;font-size:14px}
-.admin-card input:focus,.admin-card textarea:focus{border-color:#f68b1e}
-.admin-card textarea{min-height:90px;resize:vertical}
-.admin-card button{width:100%;margin-top:18px;padding:12px;background:#f68b1e;color:white;border:none;border-radius:6px;font-weight:700;font-size:14px;cursor:pointer}
-.admin-card button:hover{background:#e07a15}
-.admin-links{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
-.admin-links a{display:inline-block;padding:8px 14px;background:#f68b1e;color:white;border-radius:5px;text-decoration:none;font-size:13px;font-weight:700}
-.photo-box{border:2px dashed #f68b1e;border-radius:10px;padding:15px;background:#fff8f0;margin-top:6px}
-.photo-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.photo-row input{flex:1;margin:0}
-.photo-row button{width:auto!important;margin:0!important;padding:8px 12px!important;background:#ff4444!important;font-size:12px}
-.add-photo-btn{background:white!important;color:#f68b1e!important;border:2px dashed #f68b1e!important;width:100%;padding:10px!important;border-radius:8px;font-weight:700}
-.add-photo-btn:hover{background:#fff8f0!important}
-.manage-toggle{width:100%;background:#222!important;color:white;padding:14px!important;font-size:15px;border-radius:10px}
-.manage-toggle:hover{background:#000!important}
-#manageSection{display:none}
-#manageSection.show{display:block}
-.product-row{display:flex;gap:15px;padding:15px 0;border-bottom:1px solid #eee;align-items:center}
-.product-row img{width:80px;height:80px;object-fit:cover;background:#f9f9f9;border-radius:6px;border:1px solid #eee}
+*{box-sizing:border-box}
+body{background:#f1f1f2;color:#222;font-family:Arial,sans-serif;margin:0;padding-bottom:80px}
+.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
+.topbar .kabo{color:white}.topbar .shop{color:#0a1a3a}
+.admin-header{background:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.admin-container{max-width:900px;margin:15px auto;padding:0 12px}
+.top-btns{display:flex;gap:8px;margin-bottom:14px}
+.top-btns a{flex:1;text-align:center;padding:12px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white}
+.btn-orders{background:#ff6b00}.btn-manage{background:#0a1a3a}.btn-shop{background:#25D366}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-btn{background:white;border:1px solid #eee;border-radius:12px;padding:16px 8px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.cat-btn b{display:block;font-size:13px;margin-top:6px}.cat-btn span{font-size:28px}.cat-btn small{color:#888;font-size:11px}
+.admin-card{background:white;padding:18px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin-bottom:15px}
+.admin-card h2{margin:0 0 8px;font-size:18px}
+label{display:block;margin:12px 0 6px;font-weight:700;font-size:13px}
+input,textarea,select{display:block;width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;background:#fff;box-sizing:border-box;outline:none;font-size:14px}
+input:focus,textarea:focus,select:focus{border-color:#f68b1e}
+textarea{min-height:80px}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+.submit-btn{width:100%;margin-top:18px;padding:13px;background:#f68b1e;color:white;border:none;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer}
+.back-btn{display:inline-block;margin-bottom:10px;color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.photo-box{border:2px dashed #f68b1e;border-radius:10px;padding:12px;background:#fff8f0;margin-top:6px}
+.photo-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}.photo-row input{flex:1;margin:0}.photo-row button{width:auto!important;margin:0!important;padding:8px 12px!important;background:#ff4444!important;color:white;border:none;border-radius:6px}
+.add-photo-btn{background:white!important;color:#f68b1e!important;border:2px dashed #f68b1e!important;width:100%;padding:10px!important;border-radius:8px;font-weight:700;cursor:pointer}
+.size-box{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.size-box label{margin:0;font-weight:400;font-size:13px;background:#f5f5f5;padding:8px 12px;border-radius:20px;cursor:pointer;border:1px solid #ddd;display:flex;gap:5px;align-items:center}
+.size-box label input{width:auto;margin:0}
+.size-box label:has(input:checked){background:#fff3e0;border-color:#f68b1e;color:#f68b1e;font-weight:700}
 .flash{padding:10px;border-radius:6px;margin-bottom:12px;font-size:13px;background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9}
+.product-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee;align-items:center}
+.product-row img{width:70px;height:70px;object-fit:cover;border-radius:8px}
 .delete-btn{background:#ff4444!important;color:white;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;font-weight:700;font-size:12px}
-.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.preview img{width:70px;height:70px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}.bottom-nav a.active{color:#f68b1e;font-weight:700}.bottom-nav span{font-size:22px;display:block}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-
+<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="admin-header">
-<div>
-<h1 style="margin:0;font-size:20px">DK SHOES — Admin Dashboard</h1>
-<p style="margin:2px 0 0 0;font-size:11px">DAN KABO SHOES Nig. Ltd.</p>
-</div>
-<div style="display:flex;gap:10px">
-<a href="/admin/orders" style="background:white;color:#f68b1e;padding:6px 12px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:700">📦 Orders</a>
-</div>
+<div><h1 style="margin:0;font-size:18px">👟 DK SHOES — Admin</h1><p style="margin:2px 0 0;color:#888;font-size:11px">DAN KABO SHOES Nig. Ltd.</p></div>
+<div style="font-size:22px">🔔 👤</div>
 </header>
-
 <main class="admin-container">
+{% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
 
-<div class="admin-links">
-<a href="{{ url_for('admin_orders') }}">📦 Manage Customer Orders</a>
+<!-- ===== DASHBOARD VIEW ===== -->
+<div id="dashboardView">
+<div class="top-btns">
+<a href="/admin/orders" class="btn-orders">📦 Manage<br>Orders</a>
+<a href="#" onclick="showManage();return false" class="btn-manage">📦 Manage / Edit<br>Products ({{ products|length if products else 0 }})</a>
+<a href="/shop" class="btn-shop">🛍 View<br>Shop</a>
+</div>
+<h2 style="font-size:16px;margin:14px 0 10px">Choose Category To Add Product:</h2>
+<div class="cat-grid">
+<button class="cat-btn" onclick="openCategory('Shoes','👟')"><span>👟</span><b>Shoes</b><small>Men, Women, Kids...</small></button>
+<button class="cat-btn" onclick="openCategory('Wears','👕')"><span>👕</span><b>Wears</b><small>Shirts, Trousers...</small></button>
+<button class="cat-btn" onclick="openCategory('Bags','👜')"><span>👜</span><b>Bags</b><small>Handbags, Backpacks...</small></button>
+<button class="cat-btn" onclick="openCategory('Watches','⌚')"><span>⌚</span><b>Watches</b><small>Men, Women...</small></button>
+<button class="cat-btn" onclick="openCategory('Textiles','🧵')"><span>🧵</span><b>Textiles</b><small>Ankara, Lace...</small></button>
+<button class="cat-btn" onclick="openCategory('Clothing','👗')"><span>👗</span><b>Clothing</b><small>Dresses, Gowns...</small></button>
+<button class="cat-btn" onclick="openCategory('Baby','👶')"><span>👶</span><b>Baby</b><small>Baby Clothes, Shoes...</small></button>
+<button class="cat-btn" onclick="openCategory('Perfumes','🌸')"><span>🌸</span><b>Perfumes</b><small>Men, Women...</small></button>
+<button class="cat-btn" onclick="openCategory('Skin Care','🧴')"><span>🧴</span><b>Skin Care</b><small>Creams, Lotions...</small></button>
+<button class="cat-btn" onclick="openCategory('Jewelry','💍')"><span>💍</span><b>Jewelry</b><small>Necklace, Rings...</small></button>
+<button class="cat-btn" onclick="openCategory('Caps','🧢')"><span>🧢</span><b>Caps</b><small>Face Caps...</small></button>
+<button class="cat-btn" onclick="openCategory('Others','📦')"><span>📦</span><b>Others</b><small>Any Product</small></button>
+</div>
 </div>
 
-{% with messages = get_flashed_messages() %}
-{% if messages %}
-{% for m in messages %}
-<div class="flash">{{ m }}</div>
-{% endfor %}
-{% endif %}
-{% endwith %}
-
+<!-- ===== ADD PRODUCT VIEW - CHANGES PER CATEGORY ===== -->
+<div id="addView" class="hidden">
+<a href="#" class="back-btn" onclick="showDashboard();return false">← Back to Dashboard</a>
 <section class="admin-card">
-<h2>Add a New Shoe</h2>
-<p style="color:#777;font-size:12px;margin:0 0 12px 0">Enter your product details below to add a shoe to your online store.</p>
-
-<form method="POST" enctype="multipart/form-data">
-
-<label for="name">Product Name</label>
-<input type="text" id="name" name="name" placeholder="e.g. DK Classic Leather Shoe" required>
-
-<label for="price">Price (₦)</label>
-<input type="number" id="price" name="price" min="0" step="0.01" placeholder="e.g. 25000" required>
-
-<label>Old Price (₦) - For discount badge</label>
-<input type="number" name="old_price" step="0.01" placeholder="e.g. 35000 (shows -29%)">
-
-<label>Category</label>
-<select name="category">
-<option value="men">Men Shoes</option>
-<option value="women">Women Shoes</option>
-<option value="kids">Kids Shoes</option>
-<option value="sports">Sports</option>
-<option value="casual">Casual</option>
-<option value="formal">Formal</option>
-</select>
-
-<label for="description">Product Description</label>
-<textarea id="description" name="description" placeholder="Describe the shoe, material, comfort and style."></textarea>
-
-<!-- SINGLE ADD PHOTO BUTTON - WITH ADD ANOTHER PHOTO -->
-<label>Product Photos</label>
+<h2 id="addTitle">Add New Product</h2>
+<p id="addSub" style="color:#777;font-size:12px;margin:0 0 12px">Fill details below.</p>
+<form method="POST" enctype="multipart/form-data" id="addForm">
+<input type="hidden" name="category" id="formCategory" value="Shoes">
+<label>Product Name</label>
+<input type="text" name="name" placeholder="e.g. DK Classic Leather Shoe" required>
+<div class="row2"><div><label>Price (₦)</label><input type="number" name="price" min="0" step="0.01" placeholder="25000" required></div>
+<div><label>Old Price (₦) - For Discount</label><input type="number" name="old_price" step="0.01" placeholder="35000 (shows -29%)"></div></div>
+<label>Product Description</label>
+<textarea name="description" placeholder="Describe material, comfort, style..."></textarea>
+<label>Category - Inside <span id="catLabel">Shoes</span></label>
+<select name="subcategory" id="subcatSelect"></select>
+<label>Brand - Shoe / Product Brand</label>
+<input type="text" name="brand" id="brandInput" placeholder="e.g. 【entity-Nike¦canonical_name=Nike】, 【entity-Adidas¦canonical_name=Adidas】, DK, 【entity-Gucci¦canonical_name=Gucci】...">
+<div id="sizeSection">
+<label>Size - Tick sizes available (Customer will choose in Product Details)</label>
+<div class="size-box" id="sizeBox"></div>
+<p style="font-size:11px;color:#777;margin:6px 0 0">Or type custom sizes:</p>
+<input type="text" name="size" placeholder="e.g. 38,39,40,41 or M,L,XL - Leave empty if using ticks above">
+</div>
+<label>Product Photos - Multiple Photos!</label>
 <div class="photo-box">
 <div id="photoContainer">
-<div class="photo-row">
-<input type="file" name="image" accept="image/*" required onchange="previewPhotos(this)">
+<div class="photo-row"><input type="file" name="image" accept="image/*" required onchange="previewPhotos(this)"></div>
+<div class="photo-row"><input type="file" name="extra_images" accept="image/*" onchange="previewPhotos(this)"></div>
 </div>
-<div class="photo-row">
-<input type="file" name="extra_images" accept="image/*" onchange="previewPhotos(this)">
-</div>
-</div>
-<div class="preview" id="previewBox"></div>
+<div class="preview" id="previewBox" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
 <button type="button" class="add-photo-btn" onclick="addAnotherPhoto()">+ Add Another Photo</button>
-<p style="font-size:11px;color:#777;margin:8px 0 0 0;text-align:center">Click "+ Add Another Photo" to add more photos for this one product!</p>
+<p style="font-size:11px;color:#777;text-align:center">Click "+ Add Another Photo" to add more photos!</p>
 </div>
-
-<button type="submit">＋ ADD PRODUCT TO SHOP</button>
+<button type="submit" class="submit-btn">＋ ADD PRODUCT TO SHOP</button>
 </form>
 </section>
+</div>
 
-<!-- MANAGE YOUR PRODUCTS HIDDEN INSIDE BUTTON -->
-<button class="manage-toggle" onclick="toggleManage()">📦 Manage Your Products ({{ products|length if products else 0 }}) ▼ Click to Open</button>
-
-<div id="manageSection">
-<section class="admin-card" style="margin-top:15px">
-<h2>Manage Your Products ({{ products|length if products else 0 }})</h2>
-<p style="color:#777;font-size:12px;margin:0 0 15px 0">View, edit, and delete shoes in your store.</p>
-
+<!-- ===== MANAGE PRODUCTS VIEW ===== -->
+<div id="manageView" class="hidden">
+<a href="#" class="back-btn" onclick="showDashboard();return false">← Back to Dashboard</a>
+<section class="admin-card">
+<h2>Manage / Edit Products ({{ products|length if products else 0 }})</h2>
 {% for product in products %}
 <div class="product-row">
-{% if product.image and product.image.startswith('http') %}
-<img src="{{ product.image }}" alt="{{ product.name }}">
-{% elif product.image %}
-<img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
-{% else %}
-<img src="https://via.placeholder.com/80" alt="{{ product.name }}">
-{% endif %}
-<div style="flex:1">
-<h3 style="margin:0;font-size:14px">{{ product.name }}</h3>
-<p style="margin:3px 0;font-size:13px;font-weight:700">₦{{ "{:,.0f}".format(product.price) }}</p>
-<p style="margin:0;font-size:11px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px">{{ product.description }}</p>
-{% if product.extra_images %}
-<p style="font-size:11px;color:#f68b1e;margin:4px 0 0 0">📷 + {{ product.extra_images|length }} more photos</p>
-{% endif %}
-<div style="display:flex;gap:8px;margin-top:8px">
-<a href="{{ url_for('edit_product', product_id=product.id) }}" style="background:#f68b1e;color:white;padding:6px 10px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700">Edit</a>
-<form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this product?');" style="margin:0">
-<button type="submit" class="delete-btn">Delete</button>
-</form>
-</div>
-</div>
-</div>
-{% else %}
-<p style="font-size:13px;color:#777">No products have been added yet.</p>
-{% endfor %}
+{% if product.image and product.image.startswith('http') %}<img src="{{ product.image }}">{% elif product.image %}<img src="{{ url_for('static', filename='images/' + product.image) }}">{% else %}<img src="https://via.placeholder.com/80">{% endif %}
+<div style="flex:1"><h3 style="margin:0;font-size:14px">{{ product.name }}</h3>
+<p style="margin:3px 0;font-size:13px;font-weight:700">₦{{ "{:,.0f}".format(product.price) }} {% if product.old_price and product.old_price > product.price %}<span style="color:#999;text-decoration:line-through;font-weight:400">₦{{ "{:,.0f}".format(product.old_price) }}</span>{% endif %}</p>
+<p style="margin:0;font-size:11px;color:#777">{{ product.category if product.category else '' }} {% if product.subcategory %}• {{ product.subcategory }}{% endif %} {% if product.brand %}• Brand: {{ product.brand }}{% endif %} {% if product.size %}• Sizes: {{ product.size }}{% endif %}</p>
+<div style="display:flex;gap:8px;margin-top:8px"><a href="{{ url_for('edit_product', product_id=product.id) }}" style="background:#f68b1e;color:white;padding:6px 10px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700">Edit</a>
+<form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST" onsubmit="return confirm('Delete this product?');" style="margin:0"><button class="delete-btn">Delete</button></form></div></div></div>
+{% else %}<p>No products yet.</p>{% endfor %}
 </section>
 </div>
-
 </main>
-
-<footer style="text-align:center;padding:15px;color:#666;font-size:11px;background:white;margin-top:15px">
-© 2026 DK Shoes Admin - Kano, Zoo Road, Amana Plaza
-</footer>
-
+<div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 DK Shoes Admin - Kano, Zoo Road, Amana Plaza</div>
+<nav class="bottom-nav"><a href="/admin" class="active"><span>📊</span>Dashboard</a><a href="#" onclick="showManage();return false"><span>📦</span>Products</a><a href="/admin/orders"><span>📋</span>Orders</a><a href="/"><span>⚙️</span>Shop</a></nav>
 <script>
-function toggleManage(){
-  let sec = document.getElementById('manageSection');
-  sec.classList.toggle('show');
-  let btn = document.querySelector('.manage-toggle');
-  if(sec.classList.contains('show')){
-    btn.textContent = '📦 Manage Your Products ▲ Click to Close';
-    sec.scrollIntoView({behavior:'smooth'});
+var SUBCATS = {
+"Shoes":["Men","Women","Kids","Sports","Casual","Formal","Sneakers","Boots","Sandals","Slippers","Loafers"],
+"Wears":["Men Wears","Women Wears","Kids Wears","Shirts","Trousers","Suits","Native Wear","T-Shirts"],
+"Bags":["Handbags","Backpacks","School Bags","Travel Bags","Laptop Bags","Purses"],
+"Watches":["Men Watches","Women Watches","Kids Watches","Smart Watches","Luxury"],
+"Textiles":["Ankara","Lace","Chiffon","Cotton","Silk","George"],
+"Clothing":["Dresses","Gowns","Skirts","Blouses","Abaya","Hijab","Jalabiya"],
+"Baby":["Baby Clothes","Baby Shoes","Baby Bags","Toys","Diapers"],
+"Perfumes":["Men Perfumes","Women Perfumes","Unisex","Body Spray","Oud"],
+"Skin Care":["Face Cream","Body Lotion","Soap","Serum","Sunscreen","Hair Care"],
+"Jewelry":["Necklace","Rings","Earrings","Bracelets","Watches Set","Gold","Silver"],
+"Caps":["Face Caps","Hats","Beanies","Berets"],
+"Others":["Others"]
+};
+var SIZES = {
+"Shoes":["38","39","40","41","42","43","44","45","46","47"],
+"Wears":["S","M","L","XL","XXL","XXXL"],
+"Clothing":["S","M","L","XL","XXL","XXXL"],
+"Baby":["0-6M","6-12M","1Y","2Y","3Y","4Y","5Y"],
+"Caps":["Free Size","S","M","L"],
+"Textiles":["2 Yards","3 Yards","4 Yards","5 Yards","6 Yards"],
+"Others":[]
+};
+function openCategory(cat, icon){
+  document.getElementById('dashboardView').classList.add('hidden');
+  document.getElementById('manageView').classList.add('hidden');
+  document.getElementById('addView').classList.remove('hidden');
+  document.getElementById('formCategory').value = cat;
+  document.getElementById('addTitle').textContent = icon + ' Add ' + cat + ' Product';
+  document.getElementById('addSub').textContent = 'You are adding a ' + cat + ' product. Fill all options below.';
+  document.getElementById('catLabel').textContent = cat;
+  var sel = document.getElementById('subcatSelect'); sel.innerHTML='';
+  (SUBCATS[cat]||["Others"]).forEach(function(s){ var o=document.createElement('option'); o.value=s; o.textContent=s; sel.appendChild(o); });
+  document.getElementById('brandInput').placeholder = 'e.g. ' + (cat=='Shoes' ? '【entity-Nike¦canonical_name=Nike】, 【entity-Adidas¦canonical_name=Adidas】, DK...' : cat=='Wears' ? 'DK, 【entity-Zara¦canonical_name=Zara】, 【entity-H&M¦canonical_name=H&M】...' : cat=='Bags' ? '【entity-Gucci¦canonical_name=Gucci】, LV, DK...' : 'Brand name...');
+  var box = document.getElementById('sizeBox'); box.innerHTML='';
+  var list = SIZES[cat] || [];
+  if(list.length==0){
+    document.getElementById('sizeSection').style.display='none';
   } else {
-    btn.textContent = '📦 Manage Your Products ({{ products|length if products else 0 }}) ▼ Click to Open';
+    document.getElementById('sizeSection').style.display='block';
+    list.forEach(function(sz){ var lab=document.createElement('label'); lab.innerHTML='<input type="checkbox" name="sizes" value="'+sz+'"> '+sz; box.appendChild(lab); });
   }
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function addAnotherPhoto(){
-  let container = document.getElementById('photoContainer');
-  let div = document.createElement('div');
-  div.className = 'photo-row';
-  div.innerHTML = '<input type="file" name="extra_images" accept="image/*" onchange="previewPhotos(this)"><button type="button" onclick="this.parentElement.remove()">✕</button>';
-  container.appendChild(div);
-}
-function previewPhotos(input){
-  let box = document.getElementById('previewBox');
-  if(input.files && input.files[0]){
-    let reader = new FileReader();
-    reader.onload = function(e){
-      let img = document.createElement('img');
-      img.src = e.target.result;
-      box.appendChild(img);
-    };
-    reader.readAsDataURL(input.files[0]);
-  }
-}
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/static/sw.js');
-}
+function showDashboard(){ document.getElementById('addView').classList.add('hidden'); document.getElementById('manageView').classList.add('hidden'); document.getElementById('dashboardView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
+function showManage(){ document.getElementById('dashboardView').classList.add('hidden'); document.getElementById('addView').classList.add('hidden'); document.getElementById('manageView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
+function addAnotherPhoto(){ var c=document.getElementById('photoContainer'); var d=document.createElement('div'); d.className='photo-row'; d.innerHTML='<input type="file" name="extra_images" accept="image/*" onchange="previewPhotos(this)"><button type="button" onclick="this.parentElement.remove()">✕</button>'; c.appendChild(d); }
+function previewPhotos(input){ var box=document.getElementById('previewBox'); if(input.files && input.files[0]){ var r=new FileReader(); r.onload=function(e){ var img=document.createElement('img'); img.src=e.target.result; img.style.cssText='width:70px;height:70px;object-fit:cover;border-radius:6px;border:1px solid #ddd'; box.appendChild(img); }; r.readAsDataURL(input.files[0]); } }
 </script>
 </body>
 </html>

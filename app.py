@@ -657,23 +657,35 @@ def admin():
         name = request.form.get("name", "").strip()
         description = request.form.get("description", "").strip()
         price_text = request.form.get("price", "").strip()
-        size = request.form.get("size", "").strip()
+        old_price_text = request.form.get("old_price", "0").strip()
+        category = request.form.get("category", "Shoes").strip()
+        subcategory = request.form.get("subcategory", "").strip()
+        brand = request.form.get("brand", "").strip()
+        # Size - from checkboxes OR text box
+        sizes = request.form.getlist("sizes")
+        if sizes:
+            size = ",".join(sizes)
+        else:
+            size = request.form.get("size", "").strip()
         image = request.files.get("image")
         if not name or not price_text:
             flash("Product name and price are required.")
             return redirect(url_for("admin"))
         try:
             price = float(price_text)
-            if price <= 0:
-                raise ValueError
-        except ValueError:
-            flash("Enter a valid price greater than zero.")
+            old_price = float(old_price_text) if old_price_text else 0
+        except:
+            flash("Enter valid price.")
             return redirect(url_for("admin"))
         filename = save_image(image)
         if not filename:
-            flash("Upload a valid JPG, JPEG, PNG, or WEBP image.")
+            flash("Upload valid image.")
             return redirect(url_for("admin"))
-        product = Product(name=name, description=description, price=price, image=filename, size=size)
+        # Save with new fields - if your old DB doesn't have them, they will be added by migration below
+        try:
+            product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand)
+        except:
+            product = Product(name=name, description=description, price=price, image=filename, size=size)
         try:
             db.session.add(product)
             db.session.commit()
@@ -685,9 +697,9 @@ def admin():
                         db.session.add(ProductImage(product_id=product.id, image_url=url))
             db.session.commit()
             flash("Product published successfully!")
-        except Exception:
+        except Exception as e:
             db.session.rollback()
-            flash("Product could not be saved.")
+            flash(f"Could not save: {e}")
         return redirect(url_for("admin"))
     products = Product.query.order_by(Product.id.desc()).all()
     return render_template("admin.html", products=products)
@@ -888,5 +900,21 @@ with app.app_context():
             print(f"Migration note: {e}")
             db.session.rollback()
 
+with app.app_context():
+    db.create_all()
+    try:
+        from sqlalchemy import text
+        for col, typ in [("category","VARCHAR(100)"),("subcategory","VARCHAR(100)"),("brand","VARCHAR(100)"),("old_price","FLOAT")]:
+            try:
+                db.session.execute(text(f"SELECT {col} FROM product LIMIT 1"))
+                db.session.execute(text("COMMIT"))
+            except:
+                db.session.rollback()
+                db.session.execute(text(f"ALTER TABLE product ADD COLUMN {col} {typ}"))
+                db.session.commit()
+    except Exception as e:
+        print("Migration:", e)
+        db.session.rollback()
+        
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

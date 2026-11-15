@@ -899,7 +899,6 @@ with app.app_context():
         except Exception as e:
             print(f"Migration note: {e}")
             db.session.rollback()
-
 with app.app_context():
     db.create_all()
     try:
@@ -915,6 +914,6 @@ with app.app_context():
     except Exception as e:
         print("Migration:", e)
         db.session.rollback()
-        
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

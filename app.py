@@ -717,21 +717,31 @@ def edit_product(product_id):
         name = request.form.get("name", "").strip()
         description = request.form.get("description", "").strip()
         price_text = request.form.get("price", "").strip()
+        old_price_text = request.form.get("old_price", "0").strip()
+        category = request.form.get("category", "Shoes").strip()
+        subcategory = request.form.get("subcategory", "").strip()
+        brand = request.form.get("brand", "").strip()
+        sizes = request.form.getlist("sizes")
+        size = ",".join(sizes) if sizes else request.form.get("size", "").strip()
         image = request.files.get("image")
         if not name or not price_text:
             flash("Product name and price are required.")
             return redirect(url_for("edit_product", product_id=product.id))
         try:
             price = float(price_text)
-            if price <= 0:
-                raise ValueError
+            old_price = float(old_price_text) if old_price_text else 0
+            if price <= 0: raise ValueError
         except ValueError:
             flash("Enter a valid price greater than zero.")
             return redirect(url_for("edit_product", product_id=product.id))
         product.name = name
         product.description = description
         product.price = price
-        product.size = request.form.get("size", "").strip()
+        product.old_price = old_price
+        product.category = category
+        product.subcategory = subcategory
+        product.brand = brand
+        product.size = size
         if image and image.filename:
             filename = save_image(image)
             if not filename:
@@ -747,6 +757,13 @@ def edit_product(product_id):
         try:
             db.session.commit()
             flash("Product updated successfully!")
+            # MULTIPLE PRODUCT EDIT - Save & Edit Next
+            if request.form.get("action") == "next":
+                nxt = Product.query.filter(Product.id > product.id).order_by(Product.id.asc()).first()
+                if nxt:
+                    return redirect(url_for("edit_product", product_id=nxt.id))
+                flash("That was the last product!")
+                return redirect(url_for("admin"))
             return redirect(url_for("admin"))
         except Exception:
             db.session.rollback()

@@ -1,48 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-<meta name="theme-color" content="#f68b1e">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DK Shoes">
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Edit Product | DK Shoes</title>
 <style>
 body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
-.edit-container { max-width:650px; margin:30px auto; padding:25px; background:white; border-radius:12px; box-shadow:0 3px 15px rgba(0,0,0,0.1); }
-.edit-container h1 { color:#f68b1e; margin-bottom:8px; font-size:20px; }
+.edit-container { max-width:650px; margin:15px auto; padding:20px; background:white; border-radius:12px; box-shadow:0 3px 15px rgba(0,0,0,0.1); }
+.edit-container h1 { color:#111; margin-bottom:4px; font-size:20px; }
 .edit-container p { color:#555; font-size:13px; }
 .form-group { margin-bottom:16px; }
 .form-group label { display:block; font-weight:700; margin-bottom:6px; font-size:13px; }
 .form-group input, .form-group textarea, .form-group select { width:100%; padding:11px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box; font-size:14px; outline:none; }
-.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:#f68b1e; }
-.form-group textarea { min-height:100px; resize:vertical; }
-.current-image { width:180px; height:180px; object-fit:contain; display:block; margin:10px 0; border:1px solid #eee; border-radius:8px; padding:8px; background:#f9f9f9; }
-.save-button, .cancel-button { display:inline-block; padding:11px 20px; border:none; border-radius:6px; text-decoration:none; cursor:pointer; font-size:14px; font-weight:700; }
-.save-button { background:#f68b1e; color:white; }
-.save-button:hover { background:#e07a15; }
-.cancel-button { background:#eee; color:#333; margin-left:8px; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:#111; }
+.form-group textarea { min-height:90px; resize:vertical; }
+.current-image { width:100%; max-height:320px; object-fit:contain; display:block; margin:10px 0; border:1px solid #eee; border-radius:8px; padding:8px; background:#f9f9f9; }
+.thumb { width:70px; height:70px; object-fit:cover; border-radius:6px; border:1px solid #ddd; }
+.save-button, .next-button, .cancel-button { display:inline-block; padding:11px 18px; border:none; border-radius:6px; text-decoration:none; cursor:pointer; font-size:14px; font-weight:700; }
+.save-button { background:#111; color:white; }
+.next-button { background:#f68b1e; color:white; margin-left:6px; }
+.cancel-button { background:#eee; color:#333; margin-left:6px; }
 .flash { padding:10px; border-radius:6px; margin-bottom:12px; font-size:13px; background:#fef3e9; color:#a35a00; border:1px solid #ffe0b3; }
+.size-box { display:flex; flex-wrap:wrap; gap:8px; }
+.size-box label { font-weight:400; border:1px solid #ddd; padding:8px 12px; border-radius:6px; cursor:pointer; font-size:13px; display:flex; gap:6px; align-items:center; }
+.size-box input { width:auto; }
 </style>
 </head>
 <body>
 
-<div style="background:#f68b1e; color:white; text-align:center; padding:5px; font-size:11px;">DK Shoes Admin Panel</div>
+<div style="background:#111; color:white; text-align:center; padding:6px; font-size:12px; font-weight:800;">KABO <span style="color:#f68b1e;">SHOP</span> Admin</div>
 
 <header style="background:white; padding:10px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 4px rgba(0,0,0,0.05);">
-<a href="/" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DK SHOES ADMIN</a>
+<a href="/" style="text-decoration:none; color:#111; font-weight:900; font-size:20px;">KABO <span style="color:#f68b1e;">SHOP</span></a>
 <a href="/admin" style="text-decoration:none; color:#333; font-size:13px; font-weight:700;">← Dashboard</a>
 </header>
 
 <main class="edit-container">
 
 <h1>Edit Product</h1>
-<p>Update the product information for your DK Shoes store. ID: {{ product.id }}</p>
+<p>Update everything for this product. ID: {{ product.id }}</p>
 
 {% with messages = get_flashed_messages() %}
 {% if messages %}
@@ -54,99 +50,145 @@ body { background:#f5f5f5; margin:0; font-family:Arial,sans-serif; }
 
 <form method="POST" enctype="multipart/form-data">
 
+<!-- 1. IMAGE FIRST - Like Add Product -->
 <div class="form-group">
-<label for="name">Product Name</label>
+<label>1. Product Image - Main Photo</label>
+{% if product.image %}
+<img class="current-image" src="{% if product.image.startswith('http') %}{{ product.image }}{% else %}{{ url_for('static', filename='images/' + product.image) }}{% endif %}" alt="{{ product.name }}">
+{% else %}
+<p style="font-size:13px; color:#777;">No image yet.</p>
+{% endif %}
+<label for="image" style="margin-top:8px;">Choose New Main Image (Optional - leave empty to keep old)</label>
+<input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp">
+</div>
+
+<div class="form-group">
+<label>More Photos (Multiple - Optional)</label>
+{% if product.images %}
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+{% for img in product.images %}
+<img class="thumb" src="{{ img.image_url }}">
+{% endfor %}
+</div>
+{% endif %}
+<input type="file" name="extra_images" accept=".jpg,.jpeg,.png,.webp" multiple>
+<small style="font-size:11px; color:#777;">Hold Ctrl to select many photos. New photos will be added, old ones stay.</small>
+</div>
+
+<!-- 2. NAME -->
+<div class="form-group">
+<label for="name">2. Product Name</label>
 <input type="text" id="name" name="name" value="{{ product.name }}" required>
 </div>
 
+<!-- 3. CATEGORY - Same as Add Product -->
 <div class="form-group">
-<label for="price">Price (₦)</label>
-<input type="number" id="price" name="price" min="0" step="0.01" value="{{ product.price }}" required>
-</div>
-
-<div class="form-group">
-<label>Old Price (₦) - For -% badge</label>
-<input type="number" name="old_price" step="0.01" value="{{ product.old_price if product.old_price is defined else product.price*1.4 }}">
-</div>
-
-<div class="form-group">
-<label>Category</label>
-<select name="category">
-<option value="men" {% if product.category == 'men' %}selected{% endif %}>Men Shoes</option>
-<option value="women" {% if product.category == 'women' %}selected{% endif %}>Women Shoes</option>
-<option value="kids" {% if product.category == 'kids' %}selected{% endif %}>Kids Shoes</option>
-<option value="sports" {% if product.category == 'sports' %}selected{% endif %}>Sports</option>
-<option value="casual" {% if product.category == 'casual' %}selected{% endif %}>Casual</option>
-<option value="formal" {% if product.category == 'formal' %}selected{% endif %}>Formal</option>
+<label>3. Category</label>
+<select name="category" id="category" onchange="updateSub()" required>
+{% for c in ["Shoes","Wears","Bags","Caps","Watches","Textiles","Clothing","Baby","Perfumes","Skin Care","Jewelry"] %}
+<option value="{{ c }}" {% if product.category == c %}selected{% endif %}>{{ c }}</option>
+{% endfor %}
 </select>
 </div>
 
 <div class="form-group">
-<label for="description">Product Description</label>
+<label>4. Subcategory</label>
+<select name="subcategory" id="subcategory">
+<option value="{{ product.subcategory or '' }}">{{ product.subcategory or 'Choose Subcategory' }}</option>
+</select>
+</div>
+
+<!-- 5. BRAND -->
+<div class="form-group">
+<label>5. Brand</label>
+<input type="text" name="brand" placeholder="e.g 【entity-Nike¦canonical_name=Nike】, 【entity-Adidas¦canonical_name=Adidas】, 【entity-Zara¦canonical_name=Zara】, No Brand" value="{{ product.brand or '' }}">
+</div>
+
+<!-- 6. PRICE + OLD PRICE -->
+<div class="form-group">
+<label>6. Price (₦)</label>
+<input type="number" name="price" min="0" step="0.01" value="{{ product.price }}" required>
+</div>
+
+<div class="form-group">
+<label>7. Old Price (₦) - For -% badge, leave 0 if no discount</label>
+<input type="number" name="old_price" step="0.01" value="{{ product.old_price or 0 }}">
+</div>
+
+<!-- 8. SIZE - Changes by Category like Add Product -->
+<div class="form-group">
+<label>8. Size - Tick all sizes for this product</label>
+<div class="size-box" id="sizeBox"></div>
+<small style="font-size:11px; color:#777;">If category has no size, leave empty.</small>
+</div>
+
+<!-- 9. DESCRIPTION -->
+<div class="form-group">
+<label for="description">9. Description</label>
 <textarea id="description" name="description">{{ product.description or '' }}</textarea>
 </div>
 
-<div class="form-group">
-<label>Current Product Image</label>
-{% if product.image %}
-<img class="current-image" src="{% if product.image.startswith('http') %}{{ product.image }}{% else %}{{ product.image }}{% endif %}" alt="{{ product.name }}">
-{% else %}
-<p style="font-size:13px; color:#777;">No image uploaded for this product.</p>
-{% endif %}
-</div>
-
-<div class="form-group">
-<label for="image">Choose a New Image (Optional)</label>
-<input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp">
-<small style="font-size:11px; color:#777;">Leave this empty to keep the current image.</small>
-</div>
-
-<button type="submit" class="save-button">Save Changes</button>
+<button type="submit" name="action" value="save" class="save-button">Save Changes</button>
+<button type="submit" name="action" value="next" class="next-button">Save & Edit Next →</button>
 <a href="{{ url_for('admin') }}" class="cancel-button">Cancel</a>
 
 </form>
-
 </main>
 
-<footer style="text-align:center; padding:15px; color:#666; font-size:11px; background:white; margin-top:15px;">
-© 2026 DK Shoes Admin - Kano, Zoo Road, Amana Plaza<br>WhatsApp: 09072488838
-</footer>
-<!-- ALL FLOATING BUTTONS - DK SHOES -->
-<style>
-.float-btn { position:fixed; width:45px; height:45px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 4px 12px rgba(0,0,0,0.25); z-index:999; text-decoration:none; border:none; cursor:pointer; transition:0.2s; }
-.float-btn:hover { transform:scale(1.1); }
-#backBtn { bottom:80px; left:15px; background:white; color:#333; border:1px solid #ddd; }
-#topBtn { bottom:135px; right:15px; background:#333; color:white; display:none; }
-#callBtn { bottom:80px; right:75px; background:#007bff; color:white; }
-#whatsappBtn { bottom:80px; right:15px; background:#25D366; color:white; font-size:22px; }
-@media(max-width:600px){ #callBtn { bottom:80px; right:70px; } }
-</style>
-
-<!-- Back Arrow - Go to Previous Page -->
-<button id="backBtn" class="float-btn" onclick="history.back()" title="Go Back">←</button>
-
-<!-- Scroll to Top Arrow -->
-<button id="topBtn" class="float-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Go to Top">↑</button>
-
-<!-- Call Button -->
-<a id="callBtn" class="float-btn" href="tel:+2349072488838" title="Call Us">📞</a>
-
-<!-- WhatsApp Button -->
-<a id="whatsappBtn" class="float-btn" href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20want%20to%20buy%20shoes%20from%20your%20website" target="_blank" title="Chat on WhatsApp">💬</a>
-
 <script>
-// Show Top button when scroll down 300px
-window.addEventListener('scroll', function(){
-  var topBtn = document.getElementById('topBtn');
-  if(window.scrollY > 300){ topBtn.style.display='flex'; } else { topBtn.style.display='none'; }
-});
-</script>
-<!-- END FLOATING BUTTONS -->
-
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/static/sw.js');
+var savedSizes = "{{ product.size or '' }}".split(",").map(s=>s.trim());
+var savedSub = "{{ product.subcategory or '' }}";
+var subs = {
+  "Shoes": ["Sneakers","Boots","Sandals","Slippers","Loafers","Formal","Sports"],
+  "Wears": ["T-Shirt","Shirt","Trouser","Hoodie","Jacket","Gown","Abaya"],
+  "Bags": ["Hand Bag","Backpack","School Bag","Travel Bag","Laptop Bag"],
+  "Caps": ["Face Cap","Bucket Hat","Beanie"],
+  "Watches": ["Men Watch","Women Watch","Smart Watch"],
+  "Textiles": ["Ankara","Lace","Cashmere","Atamfa"],
+  "Clothing": ["Men","Women","Kids"],
+  "Baby": ["Baby Clothes","Baby Shoes","Baby Care"],
+  "Perfumes": ["Men Perfume","Women Perfume","Unisex"],
+  "Skin Care": ["Cream","Lotion","Soap","Serum"],
+  "Jewelry": ["Necklace","Earrings","Ring","Bracelet","Watch Set"]
+};
+var sizesMap = {
+  "Shoes": ["38","39","40","41","42","43","44","45","46"],
+  "Wears": ["S","M","L","XL","XXL","XXXL"],
+  "Caps": ["S","M","L","XL","Free Size"],
+  "Clothing": ["S","M","L","XL","XXL","XXXL"],
+  "Baby": ["0-6m","6-12m","1-2y","2-3y","3-4y"],
+  "Bags": ["Small","Medium","Large"],
+  "Watches": ["Free Size"],
+  "Textiles": ["2 Yards","3 Yards","4 Yards","5 Yards","6 Yards"],
+  "Perfumes": ["50ml","100ml","200ml"],
+  "Skin Care": ["100ml","200ml","500ml"],
+  "Jewelry": ["Free Size"]
+};
+function updateSub(){
+  var cat = document.getElementById("category").value;
+  var subSel = document.getElementById("subcategory");
+  subSel.innerHTML = "";
+  (subs[cat] || []).forEach(function(s){
+    var o = document.createElement("option");
+    o.value = s; o.text = s;
+    if(s === savedSub) o.selected = true;
+    subSel.appendChild(o);
+  });
+  var box = document.getElementById("sizeBox");
+  box.innerHTML = "";
+  (sizesMap[cat] || []).forEach(function(s){
+    var lab = document.createElement("label");
+    var chk = document.createElement("input");
+    chk.type = "checkbox"; chk.name = "sizes"; chk.value = s;
+    if(savedSizes.includes(s)) chk.checked = true;
+    lab.appendChild(chk); lab.appendChild(document.createTextNode(s));
+    box.appendChild(lab);
+  });
+  if((sizesMap[cat] || []).length === 0){
+    box.innerHTML = "<span style='font-size:12px;color:#777;'>No size for this category</span>";
+  }
 }
+updateSub();
 </script>
 </body>
 </html>

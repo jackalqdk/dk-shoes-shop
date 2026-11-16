@@ -61,7 +61,8 @@ WhatsApp: 0907 248 8838
         msg['To'] = to_email
         server = smtplib.SMTP('smtp.gmail.com', 587, timeout=20)
         server.starttls()
-        server.login(app.config['MAIL_USERNAME'], app.config['MAIL_PASSWORD'])
+        pwd = str(app.config.get('MAIL_PASSWORD') or '').replace(' ', '').strip()
+        server.login(app.config['MAIL_USERNAME'], pwd)
         server.send_message(msg)
         server.quit()
         print("Email SENT OK")

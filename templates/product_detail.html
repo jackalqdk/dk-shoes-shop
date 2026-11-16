@@ -38,6 +38,11 @@ body{background:#f1f1f2;padding-bottom:140px}
 .price{font-size:24px;font-weight:900;color:#000}
 .old-price{font-size:14px;color:#999;text-decoration:line-through}
 .discount{background:#f68b1e;color:white;font-size:12px;font-weight:800;padding:3px 7px;border-radius:4px}
+.size-title{font-size:15px;font-weight:800;margin:14px 0 8px}
+.size-box{display:flex;flex-wrap:wrap;gap:8px}
+.size-btn{padding:10px 16px;border:1.5px solid #ddd;border-radius:8px;background:white;font-weight:700;font-size:14px;cursor:pointer;color:#111}
+.size-btn.picked{background:#111;color:white;border-color:#111}
+.size-error{color:red;font-size:12px;display:none;margin-top:6px}
 .delivery{background:#f9f9f9;border-radius:8px;padding:12px;margin-top:14px;font-size:12px;line-height:1.9}
 .delivery b{color:#333}
 .reviews{background:white;border-radius:12px;padding:15px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
@@ -55,7 +60,6 @@ body{background:#f1f1f2;padding-bottom:140px}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
 .bottom-nav span{font-size:22px;display:block;line-height:1}
-/* FULL IMAGE */
 .fullscreen{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:999;align-items:center;justify-content:center}
 .fullscreen.open{display:flex}
 .fullscreen img{max-width:95%;max-height:85%;object-fit:contain;border-radius:8px}
@@ -114,9 +118,26 @@ body{background:#f1f1f2;padding-bottom:140px}
 <p class="desc">{{ product.description or "Quality product from DK Shoes. Comfortable, durable and stylish. Perfect for everyday wear and special occasions." }}</p>
 <div class="price-row">
 <span class="price">₦{{ "{:,.0f}".format(product.price) }}</span>
+{% if product.old_price and product.old_price > product.price %}
+<span class="old-price">₦{{ "{:,.0f}".format(product.old_price) }}</span>
+<span class="discount">-{{ ((product.old_price - product.price) / product.old_price * 100)|int }}%</span>
+{% else %}
 <span class="old-price">₦{{ "{:,.0f}".format((product.price*1.5)) }}</span>
 <span class="discount">-33%</span>
+{% endif %}
 </div>
+
+<!-- SIZE - NEW, AFTER PRICE -->
+{% if product.size %}
+<div class="size-title">Select Size:</div>
+<div class="size-box" id="sizeBox">
+{% for s in product.size.split(',') %}
+<button type="button" class="size-btn" onclick="pickSize(this, '{{ s.strip() }}')">{{ s.strip() }}</button>
+{% endfor %}
+</div>
+<p class="size-error" id="sizeError">Please select a size first!</p>
+{% endif %}
+
 <div class="delivery">
 <b>🚚 Delivery to Kano</b><br>
 📍 Kano — ₦1,000 • Same Day Delivery<br>
@@ -129,7 +150,7 @@ body{background:#f1f1f2;padding-bottom:140px}
 </div>
 <div class="reviews">
 <h3>Customer Reviews ({{ reviews|length }})</h3>
-<button type="button" class="toggle-reviews" onclick="toggleReviews(this)">👁️ Show Reviews ↓</button>
+<button type="button" class="toggle-reviews" onclick="toggleReviews(this)">👁 Show Reviews ↓</button>
 <div class="hidden-reviews" id="hiddenReviews">
 {% if reviews %}
 {% for r in reviews %}
@@ -168,7 +189,8 @@ body{background:#f1f1f2;padding-bottom:140px}
 <form method="POST" action="/add_to_wishlist/{{ product.id }}" style="margin:0">
 <button type="submit" class="wish-btn">♡ Wishlist</button>
 </form>
-<form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}" style="flex:1;margin:0">
+<form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}" style="flex:1;margin:0" onsubmit="return checkSize()">
+<input type="hidden" name="size" id="selected_size_input" value="">
 <button type="submit" class="add-cart">🛒 Add to Cart</button>
 </form>
 </div>
@@ -180,6 +202,22 @@ body{background:#f1f1f2;padding-bottom:140px}
 <a href="/account"><span>👤</span>Account</a>
 </nav>
 <script>
+var selectedSize = "";
+function pickSize(btn, size){
+  selectedSize = size;
+  document.getElementById("sizeError").style.display = "none";
+  document.querySelectorAll(".size-btn").forEach(function(b){ b.classList.remove("picked"); });
+  btn.classList.add("picked");
+  document.getElementById("selected_size_input").value = size;
+}
+function checkSize(){
+  var box = document.getElementById("sizeBox");
+  if(box && !selectedSize){
+    document.getElementById("sizeError").style.display = "block";
+    return false;
+  }
+  return true;
+}
 function changeImage(src, el, e){
   if(e) e.stopPropagation();
   document.getElementById('mainImage').src = src;
@@ -197,7 +235,7 @@ function closeFull(){
 function toggleReviews(btn){
   var box = document.getElementById('hiddenReviews');
   var open = box.classList.toggle('open');
-  btn.textContent = open ? '🙈 Hide Reviews ↑' : '👁️ Show Reviews ↓';
+  btn.textContent = open ? '🙈 Hide Reviews ↑' : '👁 Show Reviews ↓';
 }
 function shareProduct(){
   var url = window.location.href;

@@ -37,10 +37,13 @@ app.config['MAIL_PORT'] = 587
 app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME') # abdulqadirmuhammadumar420@gmail.com
 app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD') # Gmail App Password - NOT normal password!
 app.config['MAIL_DEFAULT_SENDER'] = os.environ.get('MAIL_USERNAME')
-serializer = URLSafeTimedSerializer(app.secret_key)
+serializer = URLSafeTimedSerializer(os.environ.get("SECRET_KEY", "dk-shoes-secret-key-2024"))
 
 def send_reset_email(to_email, reset_link):
     try:
+        print(f"Trying to send reset email to: {to_email}")
+        print(f"MAIL_USERNAME set? {bool(app.config.get('MAIL_USERNAME'))}")
+        print(f"MAIL_PASSWORD set? {bool(app.config.get('MAIL_PASSWORD'))}")
         msg = MIMEText(f"""Hello from DK Shoes,
 
 You requested to reset your password.
@@ -56,16 +59,16 @@ WhatsApp: 0907 248 8838
         msg['Subject'] = 'DK Shoes - Reset Your Password'
         msg['From'] = app.config['MAIL_USERNAME']
         msg['To'] = to_email
-        server = smtplib.SMTP('smtp.gmail.com', 587)
+        server = smtplib.SMTP('smtp.gmail.com', 587, timeout=20)
         server.starttls()
         server.login(app.config['MAIL_USERNAME'], app.config['MAIL_PASSWORD'])
         server.send_message(msg)
         server.quit()
+        print("Email SENT OK")
         return True
     except Exception as e:
         print("EMAIL ERROR:", e)
         return False
-    
 database_url = os.environ.get("DATABASE_URL")
 if database_url:
     if database_url.startswith("postgres://"):
@@ -530,7 +533,7 @@ def forgot_password():
         if sent:
             flash('Reset link sent! Check your email + Spam folder.')
         else:
-            flash('Email failed to send. Please WhatsApp us on 0907 248 8838. Link: ' + reset_link)
+            flash('Email failed to send. Please WhatsApp us on 0907 248 8838. Or copy this link: ' + reset_link)
         return redirect(url_for('forgot_password'))
     return render_template('forgot_password.html')
 
@@ -538,7 +541,8 @@ def forgot_password():
 def reset_password(token):
     try:
         email = serializer.loads(token, salt='password-reset', max_age=3600)
-    except:
+    except Exception as e:
+        print("RESET TOKEN ERROR:", e)
         flash('Reset link expired or invalid. Request a new one.')
         return redirect(url_for('forgot_password'))
     if request.method == 'POST':

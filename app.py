@@ -652,15 +652,15 @@ def orders():
             items_dict = ast.literal_eval(o.items) if o.items else {}
             if isinstance(items_dict, dict):
                 for pid, qty in items_dict.items():
-                p = db.session.get(Product, int(pid))
-                if p:
-                    # qty can be 2 OR {"qty":2, "size":"42"}
-                    size = ""
-                    q = qty
-                    if isinstance(qty, dict):
-                        q = qty.get("qty", 1)
-                        size = qty.get("size", "")
-                    plist.append({"product": p, "qty": int(q), "subtotal": p.price * int(q), "size": size})
+                    p = db.session.get(Product, int(pid))
+                    if p:
+                        # qty can be 2 OR {"qty":2, "size":"42"}
+                        size = ""
+                        q = qty
+                        if isinstance(qty, dict):
+                            q = qty.get("qty", 1)
+                            size = qty.get("size", "")
+                        plist.append({"product": p, "qty": int(q), "subtotal": p.price * int(q), "size": size})
         except:
             pass
         order_products[o.id] = plist

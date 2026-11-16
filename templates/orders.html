@@ -19,15 +19,14 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 .topbar .kabo{color:white}
 .topbar .shop{color:#0a1a3a}
 .header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.logo{text-decoration:none;color:#f68b1e;font-weight:900;font-size:20px}
-.logo span{color:#000}
+.logo{text-decoration:none;color:#111;font-weight:900;font-size:19px}
+.logo .o{color:#f68b1e}
+.logo .m{color:#0a1a3a}
 .orders-container{max-width:1000px;margin:12px auto;padding:0 10px}
-/* FILTER TABS - Like Pic */
 .filter-tabs{background:white;border-radius:10px;padding:10px;display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .filter-tabs::-webkit-scrollbar{display:none}
 .filter-tabs a{padding:8px 14px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;color:#333;background:#f1f1f2;white-space:nowrap}
 .filter-tabs a.active{background:#f68b1e;color:white}
-/* ORDER CARD */
 .order-card{background:white;padding:14px;margin-bottom:12px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
 .order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .order-top h3{color:#111;font-size:15px;margin:0}
@@ -41,11 +40,11 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 .order-summary span{font-size:12px;color:#888}
 .total{font-size:15px;font-weight:800;color:#000}
 .view-btn{font-size:12px;color:#f68b1e;font-weight:700}
-/* HIDDEN DETAILS - Inside Order */
 .order-details{display:none;margin-top:12px;padding-top:12px;border-top:1px solid #eee}
 .order-details.open{display:block}
 .order-details p{font-size:13px;margin:6px 0;color:#333}
 .order-details b{color:#111}
+.size-badge{display:inline-block;background:#111;color:white;font-size:11px;font-weight:800;padding:3px 9px;border-radius:15px;margin-left:6px}
 .empty-orders{background:white;padding:30px;border-radius:12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
@@ -57,11 +56,10 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 <div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="header">
 <a href="javascript:history.back()" style="font-size:22px;text-decoration:none;color:#333;">←</a>
-<a href="{{ url_for('home') }}" class="logo">DK <span>SHOES</span></a>
+<a href="{{ url_for('home') }}" class="logo">DAN <span class="o">KABO</span> <span class="m">MART</span></a>
 <span style="font-weight:700;font-size:15px;">My Orders</span>
 </header>
 <main class="orders-container">
-<!-- FILTER -->
 <div class="filter-tabs">
 <a href="/orders?status=All" class="{% if selected_status=='All' %}active{% endif %}">All</a>
 <a href="/orders?status=Pending" class="{% if selected_status=='Pending' %}active{% endif %}">Pending</a>
@@ -81,7 +79,6 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 <span>Items • {{ order.customer_name }}</span>
 <span class="total">₦{{ "{:,.0f}".format(order.total) }}</span>
 </div>
-<!-- HIDDEN DETAILS - Inside Order -->
 <div class="order-details" id="details-{{ order.id }}" onclick="event.stopPropagation()">
 <p><b>Customer:</b> {{ order.customer_name }}</p>
 <p><b>Phone:</b> {{ order.phone }}</p>
@@ -100,14 +97,14 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 <div style="flex:1;">
 <div style="font-size:13px;font-weight:700;color:#111;">{{ item.product.name }}</div>
 <div style="font-size:11px;color:#888;margin:3px 0;">{{ item.product.description or 'Quality product from Dan Kabo Mart.' }}</div>
-<div style="font-size:12px;color:#333;">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b style="color:#000;">₦{{ "{:,.0f}".format(item.subtotal) }}</b></div>
+<div style="font-size:12px;color:#333;">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b style="color:#000;">₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}</div>
 </div>
 </div>
 {% endfor %}
 {% if not order_products[order.id] %}
 <p style="font-size:12px;color:#888;">Old order - Product details not saved. Contact us on WhatsApp for details.</p>
 {% endif %}
-<a href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20want%20to%20ask%20about%20Order%20%23{{ order.id }}" target="_blank" style="display:inline-block;background:#25D366;color:white;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:700;font-size:12px;margin-top:8px;">💬 Ask About This Order</a>
+<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20want%20to%20ask%20about%20Order%20%23{{ order.id }}" target="_blank" style="display:inline-block;background:#25D366;color:white;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:700;font-size:12px;margin-top:8px;">💬 Ask About This Order</a>
 </div>
 <div style="text-align:center;margin-top:8px;"><span class="view-btn" id="btn-{{ order.id }}">View Details ▼</span></div>
 </div>
@@ -134,7 +131,6 @@ function toggleDetails(id, card){
   var el = document.getElementById(id);
   var btn = card.querySelector('.view-btn');
   var isOpen = el.classList.contains('open');
-  // Close all others
   document.querySelectorAll('.order-details').forEach(function(d){ d.classList.remove('open'); });
   document.querySelectorAll('.view-btn').forEach(function(b){ b.textContent = 'View Details ▼'; });
   if(!isOpen){

@@ -129,6 +129,10 @@ def inject_wishlist_and_admin():
 def inject_paystack_key():
     return dict(paystack_public_key=PAYSTACK_PUBLIC_KEY)
 
+@app.route("/settings")
+def settings():
+    return render_template("settings.html")
+
 @app.route("/about")
 def about():
     return render_template("about.html")
@@ -413,12 +417,13 @@ def checkout():
                 phone=phone,
                 address=address + ", " + city,
                 payment_method='Pay on Delivery',
-                items=str(session.get('cart', {})),
+                items=str({k: {"qty": v, "size": session.get("cart_sizes", {}).get(str(k), "")} for k, v in session.get('cart', {}).items()}),
                 total=total
             )
             db.session.add(order)
             db.session.commit()
             session['cart'] = {}
+            session.pop('cart_sizes', None)
             session.modified = True
             flash("Order placed! Pay on delivery. Thank you!")
             return redirect(url_for("orders"))
@@ -647,9 +652,15 @@ def orders():
             items_dict = ast.literal_eval(o.items) if o.items else {}
             if isinstance(items_dict, dict):
                 for pid, qty in items_dict.items():
-                    p = db.session.get(Product, int(pid))
-                    if p:
-                        plist.append({"product": p, "qty": int(qty), "subtotal": p.price * int(qty)})
+                p = db.session.get(Product, int(pid))
+                if p:
+                    # qty can be 2 OR {"qty":2, "size":"42"}
+                    size = ""
+                    q = qty
+                    if isinstance(qty, dict):
+                        q = qty.get("qty", 1)
+                        size = qty.get("size", "")
+                    plist.append({"product": p, "qty": int(q), "subtotal": p.price * int(q), "size": size})
         except:
             pass
         order_products[o.id] = plist

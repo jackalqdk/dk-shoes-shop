@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings | Dan Kabo Mart</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f1f2;padding-bottom:90px}
+.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
+.topbar .kabo{color:white}
+.topbar .shop{color:#0a1a3a}
+.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.back{font-size:22px;text-decoration:none;color:#333}
+.logo{text-decoration:none;color:#111;font-weight:900;font-size:19px}
+.logo .o{color:#f68b1e}
+.logo .m{color:#0a1a3a}
+.container{max-width:650px;margin:12px auto;padding:0 10px}
+.card{background:white;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h3{font-size:15px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.row:last-child{border:none}
+.row b{font-size:14px}
+.row small{display:block;font-size:11px;color:#888;margin-top:2px}
+.row a{font-size:13px;color:#f68b1e;text-decoration:none;font-weight:700}
+select{padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;background:white}
+.switch{position:relative;width:48px;height:26px;background:#ddd;border-radius:20px;cursor:pointer;flex-shrink:0}
+.switch.on{background:#25D366}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:white;border-radius:50%;transition:0.2s}
+.switch.on::after{left:25px}
+.btn{width:100%;padding:13px;border:none;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;margin-top:8px}
+.btn-orange{background:#f68b1e;color:white}
+.btn-white{background:white;color:#333;border:1px solid #ddd}
+.btn-red{background:#fff0f0;color:#ff3b30;border:1px solid #ffcaca}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
+.bottom-nav a.active{color:#f68b1e;font-weight:700}
+.bottom-nav span{font-size:22px;display:block;line-height:1}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
+<header class="header">
+<a href="javascript:history.back()" class="back">←</a>
+<a href="/" class="logo">DAN <span class="o">KABO</span> <span class="m">MART</span></a>
+<span style="font-weight:700;font-size:15px;">Settings</span>
+</header>
+
+<div class="container">
+
+<!-- ACCOUNT -->
+<div class="card">
+<h3>👤 My Account</h3>
+<div class="row"><div><b>Profile</b><small>Edit name, phone, address</small></div><a href="/profile">Edit →</a></div>
+<div class="row"><div><b>Change Password</b><small>Update your password</small></div><a href="/profile">Change →</a></div>
+<div class="row"><div><b>My Orders</b><small>View + Track orders</small></div><a href="/orders">View →</a></div>
+<div class="row"><div><b>My Wishlist</b><small>Saved items</small></div><a href="/wishlist">View →</a></div>
+</div>
+
+<!-- APP -->
+<div class="card">
+<h3>📱 App Settings</h3>
+<div class="row">
+<div><b>Language</b><small>Harshe / Language</small></div>
+<select id="lang" onchange="saveLang(this.value)">
+<option value="en">English</option>
+<option value="ha">Hausa</option>
+</select>
+</div>
+<div class="row">
+<div><b>Notifications</b><small>Order updates, Deals, Flash Sales</small></div>
+<div class="switch on" id="notifSwitch" onclick="toggleSwitch(this,'notif')"></div>
+</div>
+<div class="row">
+<div><b>Dark Mode</b><small>Black background at night</small></div>
+<div class="switch" id="darkSwitch" onclick="toggleSwitch(this,'dark')"></div>
+</div>
+<div class="row">
+<div><b>Currency</b><small>Money</small></div>
+<select><option>₦ Naira (NGN)</option></select>
+</div>
+<div class="row">
+<div><b>Delivery Location</b><small>Kano - Change city</small></div>
+<select><option>Kano</option><option>Lagos</option><option>Abuja</option><option>Kaduna</option><option>Other</option></select>
+</div>
+</div>
+
+<!-- SHOP -->
+<div class="card">
+<h3>🛒 Shop</h3>
+<div class="row"><div><b>Help & FAQ</b><small>Delivery, Payment, Returns</small></div><a href="/contact">Open →</a></div>
+<div class="row"><div><b>About Dan Kabo Mart</b><small>Our story</small></div><a href="/about">Open →</a></div>
+<div class="row"><div><b>Terms & Privacy</b><small>Rules + Privacy Policy</small></div><a href="/terms">Open →</a></div>
+<div class="row"><div><b>Contact Us</b><small>WhatsApp, Call, Visit Shop</small></div><a href="/contact">Open →</a></div>
+<div class="row"><div><b>Rate Our App</b><small>Tell us how we are doing</small></div><a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20love%20your%20app!" target="_blank">Rate →</a></div>
+</div>
+
+<!-- DANGER -->
+<div class="card">
+<h3>⚠️ More</h3>
+<div class="row"><div><b>Clear Recently Viewed</b><small>Delete your history</small></div><a href="#" onclick="clearHistory();return false;">Clear</a></div>
+<div class="row"><div><b>App Version</b><small>Dan Kabo Mart v1.0</small></div><span style="font-size:12px;color:#888;">v1.0</span></div>
+</div>
+
+<button class="btn btn-orange" onclick="location.href='/logout'">Log Out</button>
+<button class="btn btn-red" onclick="if(confirm('Are you sure you want to delete your account? This cannot be undone.')){ alert('To delete, please WhatsApp us on 0907 248 8838'); }">Delete My Account</button>
+<p style="text-align:center;font-size:11px;color:#888;margin-top:12px;">© 2026 Dan Kabo Mart • Zoo Road, Amana Plaza, Kano<br>📞 0907 248 8838</p>
+
+</div>
+
+<nav class="bottom-nav">
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>📂</span>Categories</a>
+<a href="/shop"><span>🛍</span>Shop</a>
+<a href="/wishlist"><span>❤</span>Wishlist</a>
+<a href="/account" class="active"><span>👤</span>Account</a>
+</nav>
+
+<script>
+function toggleSwitch(el, key){
+  el.classList.toggle('on');
+  localStorage.setItem('dkm_'+key, el.classList.contains('on') ? '1' : '0');
+  if(key==='dark'){
+    if(el.classList.contains('on')){ document.body.style.background='#111'; document.body.style.color='white'; }
+    else { document.body.style.background='#f1f1f2'; document.body.style.color='black'; }
+  }
+}
+function saveLang(v){
+  localStorage.setItem('dkm_lang', v);
+  alert(v==='ha' ? 'An canza harshe zuwa Hausa! Za mu kara Hausa nan gaba.' : 'Language saved to English!');
+}
+function clearHistory(){
+  localStorage.clear();
+  alert('History cleared!');
+}
+// Load saved
+if(localStorage.getItem('dkm_notif')==='0') document.getElementById('notifSwitch').classList.remove('on');
+if(localStorage.getItem('dkm_dark')==='1') document.getElementById('darkSwitch').classList.add('on');
+if(localStorage.getItem('dkm_lang')) document.getElementById('lang').value = localStorage.getItem('dkm_lang');
+</script>
+</body>
+</html>

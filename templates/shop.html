@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop | DK Shoes</title>
+<title>Shop | Dan Kabo Mart</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <meta name="mobile-web-app-capable" content="yes">
@@ -93,7 +93,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 <div class="hero-track" id="heroTrack">
 {% for product in products[:3] %}
 <a href="{{ url_for('product_detail', product_id=product.id) }}">
-{% if product.image and product.image.startswith('http') %}<img src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image %}<img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">{% else %}<img src="https://via.placeholder.com/800x300?text=DK+SHOES" alt="DK Shoes">{% endif %}
+{% if product.image and product.image.startswith('http') %}<img src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image %}<img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">{% else %}<img src="https://via.placeholder.com/800x300?text=DK+SHOES" alt="Dan Kabo Mart">{% endif %}
 <div class="hero-text"><span>🔥 NEW ARRIVALS</span><b>{{ product.name }}</b><span>₦{{ "{:,.0f}".format(product.price|float) }}</span><br><span class="hero-btn">Shop Now →</span></div>
 </a>
 {% endfor %}

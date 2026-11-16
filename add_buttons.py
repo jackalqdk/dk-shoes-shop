@@ -1,7 +1,7 @@
 import pathlib, glob
 
 best_code = '''
-<!-- DK SHOES FLOATING BUTTONS - BEST -->
+<!-- DAN KABO MART FLOATING BUTTONS - BEST -->
 <style>
 .float-btn{position:fixed;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,0.28);z-index:999;text-decoration:none;border:none;cursor:pointer;transition:0.2s}
 .float-btn:hover{transform:scale(1.12)}

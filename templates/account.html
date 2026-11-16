@@ -6,11 +6,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DK Shoes">
+<meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DK Shoes - My Account</title>
+<title>Dan Kabo Mart - My Account</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
@@ -65,7 +65,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 <div>
 <h2>Hello, {{ user.name }} 👋</h2>
 <p>{{ user.email }}</p>
-<p>You are logged in to DK Shoes.</p>
+<p>You are logged in to Dan Kabo Mart.</p>
 </div>
 </div>
 
@@ -87,7 +87,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 <a href="/wishlist"><span>❤️</span><div>My Wishlist<small>Saved items</small></div><i>›</i></a>
 <a href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20need%20help" target="_blank"><span>❓</span><div>Help & Support<small>0907 248 8838 - WhatsApp us</small></div><i>›</i></a>
 </div>
-<!-- DK SHOES INFO LINKS -->
+<!-- DAN KABO MART INFO LINKS -->
 <div style="background:white;border-radius:12px;padding:14px;margin:12px 10px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
   <h3 style="font-size:15px;margin-bottom:10px;">Help & Info ℹ️</h3>
   <a href="/about" style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #f0f0f0;text-decoration:none;color:#333;font-size:13px;">About Us <span>›</span></a>
@@ -102,7 +102,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 {% if is_admin %}
 <div class="admin-link">
 <h3>🔐 Store Management</h3>
-<p>Welcome to your private DK Shoes management area.</p>
+<p>Welcome to your private Dan Kabo Mart management area.</p>
 <a href="{{ url_for('admin') }}" class="admin-button">Open Admin Dashboard</a>
 <a href="{{ url_for('admin_orders') }}" class="admin-button">Manage Orders</a>
 </div>
@@ -113,7 +113,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 {% else %}
 <!-- NOT LOGGED IN - SAME AS YOUR OLD CODE -->
 <div class="account-box">
-<h2>Welcome to DK Shoes</h2>
+<h2>Welcome to Dan Kabo Mart</h2>
 <p style="font-size:13px;color:#666;margin:6px 0">Login or create an account to continue.</p>
 <div class="account-options">
 <a href="{{ url_for('login') }}" class="account-option-button">🔐 <strong>Login</strong><br><span style="font-size:12px;">Sign in</span></a>

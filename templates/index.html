@@ -135,7 +135,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 {% endif %}
 {% endfor %}
 {% endif %}
-<div class="hero-caption"><small>DK SHOES</small><b>Step Up Your<br>Style</b><span>New Collection • Up to 30% OFF</span></div>
+<div class="hero-caption"><small>DAN KABO MART</small><b>Step Up Your<br>Style</b><span>New Collection • Up to 30% OFF</span></div>
 <div class="hero-text"><a href="/shop">SHOP NOW →</a></div>
 <div class="hero-dots">
 <span class="dot active" onclick="showSlide(0);resetHeroTimer()"></span>
@@ -168,7 +168,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 <a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
 <div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% else %}<img src="https://via.placeholder.com/160" alt="{{ p.name }}">{% endif %}</div>
 <div class="card-name">{{ p.name }}</div>
-<div class="card-detail">{{ p.description or "Quality product from DK Shoes." }}</div>
+<div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
 <div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
 </a>
@@ -188,7 +188,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 <a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
 <div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
 <div class="card-name">{{ p.name }}</div>
-<div class="card-detail">{{ p.description or "Quality product from DK Shoes." }}</div>
+<div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
 <div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
 </a>
@@ -205,7 +205,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 <a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
 <div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
 <div class="card-name">{{ p.name }}</div>
-<div class="card-detail">{{ p.description or "Quality product from DK Shoes." }}</div>
+<div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
 <div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
 </a>
@@ -224,11 +224,11 @@ body{background:#f1f1f2;padding-bottom:70px}
 {% endfor %}
 </div>
 <div class="section" style="text-align:center;padding:20px">
-<h3 style="margin-bottom:8px">DK Shoes - Nigeria's Quality Store</h3>
+<h3 style="margin-bottom:8px">Dan Kabo Mart - Nigeria's Quality Store</h3>
 <p style="font-size:12px;color:#666;line-height:1.6;max-width:800px;margin:auto">Shop for quality Shoes, Bags, Caps, Wears, Watches and more in Kano and across Nigeria. Fast delivery, Easy Returns.</p><br>
 <a href="/shop" style="background:#f68b1e;color:white;padding:12px 30px;border-radius:20px;text-decoration:none;font-weight:700">SHOP ALL →</a>
 </div>
-<footer class="footer"><a href="/about">About</a> | <a href="/contact">Contact</a> | <a href="/terms">Delivery</a> | <a href="/privacy">Privacy</a><br>© 2026 DK Shoes - DAN KABO SHOES Nig. Ltd.</footer>
+<footer class="footer"><a href="/about">About</a> | <a href="/contact">Contact</a> | <a href="/terms">Delivery</a> | <a href="/privacy">Privacy</a><br>© 2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd.</footer>
 <nav class="bottom-nav">
 <a href="/" class="active"><span>🏠</span>Home</a>
 <a href="/categories"><span>📂</span>Categories</a>

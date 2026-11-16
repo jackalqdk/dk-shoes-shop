@@ -44,7 +44,7 @@ def send_reset_email(to_email, reset_link):
         print(f"Trying to send reset email to: {to_email}")
         print(f"MAIL_USERNAME set? {bool(app.config.get('MAIL_USERNAME'))}")
         print(f"MAIL_PASSWORD set? {bool(app.config.get('MAIL_PASSWORD'))}")
-        msg = MIMEText(f"""Hello from DK Shoes,
+        msg = MIMEText(f"""Hello from Dan Kabo Mart,
 
 You requested to reset your password.
 
@@ -53,10 +53,10 @@ Click this link to reset (valid for 1 hour):
 
 If you did not request this, ignore this email.
 
-DK Shoes - Zoo Road, Amana Plaza, Kano
+Dan Kabo Mart - Zoo Road, Amana Plaza, Kano
 WhatsApp: 0907 248 8838
 """)
-        msg['Subject'] = 'DK Shoes - Reset Your Password'
+        msg['Subject'] = 'Dan Kabo Mart - Reset Your Password'
         msg['From'] = app.config['MAIL_USERNAME']
         msg['To'] = to_email
         server = smtplib.SMTP('smtp.gmail.com', 587, timeout=20)
@@ -196,7 +196,8 @@ def get_cart_products():
         product = db.session.get(Product, product_id)
         if product:
             subtotal = product.price * quantity
-            products.append({"product": product, "quantity": quantity, "subtotal": subtotal})
+            cart_sizes = session.get("cart_sizes", {})
+            products.append({"product": product, "quantity": quantity, "subtotal": subtotal, "size": cart_sizes.get(str(product_id), "")})
             total += subtotal
     return products, total
 
@@ -334,6 +335,17 @@ def add_to_cart(product_id):
             return jsonify({"success": False, "message": "Product not found."}), 404
         flash("Product not found.")
         return redirect(url_for("shop"))
+    # --- SIZE CHECK ---
+    chosen_size = request.form.get("size", "").strip()
+    if product.size and not chosen_size:
+        flash("Please select a size first!")
+        return redirect(url_for("product_detail", product_id=product_id))
+    if chosen_size:
+        sizes = session.get("cart_sizes", {})
+        sizes[str(product_id)] = chosen_size
+        session["cart_sizes"] = sizes
+        session.modified = True
+    # --- END SIZE ---
     cart_items = session.get("cart", {})
     key = str(product_id)
     try:
@@ -846,7 +858,7 @@ def google_callback():
         if not user_info:
             user_info = google.parse_id_token(token, nonce=None)
         email = (user_info.get("email") or "").strip().lower()
-        name = user_info.get("name") or "DK Shoes Customer"
+        name = user_info.get("name") or "Dan Kabo Mart Customer"
         email_verified = user_info.get("email_verified", False)
         if not email or email_verified is not True:
             flash("Google did not provide a verified email address.")

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Privacy Policy | DK Shoes</title>
+<title>Privacy Policy | Dan Kabo Mart</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <style>
@@ -48,8 +48,8 @@ body{background:#f1f1f2;padding-bottom:100px}
 <div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="header"><a href="javascript:history.back()" class="back">←</a><a href="/" class="logo">DK <span>SHOES</span></a></header>
 <div class="container">
-<div class="hero"><div style="font-size:36px">🛡️</div><h1>Privacy Policy</h1><p>DK SHOES • Last updated: November 2026</p></div>
-<div class="card"><h1>Privacy Policy 🔒</h1><p>We value your privacy. This policy explains how DK SHOES - DAN KABO SHOES Nig. Ltd. collects, uses, and protects your personal data when you shop for Fashion - Shoes, Wears, Bags, Caps, Watches, Textiles, Clothing, Baby Products, Perfumes, Skin Care & Jewelry.</p><p>By using our website / app, you agree to this policy. Please read it well.</p></div>
+<div class="hero"><div style="font-size:36px">🛡️</div><h1>Privacy Policy</h1><p>DAN KABO MART • Last updated: November 2026</p></div>
+<div class="card"><h1>Privacy Policy 🔒</h1><p>We value your privacy. This policy explains how DAN KABO MART - DAN KABO SHOES Nig. Ltd. collects, uses, and protects your personal data when you shop for Fashion - Shoes, Wears, Bags, Caps, Watches, Textiles, Clothing, Baby Products, Perfumes, Skin Care & Jewelry.</p><p>By using our website / app, you agree to this policy. Please read it well.</p></div>
 <div class="card"><h2>🔒 1. Data We Collect</h2><ul><li><b>Account information:</b> name, email, phone number, and password (encrypted)</li><li><b>Order information:</b> delivery address, city, orders, returns, products viewed</li><li><b>Payment info:</b> We do NOT store your card number. Payment is handled securely by Paystack.</li><li><b>Device information:</b> device model, operating system, IP address</li><li><b>Contact messages:</b> messages you send us on Contact page, 【entity-WhatsApp¦canonical_name=WhatsApp】, Email</li></ul></div>
 <div class="card"><h2>⚙️ 2. How We Use Your Data</h2><ul><li>To process and fulfill your orders</li><li>To deliver to your address or Pickup Station</li><li>To personalize product recommendations and shopping experience</li><li>To improve our app services and customer support</li><li>To communicate order updates and promotional offers (you can opt out)</li><li>To prevent fraud and keep our shop secure</li></ul></div>
 <div class="card"><h2>🚫 3. What We DON'T Do</h2><p>We NEVER sell your data. We NEVER share your phone with others. We NEVER share your address with anyone except delivery rider for your order only. Your payment is handled securely by Paystack.</p></div>
@@ -70,7 +70,7 @@ body{background:#f1f1f2;padding-bottom:100px}
 <div class="popup" id="privacyPopup">
 <div class="popup-box">
 <div style="font-size:36px;text-align:center">🛡️</div>
-<h2 style="text-align:center">Privacy Policy - DK SHOES</h2>
+<h2 style="text-align:center">Privacy Policy - DAN KABO MART</h2>
 <p>We value your privacy. This is how we use your data:</p>
 <p>• <b>We collect:</b> Name, Phone, Email, Address - Only to deliver your order & contact you.<br>• <b>We DON'T:</b> Sell your data. Share your phone. Store your card - Paystack handles payment.<br>• <b>Cookies:</b> To keep cart & login working.<br>• <b>Delete:</b> 【entity-WhatsApp¦canonical_name=WhatsApp】 0907 248 8838 - We delete within 48 hours.</p>
 <p>Tap <b>Accept</b> to continue shopping. Tap <b>Deny</b> if you don't agree.</p>
@@ -99,13 +99,13 @@ if(window.location.search.includes('popup=1') || !localStorage.getItem('dk_priva
 function acceptPrivacy(){
   localStorage.setItem('dk_privacy_accepted','yes');
   document.getElementById('privacyPopup').classList.remove('show');
-  alert('Thank you! Privacy Accepted ✅ Welcome to DK Shoes!');
+  alert('Thank you! Privacy Accepted ✅ Welcome to Dan Kabo Mart!');
   window.location.href='/';
 }
 function denyPrivacy(){
   localStorage.removeItem('dk_privacy_accepted');
   document.getElementById('privacyPopup').classList.remove('show');
-  alert('You denied Privacy Policy. You must Accept to continue shopping on DK Shoes.');
+  alert('You denied Privacy Policy. You must Accept to continue shopping on Dan Kabo Mart.');
   // Stay on privacy page - user must accept to continue
   document.getElementById('privacyPopup').classList.add('show');
 }

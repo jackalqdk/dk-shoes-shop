@@ -6,11 +6,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DK Shoes">
+<meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Orders | DK Shoes</title>
+<title>My Orders | Dan Kabo Mart</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <style>
 *{box-sizing:border-box}
@@ -99,7 +99,7 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 {% endif %}
 <div style="flex:1;">
 <div style="font-size:13px;font-weight:700;color:#111;">{{ item.product.name }}</div>
-<div style="font-size:11px;color:#888;margin:3px 0;">{{ item.product.description or 'Quality product from DK Shoes.' }}</div>
+<div style="font-size:11px;color:#888;margin:3px 0;">{{ item.product.description or 'Quality product from Dan Kabo Mart.' }}</div>
 <div style="font-size:12px;color:#333;">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b style="color:#000;">₦{{ "{:,.0f}".format(item.subtotal) }}</b></div>
 </div>
 </div>
@@ -121,7 +121,7 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 </div>
 {% endif %}
 </main>
-<div style="text-align:center;padding:12px;font-size:12px;color:#888;"><a href="/about" style="color:#888;text-decoration:none;">About</a> | <a href="/contact" style="color:#888;text-decoration:none;">Contact</a> | <a href="/terms" style="color:#888;text-decoration:none;">Delivery</a> | <a href="/privacy" style="color:#888;text-decoration:none;">Privacy</a><br>© 2026 DK Shoes</div>
+<div style="text-align:center;padding:12px;font-size:12px;color:#888;"><a href="/about" style="color:#888;text-decoration:none;">About</a> | <a href="/contact" style="color:#888;text-decoration:none;">Contact</a> | <a href="/terms" style="color:#888;text-decoration:none;">Delivery</a> | <a href="/privacy" style="color:#888;text-decoration:none;">Privacy</a><br>© 2026 Dan Kabo Mart</div>
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories"><span>📂</span>Categories</a>

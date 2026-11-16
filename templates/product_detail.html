@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>{{ product.name }} | DK Shoes</title>
+<title>{{ product.name }} | Dan Kabo Mart</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <style>
@@ -94,7 +94,7 @@ body{background:#f1f1f2;padding-bottom:140px}
 {% else %}
 <img id="mainImage" src="https://via.placeholder.com/500" alt="{{ product.name }}">
 {% endif %}
-<span class="badge">DK SHOES</span>
+<span class="badge">DAN KABO MART</span>
 <span class="zoom-hint">👆 Tap to view full image</span>
 </div>
 <div class="thumbs">
@@ -115,7 +115,7 @@ body{background:#f1f1f2;padding-bottom:140px}
 </div>
 <p style="font-size:11px;color:#888;margin-top:6px;text-align:center">👆 Click small photo to see it big • Click big photo for FULL image!</p>
 <div class="desc-title">Description</div>
-<p class="desc">{{ product.description or "Quality product from DK Shoes. Comfortable, durable and stylish. Perfect for everyday wear and special occasions." }}</p>
+<p class="desc">{{ product.description or "Quality product from Dan Kabo Mart. Comfortable, durable and stylish. Perfect for everyday wear and special occasions." }}</p>
 <div class="price-row">
 <span class="price">₦{{ "{:,.0f}".format(product.price) }}</span>
 {% if product.old_price and product.old_price > product.price %}
@@ -239,7 +239,7 @@ function toggleReviews(btn){
 }
 function shareProduct(){
   var url = window.location.href;
-  var text = "{{ product.name }} - DK Shoes";
+  var text = "{{ product.name }} - Dan Kabo Mart";
   if(navigator.share){
     navigator.share({title:text, url:url});
   } else {

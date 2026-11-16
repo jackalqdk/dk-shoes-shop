@@ -6,11 +6,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DK Shoes">
+<meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payment | DK Shoes</title>
+<title>Payment | Dan Kabo Mart</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#f1f1f2;font-family:Arial,sans-serif;padding-bottom:80px}
@@ -72,7 +72,7 @@ body{background:#f1f1f2;font-family:Arial,sans-serif;padding-bottom:80px}
 </div>
 <div class="pay-option" onclick="selectMethod(this,'bank')">
 <div class="pay-icon">🏦</div>
-<div class="pay-text"><strong>Bank Transfer</strong><span>Transfer to DK Shoes</span></div>
+<div class="pay-text"><strong>Bank Transfer</strong><span>Transfer to Dan Kabo Mart</span></div>
 </div>
 <div class="pay-option" onclick="selectMethod(this,'whatsapp')">
 <div class="pay-icon">💬</div>
@@ -133,7 +133,7 @@ function payNow(){
   return;
  }
  if(selected==='whatsapp'){
-  window.location.href='https://wa.me/2349072488838?text=Hello DK Shoes, I want to pay for my order';
+  window.location.href='https://wa.me/2349072488838?text=Hello Dan Kabo Mart, I want to pay for my order';
   return;
  }
  let email=document.getElementById('payEmail').value.trim();

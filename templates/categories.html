@@ -3,136 +3,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dan Kabo Mart | Categories</title>
-<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<title>Categories | DAN KABO MART</title>
 <meta name="theme-color" content="#f68b1e">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f1f2;padding-bottom:80px}
-.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .kabo{color:white}
-.topbar .shop{color:#0a1a3a}
-.header{background:white;padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.logo{color:#f68b1e;font-size:22px;font-weight:900;text-decoration:none;line-height:.9;white-space:nowrap}
-.logo span{display:block}
-.search{flex:1;display:flex;background:#f1f1f2;border-radius:20px;overflow:hidden;max-width:500px;margin:0 auto}
-.search input{flex:1;border:none;background:transparent;padding:10px 12px;outline:none;font-size:13px;min-width:0}
-.search button{background:transparent;border:none;padding:0 10px;cursor:pointer;font-size:16px}
-.container{max-width:1200px;margin:auto;padding:0 12px}
-.section{padding:15px 0}
-.section h1{font-size:22px;margin-bottom:4px}
-.section p.sub{font-size:13px;color:#666;margin-bottom:15px}
-/* 2 IN ONE LINE ONLY */
-.categories{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.category{background:white;padding:14px 12px 16px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer;transition:.2s;border:2px solid transparent;position:relative}
-.category:hover{transform:translateY(-2px);box-shadow:0 6px 15px rgba(0,0,0,.1)}
-.category .cat-img{width:100%;height:110px;border-radius:10px;object-fit:cover;background:#f9f9f9;margin-bottom:8px}
-.category .emoji{font-size:30px;display:block;margin-bottom:6px}
-.category h3{font-size:15px;margin-bottom:4px}
-.category p{font-size:11px;color:#888;margin-bottom:10px}
-.category .shop-btn{background:#f68b1e;color:white;padding:8px 15px;border-radius:20px;display:inline-block;font-size:12px;font-weight:700;border:none;cursor:pointer}
-/* MIDDLE PAGE - HIDDEN OPTIONS */
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;align-items:center;justify-content:center;padding:16px}
-.overlay.open{display:flex}
-.sheet{background:white;width:100%;max-width:480px;border-radius:16px;padding:18px;max-height:85vh;overflow-y:auto}
-.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.sheet-head h2{font-size:18px}
-.close-btn{width:36px;height:36px;border-radius:50%;border:1px solid #eee;background:#f9f9f9;font-size:18px;cursor:pointer}
-.view-all{display:block;text-align:center;background:#f68b1e;color:white;padding:13px;border-radius:25px;font-weight:800;text-decoration:none;margin-bottom:12px;font-size:14px}
-.opt{display:flex;justify-content:space-between;align-items:center;background:#f9f9f9;padding:13px;border-radius:10px;text-decoration:none;color:#333;font-size:14px;margin-bottom:8px;border:1px solid #eee}
-.opt:hover{border-color:#f68b1e;color:#f68b1e}
-.opt span{color:#f68b1e;font-weight:700}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{background:#fff;padding-bottom:80px;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:100;background:#fff;padding:10px 12px 8px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.logo{text-align:center;font-weight:900;font-size:22px;letter-spacing:-.5px;line-height:1;margin-bottom:8px}
+.logo .a{color:#111}.logo .b{color:#f68b1e}.logo .c{color:#1a2fbf}
+.search{display:flex;background:#f2f2f7;border-radius:12px;overflow:hidden}
+.search input{flex:1;border:none;background:transparent;padding:11px 12px;outline:none;font-size:14px}
+.search button{border:none;background:transparent;padding:0 12px;font-size:18px;cursor:pointer}
+.layout{display:flex;align-items:flex-start}
+.sidebar{width:128px;flex-shrink:0;position:sticky;top:98px;height:calc(100vh - 170px);overflow-y:auto;background:#f8f8f8;padding:6px 0}
+.sidebar button{display:block;width:100%;text-align:left;background:transparent;border:none;border-left:4px solid transparent;padding:14px 10px;font-size:13px;font-weight:600;color:#333;cursor:pointer}
+.sidebar button.active{background:#fff;border-left-color:#f68b1e;color:#f68b1e;font-weight:800}
+.main{flex:1;padding:12px 10px;min-width:0}
+.main-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.main-head h2{font-size:17px}
+.main-head a{color:#f68b1e;text-decoration:none;font-size:13px;font-weight:700}
+.group{margin-bottom:18px}
+.group-head{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px}
+.group-head h3{font-size:14px}
+.group-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.card{background:#f7f7f8;border-radius:12px;overflow:hidden;text-align:center;text-decoration:none;color:#111;display:block}
+.card img{width:100%;height:76px;object-fit:cover;background:#eee;display:block}
+.card span{display:block;font-size:11px;padding:7px 2px;line-height:1.2;min-height:30px}
+.cat-panel{display:none}
+.cat-panel.active{display:block}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 12px;box-shadow:0 -2px 12px rgba(0,0,0,.08);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
 .bottom-nav span{font-size:22px;display:block;line-height:1}
-@media(max-width:768px){ .logo{font-size:18px} .search{max-width:60%} }
+@media(min-width:768px){ .layout{max-width:1100px;margin:0 auto} .sidebar{width:220px} .sidebar button{font-size:15px;padding:16px} .card img{height:130px} .card span{font-size:13px} }
 </style>
 </head>
 <body>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
-<header class="header">
-<a href="{{ url_for('home') }}" class="logo">DK <span>SHOES</span></a>
-<form class="search" action="{{ url_for('shop') }}" method="GET">
-<input type="search" name="q" placeholder="Search categories...">
-<button type="submit">🔍</button>
-</form>
-<a href="/wishlist" style="text-decoration:none;font-size:22px;">❤️</a>
-</header>
-<main class="container">
-<section class="section">
-<h1>Categories</h1>
-<p class="sub">Browse collections • 12 categories • Tap any box 👇</p>
-<div class="categories">
-<div class="category" onclick="openCat('Shoes','👟','/shop?category=Shoes', [['👨 Male','/shop?category=Men'],['👩 Female','/shop?category=Women'],['👶 Kids','/shop?category=Kids'],['👡 Sandals','/shop?category=Sandals'],['🩴 Slipper','/shop?category=Shoes'],['👞 Cover Shoe','/shop?category=Shoes'],['👟 Half Cover','/shop?category=Shoes']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Shoes" alt="Shoes"><span class="emoji">👟</span><h3>Shoes</h3><p>Slipper, Cover shoe, Half cover, Sandals</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Wears','👕','/shop?category=Wears', [['👨 Men\'s Wears','/shop?category=Men'],['👩 Women\'s Wears','/shop?category=Women'],['👶 Kids Wears','/shop?category=Kids'],['👔 Shirts & Tops','/shop'],['👖 Trousers & Jeans','/shop'],['👗 Gowns & Dresses','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Wears" alt="Wears"><span class="emoji">👕</span><h3>Wears</h3><p>Shirts, Trousers, Gowns</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Bags','👜','/shop?category=Bags', [['👜 Handbags','/shop'],['🎒 Backpacks','/shop'],['💼 School Bags','/shop'],['🧳 Travel Bags','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Bags" alt="Bags"><span class="emoji">👜</span><h3>Bags</h3><p>Handbags, Backpacks</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Caps','🧢','/shop?category=Caps', [['🧢 Zannah','/shop'],['🎩 Zeeta','/shop'],['🧶 Dara','/shop'],['🧢 Others','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Caps" alt="Caps"><span class="emoji">🧢</span><h3>Caps</h3><p>Zannah, Zeeta, Dara</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Watches','⌚','/shop?category=Watches', [['⌚ Wrist Watches','/shop'],['📱 Smart Watches','/shop'],['💎 Luxury Watches','/shop'],['🕰 Jewelry','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Watches" alt="Watches"><span class="emoji">⌚</span><h3>Watches</h3><p>Smart, Luxury, Classic</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Textiles','🧵','/shop?category=Textiles', [['🎨 Yadds','/shop'],['✨ Men Lace','/shop'],['🧵 Atamfa','/shop'],['👘 Guinea Brocade','/shop'],['🧶 Kufta','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Textiles" alt="Textiles"><span class="emoji">🧵</span><h3>Textiles</h3><p>Yadds, Shadda, Men Lace, Atamfa</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Clothing','👔','/shop?category=Clothing', [['👕 Kaftan','/shop'],['🧥 Monogram','/shop'],['👗 Abaya','/shop'],['👔 Sarauta','/shop'],['👖 Others','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Clothing" alt="Clothing"><span class="emoji">👔</span><h3>Clothing</h3><p>Kaftan, Monogram, Abaya</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Baby Products','👶','/shop?category=Baby', [['🍼 Feeding','/shop'],['🧷 Diapering','/shop'],['🧸 Baby & Toddler Toys','/shop'],['🛒 Baby Gear','/shop'],['🛁 Bathing & Skin Care','/shop'],['🚽 Potty Training','/shop'],['🛡 Safety','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Baby" alt="Baby"><span class="emoji">👶</span><h3>Baby Products</h3><p>Feeding, Diapers, Toys</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Perfumes','🌸','/shop?category=Perfumes', [['👨 Men\'s Perfumes','/shop'],['👩 Women\'s Perfumes','/shop'],['🌸 Body Sprays','/shop'],['🕌 Oud & Musk','/shop'],['💎 Luxury Perfumes','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Perfumes" alt="Perfumes"><span class="emoji">🌸</span><h3>Perfumes</h3><p>Men, Women, Oud</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Skin Care','🧴','/shop?category=Skin-Care', [['🧴 Body Lotion','/shop'],['😊 Face Care','/shop'],['💇 Hair Care','/shop'],['🧼 Soaps & Wash','/shop'],['💄 Beauty & Makeup','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Skin+Care" alt="Skin Care"><span class="emoji">🧴</span><h3>Skin Care</h3><p>Lotion, Face, Hair</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="openCat('Jewelry','💍','/shop?category=Jewelry', [['📿 Necklaces','/shop'],['💍 Rings','/shop'],['👂 Earrings','/shop'],['💎 Gold Jewelry','/shop'],['📿 Bracelets & Bangles','/shop'],['⌚ Jewelry Sets','/shop']])">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=Jewelry" alt="Jewelry"><span class="emoji">💍</span><h3>Jewelry</h3><p>Necklace, Rings, Gold</p><button class="shop-btn">View Options ↓</button></div>
-<div class="category" onclick="window.location.href='/shop'" style="background:#f68b1e;color:white;border-color:#f68b1e">
-<img class="cat-img" src="https://via.placeholder.com/300x200?text=All+Products" alt="All"><span class="emoji">📦</span><h3 style="color:white">All Products</h3><p style="color:#fff">See Everything!</p><span class="shop-btn" style="background:white;color:#f68b1e">Shop All →</span></div>
+<div class="top">
+<div class="logo"><span class="a">DAN</span> <span class="b">KABO</span> <span class="c">MART</span></div>
+<form class="search" action="/shop" method="GET"><input type="search" name="q" placeholder="Search on Dan Kabo Mart"><button type="submit">🔍</button></form>
 </div>
-</section>
+
+<div class="layout">
+<!-- LEFT SIDEBAR - ALL CATEGORIES -->
+<aside class="sidebar" id="sidebar">
+<button data-cat="fashion" class="active">Fashion</button>
+<button data-cat="home">Home & Office</button>
+<button data-cat="phones">Phones & Tablets</button>
+<button data-cat="beauty">Health & Beauty</button>
+<button data-cat="electronics">Electronics</button>
+<button data-cat="computing">Computing</button>
+<button data-cat="grocery">Grocery</button>
+<button data-cat="garden">Garden & Outdoors</button>
+<button data-cat="auto">Automobile</button>
+<button data-cat="sporting">Sporting Goods</button>
+<button data-cat="gaming">Gaming</button>
+<button data-cat="baby">Baby Products</button>
+</aside>
+
+<!-- RIGHT SIDE -->
+<main class="main" id="mainArea">
+
+<!-- ========== FASHION ========== -->
+<div class="cat-panel active" id="panel-fashion">
+<div class="main-head"><h2>All Products</h2><a href="/shop">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Men's Fashion</h3><a href="/shop?category=Men">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Clothing"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=300&q=80"><span>Clothing</span></a>
+<a class="card" href="/shop?category=Bags"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&q=80"><span>Bags</span></a>
+<a class="card" href="/shop?category=Shoes"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80"><span>Shoes</span></a>
+<a class="card" href="/shop?category=Caps"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=300&q=80"><span>Caps</span></a>
+<a class="card" href="/shop?category=Jewelry"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&q=80"><span>Jewelry</span></a>
+<a class="card" href="/shop?category=Clothing"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=80"><span>T-Shirts</span></a>
+<a class="card" href="/shop?category=Clothing"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=300&q=80"><span>Kaftan</span></a>
+<a class="card" href="/shop?category=Clothing"><img src="https://images.unsplash.com/photo-1610652492500-ded49ceeb378?w=300&q=80"><span>Monogram</span></a>
+<a class="card" href="/shop?category=Clothing"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&q=80"><span>Abaya</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Women's Fashion</h3><a href="/shop?category=Women">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Jewelry"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&q=80"><span>Jewelry</span></a>
+<a class="card" href="/shop?category=Bags"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300&q=80"><span>Handbags</span></a>
+<a class="card" href="/shop?category=Clothing"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&q=80"><span>Clothing</span></a>
+<a class="card" href="/shop?category=Shoes"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=300&q=80"><span>Shoes</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Watches & Sunglasses</h3><a href="/shop?category=Watches">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Watches"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80"><span>Men's Watches</span></a>
+<a class="card" href="/shop?category=Watches"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=300&q=80"><span>Women's Watches</span></a>
+<a class="card" href="/shop?category=Watches"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&q=80"><span>Sunglasses</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Textiles</h3><a href="/shop?category=Textiles">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Textiles"><img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=300&q=80"><span>Yadds</span></a>
+<a class="card" href="/shop?category=Textiles"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=300&q=80"><span>Atamfa</span></a>
+<a class="card" href="/shop?category=Textiles"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80"><span>Guinea Brocade</span></a>
+</div></div>
+</div>
+
+<!-- ========== HOME & OFFICE ========== -->
+<div class="cat-panel" id="panel-home">
+<div class="main-head"><h2>Home & Office</h2><a href="/shop?category=Home">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Appliances</h3><a href="/shop?category=Home">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=300&q=80"><span>Small Appliances</span></a>
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1585515320310-259814833e62?w=300&q=80"><span>Appliances</span></a>
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=300&q=80"><span>Cookware</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Home & Kitchen</h3><a href="/shop?category=Home">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&q=80"><span>Home Decor</span></a>
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1522770179533-24471fcdba45?w=300&q=80"><span>Bath</span></a>
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&q=80"><span>Furniture</span></a>
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1585428770532-abc8f4d0a9c4?w=300&q=80"><span>Bedding</span></a>
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&q=80"><span>Cutlery & Knife</span></a>
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=300&q=80"><span>Bakeware</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Office Products</h3><a href="/shop?category=Home">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1586953208448-b95a79798f2f?w=300&q=80"><span>Office Furniture</span></a>
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?w=300&q=80"><span>Office Electronics</span></a>
+<a class="card" href="/shop?category=Home"><img src="https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=300&q=80"><span>School Supplies</span></a>
+</div></div>
+</div>
+
+<!-- ========== PHONES & TABLETS ========== -->
+<div class="cat-panel" id="panel-phones">
+<div class="main-head"><h2>Phones & Tablets</h2><a href="/shop?category=Phones">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Mobile Phones</h3><a href="/shop?category=Phones">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80"><span>Smartphones</span></a>
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1605236453806-6ff368512f6e?w=300&q=80"><span>Cell Phones</span></a>
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300&q=80"><span>Accessories</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Tablets</h3><a href="/shop?category=Phones">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&q=80"><span>iPad Tablets</span></a>
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?w=300&q=80"><span>Android Tablets</span></a>
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&q=80"><span>Educational Tablets</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Accessories</h3><a href="/shop?category=Phones">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80"><span>Earphones</span></a>
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&q=80"><span>Chargers</span></a>
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1601524909162-ae8725290836?w=300&q=80"><span>Cases</span></a>
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80"><span>Smart Watches</span></a>
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&q=80"><span>Screen Protectors</span></a>
+<a class="card" href="/shop?category=Phones"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&q=80"><span>Cables</span></a>
+</div></div>
+</div>
+
+<!-- ========== HEALTH & BEAUTY ========== -->
+<div class="cat-panel" id="panel-beauty">
+<div class="main-head"><h2>Health & Beauty</h2><a href="/shop?category=Skin-Care">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Makeup</h3><a href="/shop?category=Skin-Care">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80"><span>Powder</span></a>
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=300&q=80"><span>Foundation</span></a>
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=300&q=80"><span>Lipstick</span></a>
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&q=80"><span>Lip Gloss</span></a>
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=300&q=80"><span>Mascara</span></a>
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&q=80"><span>Eyeshadow</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Fragrance</h3><a href="/shop?category=Perfumes">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Perfumes"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=300&q=80"><span>Women's Perfume</span></a>
+<a class="card" href="/shop?category=Perfumes"><img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=300&q=80"><span>Men's Perfume</span></a>
+<a class="card" href="/shop?category=Perfumes"><img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=300&q=80"><span>Oud & Musk</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Skin & Hair Care</h3><a href="/shop?category=Skin-Care">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&q=80"><span>Body Lotion</span></a>
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1570172619644-dfd03c5d881c?w=300&q=80"><span>Face Care</span></a>
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=300&q=80"><span>Hair Care</span></a>
+<a class="card" href="/shop?category=Skin-Care"><img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=300&q=80"><span>Soaps & Wash</span></a>
+</div></div>
+</div>
+
+<!-- ========== ELECTRONICS ========== -->
+<div class="cat-panel" id="panel-electronics">
+<div class="main-head"><h2>Electronics</h2><a href="/shop?category=Electronics">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Television & Video</h3><a href="/shop?category=Electronics">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Electronics"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&q=80"><span>LED & LCD TVs</span></a>
+<a class="card" href="/shop?category=Electronics"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=300&q=80"><span>Smart TVs</span></a>
+<a class="card" href="/shop?category=Electronics"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&q=80"><span>Televisions</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Generators & Power</h3><a href="/shop?category=Electronics">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Electronics"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=300&q=80"><span>Solar Power</span></a>
+<a class="card" href="/shop?category=Electronics"><img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=300&q=80"><span>Power Inverters</span></a>
+<a class="card" href="/shop?category=Electronics"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=300&q=80"><span>Generators</span></a>
+</div></div>
+</div>
+
+<!-- ========== COMPUTING ========== -->
+<div class="cat-panel" id="panel-computing">
+<div class="main-head"><h2>Computing</h2><a href="/shop?category=Computing">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Computers</h3><a href="/shop?category=Computing">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Computing"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80"><span>Laptops</span></a>
+<a class="card" href="/shop?category=Computing"><img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=300&q=80"><span>Desktops</span></a>
+<a class="card" href="/shop?category=Computing"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=300&q=80"><span>Keyboards</span></a>
+<a class="card" href="/shop?category=Computing"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=300&q=80"><span>Mouse</span></a>
+</div></div>
+</div>
+
+<!-- ========== GROCERY ========== -->
+<div class="cat-panel" id="panel-grocery">
+<div class="main-head"><h2>Grocery</h2><a href="/shop?category=Grocery">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Food Cupboard</h3><a href="/shop?category=Grocery">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Grocery"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&q=80"><span>Rice & Grains</span></a>
+<a class="card" href="/shop?category=Grocery"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=80"><span>Cooking Oil</span></a>
+<a class="card" href="/shop?category=Grocery"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=300&q=80"><span>Breakfast Foods</span></a>
+<a class="card" href="/shop?category=Grocery"><img src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=300&q=80"><span>Canned Foods</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Beverages</h3><a href="/shop?category=Grocery">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Grocery"><img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=300&q=80"><span>Drinks</span></a>
+<a class="card" href="/shop?category=Grocery"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300&q=80"><span>Coffee & Tea</span></a>
+</div></div>
+</div>
+
+<!-- ========== GARDEN ========== -->
+<div class="cat-panel" id="panel-garden">
+<div class="main-head"><h2>Garden & Outdoors</h2><a href="/shop?category=Garden">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Outdoor</h3><a href="/shop?category=Garden">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Garden"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&q=80"><span>Garden Tools</span></a>
+<a class="card" href="/shop?category=Garden"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80"><span>Outdoor Furniture</span></a>
+<a class="card" href="/shop?category=Garden"><img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=300&q=80"><span>Plants</span></a>
+</div></div>
+</div>
+
+<!-- ========== AUTOMOBILE ========== -->
+<div class="cat-panel" id="panel-auto">
+<div class="main-head"><h2>Automobile</h2><a href="/shop?category=Automobile">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Car Care</h3><a href="/shop?category=Automobile">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Automobile"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=300&q=80"><span>Interior Care</span></a>
+<a class="card" href="/shop?category=Automobile"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=300&q=80"><span>Exterior Care</span></a>
+<a class="card" href="/shop?category=Automobile"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=300&q=80"><span>Cleaning Kits</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Lights & Accessories</h3><a href="/shop?category=Automobile">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Automobile"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=300&q=80"><span>Bulbs</span></a>
+<a class="card" href="/shop?category=Automobile"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=300&q=80"><span>Mirrors</span></a>
+<a class="card" href="/shop?category=Automobile"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=300&q=80"><span>Covers</span></a>
+</div></div>
+</div>
+
+<!-- ========== SPORTING ========== -->
+<div class="cat-panel" id="panel-sporting">
+<div class="main-head"><h2>Sporting Goods</h2><a href="/shop?category=Sporting">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Cardio Training</h3><a href="/shop?category=Sporting">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Sporting"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=300&q=80"><span>Treadmills</span></a>
+<a class="card" href="/shop?category=Sporting"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=300&q=80"><span>Exercise Bikes</span></a>
+<a class="card" href="/shop?category=Sporting"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&q=80"><span>Jump Ropes</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Strength Training</h3><a href="/shop?category=Sporting">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Sporting"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300&q=80"><span>Dumbbells</span></a>
+<a class="card" href="/shop?category=Sporting"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300&q=80"><span>Bars</span></a>
+<a class="card" href="/shop?category=Sporting"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=300&q=80"><span>Exercise Mats</span></a>
+</div></div>
+</div>
+
+<!-- ========== GAMING ========== -->
+<div class="cat-panel" id="panel-gaming">
+<div class="main-head"><h2>Gaming</h2><a href="/shop?category=Gaming">See All →</a></div>
+<div class="group"><div class="group-head"><h3>【entity-PlayStation¦canonical_name=PlayStation】</h3><a href="/shop?category=Gaming">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Gaming"><img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300&q=80"><span>【entity-PlayStation¦canonical_name=PlayStation】 5</span></a>
+<a class="card" href="/shop?category=Gaming"><img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300&q=80"><span>【entity-PlayStation¦canonical_name=PlayStation】 4</span></a>
+<a class="card" href="/shop?category=Gaming"><img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80"><span>Accessories</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>【entity-Xbox¦canonical_name=Xbox】 & Nintendo</h3><a href="/shop?category=Gaming">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Gaming"><img src="https://images.unsplash.com/photo-1605902711622-cfb43c01c7e0?w=300&q=80"><span>【entity-Xbox¦canonical_name=Xbox】</span></a>
+<a class="card" href="/shop?category=Gaming"><img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=300&q=80"><span>Nintendo Switch</span></a>
+<a class="card" href="/shop?category=Gaming"><img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80"><span>Controllers</span></a>
+</div></div>
+</div>
+
+<!-- ========== BABY ========== -->
+<div class="cat-panel" id="panel-baby">
+<div class="main-head"><h2>Baby Products</h2><a href="/shop?category=Baby">See All →</a></div>
+<div class="group"><div class="group-head"><h3>Diapering</h3><a href="/shop?category=Baby">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Baby"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Diapers</span></a>
+<a class="card" href="/shop?category=Baby"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Wipes</span></a>
+<a class="card" href="/shop?category=Baby"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Diaper Bags</span></a>
+</div></div>
+<div class="group"><div class="group-head"><h3>Feeding</h3><a href="/shop?category=Baby">See All</a></div><div class="grid">
+<a class="card" href="/shop?category=Baby"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Bottle Feeding</span></a>
+<a class="card" href="/shop?category=Baby"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Bibs</span></a>
+<a class="card" href="/shop?category=Baby"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Food Storage</span></a>
+</div></div>
+</div>
+
 </main>
-<!-- MIDDLE PAGE -->
-<div class="overlay" id="catOverlay" onclick="if(event.target===this) closeCat()">
-<div class="sheet">
-<div class="sheet-head"><h2 id="catTitle">Shoes</h2><button class="close-btn" onclick="closeCat()">✕</button></div>
-<p id="catEmoji" style="font-size:40px;text-align:center;margin-bottom:10px;">👟</p>
-<a href="/shop" id="viewAllLink" class="view-all">View All Shoes →</a>
-<div id="catOptions"></div>
 </div>
-</div>
+
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories" class="active"><span>📂</span>Categories</a>
+<a href="/shop"><span>🛍️</span>Shop</a>
 <a href="/wishlist"><span>❤️</span>Wishlist</a>
-<a href="/cart"><span>🛒</span>Cart</a>
 <a href="/account"><span>👤</span>Account</a>
 </nav>
+
 <script>
-function openCat(name, emoji, viewAllUrl, options){
-  document.getElementById('catTitle').textContent = name;
-  document.getElementById('catEmoji').textContent = emoji;
-  var viewAll = document.getElementById('viewAllLink');
-  viewAll.href = viewAllUrl;
-  viewAll.textContent = 'View All ' + name + ' →';
-  var box = document.getElementById('catOptions');
-  box.innerHTML = '';
-  options.forEach(function(o){
-    var a = document.createElement('a');
-    a.href = o[1];
-    a.className = 'opt';
-    a.innerHTML = '<b>' + o[0] + '</b><span>→</span>';
-    box.appendChild(a);
+const btns=document.querySelectorAll('#sidebar button');
+btns.forEach(b=>{
+  b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.cat-panel').forEach(p=>p.classList.remove('active'));
+    const panel=document.getElementById('panel-'+b.dataset.cat);
+    if(panel) panel.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
   });
-  document.getElementById('catOverlay').classList.add('open');
-}
-function closeCat(){
-  document.getElementById('catOverlay').classList.remove('open');
-}
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/static/sw.js');
-}
+});
 </script>
 </body>
 </html>

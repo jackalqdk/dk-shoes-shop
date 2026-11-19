@@ -46,7 +46,6 @@ a{text-decoration:none;color:inherit}
 <a href="/" class="back">←</a>
 <form class="search" action="/shop" method="GET"><span>🔍</span><input type="search" name="q" placeholder="Search on Dan Kabo Mart"></form>
 </div>
-
 <div class="layout">
 <div class="left" id="leftMenu">
 <button data-cat="flash">⚡ Flash Sales</button>
@@ -63,8 +62,7 @@ a{text-decoration:none;color:inherit}
 <div class="right">
 
 <div class="panel" id="panel-menshoes">
-<div class="panel" id="panel-menshoes">
-<div class="list" style="background:#fff;border-radius:6px;overflow:hidden">
+<div class="list">
 <a href="/shop?category=Men-Shoes" class="row">All Products <span>›</span></a>
 <a href="/shop?category=Men-Shoes-Boots" class="row">Boots <span>›</span></a>
 <a href="/shop?category=Men-Shoes-Fashion-Sneakers" class="row">Fashion Sneakers <span>›</span></a>
@@ -82,7 +80,7 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <div class="panel" id="panel-menbags">
-<div class="list" style="background:#fff;border-radius:6px;overflow:hidden">
+<div class="list">
 <a href="/shop?category=Men-Bags" class="row">All Products <span>›</span></a>
 <a href="/shop?category=Men-Bags-Backpacks" class="row">Backpacks <span>›</span></a>
 <a href="/shop?category=Men-Bags-Messenger" class="row">Messenger Bags <span>›</span></a>
@@ -99,58 +97,48 @@ a{text-decoration:none;color:inherit}
 <div style="text-align:center;padding:12px"><a href="#" onclick="showCat('fashion');return false;" style="font-size:13px;color:#f68b1e;font-weight:400">← Back to Fashion</a></div>
 </div>
 
-<div class="panel" id="panel-flash">  
-
+<div class="panel" id="panel-flash">
 <div class="white-box"><a href="/shop?category=Flash" class="all-row">All Flash Sales <span>›</span></a></div>
-
 <div class="white-box"><div class="group-head"><h3>Fashion and Beauty</h3><a href="/shop?category=Flash-Fashion">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Flash-Fashion-Shoes"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80"><span>Sneakers</span></a>
 <a class="item" href="/shop?category=Flash-Fashion-Bags"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300&q=80"><span>Bags</span></a>
 <a class="item" href="/shop?category=Flash-Fashion-Watches"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80"><span>Watches</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Mobiles and Computers</h3><a href="/shop?category=Flash-Mobiles">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Flash-Mobiles-Phones"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80"><span>Smartphones</span></a>
 <a class="item" href="/shop?category=Flash-Mobiles-Laptops"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80"><span>Laptops</span></a>
 <a class="item" href="/shop?category=Flash-Mobiles-Accessories"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80"><span>Accessories</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Gaming and Sports</h3><a href="/shop?category=Flash-Gaming">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Flash-Gaming-Consoles"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=300&q=80"><span>Consoles</span></a>
 <a class="item" href="/shop?category=Flash-Gaming-Football"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&q=80"><span>Football</span></a>
 <a class="item" href="/shop?category=Flash-Gaming-Weights"><img src="https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=300&q=80"><span>Weights</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Electronics and Appliances</h3><a href="/shop?category=Flash-Electronics">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Flash-Electronics-TV"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&q=80"><span>TV</span></a>
 <a class="item" href="/shop?category=Flash-Electronics-Blender"><img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=300&q=80"><span>Blender</span></a>
 <a class="item" href="/shop?category=Flash-Electronics-Fans"><img src="https://images.unsplash.com/photo-1565151443833-29d38d1a58c6?w=300&q=80"><span>Fans</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Health and Skin Care</h3><a href="/shop?category=Flash-Health">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Flash-Health-Skincare"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=300&q=80"><span>Skincare</span></a>
 <a class="item" href="/shop?category=Flash-Health-Makeup"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80"><span>Makeup</span></a>
 <a class="item" href="/shop?category=Flash-Health-Vitamins"><img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300&q=80"><span>Vitamins</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Home and Kitchen</h3><a href="/shop?category=Flash-Home">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Flash-Home-Sofa"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80"><span>Sofa</span></a>
 <a class="item" href="/shop?category=Flash-Home-Cookware"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&q=80"><span>Cookware</span></a>
 <a class="item" href="/shop?category=Flash-Home-Bed"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=300&q=80"><span>Bed</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Office and School</h3><a href="/shop?category=Flash-Office">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Flash-Office-Backpack"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&q=80"><span>Backpack</span></a>
 <a class="item" href="/shop?category=Flash-Office-Books"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&q=80"><span>Books</span></a>
 <a class="item" href="/shop?category=Flash-Office-Tables"><img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=300&q=80"><span>Tables</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Food and Groceries</h3><a href="/shop?category=Flash-Food">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Flash-Food-Drinks"><img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300&q=80"><span>Drinks</span></a>
 <a class="item" href="/shop?category=Flash-Food-Rice"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&q=80"><span>Rice</span></a>
 <a class="item" href="/shop?category=Flash-Food-Snacks"><img src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&q=80"><span>Snacks</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Automobiles and Accessories</h3><a href="/shop?category=Flash-Auto">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Flash-Auto-Parts"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=300&q=80"><span>Car Parts</span></a>
 <a class="item" href="/shop?category=Flash-Auto-Motorcycle"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&q=80"><span>Motorcycle</span></a>
@@ -197,7 +185,6 @@ a{text-decoration:none;color:inherit}
 
 <div class="panel" id="panel-food">
 <div class="white-box"><a href="/shop?category=Food" class="all-row">All Products <span>›</span></a></div>
-
 <div class="white-box"><div class="group-head"><h3>Drinks</h3><a href="/shop?category=Food-Drinks">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Food-Drinks-Water"><img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300&q=80"><span>Water</span></a>
 <a class="item" href="/shop?category=Food-Drinks-Soft"><img src="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?w=300&q=80"><span>Soft Drinks</span></a>
@@ -206,7 +193,6 @@ a{text-decoration:none;color:inherit}
 <a class="item" href="/shop?category=Food-Drinks-Milk"><img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&q=80"><span>Milk</span></a>
 <a class="item" href="/shop?category=Food-Drinks-Tea"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=300&q=80"><span>Tea / Coffee</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Food Cupboard</h3><a href="/shop?category=Food-Cupboard">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Food-Cupboard-Rice"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&q=80"><span>Rice</span></a>
 <a class="item" href="/shop?category=Food-Cupboard-Oil"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=80"><span>Oil & Cooking</span></a>
@@ -215,7 +201,6 @@ a{text-decoration:none;color:inherit}
 <a class="item" href="/shop?category=Food-Cupboard-Canned"><img src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=300&q=80"><span>Canned Food</span></a>
 <a class="item" href="/shop?category=Food-Cupboard-Spices"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=300&q=80"><span>Spices & Seasoning</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Snacks / Cakes</h3><a href="/shop?category=Food-Snacks">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Food-Snacks-Chips"><img src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&q=80"><span>Chips</span></a>
 <a class="item" href="/shop?category=Food-Snacks-Biscuits"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=300&q=80"><span>Biscuits</span></a>
@@ -223,7 +208,6 @@ a{text-decoration:none;color:inherit}
 <a class="item" href="/shop?category=Food-Snacks-Chocolate"><img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=300&q=80"><span>Chocolate & Sweets</span></a>
 <a class="item" href="/shop?category=Food-Snacks-Nuts"><img src="https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=300&q=80"><span>Nuts</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Restaurant</h3><a href="/shop?category=Food-Restaurant">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Food-Restaurant-Ready"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=300&q=80"><span>Ready Meals</span></a>
 <a class="item" href="/shop?category=Food-Restaurant-Grilled"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300&q=80"><span>Grilled / BBQ</span></a>
@@ -236,7 +220,6 @@ a{text-decoration:none;color:inherit}
 
 <div class="panel" id="panel-home">
 <div class="white-box"><a href="/shop?category=Home" class="all-row">All Products <span>›</span></a></div>
-
 <div class="white-box"><div class="group-head"><h3>Bedroom</h3><a href="/shop?category=Home-Bedroom">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Home-Bedroom-Bed"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=300&q=80"><span>Bed</span></a>
 <a class="item" href="/shop?category=Home-Bedroom-Wardrobe"><img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=300&q=80"><span>Wardrobe</span></a>
@@ -244,39 +227,33 @@ a{text-decoration:none;color:inherit}
 <a class="item" href="/shop?category=Home-Bedroom-Curtains"><img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=300&q=80"><span>Curtains & Pillows</span></a>
 <a class="item" href="/shop?category=Home-Bedroom-Storage"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=300&q=80"><span>Storage</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Kitchen</h3><a href="/shop?category=Home-Kitchen">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Home-Kitchen-Cookware"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&q=80"><span>Cookware</span></a>
 <a class="item" href="/shop?category=Home-Kitchen-Utensils"><img src="https://images.unsplash.com/photo-1584990347449-a2d4c2c7d1e1?w=300&q=80"><span>Utensils</span></a>
 <a class="item" href="/shop?category=Home-Kitchen-Appliances"><img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=300&q=80"><span>Appliances</span></a>
 <a class="item" href="/shop?category=Home-Kitchen-Storage"><img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=300&q=80"><span>Storage</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Living Room</h3><a href="/shop?category=Home-Living">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Home-Living-Sofa"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80"><span>Sofa & Chairs</span></a>
 <a class="item" href="/shop?category=Home-Living-Tables"><img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=300&q=80"><span>Tables</span></a>
 <a class="item" href="/shop?category=Home-Living-Decor"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=300&q=80"><span>Decor</span></a>
 <a class="item" href="/shop?category=Home-Living-Lighting"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=300&q=80"><span>Lighting</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Bathroom</h3><a href="/shop?category=Home-Bathroom">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Home-Bathroom-Bath"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=300&q=80"><span>Bath</span></a>
 <a class="item" href="/shop?category=Home-Bathroom-Toilet"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&q=80"><span>Toilet</span></a>
 <a class="item" href="/shop?category=Home-Bathroom-Care"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&q=80"><span>Care</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Backyards / Garden</h3><a href="/shop?category=Home-Backyards">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Home-Backyards-Garden"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&q=80"><span>Garden</span></a>
 <a class="item" href="/shop?category=Home-Backyards-Outdoor"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=300&q=80"><span>Outdoor</span></a>
 <a class="item" href="/shop?category=Home-Backyards-Tools"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&q=80"><span>Tools</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Roof / Ground</h3><a href="/shop?category=Home-Roof">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Home-Roof-Roof"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=300&q=80"><span>Roof</span></a>
 <a class="item" href="/shop?category=Home-Roof-Floor"><img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=300&q=80"><span>Floor</span></a>
 <a class="item" href="/shop?category=Home-Roof-Repair"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=300&q=80"><span>Repair</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Household Cleaning</h3><a href="/shop?category=Home-Cleaning">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Home-Cleaning-Cleaning"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&q=80"><span>Cleaning</span></a>
 <a class="item" href="/shop?category=Home-Cleaning-Detergents"><img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=300&q=80"><span>Detergents</span></a>
@@ -287,33 +264,28 @@ a{text-decoration:none;color:inherit}
 
 <div class="panel" id="panel-office">
 <div class="white-box"><a href="/shop?category=Office" class="all-row">All Products <span>›</span></a></div>
-
 <div class="white-box"><div class="group-head"><h3>Supplies</h3><a href="/shop?category=Office-Supplies">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Office-Supplies-Writing"><img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=300&q=80"><span>Writing</span></a>
 <a class="item" href="/shop?category=Office-Supplies-Paper"><img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=300&q=80"><span>Paper</span></a>
 <a class="item" href="/shop?category=Office-Supplies-Files"><img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=300&q=80"><span>Files & Folders</span></a>
 <a class="item" href="/shop?category=Office-Supplies-Tools"><img src="https://images.unsplash.com/photo-1517971129774-8a2b38fa128e?w=300&q=80"><span>Tools</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Electronics</h3><a href="/shop?category=Office-Electronics">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Office-Electronics-Computers"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80"><span>Computers</span></a>
 <a class="item" href="/shop?category=Office-Electronics-Power"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&q=80"><span>Power</span></a>
 <a class="item" href="/shop?category=Office-Electronics-Audio"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80"><span>Audio</span></a>
 <a class="item" href="/shop?category=Office-Electronics-Machines"><img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=300&q=80"><span>Office Machines</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Furniture</h3><a href="/shop?category=Office-Furniture">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Office-Furniture-Tables"><img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=300&q=80"><span>Tables</span></a>
 <a class="item" href="/shop?category=Office-Furniture-Chairs"><img src="https://images.unsplash.com/photo-1688578735352-9a6f2ac3b70a?w=300&q=80"><span>Chairs</span></a>
 <a class="item" href="/shop?category=Office-Furniture-Storage"><img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?w=300&q=80"><span>Storage</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Books & Learning</h3><a href="/shop?category=Office-Books">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Office-Books-Textbooks"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&q=80"><span>Textbooks</span></a>
 <a class="item" href="/shop?category=Office-Books-Story"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&q=80"><span>Story Books</span></a>
 <a class="item" href="/shop?category=Office-Books-Learning"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=300&q=80"><span>Learning</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>School Bags</h3><a href="/shop?category=Office-Bags">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Office-Bags-Backpacks"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&q=80"><span>Backpacks</span></a>
 <a class="item" href="/shop?category=Office-Bags-Lunch"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=300&q=80"><span>Lunch</span></a>
@@ -322,46 +294,39 @@ a{text-decoration:none;color:inherit}
 
 <div class="panel" id="panel-health">
 <div class="white-box"><a href="/shop?category=Health" class="all-row">All Products <span>›</span></a></div>
-
 <div class="white-box"><div class="group-head"><h3>Medicines</h3><a href="/shop?category=Health-Medicines">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Health-Medicines-Pain"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&q=80"><span>Pain Relief</span></a>
 <a class="item" href="/shop?category=Health-Medicines-Vitamins"><img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300&q=80"><span>Vitamins</span></a>
 <a class="item" href="/shop?category=Health-Medicines-Cold"><img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=300&q=80"><span>Cold & Flu</span></a>
 <a class="item" href="/shop?category=Health-Medicines-FirstAid"><img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=300&q=80"><span>First Aid</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Herbal / Traditional</h3><a href="/shop?category=Health-Herbal">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Health-Herbal-Drinks"><img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=300&q=80"><span>Herbal Drinks</span></a>
 <a class="item" href="/shop?category=Health-Herbal-Oils"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=300&q=80"><span>Herbal Oils</span></a>
 <a class="item" href="/shop?category=Health-Herbal-Traditional"><img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?w=300&q=80"><span>Traditional</span></a>
 <a class="item" href="/shop?category=Health-Herbal-Supplements"><img src="https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?w=300&q=80"><span>Supplements</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Skin Care</h3><a href="/shop?category=Health-Skin">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Health-Skin-Face"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=300&q=80"><span>Face</span></a>
 <a class="item" href="/shop?category=Health-Skin-Body"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=300&q=80"><span>Body</span></a>
 <a class="item" href="/shop?category=Health-Skin-Treatment"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300&q=80"><span>Treatment</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Makeups</h3><a href="/shop?category=Health-Makeups">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Health-Makeups-Face"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80"><span>Face</span></a>
 <a class="item" href="/shop?category=Health-Makeups-Eyes"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&q=80"><span>Eyes</span></a>
 <a class="item" href="/shop?category=Health-Makeups-Lips"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=300&q=80"><span>Lips</span></a>
 <a class="item" href="/shop?category=Health-Makeups-Tools"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=300&q=80"><span>Tools</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Hair / Oral Care</h3><a href="/shop?category=Health-Hair">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Health-Hair-Hair"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=300&q=80"><span>Hair</span></a>
 <a class="item" href="/shop?category=Health-Hair-Oral"><img src="https://images.unsplash.com/photo-1559591937-abc3a5e51e5f?w=300&q=80"><span>Oral</span></a>
 <a class="item" href="/shop?category=Health-Hair-Beard"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=300&q=80"><span>Beard</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Personal Care</h3><a href="/shop?category=Health-Personal">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Health-Personal-Bath"><img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=300&q=80"><span>Bath</span></a>
 <a class="item" href="/shop?category=Health-Personal-Deodorant"><img src="https://images.unsplash.com/photo-1585232351009-aa87416fca90?w=300&q=80"><span>Deodorant</span></a>
 <a class="item" href="/shop?category=Health-Personal-Baby"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Baby Care</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Health Care</h3><a href="/shop?category=Health-Care">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Health-Care-Devices"><img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=300&q=80"><span>Devices</span></a>
 <a class="item" href="/shop?category=Health-Care-Support"><img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=300&q=80"><span>Support</span></a>
@@ -376,19 +341,16 @@ a{text-decoration:none;color:inherit}
 <a class="item" href="/shop?category=Electronics-TV-LED"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=300&q=80"><span>LED TV</span></a>
 <a class="item" href="/shop?category=Electronics-TV-Mount"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=300&q=80"><span>TV Mount</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Accessories</h3><a href="/shop?category=Electronics-Accessories">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Electronics-Accessories-Remote"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=300&q=80"><span>Remote</span></a>
 <a class="item" href="/shop?category=Electronics-Accessories-Antenna"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=300&q=80"><span>Antenna</span></a>
 <a class="item" href="/shop?category=Electronics-Accessories-Cables"><img src="https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=300&q=80"><span>Cables</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Sockets and Bulbs</h3><a href="/shop?category=Electronics-Sockets">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Electronics-Sockets-Sockets"><img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=300&q=80"><span>Sockets</span></a>
 <a class="item" href="/shop?category=Electronics-Sockets-Bulbs"><img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=300&q=80"><span>Bulbs</span></a>
 <a class="item" href="/shop?category=Electronics-Sockets-Switches"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=300&q=80"><span>Switches</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Electric and Solar</h3><a href="/shop?category=Electronics-Electric">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Electronics-Electric-Fans"><img src="https://images.unsplash.com/photo-1565151443833-29d38d1a58c6?w=300&q=80"><span>Fans</span></a>
 <a class="item" href="/shop?category=Electronics-Electric-Solar"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=300&q=80"><span>Solar</span></a>
@@ -397,7 +359,6 @@ a{text-decoration:none;color:inherit}
 <a class="item" href="/shop?category=Electronics-Electric-Inverter"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=300&q=80"><span>Inverter</span></a>
 <a class="item" href="/shop?category=Electronics-Electric-Battery"><img src="https://images.unsplash.com/photo-1619489646924-b4fce76b1db5?w=300&q=80"><span>Battery</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Kitchen Electronics Machine</h3><a href="/shop?category=Electronics-Kitchen">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Electronics-Kitchen-Blender"><img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=300&q=80"><span>Blender</span></a>
 <a class="item" href="/shop?category=Electronics-Kitchen-Microwave"><img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=300&q=80"><span>Microwave</span></a>
@@ -415,20 +376,17 @@ a{text-decoration:none;color:inherit}
 <a class="item" href="/shop?category=Mobiles-Phones-iPhone"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300&q=80"><span>iPhone</span></a>
 <a class="item" href="/shop?category=Mobiles-Phones-Feature"><img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300&q=80"><span>cellPhones</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Tablets</h3><a href="/shop?category=Mobiles-Tablets">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Mobiles-Tablets-Android"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&q=80"><span>Android Tablet</span></a>
 <a class="item" href="/shop?category=Mobiles-Tablets-iPad"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&q=80"><span>iPad</span></a>
 <a class="item" href="/shop?category=Mobiles-Tablets-Kids"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=300&q=80"><span>Kids Tablet</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Accessories</h3><a href="/shop?category=Mobiles-Accessories">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Mobiles-Accessories-Charger"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&q=80"><span>Charger</span></a>
 <a class="item" href="/shop?category=Mobiles-Accessories-Earphone"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80"><span>Earphone</span></a>
 <a class="item" href="/shop?category=Mobiles-Accessories-Cover"><img src="https://images.unsplash.com/photo-1601593346740-925612772716?w=300&q=80"><span>Cover & Glass</span></a>
 <a class="item" href="/shop?category=Mobiles-Accessories-PowerBank"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&q=80"><span>Power Bank</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Comp and Accessories</h3><a href="/shop?category=Mobiles-Computers">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Mobiles-Computers-Computers"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80"><span>Computers</span></a>
 <a class="item" href="/shop?category=Mobiles-Computers-Parts"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&q=80"><span>Parts</span></a>
@@ -439,23 +397,20 @@ a{text-decoration:none;color:inherit}
 <div class="panel" id="panel-gaming">
 <div class="white-box"><a href="/shop?category=Gaming" class="all-row">All Products <span>›</span></a></div>
 <div class="white-box"><div class="group-head"><h3>Game Consoles</h3><a href="/shop?category=Gaming-Consoles">See All</a></div><div class="grid">
-<a class="item" href="/shop?category=Gaming-Consoles-PS"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=300&q=80"><span>PlayStation</span></a>
-<a class="item" href="/shop?category=Gaming-Consoles-Xbox"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=300&q=80"><span>Xbox</span></a>
+<a class="item" href="/shop?category=Gaming-Consoles-PS"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=300&q=80"><span>【entity-PlayStation¦canonical_name=PlayStation】</span></a>
+<a class="item" href="/shop?category=Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=300&q=80"><span>【entity-Xbox¦canonical_name=Xbox】</span></a>
 <a class="item" href="/shop?category=Gaming-Consoles-Nintendo"><img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=300&q=80"><span>Nintendo</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Team Sport</h3><a href="/shop?category=Gaming-Team">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Gaming-Team-Football"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&q=80"><span>Football</span></a>
 <a class="item" href="/shop?category=Gaming-Team-Basketball"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=300&q=80"><span>Basketball</span></a>
 <a class="item" href="/shop?category=Gaming-Team-Other"><img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?w=300&q=80"><span>Other</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Accessories</h3><a href="/shop?category=Gaming-Accessories">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Gaming-Accessories-Controller"><img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80"><span>Controller</span></a>
 <a class="item" href="/shop?category=Gaming-Accessories-Games"><img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=300&q=80"><span>Games</span></a>
 <a class="item" href="/shop?category=Gaming-Accessories-Audio"><img src="https://images.unsplash.com/photo-1599669454699-248893623440?w=300&q=80"><span>Audio</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Training and Cardio Equipments</h3><a href="/shop?category=Gaming-Training">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Gaming-Training-Weights"><img src="https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=300&q=80"><span>Weights</span></a>
 <a class="item" href="/shop?category=Gaming-Training-Cardio"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=300&q=80"><span>Cardio</span></a>
@@ -470,13 +425,11 @@ a{text-decoration:none;color:inherit}
 <a class="item" href="/shop?category=Auto-Cars-Care"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=300&q=80"><span>Care</span></a>
 <a class="item" href="/shop?category=Auto-Cars-Accessories"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=300&q=80"><span>Accessories</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Motorcycle</h3><a href="/shop?category=Auto-Motorcycle">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Auto-Motorcycle-Parts"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&q=80"><span>Parts</span></a>
 <a class="item" href="/shop?category=Auto-Motorcycle-Gear"><img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?w=300&q=80"><span>Gear</span></a>
 <a class="item" href="/shop?category=Auto-Motorcycle-Accessories"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&q=80"><span>Accessories</span></a>
 </div></div>
-
 <div class="white-box"><div class="group-head"><h3>Bicycle</h3><a href="/shop?category=Auto-Bicycle">See All</a></div><div class="grid">
 <a class="item" href="/shop?category=Auto-Bicycle-Parts"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=300&q=80"><span>Parts</span></a>
 <a class="item" href="/shop?category=Auto-Bicycle-Gear"><img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?w=300&q=80"><span>Gear</span></a>
@@ -509,7 +462,6 @@ document.querySelectorAll('#leftMenu button').forEach(btn=>{
     showCat(btn.dataset.cat);
   });
 });
-// On refresh - stay where you were
 var saved = localStorage.getItem('dk_last_cat');
 if(saved){
   showCat(saved);

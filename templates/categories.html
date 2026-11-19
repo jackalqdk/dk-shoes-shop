@@ -30,6 +30,9 @@ a{text-decoration:none;color:inherit}
 .item img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f5f5f5;display:block}
 .item span{display:block;font-size:11.5px;margin-top:6px;line-height:1.2;color:#333}
 .panel{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 14px;border-bottom:1px solid #eee;font-size:13px;font-weight:400;color:#333;background:#fff}
+.row span{font-size:14px;color:#999;font-weight:400}
+.list{background:#fff;border-radius:6px;overflow:hidden}
 .panel.active{display:block}
 .empty{font-size:13px;color:#888;text-align:center;padding:20px 10px;line-height:1.6;background:#fff;border-radius:6px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
@@ -58,6 +61,24 @@ a{text-decoration:none;color:inherit}
 <button data-cat="auto">Automobiles and Accessories</button>
 </div>
 <div class="right">
+
+  <div class="panel" id="panel-menshoes">
+<div class="list" style="background:#fff;border-radius:6px;overflow:hidden">
+<a href="/shop?category=Men-Shoes" class="row">All Products <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Boots" class="row">Boots <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Fashion-Sneakers" class="row">Fashion Sneakers <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Loafers" class="row">Loafers & Slip-Ons <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Outdoor" class="row">Outdoor <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Sandal" class="row">Sandal <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Slipper" class="row">Slipper <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Cover" class="row">Cover Shoe <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Canvas" class="row">Canvas <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Corporate" class="row">Corporate Shoes <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Sports" class="row">Sports Shoes <span>›</span></a>
+<a href="/shop?category=Men-Shoes-Athletic" class="row">Athletic <span>›</span></a>
+</div>
+<div style="text-align:center;padding:12px"><a href="#" onclick="showCat('fashion');return false;" style="font-size:13px;color:#f68b1e;font-weight:400">← Back to Fashion</a></div>
+</div>
 
 <div class="panel" id="panel-flash">
 <div class="white-box"><a href="/shop?category=Flash" class="all-row">All Flash Sales <span>›</span></a></div>
@@ -120,7 +141,7 @@ a{text-decoration:none;color:inherit}
 <div class="panel active" id="panel-fashion">
 <div class="white-box"><a href="/shop?category=Fashion" class="all-row">All Products <span>›</span></a></div>
 <div class="white-box"><div class="group-head"><h3>Men's Fashion</h3><a href="/shop?category=Men-Fashion">See All</a></div><div class="grid">
-<a class="item" href="/shop?category=Men-Shoes"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80"><span>Shoes</span></a>
+<a class="item" href="#" onclick="showCat('menshoes');return false;"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80"><span>Shoes</span></a>
 <a class="item" href="/shop?category=Men-Bags"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&q=80"><span>Bags</span></a>
 <a class="item" href="/shop?category=Men-Clothing"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=300&q=80"><span>Clothing</span></a>
 <a class="item" href="/shop?category=Men-Textiles"><img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=300&q=80"><span>Textiles</span></a>

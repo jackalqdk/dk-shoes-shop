@@ -43,6 +43,8 @@ textarea{min-height:80px}
 .bottom a.active{color:#f68b1e}
 .bottom svg{width:24px;height:24px;display:block}
 .hidden{display:none!important}
+.group-btn,.type-btn{background:#f5f5f5;border:1px solid #ddd;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700}
+.group-btn.active,.type-btn.active{background:#f68b1e!important;color:white!important;border-color:#f68b1e!important}
 </style>
 </head>
 <body>
@@ -54,7 +56,7 @@ textarea{min-height:80px}
 <main class="admin-container">
 {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
 
-<!-- ===== DASHBOARD VIEW - CATEGORIES ONLY ===== -->
+<!-- ===== DASHBOARD ===== -->
 <div id="dashboardView">
 <div class="top-btns">
 <a href="/admin/orders" class="btn-orders">📦 Manage<br>Orders</a>
@@ -64,7 +66,7 @@ textarea{min-height:80px}
 <h2 style="font-size:16px;margin:14px 0 10px">Choose Category To Add Product:</h2>
 <div class="cat-grid">
 <button class="cat-btn" onclick="openCategory('Flash Sales','⚡')"><span>⚡</span><b>Flash Sales</b><small>Flash deals</small></button>
-<button class="cat-btn" onclick="openCategory('Fashion','👗')"><span>👗</span><b>Fashion & Beauty</b><small>Men, Women, Babys & Kids, Other</small></button>
+<button class="cat-btn" onclick="openCategory('Fashion','👗')"><span>👗</span><b>Fashion & Beauty</b><small>Men, Women, Kids, Other</small></button>
 <button class="cat-btn" onclick="openCategory('Mobiles','📱')"><span>📱</span><b>Mobiles & Computers</b><small>Phones, Tablets, Computers</small></button>
 <button class="cat-btn" onclick="openCategory('Gaming','🎮')"><span>🎮</span><b>Gaming & Sports</b><small>Consoles, Team Sport</small></button>
 <button class="cat-btn" onclick="openCategory('Electronics','📺')"><span>📺</span><b>Electronics & Appliances</b><small>TV, Fans, Kitchen</small></button>
@@ -76,31 +78,43 @@ textarea{min-height:80px}
 </div>
 </div>
 
-<!-- ===== ADD PRODUCT VIEW ===== -->
+<!-- ===== ADD PRODUCT ===== -->
 <div id="addView" class="hidden">
 <a href="#" class="back-btn" onclick="showDashboard();return false">← Back to Dashboard</a>
 <section class="admin-card">
 <h2 id="addTitle">Add New Product</h2>
-<p id="addSub" style="color:#777;font-size:12px;margin:0 0 12px">Fill details below.</p>
+<p id="addSub" style="color:#777;font-size:12px;margin:0 0 12px">Choose group first, then type, then fill options.</p>
+
+<!-- STEP 1: GROUP BUTTONS - ABOVE PRODUCT NAME -->
+<div id="topBox" style="margin-bottom:14px">
+<label style="margin:0 0 6px" id="groupLabel">Choose Group:</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px" id="groupButtons"></div>
+<!-- STEP 2: TYPE BUTTONS -->
+<div id="typeBox" class="hidden" style="margin-top:12px">
+<label style="margin:0 0 6px">Choose Type:</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px" id="typeButtons"></div>
+</div>
+<p id="chosenText" style="font-size:12px;color:#f68b1e;font-weight:800;margin:8px 0 0"></p>
+</div>
+
 <form method="POST" enctype="multipart/form-data" id="addForm">
 <input type="hidden" name="category" id="formCategory" value="Fashion">
+<input type="hidden" name="subcategory" id="subcatHidden" value="">
 <label>Product Name</label>
 <input type="text" name="name" placeholder="e.g. DK Classic Leather Shoe" required>
 <div class="row2"><div><label>Price (₦)</label><input type="number" name="price" min="0" step="0.01" placeholder="25000" required></div>
-<div><label>Old Price (₦) - For Discount</label><input type="number" name="old_price" step="0.01" placeholder="35000 (shows -29%)"></div></div>
+<div><label>Old Price (₦) - For Discount</label><input type="number" name="old_price" step="0.01" placeholder="35000"></div></div>
 <label>Product Description</label>
 <textarea name="description" placeholder="Describe material, comfort, style..."></textarea>
-<label>Category - Inside <span id="catLabel">Fashion</span></label>
-<select name="subcategory" id="subcatSelect"></select>
 <label>Brand</label>
-<input type="text" name="brand" id="brandInput" placeholder="e.g. Nike, Adidas, DK...">
-<div id="sizeSection">
+<input type="text" name="brand" placeholder="e.g. 【entity-Nike¦canonical_name=Nike】, 【entity-Adidas¦canonical_name=Adidas】, DK...">
+<div id="sizeSection" style="display:none">
 <label>Size - Tick sizes available</label>
 <div class="size-box" id="sizeBox"></div>
 <p style="font-size:11px;color:#777;margin:6px 0 0">Or type custom sizes:</p>
 <input type="text" name="size" placeholder="e.g. 38,39,40,41 or M,L,XL">
 </div>
-<label>Product Photos - Multiple Photos!</label>
+<label>Product Photos</label>
 <div class="photo-box">
 <div id="photoContainer">
 <div class="photo-row"><input type="file" name="image" accept="image/*" required onchange="previewPhotos(this)"></div>
@@ -114,7 +128,7 @@ textarea{min-height:80px}
 </section>
 </div>
 
-<!-- ===== MANAGE PRODUCTS VIEW ===== -->
+<!-- ===== MANAGE ===== -->
 <div id="manageView" class="hidden">
 <a href="#" class="back-btn" onclick="showDashboard();return false">← Back to Dashboard</a>
 <section class="admin-card">
@@ -131,13 +145,10 @@ textarea{min-height:80px}
 </section>
 </div>
 
-<!-- ===== CUSTOMERS VIEW - CODE LATER ===== -->
+<!-- ===== CUSTOMERS - LATER ===== -->
 <div id="customersView" class="hidden">
 <a href="#" class="back-btn" onclick="showDashboard();return false">← Back to Dashboard</a>
-<section class="admin-card">
-<h2>Customers Details</h2>
-<p style="color:#777;font-size:13px">Customers page coming soon. We will add its code later.</p>
-</section>
+<section class="admin-card"><h2>Customers Details</h2><p style="color:#777;font-size:13px">Customers page coming soon.</p></section>
 </div>
 </main>
 <div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 Dan Kabo Mart Admin - Kano, Zoo Road, Amana Plaza</div>
@@ -149,48 +160,75 @@ textarea{min-height:80px}
 <a href="/account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3.5"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><span>Account</span></a>
 </nav>
 <script>
-var SUBCATS = {
-"Flash Sales":["Flash - Fashion","Flash - Mobiles","Flash - Gaming","Flash - Electronics","Flash - Health","Flash - Home","Flash - Office","Flash - Automobiles"],
-"Fashion":["Men - Shoes","Men - Clothing","Men - Caps","Men - Bags","Men - Textiles","Men - Accessories","Men - Underwear","Women - Shoes","Women - Clothing","Women - Bags","Women - Jewelry","Women - Accessories","Babys & Kids - Baby Tools","Babys & Kids - Baby Toys","Babys & Kids - Kids Boys","Babys & Kids - Kids Girls","Other - Perfumes","Other - Watches","Other - Glasses"],
-"Mobiles":["Android","iPhone","Cell Phones","Android Tablet","iPad","Kids Tablet","Charger","Earphone","Cover & Glass","Power Bank","Computers","Parts","Printers"],
-"Gaming":["【entity-PlayStation¦canonical_name=PlayStation】","【entity-Xbox¦canonical_name=Xbox】","Nintendo","Football","Basketball","Other Team Sport","Controller","Games","Audio","Weights","Cardio","Yoga"],
-"Electronics":["Smart TV","LED TV","TV Mount","Remote","Antenna","Cables","Sockets","Bulbs","Switches","Fans","Solar","Refrigerator","Air Conditioner","Inverter","Battery","Blender","Microwave","Kettle","Rice Cooker","Gas Cooker","Toaster"],
-"Health":["Pain Relief","Vitamins","Cold & Flu","First Aid","Herbal Drinks","Herbal Oils","Traditional","Supplements","Face Skin","Body Skin","Treatment","Face Makeup","Eyes","Lips","Makeup Tools","Hair","Oral","Beard","Bath","Deodorant","Baby Care","Devices","Support","Fitness"],
-"Office":["Writing","Paper","Files","Tools","Computers","Power","Audio","Office Machines","Tables","Chairs","Storage","Textbooks","Story Books","Learning","Backpacks","Lunch"],
-"Home":["Bed","Wardrobe","Bedside","Curtains","Storage - Bedroom","Cookware","Utensils","Kitchen Appliances","Storage - Kitchen","Sofa","Tables - Living","Decor","Lighting","Bath","Toilet","Care - Bathroom","Garden","Outdoor","Tools - Garden","Roof","Floor","Repair","Cleaning","Detergents","Pest","Laundry"],
-"Automobiles":["Car - Parts","Car - Care","Car - Accessories","Motorcycle - Parts","Motorcycle - Gear","Motorcycle - Accessories","Bicycle - Parts","Bicycle - Gear","Bicycle - Accessories","Vehicles - Cars","Vehicles - Motorcycles","Vehicles - Bicycles"],
-"Machines":["Mechanics","Electrics","Accessories"]
+// ===== ALL CATEGORIES: GROUP -> TYPE -> SIZES =====
+var ALL = {
+"Flash Sales":{"Flash Fashion":["Shoes","Clothing","Bags"],"Flash Mobiles":["Android","iPhone","Accessories"],"Flash Gaming":["Consoles","Games"],"Flash Home":["Kitchen","Bedroom"],"Flash Others":["Others"]},
+"Fashion":{"Mens Wear":["Shoes","Clothing","Caps","Bags","Textiles","Accessories","Underwear"],"Womens Wear":["Shoes","Clothing","Bags","Jewelry","Accessories"],"Kids / Baby":["Baby Tools - Boys","Baby Tools - Girls","Baby Toys","Kids - Boys","Kids - Girls"],"Others":["Perfumes","Watches","Glasses"]},
+"Mobiles":{"Phones":["Android","iPhone","Cell Phones"],"Tablets":["Android Tablet","iPad","Kids Tablet"],"Computers":["Laptops","Desktops","Parts","Printers"],"Accessories":["Charger","Earphone","Cover & Glass","Power Bank"]},
+"Gaming":{"Consoles":["【entity-PlayStation¦canonical_name=PlayStation】","【entity-Xbox¦canonical_name=Xbox】","Nintendo"],"Sports":["Football","Basketball","Other Team Sport"],"Fitness":["Weights","Cardio","Yoga"],"Accessories":["Controller","Games","Audio"]},
+"Electronics":{"TV":["Smart TV","LED TV","TV Mount","Remote","Antenna"],"Power":["Cables","Sockets","Bulbs","Switches","Solar","Inverter","Battery"],"Home Appliances":["Fans","Refrigerator","Air Conditioner"],"Kitchen Appliances":["Blender","Microwave","Kettle","Rice Cooker","Gas Cooker","Toaster"]},
+"Health":{"Medicines":["Pain Relief","Vitamins","Cold & Flu","First Aid","Herbal Drinks","Herbal Oils","Traditional","Supplements"],"Skin Care":["Face Skin","Body Skin","Treatment"],"Makeup":["Face Makeup","Eyes","Lips","Makeup Tools"],"Care":["Hair","Oral","Beard","Bath","Deodorant","Baby Care","Devices","Support","Fitness"]},
+"Office":{"Supplies":["Writing","Paper","Files","Tools","Power","Audio","Office Machines"],"Furniture":["Tables","Chairs","Storage"],"School":["Textbooks","Story Books","Learning"],"Bags":["Backpacks","Lunch"]},
+"Home":{"Bedroom":["Bed","Wardrobe","Bedside","Curtains","Storage - Bedroom"],"Kitchen":["Cookware","Utensils","Kitchen Appliances","Storage - Kitchen"],"Living":["Sofa","Tables - Living","Decor","Lighting"],"Bathroom":["Bath","Toilet","Care - Bathroom"],"Outdoor":["Garden","Outdoor","Tools - Garden","Roof","Floor","Repair"],"Cleaning":["Cleaning","Detergents","Pest","Laundry"]},
+"Automobiles":{"Cars":["Car - Parts","Car - Care","Car - Accessories"],"Motorcycle":["Motorcycle - Parts","Motorcycle - Gear","Motorcycle - Accessories"],"Bicycle":["Bicycle - Parts","Bicycle - Gear","Bicycle - Accessories"],"Vehicles":["Vehicles - Cars","Vehicles - Motorcycles","Vehicles - Bicycles"]},
+"Machines":{"Machines":["Mechanics","Electrics","Accessories"]}
 };
-var SIZES = {
-"Fashion":["38","39","40","41","42","43","44","45","46","47","S","M","L","XL","XXL","XXXL"],
-"Mobiles":[],
-"Gaming":["S","M","L","XL","XXL"],
-"Electronics":[],
-"Health":[],
-"Office":[],
-"Home":[],
-"Automobiles":[],
-"Machines":[],
-"Flash Sales":["S","M","L","XL","XXL"]
+var TYPE_SIZES = {
+"Shoes":["38","39","40","41","42","43","44","45","46","47"],
+"Clothing":["S","M","L","XL","XXL","XXXL"],"Caps":["Free Size"],"Textiles":["S","M","L","XL","XXL"],"Underwear":["S","M","L","XL","XXL"],
+"Kids - Boys":["S","M","L","XL"],"Kids - Girls":["S","M","L","XL"],
+"Football":["S","M","L","XL","XXL"],"Basketball":["S","M","L","XL","XXL"],"Other Team Sport":["S","M","L","XL","XXL"],
+"Weights":[],"Cardio":[],"Yoga":["S","M","L","XL"]
 };
+var curCat="", curGroup="", curType="";
 function openCategory(cat, icon){
+  curCat=cat; curGroup=""; curType="";
   document.getElementById('dashboardView').classList.add('hidden');
   document.getElementById('manageView').classList.add('hidden');
   document.getElementById('customersView').classList.add('hidden');
   document.getElementById('addView').classList.remove('hidden');
   document.getElementById('formCategory').value = cat;
   document.getElementById('addTitle').textContent = icon + ' Add ' + cat + ' Product';
-  document.getElementById('addSub').textContent = 'You are adding a ' + cat + ' product. Fill all options below.';
-  document.getElementById('catLabel').textContent = cat;
-  var sel = document.getElementById('subcatSelect'); sel.innerHTML='';
-  (SUBCATS[cat]||["Others"]).forEach(function(s){ var o=document.createElement('option'); o.value=s; o.textContent=s; sel.appendChild(o); });
-  var box = document.getElementById('sizeBox'); box.innerHTML='';
-  var list = SIZES[cat] || [];
-  if(list.length==0){ document.getElementById('sizeSection').style.display='none'; } else {
-    document.getElementById('sizeSection').style.display='block';
+  document.getElementById('addSub').textContent = 'You are adding a ' + cat + ' product. Choose group first.';
+  document.getElementById('groupLabel').textContent = 'Choose ' + cat + ' Group:';
+  document.getElementById('chosenText').textContent = 'Choose group first, then type.';
+  document.getElementById('subcatHidden').value = '';
+  document.getElementById('typeBox').classList.add('hidden');
+  document.getElementById('sizeSection').style.display='none';
+  var wrap = document.getElementById('groupButtons'); wrap.innerHTML='';
+  Object.keys(ALL[cat]||{}).forEach(function(g){
+    var b=document.createElement('button'); b.type='button'; b.className='group-btn'; b.textContent=g; b.dataset.group=g;
+    b.onclick=function(){ selectGroup(g); }; wrap.appendChild(b);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function selectGroup(group){
+  curGroup=group; curType="";
+  document.querySelectorAll('.group-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.group===group); });
+  var box=document.getElementById('typeBox'); box.classList.remove('hidden');
+  var wrap=document.getElementById('typeButtons'); wrap.innerHTML='';
+  (ALL[curCat][group]||[]).forEach(function(t){
+    var b=document.createElement('button'); b.type='button'; b.className='type-btn'; b.textContent=t;
+    b.onclick=function(){ selectType(t,b); }; wrap.appendChild(b);
+  });
+  document.getElementById('chosenText').textContent='You chose: '+curCat+' > '+group+' — now choose Type';
+  document.getElementById('subcatHidden').value='';
+}
+function selectType(type, btn){
+  curType=type;
+  document.querySelectorAll('.type-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  // This is what makes it post ONLY in its own part: Category / Group / Type
+  // Example: Fashion / Mens Wear / Shoes
+  var full = curGroup + ' - ' + type;
+  document.getElementById('subcatHidden').value = full;
+  document.getElementById('chosenText').textContent = '✔ Will be posted in: ' + curCat + ' > ' + curGroup + ' > ' + type;
+  var box=document.getElementById('sizeBox'); box.innerHTML='';
+  var list = TYPE_SIZES[type] || [];
+  if(list.length==0){ document.getElementById('sizeSection').style.display='none'; }
+  else { document.getElementById('sizeSection').style.display='block';
     list.forEach(function(sz){ var lab=document.createElement('label'); lab.innerHTML='<input type="checkbox" name="sizes" value="'+sz+'"> '+sz; box.appendChild(lab); });
   }
-  window.scrollTo({top:0,behavior:'smooth'});
 }
 function showDashboard(){ document.getElementById('addView').classList.add('hidden'); document.getElementById('manageView').classList.add('hidden'); document.getElementById('customersView').classList.add('hidden'); document.getElementById('dashboardView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
 function showManage(){ document.getElementById('dashboardView').classList.add('hidden'); document.getElementById('addView').classList.add('hidden'); document.getElementById('customersView').classList.add('hidden'); document.getElementById('manageView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }

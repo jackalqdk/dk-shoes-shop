@@ -247,7 +247,7 @@ def remove_from_wishlist(product_id):
 
 @app.route("/")
 def home():
-    products = Product.query.order_by(Product.id.desc()).all()
+    products = Product.query.order_by(db.func.random()).all()
     wishlist_ids = set()
     if session.get("user_id"):
         wishlist_ids = {w.product_id for w in Wishlist.query.filter_by(user_id=session["user_id"]).all()}
@@ -256,6 +256,8 @@ def home():
 @app.route("/shop")
 def shop():
     search = request.args.get("q", "").strip()
+    category = request.args.get("category", "").strip()
+    subcategory = request.args.get("subcategory", "").strip()
     price_filter = request.args.get("price", "").strip()
     size_filter = request.args.get("size", "").strip()
     brand_filter = request.args.get("brand", "").strip()
@@ -263,17 +265,24 @@ def shop():
     query = Product.query
     if search:
         query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
+    if category:
+        query = query.filter(Product.category == category)
+    if subcategory:
+        query = query.filter(Product.subcategory == subcategory)
     if size_filter:
         query = query.filter(Product.size.ilike(f"%{size_filter}%"))
     if brand_filter:
-        query = query.filter(Product.name.ilike(f"%{brand_filter}%"))
+        query = query.filter(Product.brand.ilike(f"%{brand_filter}%"))
     if price_filter and "-" in price_filter:
         try:
             low, high = price_filter.split("-")
             query = query.filter(Product.price >= float(low), Product.price <= float(high))
         except:
             pass
-    if sort == "high":
+    # If no filter = Home / Shop = random. If filtered = newest first
+    if not category and not subcategory and not search:
+        query = query.order_by(db.func.random())
+    elif sort == "high":
         query = query.order_by(Product.price.desc())
     elif sort == "new":
         query = query.order_by(Product.id.desc())
@@ -283,47 +292,12 @@ def shop():
     wishlist_ids = set()
     if session.get("user_id"):
         wishlist_ids = {w.product_id for w in Wishlist.query.filter_by(user_id=session["user_id"]).all()}
-    return render_template("shop.html", products=products, search=search, wishlist_ids=wishlist_ids)
-
-    search = request.args.get("q", "").strip()
-    category = request.args.get("category", "").strip()
-    query = Product.query
-    if search:
-        query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
-    if category:
-        query = query.filter(db.or_(Product.name.ilike(f"%{category}%"), Product.description.ilike(f"%{category}%")))
-    products = query.order_by(Product.id.desc()).all()
-    wishlist_ids = set()
-    if session.get("user_id"):
-        wishlist_ids = {w.product_id for w in Wishlist.query.filter_by(user_id=session["user_id"]).all()}
-    return render_template("shop.html", products=products, search=search, selected_category=category, wishlist_ids=wishlist_ids)
+    return render_template("shop.html", products=products, search=search, wishlist_ids=wishlist_ids, category=category, subcategory=subcategory)
 
 @app.route("/categories")
 def categories():
-    category = request.args.get("cat", "").strip()
-    search = request.args.get("q", "").strip()
-    query = Product.query
-    if category:
-        query = query.filter(db.or_(Product.name.ilike(f"%{category}%"), Product.description.ilike(f"%{category}%")))
-    if search:
-        query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
-    products = query.order_by(Product.id.desc()).all()
-    all_products = Product.query.all()
-    cats = set()
-    for p in all_products:
-        name_lower = p.name.lower()
-        if "sneaker" in name_lower or "air" in name_lower:
-            cats.add("Sneakers")
-        if "boot" in name_lower:
-            cats.add("Boots")
-        if "slipper" in name_lower or "slide" in name_lower:
-            cats.add("Slippers")
-        if "loafer" in name_lower or "formal" in name_lower or "office" in name_lower:
-            cats.add("Formal")
-        if "sandal" in name_lower:
-            cats.add("Sandals")
-    cats.update(["Sneakers", "Boots", "Formal", "Sandals", "Slippers"])
-    return render_template("categories.html", products=products, categories=sorted(cats), selected_category=category, search=search)
+    products = Product.query.order_by(Product.id.desc()).all()
+    return render_template("categories.html", products=products)
 
 @app.route("/cart")
 def cart():
@@ -681,6 +655,7 @@ def admin():
         if not current_user():
             return redirect(url_for("login"))
         return "Access denied: administrators only.", 403
+
     if request.method == "POST":
         name = request.form.get("name", "").strip()
         description = request.form.get("description", "").strip()
@@ -695,6 +670,7 @@ def admin():
             size = ",".join(sizes)
         else:
             size = request.form.get("size", "").strip()
+
         image = request.files.get("image")
         if not name or not price_text:
             flash("Product name and price are required.")
@@ -709,7 +685,7 @@ def admin():
         if not filename:
             flash("Upload valid image.")
             return redirect(url_for("admin"))
-        # Save with new fields - if your old DB doesn't have them, they will be added by migration below
+        # Save with new fields
         try:
             product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand)
         except:
@@ -729,6 +705,7 @@ def admin():
             db.session.rollback()
             flash(f"Could not save: {e}")
         return redirect(url_for("admin"))
+
     products = Product.query.order_by(Product.id.desc()).all()
     return render_template("admin.html", products=products)
 

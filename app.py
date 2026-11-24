@@ -268,7 +268,9 @@ def shop():
     if category:
         query = query.filter(Product.category == category)
     if subcategory:
-        query = query.filter(Product.subcategory == subcategory)
+        # Boots should show when you click Shoes, and also when you click Boots
+        # Use % on both sides because saved as "Mens Wear - Shoes - Boots"
+        query = query.filter(Product.subcategory.ilike(f"%{subcategory}%"))
     if size_filter:
         query = query.filter(Product.size.ilike(f"%{size_filter}%"))
     if brand_filter:

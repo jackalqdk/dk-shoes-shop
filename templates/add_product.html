@@ -9,7 +9,6 @@
 *{box-sizing:border-box}
 body{background:#f1f1f2;color:#222;font-family:Arial,sans-serif;margin:0;padding-bottom:80px}
 .topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .kabo{color:white}.topbar .shop{color:#0a1a3a}
 .admin-header{background:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
 .admin-container{max-width:900px;margin:15px auto;padding:0 12px}
 .admin-card{background:white;padding:18px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin-bottom:15px}
@@ -40,7 +39,7 @@ textarea{min-height:80px}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
+<div class="topbar">KABO SHOP</div>
 <header class="admin-header">
 <div><h1 style="margin:0;font-size:18px">DAN KABO MART - Admin</h1><p style="margin:2px 0 0;color:#888;font-size:11px">DAN KABO SHOES Nig. Ltd.</p></div>
 <div style="font-size:22px">🔔 👤</div>
@@ -53,7 +52,7 @@ textarea{min-height:80px}
 <h2>Choose Category To Add Product:</h2>
 <div class="cat-grid">
 <a class="cat-btn" href="/admin/add?cat=Flash Sales"><span>⚡</span><b>Flash Sales</b><small>Flash deals</small></a>
-<a class="cat-btn" href="/admin/add?cat=Fashion"><span>👗</span><b>Fashion &amp; Beauty</b><small>Men, Women, Kids, Other</small></a>
+<a class="cat-btn" href="/admin/add?cat=Fashion"><span>👗</span><b>Fashion &amp; Beauty</b><small>Men, Women, Babys, Kids, Other</small></a>
 <a class="cat-btn" href="/admin/add?cat=Mobiles"><span>📱</span><b>Mobiles &amp; Computers</b><small>Phones, Tablets, Computers</small></a>
 <a class="cat-btn" href="/admin/add?cat=Gaming"><span>🎮</span><b>Gaming &amp; Sports</b><small>Consoles, Team Sport</small></a>
 <a class="cat-btn" href="/admin/add?cat=Electronics"><span>📺</span><b>Electronics &amp; Appliances</b><small>TV, Fans, Kitchen</small></a>
@@ -67,7 +66,7 @@ textarea{min-height:80px}
 {% else %}
 <section class="admin-card">
 <h2>Add {{ selected_cat }} Product</h2>
-<p style="color:#777;font-size:12px;margin:0 0 12px">Choose group first, then type, then fill options.</p>
+<p style="color:#777;font-size:12px;margin:0 0 12px">Choose group first, then type, then subtype. The exact code is saved, so it shows only in that exact Categories path.</p>
 <div style="margin-bottom:14px">
 <label style="margin:0 0 6px">Choose {{ selected_cat }} Group:</label>
 <div style="display:flex;flex-wrap:wrap;gap:8px" id="groupButtons"></div>
@@ -77,12 +76,12 @@ textarea{min-height:80px}
 </div>
 <p id="chosenText" style="font-size:12px;color:#f68b1e;font-weight:800;margin:8px 0 0">Choose group first, then type.</p>
 <div id="subtypeBox" class="hidden" style="margin-top:12px">
-<label style="margin:0 0 6px">Choose <span id="subtypeLabel">Shoe Type</span>:</label>
+<label style="margin:0 0 6px">Choose <span id="subtypeLabel">Subtype</span>:</label>
 <select id="subtypeSelect" onchange="selectSubtype(this.value)" style="background:#fff8f0;border-color:#f68b1e"></select>
 </div>
 </div>
 <form method="POST" enctype="multipart/form-data">
-<input type="hidden" name="category" value="{{ selected_cat }}">
+<input type="hidden" name="category" id="catHidden" value="{{ selected_cat }}">
 <input type="hidden" name="subcategory" id="subcatHidden" value="">
 <label>Product Name</label>
 <input type="text" name="name" placeholder="e.g. DK Classic Leather Shoe" required>
@@ -121,123 +120,245 @@ textarea{min-height:80px}
 <a href="/account"><span>Account</span></a>
 </nav>
 <script>
-var ALL = {
-"Flash Sales":{"Flash Fashion":["Shoes","Clothing","Bags"],"Flash Mobiles":["Android","iPhone","Accessories"],"Flash Gaming":["Consoles","Games"],"Flash Home":["Kitchen","Bedroom"],"Flash Others":["Others"]},
-"Fashion":{"Mens Wear":["Shoes","Clothing","Caps","Bags","Textiles","Accessories","Underwear"],"Womens Wear":["Shoes","Clothing","Bags","Jewelry","Accessories"],"Kids / Baby":["Baby Tools - Boys","Baby Tools - Girls","Baby Toys","Kids - Boys","Kids - Girls"],"Others":["Perfumes","Watches","Glasses"]},
-"Mobiles":{"Phones":["Android","iPhone","Cell Phones"],"Tablets":["Android Tablet","iPad","Kids Tablet"],"Computers":["Laptops","Desktops","Parts","Printers"],"Accessories":["Charger","Earphone","Cover & Glass","Power Bank"]},
-"Gaming":{"Consoles":["PS3","PS4","PS5","XBOX","Nintendo"],"Sports":["Football","Basketball","Other Team Sport"],"Fitness":["Weights","Cardio","Yoga"],"Accessories":["Controller","Games","Audio"]},
-"Electronics":{"TV":["Smart TV","LED TV","TV Mount","Remote","Antenna"],"Power":["Cables","Sockets","Bulbs","Switches","Solar","Inverter","Battery"],"Home Appliances":["Fans","Refrigerator","Air Conditioner"],"Kitchen Appliances":["Blender","Microwave","Kettle","Rice Cooker","Gas Cooker","Toaster"]},
-"Health":{"Medicines":["Pain Relief","Vitamins","Cold & Flu","First Aid","Herbal Drinks","Herbal Oils","Traditional","Supplements"],"Skin Care":["Face Skin","Body Skin","Treatment"],"Makeup":["Face Makeup","Eyes","Lips","Makeup Tools"],"Care":["Hair","Oral","Beard","Bath","Deodorant","Baby Care","Devices","Support","Fitness"]},
-"Office":{"Supplies":["Writing","Paper","Files","Tools","Power","Audio","Office Machines"],"Furniture":["Tables","Chairs","Storage"],"School":["Textbooks","Story Books","Learning"],"Bags":["Backpacks","Lunch"]},
-"Home":{"Bedroom":["Bed","Wardrobe","Bedside","Curtains","Storage - Bedroom"],"Kitchen":["Cookware","Utensils","Kitchen Appliances","Storage - Kitchen"],"Living":["Sofa","Tables - Living","Decor","Lighting"],"Bathroom":["Bath","Toilet","Care - Bathroom"],"Outdoor":["Garden","Outdoor","Tools - Garden","Roof","Floor","Repair"],"Cleaning":["Cleaning","Detergents","Pest","Laundry"]},
-"Automobiles":{"Cars":["Car - Parts","Car - Care","Car - Accessories"],"Motorcycle":["Motorcycle - Parts","Motorcycle - Gear","Motorcycle - Accessories"],"Bicycle":["Bicycle - Parts","Bicycle - Gear","Bicycle - Accessories"],"Vehicles":["Vehicles - Cars","Vehicles - Motorcycles","Vehicles - Bicycles"]},
-"Machines":{"Machines":["Mechanics","Electrics","Accessories"]}
-};
-var SUBTYPES = {
-"Shoes":["Boots","Outdoor","Sandal","Sneakers","Loafers","Slippers","Formal","Sandals","Canvas","Running"],
-"Clothing":["T-Shirt","Shirt","Trousers","Jeans","Jacket","Hoodie","Sweater","Shorts","Suit","Traditional"],
-"Caps":["Baseball Cap","Beanie","Bucket Hat","Snapback"],
-"Bags":["Handbag","Backpack","Shoulder Bag","Wallet","Travel Bag","School Bag"],
-"Textiles":["Ankara","Lace","Cotton","Silk","Wool"],
-"Accessories":["Belt","Glasses","Watch","Chain","Ring","Bracelet"],
-"Underwear":["Boxers","Briefs","Singlet","Socks"],
-"Jewelry":["Necklace","Earrings","Ring","Bracelet","Watch"],
-"Perfumes":["Men Perfume","Women Perfume","Oud","Body Spray","Incense"],
-"Watches":["Men Watch","Women Watch","Smart Watch"],
-"Glasses":["Sunglasses","Reading Glasses","Fashion Glasses"],
-"Baby Tools - Boys":["Feeding","Diapers","Stroller","Bath"],
-"Baby Tools - Girls":["Feeding","Diapers","Stroller","Bath"],
-"Baby Toys":["Cars","Dolls","Blocks","Educational"],
-"Kids - Boys":["Shoes","Clothing","Toys"],
-"Kids - Girls":["Shoes","Clothing","Toys"],
-"Android":["Samsung","Tecno","Infinix","Itel","Xiaomi","Others"],
-"iPhone":["iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15","iPhone 16","Others"],
-"Cell Phones":["Nokia","Itel","Others"],
-"Android Tablet":["Samsung Tab","Tecno Tab","Others"],
-"iPad":["iPad Mini","iPad Air","iPad Pro","Others"],
-"Kids Tablet":["Kids Tab 7 inch","Kids Tab 10 inch"],
-"Laptops":["HP","Dell","Lenovo","Apple","Others"],
-"Desktops":["HP","Dell","Lenovo","Others"],
-"Charger":["Type-C","iPhone","Micro USB","Fast Charger"],
-"Earphone":["Wired","Bluetooth","Earbuds"],
-"Cover & Glass":["Phone Cover","Screen Glass"],
-"Power Bank":["10000mAh","20000mAh","30000mAh"],
-"PS3":["PS3 Console","PS3 Games"],
-"PS4":["PS4 Console","PS4 Games"],
-"PS5":["PS5 Console","PS5 Games"],
-"XBOX":["XBOX One","XBOX Series X","Games"],
-"Nintendo":["Switch","Games"],
-"Football":["Jersey","Boots","Ball"],
-"Basketball":["Jersey","Shoes","Ball"],
-"Smart TV":["32 inch","43 inch","55 inch","65 inch"],
-"LED TV":["32 inch","43 inch","55 inch"],
-"Fans":["Standing","Ceiling","Table"],
-"Refrigerator":["Single Door","Double Door"],
-"Blender":["2 in 1","3 in 1","4 in 1"],
-"Car - Parts":["Engine","Tyre","Battery","Brake","Light"],
-"Car - Care":["Wash","Polish","Oil"],
-"Motorcycle - Parts":["Engine","Tyre","Battery"],
-"Bicycle - Parts":["Tyre","Brake","Chain"],
-"Mechanics":["Engine Parts","Tools"],
-"Electrics":["Motor","Wiring","Switch"]
-};
-var TYPE_SIZES = {
-"Shoes":["38","39","40","41","42","43","44","45","46","47"],
-"Clothing":["S","M","L","XL","XXL","XXXL"],"Caps":["Free Size"],"Textiles":["S","M","L","XL","XXL"],"Underwear":["S","M","L","XL","XXL"],
-"Kids - Boys":["S","M","L","XL"],"Kids - Girls":["S","M","L","XL"],
-"Football":["S","M","L","XL","XXL"],"Basketball":["S","M","L","XL","XXL"],"Other Team Sport":["S","M","L","XL","XXL"],
-"Weights":[],"Cardio":[],"Yoga":["S","M","L","XL"]
-};
-var curCat="{{ selected_cat or '' }}", curGroup="", curType="";
+var CODES=[
+"Men-Shoes","Men-Shoes-Boots","Men-Shoes-Fashion-Sneakers","Men-Shoes-Loafers","Men-Shoes-Outdoor","Men-Shoes-Sandal","Men-Shoes-Slipper","Men-Shoes-Cover","Men-Shoes-Canvas","Men-Shoes-Corporate","Men-Shoes-Sports","Men-Shoes-Athletic",
+"Men-Bags","Men-Bags-Backpacks","Men-Bags-Messenger","Men-Bags-Briefcases","Men-Bags-Duffel","Men-Bags-Crossbody","Men-Bags-Tote","Men-Bags-Laptop","Men-Bags-Waist","Men-Bags-Travel","Men-Bags-Handbags","Men-Bags-Clutches",
+"Men-Clothing","Men-Clothing-Babban-Riga","Men-Clothing-Kaftan","Men-Clothing-Agbada","Men-Clothing-Senator","Men-Clothing-Dashiki","Men-Clothing-Jalabiya","Men-Clothing-Buba-Sokoto","Men-Clothing-Shirt-Long","Men-Clothing-Shirt-Short","Men-Clothing-TShirt","Men-Clothing-Polo","Men-Clothing-Trouser-Native","Men-Clothing-Trouser-Jeans","Men-Clothing-Trouser-Chinos","Men-Clothing-Suit-Complete","Men-Clothing-Suit-Blazer","Men-Clothing-Hoodie","Men-Clothing-Jacket","Men-Clothing-Embroidery",
+"Men-Textiles","Men-Textiles-Lace","Men-Textiles-Shadda","Men-Textiles-Yadi","Men-Textiles-Ankara","Men-Textiles-Aso-Oke","Men-Textiles-Guinea","Men-Textiles-Swiss","Men-Textiles-Atiku","Men-Textiles-Cashmere","Men-Textiles-Senator","Men-Textiles-Polish","Men-Textiles-Check","Men-Textiles-White","Men-Textiles-Complete-Set",
+"Men-Caps","Men-Caps-Zanna","Men-Caps-Dandalkowa","Men-Caps-Malafa","Men-Caps-Harar","Men-Caps-Kano","Men-Caps-Borno","Men-Caps-Tubo","Men-Caps-Prayer","Men-Caps-Face","Men-Caps-Beanie","Men-Caps-Bucket","Men-Caps-Fedora",
+"Men-Accessories","Men-Accessories-Scarf-Rawani","Men-Accessories-Scarf-Neck","Men-Accessories-Necktie","Men-Accessories-Bowtie","Men-Accessories-Earmuffs","Men-Accessories-Cufflinks","Men-Accessories-Studs","Men-Accessories-Tieclip","Men-Accessories-Belt-Leather","Men-Accessories-Belt-Native","Men-Accessories-Wallet","Men-Accessories-Handkerchief","Men-Accessories-Gloves","Men-Accessories-Rings","Men-Accessories-Bracelets","Men-Accessories-Beads","Men-Accessories-Walkingstick",
+"Men-Underwear","Men-Underwear-Boxers","Men-Underwear-Briefs","Men-Underwear-Boxerbriefs","Men-Underwear-Singlet-White","Men-Underwear-Singlet-Coloured","Men-Underwear-Undershirt-Long","Men-Underwear-Thermal","Men-Underwear-Socks-Ankle","Men-Underwear-Socks-Long","Men-Underwear-Socks-Sports","Men-Underwear-Complete-Set",
+"Women-Shoes","Women-Shoes-Heels-Block","Women-Shoes-Flat","Women-Shoes-Sandal-Flat","Women-Shoes-Slipper-Home","Women-Shoes-Sneakers","Women-Shoes-Loafers","Women-Shoes-Canvas","Women-Shoes-Cover","Women-Shoes-Traditional",
+"Women-Bags","Women-Bags-Handbags","Women-Bags-Shoulder","Women-Bags-Crossbody","Women-Bags-Tote","Women-Bags-Clutches","Women-Bags-Backpacks","Women-Bags-Waist","Women-Bags-Laptop","Women-Bags-Travel","Women-Bags-Wallets","Women-Bags-Traditional","Women-Bags-Ankara",
+"Women-Clothing","Women-Clothing-Abaya","Women-Clothing-Hijab-Set","Women-Clothing-Atamfa","Women-Clothing-Lace","Women-Clothing-Kaftan","Women-Clothing-Boubou","Women-Clothing-Wrapper","Women-Clothing-Skirt-Blouse","Women-Clothing-Tops","Women-Clothing-TShirt","Women-Clothing-Palazzo","Women-Clothing-Dress-Long","Women-Clothing-Dress-Short","Women-Clothing-Suit","Women-Clothing-Hoodie","Women-Clothing-Jacket","Women-Clothing-Embroidery",
+"Women-Accessories","Women-Accessories-Hijab-Patterned","Women-Accessories-Scarf-Rawani","Women-Accessories-Scarf-Neck","Women-Accessories-Gele","Women-Accessories-Hairband","Women-Accessories-Earrings","Women-Accessories-Necklace","Women-Accessories-Bracelets","Women-Accessories-Rings","Women-Accessories-Beads","Women-Accessories-Handkerchief","Women-Accessories-Belt","Women-Accessories-Gloves","Women-Accessories-Earmuffs","Women-Accessories-Brooch","Women-Accessories-Wigs",
+"Women-Jewelry","Women-Jewelry-Fashion","Women-Jewelry-Fine","Women-Jewelry-Religious","Women-Jewelry-Wedding-Engagement",
+"Babys","Babys-Tools","Babys-Tools-Boys","Babys-Tools-Boys-Clothes-Newborn","Babys-Tools-Boys-Clothes-Rompers","Babys-Tools-Boys-Shoes","Babys-Tools-Boys-Caps","Babys-Tools-Boys-Blankets","Babys-Tools-Boys-Feeding-Bottles","Babys-Tools-Boys-Feeding-Plates","Babys-Tools-Boys-Diapers","Babys-Tools-Boys-Wipes","Babys-Tools-Boys-Bath","Babys-Tools-Boys-Bed","Babys-Tools-Boys-Stroller","Babys-Tools-Boys-Carrier","Babys-Tools-Boys-Walker","Babys-Tools-Boys-Chair",
+"Babys-Tools-Girls","Babys-Tools-Girls-Clothes-Newborn","Babys-Tools-Girls-Clothes-Rompers","Babys-Tools-Girls-Shoes","Babys-Tools-Girls-Caps","Babys-Tools-Girls-Blankets","Babys-Tools-Girls-Feeding-Bottles","Babys-Tools-Girls-Feeding-Plates","Babys-Tools-Girls-Diapers","Babys-Tools-Girls-Wipes","Babys-Tools-Girls-Bath","Babys-Tools-Girls-Bed","Babys-Tools-Girls-Stroller","Babys-Tools-Girls-Carrier","Babys-Tools-Girls-Walker","Babys-Tools-Girls-Chair",
+"Babys-Toys","Babys-Toys-Soft","Babys-Toys-Cars","Babys-Toys-Educational","Babys-Toys-Balls","Babys-Toys-Musical","Babys-Toys-Building","Babys-Toys-Outdoor",
+"Kids","Kids-Boys","Kids-Boys-Clothes-Shirts","Kids-Boys-Clothes-Trousers","Kids-Boys-Clothes-Traditional","Kids-Boys-Shoes","Kids-Boys-Caps","Kids-Boys-Accessories","Kids-Boys-Toys",
+"Kids-Girls","Kids-Girls-Clothes-Dresses","Kids-Girls-Clothes-Tops","Kids-Girls-Clothes-Traditional","Kids-Girls-Shoes","Kids-Girls-Hair","Kids-Girls-Accessories","Kids-Girls-Toys",
+"Perfumes","Perfumes-Incense","Perfumes-Incense-Powder","Perfumes-Incense-Sticks","Perfumes-Incense-Chips","Perfumes-Incense-Cones","Perfumes-Incense-Complete","Perfumes-Incense-Burner","Perfumes-Incense-Charcoal","Perfumes-Incense-Bakhoor","Perfumes-Incense-Sandalwood",
+"Perfumes-BodySpray","Perfumes-BodySpray-Men","Perfumes-BodySpray-Women","Perfumes-BodySpray-Unisex","Perfumes-BodySpray-Deodorant","Perfumes-BodySpray-Mist","Perfumes-BodySpray-Rollon-Men","Perfumes-BodySpray-Rollon-Women","Perfumes-BodySpray-Small","Perfumes-BodySpray-Big",
+"Perfumes-Oud","Perfumes-Oud-Pure","Perfumes-Oud-Mixed","Perfumes-Oud-Attar-Musk","Perfumes-Oud-Attar-Rose","Perfumes-Oud-Attar-Amber","Perfumes-Oud-Attar-Sandal","Perfumes-Oud-Attar-Small","Perfumes-Oud-Attar-Big","Perfumes-Oud-Spray","Perfumes-Oud-Chips","Perfumes-Oud-Musk",
+"Watches","Men-Watches","Men-Watches-Analog-Leather","Men-Watches-Analog-Metal","Men-Watches-Digital","Men-Watches-Smart","Men-Watches-Chronograph","Men-Watches-Luxury","Men-Watches-Sports","Men-Watches-Quartz","Men-Watches-Automatic","Men-Watches-Straps","Men-Watches-Boxes",
+"Women-Watches","Women-Watches-Analog-Leather","Women-Watches-Analog-Metal","Women-Watches-Digital","Women-Watches-Smart","Women-Watches-Luxury","Women-Watches-Sports","Women-Watches-Quartz","Women-Watches-Bracelet","Women-Watches-Straps","Women-Watches-Boxes",
+"Sunglasses","Sunglasses-Men","Sunglasses-Women","Sunglasses-Unisex","Sunglasses-Kids","Sunglasses-Smart","Sunglasses-Photochromic","Sunglasses-Reading","Sunglasses-Bluelight","Sunglasses-Fashion","Sunglasses-Night","Sunglasses-Sports","Sunglasses-Cases","Sunglasses-Cleaner",
+"Home-Bedroom","Home-Bedroom-Bed","Home-Bedroom-Bed-Frame","Home-Bedroom-Bed-Wooden","Home-Bedroom-Bed-Mattress","Home-Bedroom-Bed-Pillows","Home-Bedroom-Bed-Sheets","Home-Bedroom-Bed-Net",
+"Home-Bedroom-Wardrobe","Home-Bedroom-Wardrobe-Wooden","Home-Bedroom-Wardrobe-Metal","Home-Bedroom-Wardrobe-Rack","Home-Bedroom-Wardrobe-Shoe","Home-Bedroom-Wardrobe-Mirror",
+"Home-Bedroom-Bedside","Home-Bedroom-Bedside-Table","Home-Bedroom-Bedside-Lamp","Home-Bedroom-Bedside-Clock","Home-Bedroom-Bedside-Stand",
+"Home-Bedroom-Curtains","Home-Bedroom-Curtains-Plain","Home-Bedroom-Curtains-Patterned","Home-Bedroom-Curtains-Rod","Home-Bedroom-Curtains-Throw","Home-Bedroom-Curtains-Pillows",
+"Home-Bedroom-Storage","Home-Bedroom-Storage-Box","Home-Bedroom-Storage-Underbed","Home-Bedroom-Storage-Drawers","Home-Bedroom-Storage-Laundry",
+"Home-Kitchen","Home-Kitchen-Cookware","Home-Kitchen-Cookware-Pots","Home-Kitchen-Cookware-Pan","Home-Kitchen-Cookware-Pressure","Home-Kitchen-Cookware-Kettle","Home-Kitchen-Cookware-Tray","Home-Kitchen-Cookware-Set",
+"Home-Kitchen-Utensils","Home-Kitchen-Utensils-Cutlery","Home-Kitchen-Utensils-Cooking","Home-Kitchen-Utensils-Plates","Home-Kitchen-Utensils-Cups","Home-Kitchen-Utensils-Board","Home-Kitchen-Utensils-Grater",
+"Home-Kitchen-Appliances","Home-Kitchen-Appliances-Gas","Home-Kitchen-Appliances-Hotplate","Home-Kitchen-Appliances-Blender","Home-Kitchen-Appliances-Microwave","Home-Kitchen-Appliances-Rice","Home-Kitchen-Appliances-Fridge",
+"Home-Kitchen-Storage","Home-Kitchen-Storage-Containers","Home-Kitchen-Storage-Dishrack","Home-Kitchen-Storage-Cabinet","Home-Kitchen-Storage-Water",
+"Home-Living","Home-Living-Sofa","Home-Living-Sofa-Seater","Home-Living-Sofa-Set","Home-Living-Sofa-Armchair","Home-Living-Sofa-Plastic","Home-Living-Sofa-Cushions",
+"Home-Living-Tables","Home-Living-Tables-Centre","Home-Living-Tables-Dining","Home-Living-Tables-Side","Home-Living-Tables-TV",
+"Home-Living-Decor","Home-Living-Decor-Wallart","Home-Living-Decor-Clock","Home-Living-Decor-Flowers","Home-Living-Decor-Carpet","Home-Living-Decor-Curtains",
+"Home-Living-Lighting","Home-Living-Lighting-Ceiling","Home-Living-Lighting-Wall","Home-Living-Lighting-Lamp","Home-Living-Lighting-LED",
+"Home-Bathroom","Home-Bathroom-Bath","Home-Bathroom-Bath-Shower","Home-Bathroom-Bath-Tub","Home-Bathroom-Bath-Towels","Home-Bathroom-Bath-Mat","Home-Bathroom-Bath-Soap",
+"Home-Bathroom-Toilet","Home-Bathroom-Toilet-Seat","Home-Bathroom-Toilet-Brush","Home-Bathroom-Toilet-Holder","Home-Bathroom-Toilet-Freshener",
+"Home-Bathroom-Care","Home-Bathroom-Care-Toothbrush","Home-Bathroom-Care-Mirror","Home-Bathroom-Care-Laundry","Home-Bathroom-Care-Bucket",
+"Home-Backyards","Home-Backyards-Garden","Home-Backyards-Garden-Pots","Home-Backyards-Garden-Seeds","Home-Backyards-Garden-Soil","Home-Backyards-Garden-Watering",
+"Home-Backyards-Outdoor","Home-Backyards-Outdoor-Chairs","Home-Backyards-Outdoor-Table","Home-Backyards-Outdoor-Light","Home-Backyards-Outdoor-Hammock",
+"Home-Backyards-Tools","Home-Backyards-Tools-Cutlass","Home-Backyards-Tools-Rake","Home-Backyards-Tools-Wheelbarrow","Home-Backyards-Tools-Ladder",
+"Home-Roof","Home-Roof-Roof","Home-Roof-Roof-Sheet","Home-Roof-Roof-Nails","Home-Roof-Roof-Ceiling","Home-Roof-Roof-Tank",
+"Home-Roof-Floor","Home-Roof-Floor-Tiles","Home-Roof-Floor-Cement","Home-Roof-Floor-Carpet","Home-Roof-Floor-Cleaner",
+"Home-Roof-Repair","Home-Roof-Repair-Tools","Home-Roof-Repair-Glue","Home-Roof-Repair-Paint","Home-Roof-Repair-Ladder",
+"Home-Cleaning","Home-Cleaning-Cleaning","Home-Cleaning-Cleaning-Broom","Home-Cleaning-Cleaning-Mop","Home-Cleaning-Cleaning-Dustpan","Home-Cleaning-Cleaning-Sponge","Home-Cleaning-Cleaning-Gloves",
+"Home-Cleaning-Detergents","Home-Cleaning-Detergents-Powder","Home-Cleaning-Detergents-Liquid","Home-Cleaning-Detergents-Bar","Home-Cleaning-Detergents-Bleach","Home-Cleaning-Detergents-Freshener",
+"Home-Cleaning-Pest","Home-Cleaning-Pest-Mosquito","Home-Cleaning-Pest-Rat","Home-Cleaning-Pest-Cockroach","Home-Cleaning-Pest-Insect",
+"Home-Cleaning-Laundry","Home-Cleaning-Laundry-Machine","Home-Cleaning-Laundry-Iron","Home-Cleaning-Laundry-Line","Home-Cleaning-Laundry-Basket","Home-Cleaning-Laundry-Softener",
+"Office-Supplies","Office-Supplies-Writing","Office-Supplies-Writing-Pens","Office-Supplies-Writing-Pencils","Office-Supplies-Writing-Markers","Office-Supplies-Writing-Erasers","Office-Supplies-Writing-Correction",
+"Office-Supplies-Paper","Office-Supplies-Paper-Exercise","Office-Supplies-Paper-A4","Office-Supplies-Paper-Cardboard","Office-Supplies-Paper-Sticky","Office-Supplies-Paper-Envelopes",
+"Office-Supplies-Files","Office-Supplies-Files-Flat","Office-Supplies-Files-Folders","Office-Supplies-Files-Wallets","Office-Supplies-Files-Dividers","Office-Supplies-Files-Stapler",
+"Office-Supplies-Tools","Office-Supplies-Tools-Scissors","Office-Supplies-Tools-Tape","Office-Supplies-Tools-Calculator","Office-Supplies-Tools-Stamp","Office-Supplies-Tools-Punch",
+"Office-Electronics","Office-Electronics-Computers","Office-Electronics-Computers-Desktop","Office-Electronics-Computers-Laptop","Office-Electronics-Computers-Keyboard","Office-Electronics-Computers-Printer","Office-Electronics-Computers-Scanner",
+"Office-Electronics-Power","Office-Electronics-Power-Extension","Office-Electronics-Power-Powerbank","Office-Electronics-Power-Charger","Office-Electronics-Power-Battery","Office-Electronics-Power-Inverter",
+"Office-Electronics-Audio","Office-Electronics-Audio-Speakers","Office-Electronics-Audio-Headphones","Office-Electronics-Audio-Microphone","Office-Electronics-Audio-Radio",
+"Office-Electronics-Machines","Office-Electronics-Machines-Photocopy","Office-Electronics-Machines-Laminating","Office-Electronics-Machines-Shredder","Office-Electronics-Machines-Projector","Office-Electronics-Machines-CCTV",
+"Office-Furniture","Office-Furniture-Tables","Office-Furniture-Tables-Office","Office-Furniture-Tables-Conference","Office-Furniture-Tables-Computer","Office-Furniture-Tables-Student",
+"Office-Furniture-Chairs","Office-Furniture-Chairs-Office","Office-Furniture-Chairs-Visitor","Office-Furniture-Chairs-Student","Office-Furniture-Chairs-Stool",
+"Office-Furniture-Storage","Office-Furniture-Storage-Cabinet","Office-Furniture-Storage-Bookshelf","Office-Furniture-Storage-Box","Office-Furniture-Storage-Whiteboard",
+"Office-Books","Office-Books-Textbooks","Office-Books-Textbooks-Primary","Office-Books-Textbooks-Secondary","Office-Books-Textbooks-University","Office-Books-Textbooks-Islamic","Office-Books-Textbooks-Exam",
+"Office-Books-Story","Office-Books-Story-Children","Office-Books-Story-Novels","Office-Books-Story-Comics","Office-Books-Story-Religious",
+"Office-Books-Learning","Office-Books-Learning-Toys","Office-Books-Learning-Flashcards","Office-Books-Learning-Drawing","Office-Books-Learning-Dictionaries",
+"Office-Bags","Office-Bags-Backpacks","Office-Bags-Backpacks-Primary","Office-Bags-Backpacks-Secondary","Office-Bags-Backpacks-University","Office-Bags-Backpacks-Trolley","Office-Bags-Backpacks-Kids",
+"Office-Bags-Lunch","Office-Bags-Lunch-Box","Office-Bags-Lunch-Bottle","Office-Bags-Lunch-Bag","Office-Bags-Lunch-Cutlery",
+"Health-Medicines","Health-Medicines-Pain","Health-Medicines-Pain-Paracetamol","Health-Medicines-Pain-Ibuprofen","Health-Medicines-Pain-Headache","Health-Medicines-Pain-Body","Health-Medicines-Pain-Balm",
+"Health-Medicines-Vitamins","Health-Medicines-Vitamins-C","Health-Medicines-Vitamins-D","Health-Medicines-Vitamins-Iron","Health-Medicines-Vitamins-Calcium","Health-Medicines-Vitamins-Children",
+"Health-Medicines-Cold","Health-Medicines-Cold-Tablets","Health-Medicines-Cold-Cough-Adult","Health-Medicines-Cold-Cough-Children","Health-Medicines-Cold-Catarrh","Health-Medicines-Cold-Lozenges",
+"Health-Medicines-FirstAid","Health-Medicines-FirstAid-Plaster","Health-Medicines-FirstAid-Antiseptic","Health-Medicines-FirstAid-Box","Health-Medicines-FirstAid-Spray","Health-Medicines-FirstAid-Gloves",
+"Health-Herbal","Health-Herbal-Drinks","Health-Herbal-Drinks-Small","Health-Herbal-Drinks-Big","Health-Herbal-Drinks-Bitter","Health-Herbal-Drinks-Ginger",
+"Health-Herbal-Oils","Health-Herbal-Oils-Blackseed","Health-Herbal-Oils-Coconut","Health-Herbal-Oils-Olive","Health-Herbal-Oils-Shea","Health-Herbal-Oils-Massage",
+"Health-Herbal-Traditional","Health-Herbal-Traditional-Powder","Health-Herbal-Traditional-Roots","Health-Herbal-Traditional-Soap","Health-Herbal-Traditional-Incense",
+"Health-Herbal-Supplements","Health-Herbal-Supplements-Protein","Health-Herbal-Supplements-Collagen","Health-Herbal-Supplements-Capsules","Health-Herbal-Supplements-Energy",
+"Health-Skin","Health-Skin-Face","Health-Skin-Face-Wash","Health-Skin-Face-Cream","Health-Skin-Face-Serum","Health-Skin-Face-Mask","Health-Skin-Face-Sunscreen",
+"Health-Skin-Body","Health-Skin-Body-Lotion","Health-Skin-Body-Oil","Health-Skin-Body-Wash","Health-Skin-Body-Scrub","Health-Skin-Body-Sunscreen",
+"Health-Skin-Treatment","Health-Skin-Treatment-Acne","Health-Skin-Treatment-Darkspots","Health-Skin-Treatment-Eczema","Health-Skin-Treatment-Stretch",
+"Health-Makeups","Health-Makeups-Face","Health-Makeups-Face-Foundation","Health-Makeups-Face-Concealer","Health-Makeups-Face-Powder","Health-Makeups-Face-Blush","Health-Makeups-Face-Spray",
+"Health-Makeups-Eyes","Health-Makeups-Eyes-Shadow","Health-Makeups-Eyes-Liner","Health-Makeups-Eyes-Brow","Health-Makeups-Eyes-Lashes",
+"Health-Makeups-Lips","Health-Makeups-Lips-Lipstick","Health-Makeups-Lips-Gloss","Health-Makeups-Lips-Liner","Health-Makeups-Lips-Balm",
+"Health-Makeups-Tools","Health-Makeups-Tools-Brushes","Health-Makeups-Tools-Blender","Health-Makeups-Tools-Mirror","Health-Makeups-Tools-Remover",
+"Health-Hair","Health-Hair-Hair","Health-Hair-Hair-Oil","Health-Hair-Hair-Shampoo","Health-Hair-Hair-Cream","Health-Hair-Hair-Dye","Health-Hair-Hair-Wigs","Health-Hair-Hair-Tools",
+"Health-Hair-Oral","Health-Hair-Oral-Paste","Health-Hair-Oral-Brush","Health-Hair-Oral-Mouthwash","Health-Hair-Oral-Whitening",
+"Health-Hair-Beard","Health-Hair-Beard-Oil","Health-Hair-Beard-Wash","Health-Hair-Beard-Trimmer","Health-Hair-Beard-Aftershave",
+"Health-Personal","Health-Personal-Bath","Health-Personal-Bath-Soap","Health-Personal-Bath-Gel","Health-Personal-Bath-Sponge","Health-Personal-Bath-Towel",
+"Health-Personal-Deodorant","Health-Personal-Deodorant-Rollon","Health-Personal-Deodorant-Spray","Health-Personal-Deodorant-Stick","Health-Personal-Deodorant-Perfume",
+"Health-Personal-Baby","Health-Personal-Baby-Soap","Health-Personal-Baby-Powder","Health-Personal-Baby-Diapers","Health-Personal-Baby-Shampoo",
+"Health-Care","Health-Care-Devices","Health-Care-Devices-BP","Health-Care-Devices-Sugar","Health-Care-Devices-Thermometer","Health-Care-Devices-Scale","Health-Care-Devices-Oximeter",
+"Health-Care-Support","Health-Care-Support-Knee","Health-Care-Support-Back","Health-Care-Support-Crutches","Health-Care-Support-Glasses",
+"Health-Care-Fitness","Health-Care-Fitness-Weights","Health-Care-Fitness-Bands","Health-Care-Fitness-Mat","Health-Care-Fitness-Bottle","Health-Care-Fitness-Tracker",
+"Electronics-TV","Electronics-TV-Smart","Electronics-TV-Smart-32","Electronics-TV-Smart-43","Electronics-TV-Smart-50","Electronics-TV-Smart-65","Electronics-TV-Smart-【entity-Android¦canonical_name=Android】",
+"Electronics-TV-LED","Electronics-TV-LED-24","Electronics-TV-LED-32","Electronics-TV-LED-43","Electronics-TV-LED-50","Electronics-TV-LED-Plasma",
+"Electronics-TV-Mount","Electronics-TV-Mount-Fixed","Electronics-TV-Mount-Tilting","Electronics-TV-Mount-Stand","Electronics-TV-Mount-Protector",
+"Electronics-Accessories","Electronics-Accessories-Remote","Electronics-Accessories-Remote-TV","Electronics-Accessories-Remote-DSTV","Electronics-Accessories-Remote-AC","Electronics-Accessories-Remote-Battery",
+"Electronics-Accessories-Antenna","Electronics-Accessories-Antenna-Outdoor","Electronics-Accessories-Antenna-Indoor","Electronics-Accessories-Antenna-Dish","Electronics-Accessories-Antenna-LNB",
+"Electronics-Accessories-Cables","Electronics-Accessories-Cables-HDMI","Electronics-Accessories-Cables-USB","Electronics-Accessories-Cables-Power","Electronics-Accessories-Cables-Antenna",
+"Electronics-Sockets","Electronics-Sockets-Sockets","Electronics-Sockets-Sockets-Single","Electronics-Sockets-Sockets-Double","Electronics-Sockets-Sockets-Extension","Electronics-Sockets-Sockets-USB",
+"Electronics-Sockets-Bulbs","Electronics-Sockets-Bulbs-LED","Electronics-Sockets-Bulbs-Energy","Electronics-Sockets-Bulbs-Rechargeable","Electronics-Sockets-Bulbs-Colour",
+"Electronics-Sockets-Switches","Electronics-Sockets-Switches-Single","Electronics-Sockets-Switches-Double","Electronics-Sockets-Switches-Dimmer","Electronics-Sockets-Switches-Breaker",
+"Electronics-Electric","Electronics-Electric-Fans","Electronics-Electric-Fans-Standing","Electronics-Electric-Fans-Ceiling","Electronics-Electric-Fans-Table","Electronics-Electric-Fans-Tower",
+"Electronics-Electric-Solar","Electronics-Electric-Solar-Panel","Electronics-Electric-Solar-Controller","Electronics-Electric-Solar-Light","Electronics-Electric-Solar-Fan",
+"Electronics-Electric-Fridge","Electronics-Electric-Fridge-Single","Electronics-Electric-Fridge-Double","Electronics-Electric-Fridge-Freezer","Electronics-Electric-Fridge-Mini",
+"Electronics-Electric-AC","Electronics-Electric-AC-Split","Electronics-Electric-AC-Window","Electronics-Electric-AC-Portable","Electronics-Electric-AC-Accessories",
+"Electronics-Electric-Inverter","Electronics-Electric-Inverter-Small","Electronics-Electric-Inverter-Big","Electronics-Electric-Inverter-UPS","Electronics-Electric-Inverter-Accessories",
+"Electronics-Electric-Battery","Electronics-Electric-Battery-Tubular","Electronics-Electric-Battery-Lithium","Electronics-Electric-Battery-Dry","Electronics-Electric-Battery-Car",
+"Electronics-Kitchen","Electronics-Kitchen-Blender","Electronics-Kitchen-Blender-2in1","Electronics-Kitchen-Blender-3in1","Electronics-Kitchen-Blender-Juice","Electronics-Kitchen-Blender-Hand",
+"Electronics-Kitchen-Microwave","Electronics-Kitchen-Microwave-Solo","Electronics-Kitchen-Microwave-Grill","Electronics-Kitchen-Microwave-Convection",
+"Electronics-Kitchen-Kettle","Electronics-Kitchen-Kettle-Small","Electronics-Kitchen-Kettle-Big","Electronics-Kitchen-Kettle-Flask",
+"Electronics-Kitchen-Rice","Electronics-Kitchen-Rice-Small","Electronics-Kitchen-Rice-Big","Electronics-Kitchen-Rice-Slow",
+"Electronics-Kitchen-Gas","Electronics-Kitchen-Gas-2Burner","Electronics-Kitchen-Gas-34Burner","Electronics-Kitchen-Gas-Standing","Electronics-Kitchen-Gas-Cylinder",
+"Electronics-Kitchen-Toaster","Electronics-Kitchen-Toaster-Bread","Electronics-Kitchen-Toaster-Sandwich","Electronics-Kitchen-Toaster-Popup","Electronics-Kitchen-Toaster-Hotplate",
+"Mobiles-Phones","Mobiles-Phones-【entity-Android¦canonical_name=Android】","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Samsung","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Tecno","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Infinix","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Redmi","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Others","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Used",
+"Mobiles-Phones-iPhone","Mobiles-Phones-iPhone-2G","Mobiles-Phones-iPhone-12","Mobiles-Phones-iPhone-Used","Mobiles-Phones-iPhone-New",
+"Mobiles-Phones-Cell","Mobiles-Phones-Cell-Button","Mobiles-Phones-Cell-Torch","Mobiles-Phones-Cell-Flip","Mobiles-Phones-Cell-Battery",
+"Mobiles-Tablets","Mobiles-Tablets-【entity-Android¦canonical_name=Android】","Mobiles-Tablets-【entity-Android¦canonical_name=Android】-7","Mobiles-Tablets-【entity-Android¦canonical_name=Android】-10","Mobiles-Tablets-【entity-Android¦canonical_name=Android】-SIM","Mobiles-Tablets-【entity-Android¦canonical_name=Android】-Used",
+"Mobiles-Tablets-iPad","Mobiles-Tablets-iPad-Models","Mobiles-Tablets-iPad-SIM","Mobiles-Tablets-iPad-Used",
+"Mobiles-Tablets-Kids","Mobiles-Tablets-Kids-SIM","Mobiles-Tablets-Kids-WiFi","Mobiles-Tablets-Kids-Cover",
+"Mobiles-Accessories","Mobiles-Accessories-Charger","Mobiles-Accessories-Charger-Fast","Mobiles-Accessories-Charger-Normal","Mobiles-Accessories-Charger-Wireless","Mobiles-Accessories-Charger-Car",
+"Mobiles-Accessories-Earphone","Mobiles-Accessories-Earphone-Wired","Mobiles-Accessories-Earphone-Airpods","Mobiles-Accessories-Earphone-Bluetooth","Mobiles-Accessories-Earphone-Headphones",
+"Mobiles-Accessories-Cover","Mobiles-Accessories-Cover-Case","Mobiles-Accessories-Cover-Glass","Mobiles-Accessories-Cover-Lens","Mobiles-Accessories-Cover-Pouch",
+"Mobiles-Accessories-PowerBank","Mobiles-Accessories-PowerBank-10000","Mobiles-Accessories-PowerBank-20000","Mobiles-Accessories-PowerBank-30000","Mobiles-Accessories-PowerBank-Solar",
+"Mobiles-Computers","Mobiles-Computers-Computers","Mobiles-Computers-Computers-LaptopNew","Mobiles-Computers-Computers-LaptopUsed","Mobiles-Computers-Computers-Desktop","Mobiles-Computers-Computers-Mini",
+"Mobiles-Computers-Parts","Mobiles-Computers-Parts-Storage","Mobiles-Computers-Parts-Battery","Mobiles-Computers-Parts-Keyboard","Mobiles-Computers-Parts-Screen",
+"Mobiles-Computers-Printers","Mobiles-Computers-Printers-Inkjet","Mobiles-Computers-Printers-Laser","Mobiles-Computers-Printers-3in1","Mobiles-Computers-Printers-Ink",
+"Gaming-Consoles","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS5¦canonical_name=PS5】","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS4¦canonical_name=PS4】","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-PS3","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Controller","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Games",
+"Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Series","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-One","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Controller","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Games",
+"Gaming-Consoles-Nintendo","Gaming-Consoles-Nintendo-Switch","Gaming-Consoles-Nintendo-Lite","Gaming-Consoles-Nintendo-Controller","Gaming-Consoles-Nintendo-Games",
+"Gaming-Team","Gaming-Team-Football","Gaming-Team-Football-Ball","Gaming-Team-Football-Jersey","Gaming-Team-Football-Boots","Gaming-Team-Football-Socks","Gaming-Team-Football-Goal",
+"Gaming-Team-Basketball","Gaming-Team-Basketball-Ball","Gaming-Team-Basketball-Jersey","Gaming-Team-Basketball-Shoes","Gaming-Team-Basketball-Hoop",
+"Gaming-Team-Other","Gaming-Team-Other-Volleyball","Gaming-Team-Other-Handball","Gaming-Team-Other-Tennis","Gaming-Team-Other-Table",
+"Gaming-Accessories","Gaming-Accessories-Controller","Gaming-Accessories-Controller-PS","Gaming-Accessories-Controller-【entity-Xbox¦canonical_name=Xbox】","Gaming-Accessories-Controller-Nintendo","Gaming-Accessories-Controller-PC","Gaming-Accessories-Controller-Dock",
+"Gaming-Accessories-Games","Gaming-Accessories-Games-【entity-PS5¦canonical_name=PS5】","Gaming-Accessories-Games-【entity-PS4¦canonical_name=PS4】","Gaming-Accessories-Games-【entity-Xbox¦canonical_name=Xbox】","Gaming-Accessories-Games-Nintendo","Gaming-Accessories-Games-PC",
+"Gaming-Accessories-Audio","Gaming-Accessories-Audio-Wired","Gaming-Accessories-Audio-Wireless","Gaming-Accessories-Audio-Speaker","Gaming-Accessories-Audio-Mic",
+"Gaming-Training","Gaming-Training-Weights","Gaming-Training-Weights-Dumbbells","Gaming-Training-Weights-Barbell","Gaming-Training-Weights-Kettlebell","Gaming-Training-Weights-Bench",
+"Gaming-Training-Cardio","Gaming-Training-Cardio-Treadmill","Gaming-Training-Cardio-Bike","Gaming-Training-Cardio-Rope","Gaming-Training-Cardio-Stepper",
+"Gaming-Training-Yoga","Gaming-Training-Yoga-Mat","Gaming-Training-Yoga-Block","Gaming-Training-Yoga-Wear","Gaming-Training-Yoga-Roller",
+"Auto-Cars","Auto-Cars-Parts","Auto-Cars-Parts-Engine","Auto-Cars-Parts-Brake","Auto-Cars-Parts-Suspension","Auto-Cars-Parts-Lights","Auto-Cars-Parts-Battery",
+"Auto-Cars-Care","Auto-Cars-Care-Wash","Auto-Cars-Care-Polish","Auto-Cars-Care-Freshener","Auto-Cars-Care-Cover","Auto-Cars-Care-Vacuum",
+"Auto-Cars-Accessories","Auto-Cars-Accessories-Seat","Auto-Cars-Accessories-Mat","Auto-Cars-Accessories-Holder","Auto-Cars-Accessories-Speaker","Auto-Cars-Accessories-Tracker",
+"Auto-Motor","Auto-Motor-Parts","Auto-Motor-Parts-Engine","Auto-Motor-Parts-Brake","Auto-Motor-Parts-Tyre","Auto-Motor-Parts-Chain","Auto-Motor-Parts-Lights",
+"Auto-Motor-Gear","Auto-Motor-Gear-Helmet","Auto-Motor-Gear-Jacket","Auto-Motor-Gear-Boots","Auto-Motor-Gear-Rain",
+"Auto-Motor-Accessories","Auto-Motor-Accessories-Holder","Auto-Motor-Accessories-Mirror","Auto-Motor-Accessories-Seat","Auto-Motor-Accessories-Lock",
+"Auto-Bicycle","Auto-Bicycle-Parts","Auto-Bicycle-Parts-Tyre","Auto-Bicycle-Parts-Chain","Auto-Bicycle-Parts-Pedal","Auto-Bicycle-Parts-Lights",
+"Auto-Bicycle-Gear","Auto-Bicycle-Gear-Helmet","Auto-Bicycle-Gear-Gloves","Auto-Bicycle-Gear-Jersey","Auto-Bicycle-Gear-Bottle",
+"Auto-Bicycle-Accessories","Auto-Bicycle-Accessories-Lock","Auto-Bicycle-Accessories-Basket","Auto-Bicycle-Accessories-Holder","Auto-Bicycle-Accessories-Bicycle",
+"Auto-Vehicles","Auto-Vehicles-Cars","Auto-Vehicles-Cars-Sedan","Auto-Vehicles-Cars-SUV","Auto-Vehicles-Cars-Bus","Auto-Vehicles-Cars-Truck",
+"Auto-Vehicles-Motorcycles","Auto-Vehicles-Motorcycles-Standard","Auto-Vehicles-Motorcycles-Scooter","Auto-Vehicles-Motorcycles-Sports",
+"Auto-Vehicles-Bicycles","Auto-Vehicles-Bicycles-Kids","Auto-Vehicles-Bicycles-Adult","Auto-Vehicles-Bicycles-Mountain",
+"Machines-Mechanics","Machines-Mechanics-Tools","Machines-Mechanics-Engine","Machines-Mechanics-Parts","Machines-Mechanics-Welding",
+"Machines-Electrics","Machines-Electrics-Motor","Machines-Electrics-Generator","Machines-Electrics-Wiring","Machines-Electrics-Parts",
+"Machines-Accessories","Machines-Accessories-Safety","Machines-Accessories-Oil","Machines-Accessories-Covers","Machines-Accessories-Parts",
+"Flash-Fashion","Flash-Fashion-Shoes","Flash-Fashion-Bags","Flash-Fashion-Watches",
+"Flash-Mobiles","Flash-Mobiles-Phones","Flash-Mobiles-Laptops","Flash-Mobiles-Accessories",
+"Flash-Gaming","Flash-Gaming-Consoles","Flash-Gaming-Football","Flash-Gaming-Weights",
+"Flash-Electronics","Flash-Electronics-TV","Flash-Electronics-Blender","Flash-Electronics-Fans",
+"Flash-Health","Flash-Health-Skincare","Flash-Health-Makeup","Flash-Health-Vitamins",
+"Flash-Home","Flash-Home-Sofa","Flash-Home-Cookware","Flash-Home-Bed",
+"Flash-Office","Flash-Office-Backpack","Flash-Office-Books","Flash-Office-Tables",
+"Flash-Auto","Flash-Auto-Parts","Flash-Auto-Motorcycle","Flash-Auto-Bicycle",
+"Fashion","Fashion-Other","Fashion-Babys-Kids","Men-Fashion","Women-Fashion","Mobiles","Gaming","Electronics","Health","Office","Home","Auto","Machines","Flash"
+];
+var curCat="{{ selected_cat or '' }}", curGroup="", curType="", curList=[];
+function inTop(c){
+ if(curCat==="Fashion") return c.indexOf("Men-")===0||c.indexOf("Women-")===0||c.indexOf("Babys")===0||c.indexOf("Kids")===0||c.indexOf("Perfumes")===0||c.indexOf("Watches")===0||c.indexOf("Sunglasses")===0||c==="Fashion"||c.indexOf("Fashion-")===0;
+ if(curCat==="Mobiles") return c.indexOf("Mobiles-")===0;
+ if(curCat==="Gaming") return c.indexOf("Gaming-")===0;
+ if(curCat==="Electronics") return c.indexOf("Electronics-")===0;
+ if(curCat==="Health") return c.indexOf("Health-")===0;
+ if(curCat==="Office") return c.indexOf("Office-")===0;
+ if(curCat==="Home") return c.indexOf("Home-")===0;
+ if(curCat==="Automobiles") return c.indexOf("Auto-")===0;
+ if(curCat==="Machines") return c.indexOf("Machines-")===0;
+ if(curCat==="Flash Sales") return c.indexOf("Flash-")===0;
+ return false;
+}
+function parse(c){
+ var p=c.split("-");
+ if(curCat==="Fashion"){ if(c.indexOf("Fashion")===0) return {g:"Fashion",t:p[1]||"All",sub:p.slice(2).join(" ")}; return {g:p[0],t:p[1]||"All",sub:p.slice(2).join(" ")}; }
+ if(curCat==="Machines") return {g:"Machines",t:p[1]||"All",sub:p.slice(2).join(" ")};
+ if(curCat==="Flash Sales") return {g:p[1]||"All",t:p[2]||"All",sub:p.slice(3).join(" ")};
+ return {g:p[1]||"All",t:p[2]||"All",sub:p.slice(3).join(" ")};
+}
 function buildGroups(){
-  if(!curCat) return;
-  var wrap=document.getElementById('groupButtons'); if(!wrap) return; wrap.innerHTML='';
-  Object.keys(ALL[curCat]||{}).forEach(function(g){
-    var b=document.createElement('button'); b.type='button'; b.className='group-btn'; b.textContent=g; b.dataset.group=g;
-    b.onclick=function(){ selectGroup(g); }; wrap.appendChild(b);
-  });
+ if(!curCat) return;
+ var wrap=document.getElementById('groupButtons'); if(!wrap) return; wrap.innerHTML='';
+ var seen=[];
+ CODES.forEach(function(c){ if(!inTop(c)) return; var x=parse(c); if(seen.indexOf(x.g)===-1) seen.push(x.g); });
+ seen.forEach(function(g){
+  var b=document.createElement('button'); b.type='button'; b.className='group-btn'; b.textContent=g; b.dataset.group=g;
+  b.onclick=function(){ selectGroup(g); }; wrap.appendChild(b);
+ });
 }
 function selectGroup(group){
-  curGroup=group; curType="";
-  document.querySelectorAll('.group-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.group===group); });
-  var box=document.getElementById('typeBox'); box.classList.remove('hidden');
-  var wrap=document.getElementById('typeButtons'); wrap.innerHTML='';
-  (ALL[curCat][group]||[]).forEach(function(t){
-    var b=document.createElement('button'); b.type='button'; b.className='type-btn'; b.textContent=t;
-    b.onclick=function(){ selectType(t,b); }; wrap.appendChild(b);
-  });
-  document.getElementById('chosenText').textContent='You chose: '+curCat+' > '+group+' - now choose Type';
-  document.getElementById('subcatHidden').value='';
-  document.getElementById('subtypeBox').classList.add('hidden');
+ curGroup=group; curType=""; curList=[];
+ document.querySelectorAll('.group-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.group===group); });
+ var box=document.getElementById('typeBox'); box.classList.remove('hidden');
+ var wrap=document.getElementById('typeButtons'); wrap.innerHTML='';
+ var seen=[];
+ CODES.forEach(function(c){ if(!inTop(c)) return; var x=parse(c); if(x.g!==group) return; if(seen.indexOf(x.t)===-1) seen.push(x.t); });
+ seen.forEach(function(t){
+  var b=document.createElement('button'); b.type='button'; b.className='type-btn'; b.textContent=t;
+  b.onclick=function(){ selectType(t,b); }; wrap.appendChild(b);
+ });
+ document.getElementById('chosenText').textContent='You chose: '+curCat+' > '+group+' - now choose Type';
+ document.getElementById('subcatHidden').value=''; document.getElementById('catHidden').value=curCat;
+ document.getElementById('subtypeBox').classList.add('hidden');
 }
 function selectType(type, btn){
-  curType=type;
-  document.querySelectorAll('.type-btn').forEach(function(b){ b.classList.remove('active'); });
-  if(btn) btn.classList.add('active');
-  var full = curGroup + ' - ' + type;
-  document.getElementById('subcatHidden').value = full;
-  document.getElementById('chosenText').textContent = 'Will be posted in: ' + curCat + ' > ' + curGroup + ' > ' + type;
-  var list = SUBTYPES[type] || [];
-  var sBox = document.getElementById('subtypeBox');
-  if(list.length > 0){
-    sBox.classList.remove('hidden');
-    document.getElementById('subtypeLabel').textContent = type + ' Type';
-    var sel = document.getElementById('subtypeSelect');
-    sel.innerHTML = '<option value="">-- Choose ' + type + ' Type --</option>';
-    list.forEach(function(s){ var o=document.createElement('option'); o.value=s; o.textContent=s; sel.appendChild(o); });
-  } else { sBox.classList.add('hidden'); }
-  var box=document.getElementById('sizeBox'); box.innerHTML='';
-  var sizes = TYPE_SIZES[type] || [];
-  if(sizes.length==0){ document.getElementById('sizeSection').style.display='none'; }
-  else { document.getElementById('sizeSection').style.display='block';
-    sizes.forEach(function(sz){ var lab=document.createElement('label'); lab.innerHTML='<input type="checkbox" name="sizes" value="'+sz+'"> '+sz; box.appendChild(lab); });
-  }
+ curType=type;
+ document.querySelectorAll('.type-btn').forEach(function(b){ b.classList.remove('active'); });
+ if(btn) btn.classList.add('active');
+ curList=[];
+ CODES.forEach(function(c){ if(!inTop(c)) return; var x=parse(c); if(x.g!==curGroup||x.t!==type) return; curList.push({label:x.sub?x.sub:"All "+type,code:c}); });
+ var sBox=document.getElementById('subtypeBox');
+ if(curList.length>0){
+  sBox.classList.remove('hidden');
+  document.getElementById('subtypeLabel').textContent=type+' Subtype';
+  var sel=document.getElementById('subtypeSelect');
+  sel.innerHTML='<option value="">-- Choose '+type+' Subtype --</option>';
+  curList.forEach(function(e,i){ var o=document.createElement('option'); o.value=i; o.textContent=e.label+'  ('+e.code+')'; sel.appendChild(o); });
+  document.getElementById('chosenText').textContent='Now choose subtype. Example: Fashion > Men > Shoes > Boots = Men-Shoes-Boots';
+ } else { sBox.classList.add('hidden'); }
+ showSizes(type);
 }
-function selectSubtype(sub){
-  if(!sub) return;
-  var full = curGroup + ' - ' + curType + ' - ' + sub;
-  document.getElementById('subcatHidden').value = full;
-  document.getElementById('chosenText').textContent = 'Will be posted in: ' + curCat + ' > ' + curGroup + ' > ' + curType + ' > ' + sub;
+function selectSubtype(idx){
+ if(idx===""||idx===null) return;
+ var e=curList[Number(idx)]; if(!e) return;
+ document.getElementById('subcatHidden').value=e.code;
+ document.getElementById('catHidden').value=e.code;
+ document.getElementById('chosenText').textContent='Will be posted in: '+e.code;
+}
+function showSizes(type){
+ var map={"Shoes":["38","39","40","41","42","43","44","45","46","47"],"Clothing":["S","M","L","XL","XXL","XXXL"],"Caps":["Free Size"],"Textiles":["S","M","L","XL","XXL"],"Underwear":["S","M","L","XL","XXL"],"Football":["S","M","L","XL","XXL"],"Basketball":["S","M","L","XL","XXL"],"Other":["S","M","L","XL","XXL"],"Yoga":["S","M","L","XL"]};
+ var box=document.getElementById('sizeBox'); box.innerHTML='';
+ var sizes=map[type]||[];
+ if(sizes.length==0){ document.getElementById('sizeSection').style.display='none'; }
+ else { document.getElementById('sizeSection').style.display='block';
+  sizes.forEach(function(sz){ var lab=document.createElement('label'); lab.innerHTML='<input type="checkbox" name="sizes" value="'+sz+'"> '+sz; box.appendChild(lab); });
+ }
 }
 function addAnotherPhoto(){ var c=document.getElementById('photoContainer'); var d=document.createElement('div'); d.className='photo-row'; d.innerHTML='<input type="file" name="extra_images" accept="image/*" onchange="previewPhotos(this)"><button type="button" onclick="this.parentElement.remove()">X</button>'; c.appendChild(d); }
 function previewPhotos(input){ var box=document.getElementById('previewBox'); if(input.files && input.files[0]){ var r=new FileReader(); r.onload=function(e){ var img=document.createElement('img'); img.src=e.target.result; img.style.cssText='width:70px;height:70px;object-fit:cover;border-radius:6px;border:1px solid #ddd'; box.appendChild(img); }; r.readAsDataURL(input.files[0]); } }

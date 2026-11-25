@@ -665,24 +665,24 @@ def add_product():
         price_text = request.form.get("price", "").strip()
         old_price_text = request.form.get("old_price", "0").strip()
         category = request.form.get("subcategory", "").strip() or request.form.get("category", "Fashion").strip()
-        subcategory = request.form.get("subcategory", "").strip()
+        subcategory = request.form.get("subcategory", "").strip() or category
         brand = request.form.get("brand", "").strip()
         sizes = request.form.getlist("sizes")
         size = ",".join(sizes) if sizes else request.form.get("size", "").strip()
         image = request.files.get("image")
         if not name or not price_text:
             flash("Product name and price are required.")
-            return redirect(f"/admin/add?cat={category}")
+            return redirect(f"/admin/add?cat={selected_cat}")
         try:
             price = float(price_text)
             old_price = float(old_price_text) if old_price_text else 0
         except:
             flash("Enter valid price.")
-            return redirect(f"/admin/add?cat={category}")
+            return redirect(f"/admin/add?cat={selected_cat}")
         filename = save_image(image)
         if not filename:
             flash("Upload valid image.")
-            return redirect(f"/admin/add?cat={category}")
+            return redirect(f"/admin/add?cat={selected_cat}")
         try:
             product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand)
             db.session.add(product)

@@ -266,10 +266,12 @@ def shop():
     if search:
         query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
     if category:
-        # Exact: Men-Shoes-Boots shows only Boots
-        # Parent: Men-Shoes shows all Men-Shoes-Boots, Men-Shoes-Sandal, etc
-        # Old products: category=Fashion + subcategory=Men-Shoes-Boots still show
-        query = query.filter(db.or_(Product.category == category, Product.category.ilike(f"{category}-%"), Product.subcategory == category, Product.subcategory.ilike(f"{category}-%")))
+        if category in ("Fashion", "Fashion & Beauty", "Fashion and Beauty"):
+            query = query.filter(db.or_(Product.category.ilike("Men-%"), Product.category.ilike("Women-%"), Product.category.ilike("Babys%"), Product.category.ilike("Kids%"), Product.category.ilike("Perfumes%"), Product.category.ilike("Watches%"), Product.category.ilike("Sunglasses%"), Product.category.ilike("Fashion%"), Product.subcategory.ilike("Men-%"), Product.subcategory.ilike("Women-%")))
+        elif category in ("Shoes", "Men-Shoes", "Women-Shoes"):
+            query = query.filter(db.or_(Product.category.ilike("%-Shoes%"), Product.subcategory.ilike("%-Shoes%")))
+        else:
+            query = query.filter(db.or_(Product.category == category, Product.category.ilike(f"{category}-%"), Product.subcategory == category, Product.subcategory.ilike(f"{category}-%"), Product.category.ilike(f"%{category}%"), Product.subcategory.ilike(f"%{category}%")))
     if subcategory:
         query = query.filter(db.or_(Product.subcategory == subcategory, Product.subcategory.ilike(f"{subcategory}-%"), Product.category == subcategory, Product.category.ilike(f"{subcategory}-%")))
     if size_filter:

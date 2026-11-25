@@ -210,7 +210,7 @@ var CODES=[
 "Health-Care","Health-Care-Devices","Health-Care-Devices-BP","Health-Care-Devices-Sugar","Health-Care-Devices-Thermometer","Health-Care-Devices-Scale","Health-Care-Devices-Oximeter",
 "Health-Care-Support","Health-Care-Support-Knee","Health-Care-Support-Back","Health-Care-Support-Crutches","Health-Care-Support-Glasses",
 "Health-Care-Fitness","Health-Care-Fitness-Weights","Health-Care-Fitness-Bands","Health-Care-Fitness-Mat","Health-Care-Fitness-Bottle","Health-Care-Fitness-Tracker",
-"Electronics-TV","Electronics-TV-Smart","Electronics-TV-Smart-32","Electronics-TV-Smart-43","Electronics-TV-Smart-50","Electronics-TV-Smart-65","Electronics-TV-Smart-【entity-Android¦canonical_name=Android】",
+"Electronics-TV","Electronics-TV-Smart","Electronics-TV-Smart-32","Electronics-TV-Smart-43","Electronics-TV-Smart-50","Electronics-TV-Smart-65","Electronics-TV-Smart-Android",
 "Electronics-TV-LED","Electronics-TV-LED-24","Electronics-TV-LED-32","Electronics-TV-LED-43","Electronics-TV-LED-50","Electronics-TV-LED-Plasma",
 "Electronics-TV-Mount","Electronics-TV-Mount-Fixed","Electronics-TV-Mount-Tilting","Electronics-TV-Mount-Stand","Electronics-TV-Mount-Protector",
 "Electronics-Accessories","Electronics-Accessories-Remote","Electronics-Accessories-Remote-TV","Electronics-Accessories-Remote-DSTV","Electronics-Accessories-Remote-AC","Electronics-Accessories-Remote-Battery",
@@ -231,7 +231,7 @@ var CODES=[
 "Electronics-Kitchen-Rice","Electronics-Kitchen-Rice-Small","Electronics-Kitchen-Rice-Big","Electronics-Kitchen-Rice-Slow",
 "Electronics-Kitchen-Gas","Electronics-Kitchen-Gas-2Burner","Electronics-Kitchen-Gas-34Burner","Electronics-Kitchen-Gas-Standing","Electronics-Kitchen-Gas-Cylinder",
 "Electronics-Kitchen-Toaster","Electronics-Kitchen-Toaster-Bread","Electronics-Kitchen-Toaster-Sandwich","Electronics-Kitchen-Toaster-Popup","Electronics-Kitchen-Toaster-Hotplate",
-"Mobiles-Phones","Mobiles-Phones-【entity-Android¦canonical_name=Android】","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Samsung","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Tecno","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Infinix","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Redmi","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Others","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Used",
+"Mobiles-Phones","Mobiles-Phones-【entity-Android¦canonical_name=Android】","Mobiles-Phones-Android-Samsung","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Tecno","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Infinix","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Redmi","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Others","Mobiles-Phones-【entity-Android¦canonical_name=Android】-Used",
 "Mobiles-Phones-iPhone","Mobiles-Phones-iPhone-2G","Mobiles-Phones-iPhone-12","Mobiles-Phones-iPhone-Used","Mobiles-Phones-iPhone-New",
 "Mobiles-Phones-Cell","Mobiles-Phones-Cell-Button","Mobiles-Phones-Cell-Torch","Mobiles-Phones-Cell-Flip","Mobiles-Phones-Cell-Battery",
 "Mobiles-Tablets","Mobiles-Tablets-【entity-Android¦canonical_name=Android】","Mobiles-Tablets-【entity-Android¦canonical_name=Android】-7","Mobiles-Tablets-【entity-Android¦canonical_name=Android】-10","Mobiles-Tablets-【entity-Android¦canonical_name=Android】-SIM","Mobiles-Tablets-【entity-Android¦canonical_name=Android】-Used",
@@ -244,7 +244,7 @@ var CODES=[
 "Mobiles-Computers","Mobiles-Computers-Computers","Mobiles-Computers-Computers-LaptopNew","Mobiles-Computers-Computers-LaptopUsed","Mobiles-Computers-Computers-Desktop","Mobiles-Computers-Computers-Mini",
 "Mobiles-Computers-Parts","Mobiles-Computers-Parts-Storage","Mobiles-Computers-Parts-Battery","Mobiles-Computers-Parts-Keyboard","Mobiles-Computers-Parts-Screen",
 "Mobiles-Computers-Printers","Mobiles-Computers-Printers-Inkjet","Mobiles-Computers-Printers-Laser","Mobiles-Computers-Printers-3in1","Mobiles-Computers-Printers-Ink",
-"Gaming-Consoles","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS5¦canonical_name=PS5】","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS4¦canonical_name=PS4】","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-PS3","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Controller","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Games",
+"Gaming-Consoles","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-PS5","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS4¦canonical_name=PS4】","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-PS3","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Controller","Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Games",
 "Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Series","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-One","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Controller","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Games",
 "Gaming-Consoles-Nintendo","Gaming-Consoles-Nintendo-Switch","Gaming-Consoles-Nintendo-Lite","Gaming-Consoles-Nintendo-Controller","Gaming-Consoles-Nintendo-Games",
 "Gaming-Team","Gaming-Team-Football","Gaming-Team-Football-Ball","Gaming-Team-Football-Jersey","Gaming-Team-Football-Boots","Gaming-Team-Football-Socks","Gaming-Team-Football-Goal",
@@ -340,6 +340,14 @@ function selectType(type, btn){
   var sel=document.getElementById('subtypeSelect');
   sel.innerHTML='<option value="">-- Choose '+type+' Subtype --</option>';
   curList.forEach(function(e,i){ var o=document.createElement('option'); o.value=i; o.textContent=e.label+'  ('+e.code+')'; sel.appendChild(o); });
+  var typeCode = "";
+  if(curCat==="Fashion"){ typeCode = curGroup + "-" + curType; }
+  else if(curCat==="Machines"){ typeCode = "Machines-" + curType; }
+  else if(curCat==="Flash Sales"){ typeCode = "Flash-" + curGroup + "-" + curType; }
+  else if(curCat==="Automobiles"){ typeCode = "Auto-" + curGroup + "-" + curType; }
+  else { typeCode = curCat + "-" + curGroup + "-" + curType; }
+  document.getElementById('subcatHidden').value = typeCode;
+  document.getElementById('catHidden').value = typeCode;
   document.getElementById('chosenText').textContent='Now choose subtype. Example: Fashion > Men > Shoes > Boots = Men-Shoes-Boots';
  } else { sBox.classList.add('hidden'); }
  showSizes(type);

@@ -12,12 +12,9 @@ body{background:#f1f1f2;color:#222;font-family:Arial,sans-serif;margin:0;padding
 .topbar .kabo{color:white}.topbar .shop{color:#0a1a3a}
 .admin-header{background:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
 .admin-container{max-width:900px;margin:15px auto;padding:0 12px}
-.top-btns{display:flex;gap:8px;margin-bottom:14px}
-.top-btns a{flex:1;text-align:center;padding:12px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white}
-.btn-orders{background:#ff6b00}.btn-manage{background:#0a1a3a}.btn-customers{background:#7c3aed}
-.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cat-btn{background:white;border:1px solid #eee;border-radius:12px;padding:16px 8px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05);text-decoration:none;color:#222;display:block}
-.cat-btn b{display:block;font-size:13px;margin-top:6px}.cat-btn span{font-size:28px}.cat-btn small{color:#888;font-size:11px}
+.top-btns{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.top-btns a{flex:1;text-align:center;padding:12px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;min-width:110px}
+.btn-orders{background:#ff6b00}.btn-manage{background:#0a1a3a}.btn-customers{background:#7c3aed}.btn-add{background:#f68b1e}
 .admin-card{background:white;padding:18px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin-bottom:15px}
 .admin-card h2{margin:0 0 8px;font-size:18px}
 .back-btn{display:inline-block;margin-bottom:10px;color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
@@ -35,64 +32,47 @@ body{background:#f1f1f2;color:#222;font-family:Arial,sans-serif;margin:0;padding
 <body>
 <div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="admin-header">
-<div><h1 style="margin:0;font-size:18px">👟 DAN KABO MART — Admin</h1><p style="margin:2px 0 0;color:#888;font-size:11px">DAN KABO SHOES Nig. Ltd.</p></div>
+<div><h1 style="margin:0;font-size:18px">DAN KABO MART - Admin</h1><p style="margin:2px 0 0;color:#888;font-size:11px">DAN KABO SHOES Nig. Ltd.</p></div>
 <div style="font-size:22px">🔔 👤</div>
 </header>
 <main class="admin-container">
 {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
-
-<!-- ===== DASHBOARD ===== -->
 <div id="dashboardView">
 <div class="top-btns">
-<a href="/admin/orders" class="btn-orders">📦 Manage<br>Orders</a>
-<a href="#" onclick="showManage();return false" class="btn-manage">✏ Edit<br>Products ({{ products|length if products else 0 }})</a>
-<a href="#" onclick="showCustomers();return false" class="btn-customers">👥 Customers<br>Details</a>
+<a href="/admin/orders" class="btn-orders">Manage<br>Orders</a>
+<a href="/admin/add" class="btn-add">+ Add<br>Product</a>
+<a href="#" onclick="showManage();return false" class="btn-manage">Edit<br>Products ({{ products|length if products else 0 }})</a>
+<a href="#" onclick="showCustomers();return false" class="btn-customers">Customers<br>Details</a>
 </div>
-<h2 style="font-size:16px;margin:14px 0 10px">Choose Category To Add Product:</h2>
-<div class="cat-grid">
-<a class="cat-btn" href="/admin/add?cat=Flash Sales"><span>⚡</span><b>Flash Sales</b><small>Flash deals</small></a>
-<a class="cat-btn" href="/admin/add?cat=Fashion"><span>👗</span><b>Fashion &amp; Beauty</b><small>Men, Women, Kids, Other</small></a>
-<a class="cat-btn" href="/admin/add?cat=Mobiles"><span>📱</span><b>Mobiles &amp; Computers</b><small>Phones, Tablets, Computers</small></a>
-<a class="cat-btn" href="/admin/add?cat=Gaming"><span>🎮</span><b>Gaming &amp; Sports</b><small>Consoles, Team Sport</small></a>
-<a class="cat-btn" href="/admin/add?cat=Electronics"><span>📺</span><b>Electronics &amp; Appliances</b><small>TV, Fans, Kitchen</small></a>
-<a class="cat-btn" href="/admin/add?cat=Health"><span>🧴</span><b>Health &amp; Skin Care</b><small>Medicines, Skin, Makeup</small></a>
-<a class="cat-btn" href="/admin/add?cat=Office"><span>📚</span><b>Office &amp; School</b><small>Supplies, Books, Bags</small></a>
-<a class="cat-btn" href="/admin/add?cat=Home"><span>🏠</span><b>Home &amp; Kitchen</b><small>Bedroom, Kitchen, Living</small></a>
-<a class="cat-btn" href="/admin/add?cat=Automobiles"><span>🚗</span><b>Automobiles</b><small>Cars, Motorcycle, Bikes, Vehicles</small></a>
-<a class="cat-btn" href="/admin/add?cat=Machines"><span>⚙</span><b>Machines &amp; Engines</b><small>Machines, Engines</small></a>
+<section class="admin-card"><h2>Welcome Admin</h2><p style="color:#777;font-size:13px;margin:0">Click <b>+ Add Product</b> to add new product. Click <b>Edit Products</b> to edit or delete products.</p></section>
 </div>
-</div>
-
-<!-- ===== MANAGE ===== -->
 <div id="manageView" class="hidden">
-<a href="#" class="back-btn" onclick="showDashboard();return false">← Back to Dashboard</a>
+<a href="#" class="back-btn" onclick="showDashboard();return false">Back to Dashboard</a>
 <section class="admin-card">
 <h2>Manage / Edit Products ({{ products|length if products else 0 }})</h2>
 {% for product in products %}
 <div class="product-row">
 {% if product.image and product.image.startswith('http') %}<img src="{{ product.image }}">{% elif product.image %}<img src="{{ url_for('static', filename='images/' + product.image) }}">{% else %}<img src="https://via.placeholder.com/80">{% endif %}
 <div style="flex:1"><h3 style="margin:0;font-size:14px">{{ product.name }}</h3>
-<p style="margin:3px 0;font-size:13px;font-weight:700">₦{{ "{:,.0f}".format(product.price) }} {% if product.old_price and product.old_price > product.price %}<span style="color:#999;text-decoration:line-through;font-weight:400">₦{{ "{:,.0f}".format(product.old_price) }}</span>{% endif %}</p>
+<p style="margin:3px 0;font-size:13px;font-weight:700">N{{ "{:,.0f}".format(product.price) }} {% if product.old_price and product.old_price > product.price %}<span style="color:#999;text-decoration:line-through;font-weight:400">N{{ "{:,.0f}".format(product.old_price) }}</span>{% endif %}</p>
 <p style="margin:0;font-size:11px;color:#777">{{ product.category if product.category else '' }} {% if product.subcategory %}• {{ product.subcategory }}{% endif %} {% if product.brand %}• Brand: {{ product.brand }}{% endif %} {% if product.size %}• Sizes: {{ product.size }}{% endif %}</p>
 <div style="display:flex;gap:8px;margin-top:8px"><a href="{{ url_for('edit_product', product_id=product.id) }}" style="background:#f68b1e;color:white;padding:6px 10px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700">Edit</a>
 <form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST" onsubmit="return confirm('Delete this product?');" style="margin:0"><button class="delete-btn">Delete</button></form></div></div></div>
 {% else %}<p>No products yet.</p>{% endfor %}
 </section>
 </div>
-
-<!-- ===== CUSTOMERS - LATER ===== -->
 <div id="customersView" class="hidden">
-<a href="#" class="back-btn" onclick="showDashboard();return false">← Back to Dashboard</a>
+<a href="#" class="back-btn" onclick="showDashboard();return false">Back to Dashboard</a>
 <section class="admin-card"><h2>Customers Details</h2><p style="color:#777;font-size:13px">Customers page coming soon.</p></section>
 </div>
 </main>
 <div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 Dan Kabo Mart Admin - Kano, Zoo Road, Amana Plaza</div>
 <nav class="bottom">
-<a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span>Home</span></a>
-<a href="/categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Categories</span></a>
-<a href="/cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.5 12h12L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span>Cart</span></a>
-<a href="/wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.8-9.8-9C.5 8.5 2.5 5 5.8 5c2 0 3.5 1.1 4.2 2.5l2 3.5 2-3.5C14.7 6.1 16.2 5 18.2 5c3.3 0 5.3 3.5 3.6 7-2.3 4.2-9.8 9-9.8 9z"/></svg><span>Wishlist</span></a>
-<a href="/account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3.5"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><span>Account</span></a>
+<a href="/"><span>Home</span></a>
+<a href="/categories"><span>Categories</span></a>
+<a href="/cart"><span>Cart</span></a>
+<a href="/wishlist"><span>Wishlist</span></a>
+<a href="/account"><span>Account</span></a>
 </nav>
 <script>
 function showDashboard(){ document.getElementById('manageView').classList.add('hidden'); document.getElementById('customersView').classList.add('hidden'); document.getElementById('dashboardView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }

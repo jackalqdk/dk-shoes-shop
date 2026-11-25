@@ -31,8 +31,6 @@ textarea{min-height:80px}
 .flash{padding:10px;border-radius:6px;margin-bottom:12px;font-size:13px;background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none}
-.bottom a.active{color:#f68b1e}
-.bottom svg{width:24px;height:24px;display:block}
 .hidden{display:none!important}
 .group-btn,.type-btn{background:#f5f5f5;border:1px solid #ddd;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700}
 .group-btn.active,.type-btn.active{background:#f68b1e!important;color:white!important;border-color:#f68b1e!important}
@@ -44,13 +42,12 @@ textarea{min-height:80px}
 <body>
 <div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="admin-header">
-<div><h1 style="margin:0;font-size:18px">👟 DAN KABO MART — Admin</h1><p style="margin:2px 0 0;color:#888;font-size:11px">DAN KABO SHOES Nig. Ltd.</p></div>
+<div><h1 style="margin:0;font-size:18px">DAN KABO MART - Admin</h1><p style="margin:2px 0 0;color:#888;font-size:11px">DAN KABO SHOES Nig. Ltd.</p></div>
 <div style="font-size:22px">🔔 👤</div>
 </header>
 <main class="admin-container">
 {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
-<a href="/admin" class="back-btn">← Back to Dashboard</a>
-
+<a href="/admin" class="back-btn">Back to Dashboard</a>
 {% if not selected_cat %}
 <section class="admin-card">
 <h2>Choose Category To Add Product:</h2>
@@ -69,10 +66,10 @@ textarea{min-height:80px}
 </section>
 {% else %}
 <section class="admin-card">
-<h2 id="addTitle">Add {{ selected_cat }} Product</h2>
+<h2>Add {{ selected_cat }} Product</h2>
 <p style="color:#777;font-size:12px;margin:0 0 12px">Choose group first, then type, then fill options.</p>
-<div id="topBox" style="margin-bottom:14px">
-<label style="margin:0 0 6px" id="groupLabel">Choose {{ selected_cat }} Group:</label>
+<div style="margin-bottom:14px">
+<label style="margin:0 0 6px">Choose {{ selected_cat }} Group:</label>
 <div style="display:flex;flex-wrap:wrap;gap:8px" id="groupButtons"></div>
 <div id="typeBox" class="hidden" style="margin-top:12px">
 <label style="margin:0 0 6px">Choose Type:</label>
@@ -84,17 +81,17 @@ textarea{min-height:80px}
 <select id="subtypeSelect" onchange="selectSubtype(this.value)" style="background:#fff8f0;border-color:#f68b1e"></select>
 </div>
 </div>
-<form method="POST" enctype="multipart/form-data" id="addForm">
-<input type="hidden" name="category" id="formCategory" value="{{ selected_cat }}">
+<form method="POST" enctype="multipart/form-data">
+<input type="hidden" name="category" value="{{ selected_cat }}">
 <input type="hidden" name="subcategory" id="subcatHidden" value="">
 <label>Product Name</label>
 <input type="text" name="name" placeholder="e.g. DK Classic Leather Shoe" required>
-<div class="row2"><div><label>Price (₦)</label><input type="number" name="price" min="0" step="0.01" placeholder="25000" required></div>
-<div><label>Old Price (₦) - For Discount</label><input type="number" name="old_price" step="0.01" placeholder="35000"></div></div>
+<div class="row2"><div><label>Price (N)</label><input type="number" name="price" min="0" step="0.01" placeholder="25000" required></div>
+<div><label>Old Price (N) - For Discount</label><input type="number" name="old_price" step="0.01" placeholder="35000"></div></div>
 <label>Product Description</label>
 <textarea name="description" placeholder="Describe material, comfort, style..."></textarea>
 <label>Brand</label>
-<input type="text" name="brand" placeholder="e.g. 【entity-Nike¦canonical_name=Nike】, 【entity-Adidas¦canonical_name=Adidas】, DK...">
+<input type="text" name="brand" placeholder="e.g. DK...">
 <div id="sizeSection" style="display:none">
 <label>Size - Tick sizes available</label>
 <div class="size-box" id="sizeBox"></div>
@@ -107,28 +104,28 @@ textarea{min-height:80px}
 <div class="photo-row"><input type="file" name="image" accept="image/*" required onchange="previewPhotos(this)"></div>
 <div class="photo-row"><input type="file" name="extra_images" accept="image/*" onchange="previewPhotos(this)"></div>
 </div>
-<div class="preview" id="previewBox" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+<div id="previewBox" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
 <button type="button" class="add-photo-btn" onclick="addAnotherPhoto()">+ Add Another Photo</button>
 </div>
-<button type="submit" class="submit-btn">＋ ADD PRODUCT TO SHOP</button>
+<button type="submit" class="submit-btn">+ ADD PRODUCT TO SHOP</button>
 </form>
 </section>
 {% endif %}
 </main>
 <div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 Dan Kabo Mart Admin - Kano, Zoo Road, Amana Plaza</div>
 <nav class="bottom">
-<a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span>Home</span></a>
-<a href="/categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Categories</span></a>
-<a href="/cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.5 12h12L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span>Cart</span></a>
-<a href="/wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.8-9.8-9C.5 8.5 2.5 5 5.8 5c2 0 3.5 1.1 4.2 2.5l2 3.5 2-3.5C14.7 6.1 16.2 5 18.2 5c3.3 0 5.3 3.5 3.6 7-2.3 4.2-9.8 9-9.8 9z"/></svg><span>Wishlist</span></a>
-<a href="/account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3.5"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><span>Account</span></a>
+<a href="/"><span>Home</span></a>
+<a href="/categories"><span>Categories</span></a>
+<a href="/cart"><span>Cart</span></a>
+<a href="/wishlist"><span>Wishlist</span></a>
+<a href="/account"><span>Account</span></a>
 </nav>
 <script>
 var ALL = {
 "Flash Sales":{"Flash Fashion":["Shoes","Clothing","Bags"],"Flash Mobiles":["Android","iPhone","Accessories"],"Flash Gaming":["Consoles","Games"],"Flash Home":["Kitchen","Bedroom"],"Flash Others":["Others"]},
 "Fashion":{"Mens Wear":["Shoes","Clothing","Caps","Bags","Textiles","Accessories","Underwear"],"Womens Wear":["Shoes","Clothing","Bags","Jewelry","Accessories"],"Kids / Baby":["Baby Tools - Boys","Baby Tools - Girls","Baby Toys","Kids - Boys","Kids - Girls"],"Others":["Perfumes","Watches","Glasses"]},
 "Mobiles":{"Phones":["Android","iPhone","Cell Phones"],"Tablets":["Android Tablet","iPad","Kids Tablet"],"Computers":["Laptops","Desktops","Parts","Printers"],"Accessories":["Charger","Earphone","Cover & Glass","Power Bank"]},
-"Gaming":{"Consoles":["PlayStation","Xbox","Nintendo"],"Sports":["Football","Basketball","Other Team Sport"],"Fitness":["Weights","Cardio","Yoga"],"Accessories":["Controller","Games","Audio"]},
+"Gaming":{"Consoles":["PS3","PS4","PS5","XBOX","Nintendo"],"Sports":["Football","Basketball","Other Team Sport"],"Fitness":["Weights","Cardio","Yoga"],"Accessories":["Controller","Games","Audio"]},
 "Electronics":{"TV":["Smart TV","LED TV","TV Mount","Remote","Antenna"],"Power":["Cables","Sockets","Bulbs","Switches","Solar","Inverter","Battery"],"Home Appliances":["Fans","Refrigerator","Air Conditioner"],"Kitchen Appliances":["Blender","Microwave","Kettle","Rice Cooker","Gas Cooker","Toaster"]},
 "Health":{"Medicines":["Pain Relief","Vitamins","Cold & Flu","First Aid","Herbal Drinks","Herbal Oils","Traditional","Supplements"],"Skin Care":["Face Skin","Body Skin","Treatment"],"Makeup":["Face Makeup","Eyes","Lips","Makeup Tools"],"Care":["Hair","Oral","Beard","Bath","Deodorant","Baby Care","Devices","Support","Fitness"]},
 "Office":{"Supplies":["Writing","Paper","Files","Tools","Power","Audio","Office Machines"],"Furniture":["Tables","Chairs","Storage"],"School":["Textbooks","Story Books","Learning"],"Bags":["Backpacks","Lunch"]},
@@ -165,8 +162,10 @@ var SUBTYPES = {
 "Earphone":["Wired","Bluetooth","Earbuds"],
 "Cover & Glass":["Phone Cover","Screen Glass"],
 "Power Bank":["10000mAh","20000mAh","30000mAh"],
-"PlayStation":["PS3","PS4","PS5","Games"],
-"Xbox":["Xbox One","Xbox Series X","Games"],
+"PS3":["PS3 Console","PS3 Games"],
+"PS4":["PS4 Console","PS4 Games"],
+"PS5":["PS5 Console","PS5 Games"],
+"XBOX":["XBOX One","XBOX Series X","Games"],
 "Nintendo":["Switch","Games"],
 "Football":["Jersey","Boots","Ball"],
 "Basketball":["Jersey","Shoes","Ball"],
@@ -207,7 +206,7 @@ function selectGroup(group){
     var b=document.createElement('button'); b.type='button'; b.className='type-btn'; b.textContent=t;
     b.onclick=function(){ selectType(t,b); }; wrap.appendChild(b);
   });
-  document.getElementById('chosenText').textContent='You chose: '+curCat+' > '+group+' — now choose Type';
+  document.getElementById('chosenText').textContent='You chose: '+curCat+' > '+group+' - now choose Type';
   document.getElementById('subcatHidden').value='';
   document.getElementById('subtypeBox').classList.add('hidden');
 }
@@ -217,7 +216,7 @@ function selectType(type, btn){
   if(btn) btn.classList.add('active');
   var full = curGroup + ' - ' + type;
   document.getElementById('subcatHidden').value = full;
-  document.getElementById('chosenText').textContent = '✔ Will be posted in: ' + curCat + ' > ' + curGroup + ' > ' + type;
+  document.getElementById('chosenText').textContent = 'Will be posted in: ' + curCat + ' > ' + curGroup + ' > ' + type;
   var list = SUBTYPES[type] || [];
   var sBox = document.getElementById('subtypeBox');
   if(list.length > 0){
@@ -238,9 +237,9 @@ function selectSubtype(sub){
   if(!sub) return;
   var full = curGroup + ' - ' + curType + ' - ' + sub;
   document.getElementById('subcatHidden').value = full;
-  document.getElementById('chosenText').textContent = '✔ Will be posted in: ' + curCat + ' > ' + curGroup + ' > ' + curType + ' > ' + sub;
+  document.getElementById('chosenText').textContent = 'Will be posted in: ' + curCat + ' > ' + curGroup + ' > ' + curType + ' > ' + sub;
 }
-function addAnotherPhoto(){ var c=document.getElementById('photoContainer'); var d=document.createElement('div'); d.className='photo-row'; d.innerHTML='<input type="file" name="extra_images" accept="image/*" onchange="previewPhotos(this)"><button type="button" onclick="this.parentElement.remove()">✕</button>'; c.appendChild(d); }
+function addAnotherPhoto(){ var c=document.getElementById('photoContainer'); var d=document.createElement('div'); d.className='photo-row'; d.innerHTML='<input type="file" name="extra_images" accept="image/*" onchange="previewPhotos(this)"><button type="button" onclick="this.parentElement.remove()">X</button>'; c.appendChild(d); }
 function previewPhotos(input){ var box=document.getElementById('previewBox'); if(input.files && input.files[0]){ var r=new FileReader(); r.onload=function(e){ var img=document.createElement('img'); img.src=e.target.result; img.style.cssText='width:70px;height:70px;object-fit:cover;border-radius:6px;border:1px solid #ddd'; box.appendChild(img); }; r.readAsDataURL(input.files[0]); } }
 document.addEventListener('DOMContentLoaded', buildGroups);
 </script>

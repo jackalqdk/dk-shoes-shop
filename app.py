@@ -266,11 +266,12 @@ def shop():
     if search:
         query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
     if category:
-        query = query.filter(Product.category == category)
+        # Exact: Men-Shoes-Boots shows only Boots
+        # Parent: Men-Shoes shows all Men-Shoes-Boots, Men-Shoes-Sandal, etc
+        # Old products: category=Fashion + subcategory=Men-Shoes-Boots still show
+        query = query.filter(db.or_(Product.category == category, Product.category.ilike(f"{category}-%"), Product.subcategory == category, Product.subcategory.ilike(f"{category}-%")))
     if subcategory:
-        # Boots should show when you click Shoes, and also when you click Boots
-        # Use % on both sides because saved as "Mens Wear - Shoes - Boots"
-        query = query.filter(Product.subcategory.ilike(f"%{subcategory}%"))
+        query = query.filter(db.or_(Product.subcategory == subcategory, Product.subcategory.ilike(f"{subcategory}-%"), Product.category == subcategory, Product.category.ilike(f"{subcategory}-%")))
     if size_filter:
         query = query.filter(Product.size.ilike(f"%{size_filter}%"))
     if brand_filter:
@@ -663,7 +664,7 @@ def add_product():
         description = request.form.get("description", "").strip()
         price_text = request.form.get("price", "").strip()
         old_price_text = request.form.get("old_price", "0").strip()
-        category = request.form.get("category", "Fashion").strip()
+        category = request.form.get("subcategory", "").strip() or request.form.get("category", "Fashion").strip()
         subcategory = request.form.get("subcategory", "").strip()
         brand = request.form.get("brand", "").strip()
         sizes = request.form.getlist("sizes")

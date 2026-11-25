@@ -651,6 +651,55 @@ def orders():
         all_orders = Order.query.filter_by(user_id=user.id).order_by(Order.id.desc()).all()
     return render_template("orders.html", orders=all_orders)
 
+@app.route("/admin/add", methods=["GET", "POST"])
+def add_product():
+    if not is_admin():
+        if not current_user():
+            return redirect(url_for("login"))
+        return "Access denied: administrators only.", 403
+    selected_cat = request.args.get("cat", "").strip()
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        description = request.form.get("description", "").strip()
+        price_text = request.form.get("price", "").strip()
+        old_price_text = request.form.get("old_price", "0").strip()
+        category = request.form.get("category", "Fashion").strip()
+        subcategory = request.form.get("subcategory", "").strip()
+        brand = request.form.get("brand", "").strip()
+        sizes = request.form.getlist("sizes")
+        size = ",".join(sizes) if sizes else request.form.get("size", "").strip()
+        image = request.files.get("image")
+        if not name or not price_text:
+            flash("Product name and price are required.")
+            return redirect(f"/admin/add?cat={category}")
+        try:
+            price = float(price_text)
+            old_price = float(old_price_text) if old_price_text else 0
+        except:
+            flash("Enter valid price.")
+            return redirect(f"/admin/add?cat={category}")
+        filename = save_image(image)
+        if not filename:
+            flash("Upload valid image.")
+            return redirect(f"/admin/add?cat={category}")
+        try:
+            product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand)
+            db.session.add(product)
+            db.session.commit()
+            extra_files = request.files.getlist('extra_images')
+            for f in extra_files:
+                if f and f.filename:
+                    url = save_image(f)
+                    if url:
+                        db.session.add(ProductImage(product_id=product.id, image_url=url))
+            db.session.commit()
+            flash("Product published successfully!")
+        except Exception as e:
+            db.session.rollback()
+            flash(f"Could not save: {e}")
+        return redirect(url_for("admin"))
+    return render_template("add_product.html", selected_cat=selected_cat)
+
 @app.route("/admin", methods=["GET", "POST"])
 def admin():
     if not is_admin():
@@ -872,9 +921,9 @@ def google_callback():
         flash("Google sign-in failed. Please try again.")
         return redirect(url_for("login"))
 
-@app.route("/login/【entity-apple¦canonical_name=Apple】")
+@app.route("/login/apple")
 def apple_login():
-    flash("【entity-Apple¦canonical_name=Apple】 sign-in has not been configured yet.")
+    flash("Apple sign-in has not been configured yet.")
     return redirect(url_for("login"))
 
 @app.route("/product/<int:product_id>")

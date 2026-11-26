@@ -40,7 +40,18 @@ body{background:#f1f1f2;color:#222;font-family:Arial,sans-serif;margin:0;padding
 <div id="dashboardView">
 <div class="top-btns">
 <a href="/admin/orders" class="btn-orders">Manage<br>Orders</a>
-<a href="/admin/add" class="btn-add">+ Add<br>Product</a>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px">
+<a href="/admin/add/flash" class="btn-add">Flash Sales</a>
+<a href="/admin/add/fashion" class="btn-add">Fashion & Beauty</a>
+<a href="/admin/add/mobiles" class="btn-add">Mobiles & Computers</a>
+<a href="/admin/add/gaming" class="btn-add">Gaming & Sports</a>
+<a href="/admin/add/electronics" class="btn-add">Electronics & Appliances</a>
+<a href="/admin/add/health" class="btn-add">Health & Skin Care</a>
+<a href="/admin/add/office" class="btn-add">Office & School</a>
+<a href="/admin/add/home" class="btn-add">Home & Kitchen</a>
+<a href="/admin/add/vehicles" class="btn-add">Vehicles & Automobiles</a>
+<a href="/admin/add/machines" class="btn-add">Machines & Engines</a>
+</div>
 <a href="#" onclick="showManage();return false" class="btn-manage">Edit<br>Products ({{ products|length if products else 0 }})</a>
 <a href="#" onclick="showCustomers();return false" class="btn-customers">Customers<br>Details</a>
 </div>

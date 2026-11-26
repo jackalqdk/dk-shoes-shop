@@ -1,136 +1,531 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Add Fashion | DAN KABO MART</title>
+<title>Add Product - Fashion | DAN KABO MART</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#f1f1f2;color:#222;padding-bottom:90px}
-a{text-decoration:none;color:inherit}
-.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
-.back{font-size:24px}
-.top h2{font-size:16px}
-.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
-.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
-label{font-size:13px;display:block;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
-textarea{height:90px;resize:vertical}
-.row2{display:flex;gap:10px}
-.row2>div{flex:1}
-.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
-.small{font-size:12px;color:#888;margin-top:6px}
-.hide{display:none}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
-.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottom a.active{color:#f68b1e}
+*{box-sizing:border-box}
+body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
+.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.wrap{max-width:900px;margin:15px auto;padding:0 12px}
+.panel{display:none}
+.panel.active{display:block}
+.white-box{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px}
+.group-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px}
+.group-head h3{margin:0;font-size:15px}
+.group-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.item{text-align:center;text-decoration:none;color:#222;font-size:12px}
+.item img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block}
+.item span{display:block;margin-top:4px}
+.list{background:#fff;border-radius:10px;overflow:hidden}
+.row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
+.row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
+.back{text-align:center;padding:12px}
+.back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:#777;font-size:12px}
+label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:70px}
+.btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
+.lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sizes label{margin:0;font-weight:400;background:#f5f5f5;padding:7px 10px;border-radius:20px;cursor:pointer}
+.sizes input{width:auto}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Fashion & Beauty</h2></div>
+<div class="topbar">DAN KABO MART - ADD PRODUCT</div>
+<div class="head"><div><b style="font-size:18px">Fashion & Beauty</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
+<div class="wrap">
 
+<!-- ========== MAIN FASHION ========== -->
+<div class="panel active" id="panel-fashion">
+<div class="white-box"><div class="group-head"><h3>Men's Fashion</h3><a href="#" onclick="showAdd('Men-Fashion','All Men Fashion');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('menshoes');return false;"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80"><span>Shoes</span></a>
+<a class="item" href="#" onclick="showCat('mencaps');return false;"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=300&q=80"><span>Caps</span></a>
+<a class="item" href="#" onclick="showCat('menclothing');return false;"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=300&q=80"><span>Clothing</span></a>
+<a class="item" href="#" onclick="showCat('mentextiles');return false;"><img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=300&q=80"><span>Textiles</span></a>
+<a class="item" href="#" onclick="showCat('menbags');return false;"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&q=80"><span>Bags</span></a>
+<a class="item" href="#" onclick="showCat('menunderwear');return false;"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=300&q=80"><span>Underwear</span></a>
+<a class="item" href="#" onclick="showCat('menaccessories');return false;"><img src="https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=300&q=80"><span>Accessories</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Women's Fashion</h3><a href="#" onclick="showAdd('Women-Fashion','All Women Fashion');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('womenshoes');return false;"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=300&q=80"><span>Shoes</span></a>
+<a class="item" href="#" onclick="showCat('womenbags');return false;"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300&q=80"><span>Bags</span></a>
+<a class="item" href="#" onclick="showCat('womenclothing');return false;"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&q=80"><span>Clothing</span></a>
+<a class="item" href="#" onclick="showCat('womenjewelry');return false;"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&q=80"><span>Jewelry</span></a>
+<a class="item" href="#" onclick="showCat('womenaccessories');return false;"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&q=80"><span>Accessories</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Babys & Kids</h3><a href="#" onclick="showAdd('Fashion-Babys-Kids','All Babys & Kids');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('babys');return false;"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Babys</span></a>
+<a class="item" href="#" onclick="showCat('kids');return false;"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Kids</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Other</h3><a href="#" onclick="showAdd('Fashion-Other','All Other');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('perfumes');return false;"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=300&q=80"><span>Perfumes</span></a>
+<a class="item" href="#" onclick="showCat('watches');return false;"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80"><span>Watches</span></a>
+<a class="item" href="#" onclick="showCat('sunglasses');return false;"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&q=80"><span>Glasses</span></a>
+</div></div>
+</div>
+
+<!-- ========== MEN SHOES ========== -->
+<div class="panel" id="panel-menshoes"><div class="card"><h2>Men Shoes</h2><p>Tap one - it will open Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Men-Shoes','Men Shoes - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Boots','Men Shoes - Boots');return false;">Boots <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Fashion-Sneakers','Men Shoes - Fashion Sneakers');return false;">Fashion Sneakers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Loafers','Men Shoes - Loafers & Slip-Ons');return false;">Loafers & Slip-Ons <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Outdoor','Men Shoes - Outdoor');return false;">Outdoor <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Sandal','Men Shoes - Sandal');return false;">Sandal <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Slipper','Men Shoes - Slipper');return false;">Slipper <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Cover','Men Shoes - Cover Shoe');return false;">Cover Shoe <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Canvas','Men Shoes - Canvas');return false;">Canvas <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Corporate','Men Shoes - Corporate');return false;">Corporate Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Sports','Men Shoes - Sports');return false;">Sports Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Shoes-Athletic','Men Shoes - Athletic');return false;">Athletic <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== MEN BAGS ========== -->
+<div class="panel" id="panel-menbags"><div class="card"><h2>Men Bags</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Men-Bags','Men Bags - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Backpacks','Men Bags - Backpacks');return false;">Backpacks <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Messenger','Men Bags - Messenger');return false;">Messenger Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Briefcases','Men Bags - Briefcases');return false;">Briefcases <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Duffel','Men Bags - Duffel');return false;">Duffel Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Crossbody','Men Bags - Crossbody');return false;">Crossbody Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Tote','Men Bags - Tote');return false;">Tote Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Laptop','Men Bags - Laptop');return false;">Laptop Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Waist','Men Bags - Waist');return false;">Waist Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Travel','Men Bags - Travel');return false;">Travel Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Handbags','Men Bags - Handbags');return false;">Handbags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Bags-Clutches','Men Bags - Clutches');return false;">Clutches <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== MEN CLOTHING ========== -->
+<div class="panel" id="panel-menclothing"><div class="card"><h2>Men Clothing</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Men-Clothing','Men Clothing - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Babban-Riga','Men Clothing - Babban Riga');return false;">Babban Riga <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Kaftan','Men Clothing - Kaftan');return false;">Kaftan <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Agbada','Men Clothing - Agbada');return false;">Agbada <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Senator','Men Clothing - Senator');return false;">Senator Wear <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Dashiki','Men Clothing - Dashiki');return false;">Dashiki <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Jalabiya','Men Clothing - Jalabiya');return false;">Jalabiya / Jalabia <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Buba-Sokoto','Men Clothing - Buba Sokoto');return false;">Buba and Sokoto <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Shirt-Long','Men Clothing - Shirt Long');return false;">Shirts - Long Sleeve <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Shirt-Short','Men Clothing - Shirt Short');return false;">Shirts - Short Sleeve <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-TShirt','Men Clothing - TShirt');return false;">T-Shirts <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Polo','Men Clothing - Polo');return false;">Polo Shirts <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Trouser-Native','Men Clothing - Trouser Native');return false;">Trousers - Native <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Trouser-Jeans','Men Clothing - Trouser Jeans');return false;">Trousers - Jeans <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Trouser-Chinos','Men Clothing - Trouser Chinos');return false;">Trousers - Chinos <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Suit-Complete','Men Clothing - Suit Complete');return false;">Suits - Complete <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Suit-Blazer','Men Clothing - Suit Blazer');return false;">Suits - Blazer <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Hoodie','Men Clothing - Hoodie');return false;">Hoodies <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Jacket','Men Clothing - Jacket');return false;">Jackets / Coats <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Clothing-Embroidery','Men Clothing - Embroidery');return false;">Traditional Embroidery <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== MEN TEXTILES ========== -->
+<div class="panel" id="panel-mentextiles"><div class="card"><h2>Men Textiles</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Men-Textiles','Men Textiles - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Lace','Men Textiles - Lace');return false;">Lace <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Shadda','Men Textiles - Shadda');return false;">Shadda <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Yadi','Men Textiles - Yadi');return false;">Yadi <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Ankara','Men Textiles - Ankara');return false;">Ankara / Wax <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Aso-Oke','Men Textiles - Aso Oke');return false;">Aso Oke <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Guinea','Men Textiles - Guinea');return false;">Guinea Brocade <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Swiss','Men Textiles - Swiss');return false;">Swiss Voile <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Atiku','Men Textiles - Atiku');return false;">Atiku <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Cashmere','Men Textiles - Cashmere');return false;">Cashmere / Wool <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Senator','Men Textiles - Senator');return false;">Senator Material <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Polish','Men Textiles - Polish');return false;">Plain / Polish Cotton <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Check','Men Textiles - Check');return false;">Check / Stripes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-White','Men Textiles - White');return false;">White / Off-White <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Textiles-Complete-Set','Men Textiles - Complete Set');return false;">Complete Set <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== MEN CAPS ========== -->
+<div class="panel" id="panel-mencaps"><div class="card"><h2>Men Caps</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Men-Caps','Men Caps - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Zanna','Men Caps - Zanna');return false;">Zanna Bukar <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Dandalkowa','Men Caps - Dandalkowa');return false;">Dandalkowa <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Malafa','Men Caps - Malafa');return false;">Malafa <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Harar','Men Caps - Harar');return false;">Harar / Fulani <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Kano','Men Caps - Kano');return false;">Kano Cap <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Borno','Men Caps - Borno');return false;">Borno Cap <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Tubo','Men Caps - Tubo');return false;">Tubo Cap <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Prayer','Men Caps - Prayer');return false;">Prayer / Kufi <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Face','Men Caps - Face');return false;">Face Cap <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Beanie','Men Caps - Beanie');return false;">Beanie <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Bucket','Men Caps - Bucket');return false;">Bucket Hat <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Caps-Fedora','Men Caps - Fedora');return false;">Fedora <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== MEN ACCESSORIES ========== -->
+<div class="panel" id="panel-menaccessories"><div class="card"><h2>Men Accessories</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Men-Accessories','Men Accessories - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Scarf-Rawani','Men Accessories - Rawani');return false;">Scarves - Rawani <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Scarf-Neck','Men Accessories - Neck Scarf');return false;">Scarves - Neck <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Necktie','Men Accessories - Necktie');return false;">Neckties <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Bowtie','Men Accessories - Bowtie');return false;">Bow Ties <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Earmuffs','Men Accessories - Earmuffs');return false;">Earmuffs <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Cufflinks','Men Accessories - Cufflinks');return false;">Cuff Links <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Studs','Men Accessories - Studs');return false;">Shirt Studs <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Tieclip','Men Accessories - Tieclip');return false;">Tie Clips <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Belt-Leather','Men Accessories - Belt Leather');return false;">Belts - Leather <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Belt-Native','Men Accessories - Belt Native');return false;">Belts - Native <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Wallet','Men Accessories - Wallet');return false;">Wallets <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Handkerchief','Men Accessories - Handkerchief');return false;">Handkerchiefs <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Gloves','Men Accessories - Gloves');return false;">Gloves <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Rings','Men Accessories - Rings');return false;">Rings <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Bracelets','Men Accessories - Bracelets');return false;">Bracelets <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Beads','Men Accessories - Beads');return false;">Beads <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Accessories-Walkingstick','Men Accessories - Walkingstick');return false;">Walking Stick <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== MEN UNDERWEAR ========== -->
+<div class="panel" id="panel-menunderwear"><div class="card"><h2>Men Underwear</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Men-Underwear','Men Underwear - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Boxers','Men Underwear - Boxers');return false;">Boxers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Briefs','Men Underwear - Briefs');return false;">Briefs <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Boxerbriefs','Men Underwear - Boxerbriefs');return false;">Boxer Briefs <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Singlet-White','Men Underwear - Singlet White');return false;">Singlets - White <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Singlet-Coloured','Men Underwear - Singlet Coloured');return false;">Singlets - Coloured <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Undershirt-Long','Men Underwear - Undershirt Long');return false;">Undershirts - Long <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Thermal','Men Underwear - Thermal');return false;">Thermal <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Socks-Ankle','Men Underwear - Socks Ankle');return false;">Socks - Ankle <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Socks-Long','Men Underwear - Socks Long');return false;">Socks - Long <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Socks-Sports','Men Underwear - Socks Sports');return false;">Socks - Sports <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Underwear-Complete-Set','Men Underwear - Complete Set');return false;">Complete Set <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== WOMEN SHOES ========== -->
+<div class="panel" id="panel-womenshoes"><div class="card"><h2>Women Shoes</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Women-Shoes','Women Shoes - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Shoes-Heels-Block','Women Shoes - Heels Block');return false;">Heels - Block <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Shoes-Flat','Women Shoes - Flat');return false;">Flat Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Shoes-Sandal-Flat','Women Shoes - Sandal Flat');return false;">Sandals - Flat <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Shoes-Slipper-Home','Women Shoes - Slipper Home');return false;">Slippers - Home <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Shoes-Sneakers','Women Shoes - Sneakers');return false;">Sneakers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Shoes-Loafers','Women Shoes - Loafers');return false;">Loafers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Shoes-Canvas','Women Shoes - Canvas');return false;">Canvas <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Shoes-Cover','Women Shoes - Cover');return false;">Cover Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Shoes-Traditional','Women Shoes - Traditional');return false;">Traditional <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== WOMEN BAGS ========== -->
+<div class="panel" id="panel-womenbags"><div class="card"><h2>Women Bags</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Women-Bags','Women Bags - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Handbags','Women Bags - Handbags');return false;">Handbags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Shoulder','Women Bags - Shoulder');return false;">Shoulder Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Crossbody','Women Bags - Crossbody');return false;">Crossbody <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Tote','Women Bags - Tote');return false;">Tote Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Clutches','Women Bags - Clutches');return false;">Clutches <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Backpacks','Women Bags - Backpacks');return false;">Backpacks <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Waist','Women Bags - Waist');return false;">Waist Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Laptop','Women Bags - Laptop');return false;">Laptop Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Travel','Women Bags - Travel');return false;">Travel Bags <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Wallets','Women Bags - Wallets');return false;">Wallets / Purses <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Traditional','Women Bags - Traditional');return false;">Traditional / Beaded <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Bags-Ankara','Women Bags - Ankara');return false;">Ankara / Fabric <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== WOMEN CLOTHING ========== -->
+<div class="panel" id="panel-womenclothing"><div class="card"><h2>Women Clothing</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Women-Clothing','Women Clothing - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Abaya','Women Clothing - Abaya');return false;">Abaya <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Hijab-Set','Women Clothing - Hijab Set');return false;">Hijab - Complete Set <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Atamfa','Women Clothing - Atamfa');return false;">Atamfa / Ankara Gown <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Lace','Women Clothing - Lace');return false;">Lace Gown <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Kaftan','Women Clothing - Kaftan');return false;">Kaftan <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Boubou','Women Clothing - Boubou');return false;">Boubou / Bubu <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Wrapper','Women Clothing - Wrapper');return false;">Wrapper and Blouse <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Skirt-Blouse','Women Clothing - Skirt Blouse');return false;">Skirt and Blouse <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Tops','Women Clothing - Tops');return false;">Tops / Blouses <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-TShirt','Women Clothing - TShirt');return false;">T-Shirts <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Palazzo','Women Clothing - Palazzo');return false;">Trousers - Palazzo <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Dress-Long','Women Clothing - Dress Long');return false;">Dresses - Long <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Dress-Short','Women Clothing - Dress Short');return false;">Dresses - Short <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Suit','Women Clothing - Suit');return false;">Suits <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Hoodie','Women Clothing - Hoodie');return false;">Hoodies <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Jacket','Women Clothing - Jacket');return false;">Jackets / Coats <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Clothing-Embroidery','Women Clothing - Embroidery');return false;">Traditional Embroidery <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== WOMEN ACCESSORIES ========== -->
+<div class="panel" id="panel-womenaccessories"><div class="card"><h2>Women Accessories</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Women-Accessories','Women Accessories - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Hijab-Patterned','Women Accessories - Hijab Patterned');return false;">Hijab - Patterned <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Scarf-Rawani','Women Accessories - Rawani');return false;">Scarves - Rawani <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Scarf-Neck','Women Accessories - Neck Scarf');return false;">Scarves - Neck <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Gele','Women Accessories - Gele');return false;">Head Ties / Gele <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Hairband','Women Accessories - Hairband');return false;">Hair Bands <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Earrings','Women Accessories - Earrings');return false;">Earrings <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Necklace','Women Accessories - Necklace');return false;">Necklaces <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Bracelets','Women Accessories - Bracelets');return false;">Bracelets <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Rings','Women Accessories - Rings');return false;">Rings <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Beads','Women Accessories - Beads');return false;">Beads <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Handkerchief','Women Accessories - Handkerchief');return false;">Handkerchiefs <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Belt','Women Accessories - Belt');return false;">Belts <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Gloves','Women Accessories - Gloves');return false;">Gloves <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Earmuffs','Women Accessories - Earmuffs');return false;">Earmuffs <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Brooch','Women Accessories - Brooch');return false;">Brooches <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Accessories-Wigs','Women Accessories - Wigs');return false;">Wigs <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== WOMEN JEWELRY ========== -->
+<div class="panel" id="panel-womenjewelry"><div class="card"><h2>Women Jewelry</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Women-Jewelry','Women Jewelry - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Jewelry-Fashion','Women Jewelry - Fashion');return false;">Fashion Jewelry <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Jewelry-Fine','Women Jewelry - Fine');return false;">Fine Jewelry <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Jewelry-Religious','Women Jewelry - Religious');return false;">Religious Jewelry <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Jewelry-Wedding-Engagement','Women Jewelry - Wedding');return false;">Wedding & Engagement <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== BABYS / KIDS ========== -->
+<div class="panel" id="panel-babys"><div class="card"><h2>Babys</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Babys','Babys - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showCat('babytools');return false;">Baby Tools <span>›</span></a>
+<a href="#" class="row" onclick="showCat('babytoys');return false;">Baby Toys <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<div class="panel" id="panel-babytools"><div class="card"><h2>Baby Tools</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Babys-Tools','Babys Tools - All');return false;">All Baby Tools <span>›</span></a>
+<a href="#" class="row" onclick="showCat('babytoolsboys');return false;">Boys <span>›</span></a>
+<a href="#" class="row" onclick="showCat('babytoolsgirls');return false;">Girls <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('babys');return false;">← Back to Babys</a></div></div>
+
+<div class="panel" id="panel-babytoolsboys"><div class="card"><h2>Baby Tools - Boys</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys','Baby Tools Boys - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Clothes-Newborn','Baby Boys Newborn');return false;">Clothes - Newborn Set <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Clothes-Rompers','Baby Boys Rompers');return false;">Clothes - Rompers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Shoes','Baby Boys Shoes');return false;">Shoes / Booties <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Caps','Baby Boys Caps');return false;">Caps / Hats <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Blankets','Baby Boys Blankets');return false;">Blankets <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Feeding-Bottles','Baby Boys Bottles');return false;">Feeding - Bottles <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Feeding-Plates','Baby Boys Plates');return false;">Feeding - Plates <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Diapers','Baby Boys Diapers');return false;">Diapers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Wipes','Baby Boys Wipes');return false;">Wipes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Bath','Baby Boys Bath');return false;">Bath <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Bed','Baby Boys Bed');return false;">Bed / Cot <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Stroller','Baby Boys Stroller');return false;">Stroller <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Carrier','Baby Boys Carrier');return false;">Carrier <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Walker','Baby Boys Walker');return false;">Walker <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Boys-Chair','Baby Boys Chair');return false;">Chair <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('babytools');return false;">← Back to Baby Tools</a></div></div>
+
+<div class="panel" id="panel-babytoolsgirls"><div class="card"><h2>Baby Tools - Girls</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls','Baby Tools Girls - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Clothes-Newborn','Baby Girls Newborn');return false;">Clothes - Newborn Set <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Clothes-Rompers','Baby Girls Rompers');return false;">Clothes - Rompers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Shoes','Baby Girls Shoes');return false;">Shoes / Booties <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Caps','Baby Girls Caps');return false;">Caps / Hats <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Blankets','Baby Girls Blankets');return false;">Blankets <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Feeding-Bottles','Baby Girls Bottles');return false;">Feeding - Bottles <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Feeding-Plates','Baby Girls Plates');return false;">Feeding - Plates <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Diapers','Baby Girls Diapers');return false;">Diapers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Wipes','Baby Girls Wipes');return false;">Wipes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Bath','Baby Girls Bath');return false;">Bath <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Bed','Baby Girls Bed');return false;">Bed / Cot <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Stroller','Baby Girls Stroller');return false;">Stroller <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Carrier','Baby Girls Carrier');return false;">Carrier <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Walker','Baby Girls Walker');return false;">Walker <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Tools-Girls-Chair','Baby Girls Chair');return false;">Chair <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('babytools');return false;">← Back to Baby Tools</a></div></div>
+
+<div class="panel" id="panel-babytoys"><div class="card"><h2>Baby Toys</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Babys-Toys','Baby Toys - All');return false;">All Baby Toys <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Toys-Soft','Baby Toys Soft');return false;">Soft Toys / Dolls <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Toys-Cars','Baby Toys Cars');return false;">Cars / Trucks <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Toys-Educational','Baby Toys Educational');return false;">Educational <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Toys-Balls','Baby Toys Balls');return false;">Balls / Blocks <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Toys-Musical','Baby Toys Musical');return false;">Musical <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Toys-Building','Baby Toys Building');return false;">Building / Puzzle <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Babys-Toys-Outdoor','Baby Toys Outdoor');return false;">Outdoor / Ride-On <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('babys');return false;">← Back to Babys</a></div></div>
+
+<div class="panel" id="panel-kids"><div class="card"><h2>Kids</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Kids','Kids - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showCat('kidsboys');return false;">Boys <span>›</span></a>
+<a href="#" class="row" onclick="showCat('kidsgirls');return false;">Girls <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<div class="panel" id="panel-kidsboys"><div class="card"><h2>Kids Boys</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Kids-Boys','Kids Boys - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Boys-Clothes-Shirts','Kids Boys Shirts');return false;">Clothes - Shirts <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Boys-Clothes-Trousers','Kids Boys Trousers');return false;">Clothes - Trousers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Boys-Clothes-Traditional','Kids Boys Traditional');return false;">Traditional Wear <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Boys-Shoes','Kids Boys Shoes');return false;">Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Boys-Caps','Kids Boys Caps');return false;">Caps <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Boys-Accessories','Kids Boys Accessories');return false;">Accessories <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Boys-Toys','Kids Boys Toys');return false;">Toys <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('kids');return false;">← Back to Kids</a></div></div>
+
+<div class="panel" id="panel-kidsgirls"><div class="card"><h2>Kids Girls</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Kids-Girls','Kids Girls - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Girls-Clothes-Dresses','Kids Girls Dresses');return false;">Clothes - Dresses <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Girls-Clothes-Tops','Kids Girls Tops');return false;">Clothes - Tops / Skirts <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Girls-Clothes-Traditional','Kids Girls Traditional');return false;">Traditional Wear <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Girls-Shoes','Kids Girls Shoes');return false;">Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Girls-Hair','Kids Girls Hair');return false;">Hair Accessories <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Girls-Accessories','Kids Girls Accessories');return false;">Accessories <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Kids-Girls-Toys','Kids Girls Toys');return false;">Toys <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('kids');return false;">← Back to Kids</a></div></div>
+
+<!-- ========== PERFUMES / WATCHES / GLASSES ========== -->
+<div class="panel" id="panel-perfumes"><div class="card"><h2>Perfumes</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Perfumes','Perfumes - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showCat('incense');return false;">Burning Incense <span>›</span></a>
+<a href="#" class="row" onclick="showCat('bodyspray');return false;">Body Spray <span>›</span></a>
+<a href="#" class="row" onclick="showCat('oud');return false;">Oud / Attar <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<div class="panel" id="panel-watches"><div class="card"><h2>Watches</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Watches','Watches - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showCat('menwatches');return false;">Men Watches <span>›</span></a>
+<a href="#" class="row" onclick="showCat('womenwatches');return false;">Women Watches <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<div class="panel" id="panel-incense"><div class="card"><h2>Incense</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense','Incense - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense-Powder','Incense Powder');return false;">Powder <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense-Sticks','Incense Sticks');return false;">Sticks <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense-Chips','Incense Chips');return false;">Chips <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense-Cones','Incense Cones');return false;">Cones <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense-Complete','Incense Complete');return false;">Complete Set <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense-Burner','Incense Burner');return false;">Burner Pot <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense-Charcoal','Incense Charcoal');return false;">Charcoal <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense-Bakhoor','Incense Bakhoor');return false;">Bakhoor <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Incense-Sandalwood','Incense Sandalwood');return false;">Sandalwood <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('perfumes');return false;">← Back to Perfumes</a></div></div>
+
+<div class="panel" id="panel-bodyspray"><div class="card"><h2>Body Spray</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray','BodySpray - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray-Men','BodySpray Men');return false;">Body Spray - Men <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray-Women','BodySpray Women');return false;">Body Spray - Women <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray-Unisex','BodySpray Unisex');return false;">Body Spray - Unisex <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray-Deodorant','BodySpray Deodorant');return false;">Deodorant <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray-Mist','BodySpray Mist');return false;">Body Mist <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray-Rollon-Men','Rollon Men');return false;">Roll-On - Men <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray-Rollon-Women','Rollon Women');return false;">Roll-On - Women <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray-Small','BodySpray Small');return false;">Small Bottle <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-BodySpray-Big','BodySpray Big');return false;">Big Bottle <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('perfumes');return false;">← Back to Perfumes</a></div></div>
+
+<div class="panel" id="panel-oud"><div class="card"><h2>Oud / Attar</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud','Oud - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Pure','Oud Pure');return false;">Oud Oil - Pure <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Mixed','Oud Mixed');return false;">Oud Oil - Mixed <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Attar-Musk','Attar Musk');return false;">Attar - Musk <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Attar-Rose','Attar Rose');return false;">Attar - Rose <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Attar-Amber','Attar Amber');return false;">Attar - Amber <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Attar-Sandal','Attar Sandal');return false;">Attar - Sandal <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Attar-Small','Attar Small');return false;">Attar - Small 3ml / 6ml <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Attar-Big','Attar Big');return false;">Attar - Big 12ml / 25ml <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Spray','Oud Spray');return false;">Oud Spray <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Chips','Oud Chips');return false;">Oud Chips <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Perfumes-Oud-Musk','Oud Musk');return false;">Musk <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('perfumes');return false;">← Back to Perfumes</a></div></div>
+
+<div class="panel" id="panel-menwatches"><div class="card"><h2>Men Watches</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Men-Watches','Men Watches - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Analog-Leather','Men Watches Leather');return false;">Analog - Leather <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Analog-Metal','Men Watches Metal');return false;">Analog - Metal <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Digital','Men Watches Digital');return false;">Digital <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Smart','Men Watches Smart');return false;">Smart <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Chronograph','Men Watches Chrono');return false;">Chronograph <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Luxury','Men Watches Luxury');return false;">Luxury <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Sports','Men Watches Sports');return false;">Sports <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Quartz','Men Watches Quartz');return false;">Quartz <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Automatic','Men Watches Auto');return false;">Automatic <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Straps','Men Watches Straps');return false;">Straps <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Men-Watches-Boxes','Men Watches Boxes');return false;">Boxes <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('watches');return false;">← Back to Watches</a></div></div>
+
+<div class="panel" id="panel-womenwatches"><div class="card"><h2>Women Watches</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Women-Watches','Women Watches - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Analog-Leather','Women Watches Leather');return false;">Analog - Leather <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Analog-Metal','Women Watches Metal');return false;">Analog - Metal <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Digital','Women Watches Digital');return false;">Digital <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Smart','Women Watches Smart');return false;">Smart <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Luxury','Women Watches Luxury');return false;">Luxury <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Sports','Women Watches Sports');return false;">Sports <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Quartz','Women Watches Quartz');return false;">Quartz <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Bracelet','Women Watches Bracelet');return false;">Bracelet <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Straps','Women Watches Straps');return false;">Straps <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Women-Watches-Boxes','Women Watches Boxes');return false;">Boxes <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('watches');return false;">← Back to Watches</a></div></div>
+
+<div class="panel" id="panel-sunglasses"><div class="card"><h2>Glasses / Sunglasses</h2></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Sunglasses','Sunglasses - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Men','Sunglasses Men');return false;">Men <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Women','Sunglasses Women');return false;">Women <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Unisex','Sunglasses Unisex');return false;">Unisex <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Kids','Sunglasses Kids');return false;">Kids <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Smart','Sunglasses Smart');return false;">Smart Glasses <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Photochromic','Sunglasses Photochromic');return false;">Photochromic <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Reading','Sunglasses Reading');return false;">Reading <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Bluelight','Sunglasses Bluelight');return false;">Blue Light <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Fashion','Sunglasses Fashion');return false;">Fashion Glasses <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Night','Sunglasses Night');return false;">Night Driving <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Sports','Sunglasses Sports');return false;">Sports <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Cases','Sunglasses Cases');return false;">Cases <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Sunglasses-Cleaner','Sunglasses Cleaner');return false;">Cleaner <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
+
+<!-- ========== ADD FORM ========== -->
+<div class="panel" id="panel-add">
+<div class="card"><h2 id="addTitle">Add Product</h2><p>Fill and Publish - it will show only in this category</p>
+<div class="lock">Posting to: <b id="addLabel">-</b><br>Code: <b id="addCode">-</b></div></div>
+<div class="card">
 <form action="/admin/add/fashion" method="POST" enctype="multipart/form-data">
-
-<div class="box"><h3>1. Choose Exact Place</h3>
-<label>Group</label>
-<select id="group" onchange="setType()">
-<option value="">-- Select Group --</option>
-<option value="Men">Men's Fashion</option>
-<option value="Women">Women's Fashion</option>
-<option value="Babys">Babys</option>
-<option value="Kids">Kids</option>
-<option value="Perfumes">Perfumes</option>
-<option value="Watches">Watches</option>
-<option value="Sunglasses">Glasses</option>
-</select>
-
-<label>Type</label>
-<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
-
-<label>Subtype - Final Category</label>
-<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
-<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
-</div>
-
-<div class="box"><h3>2. Product Details</h3>
-<label>Product Name</label>
-<input type="text" name="name" placeholder="Product name" required>
-<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
-<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
-<label>Brand</label><input type="text" name="brand" placeholder="Brand">
-<label>Size / Sizes (comma)</label><input type="text" name="size" placeholder="e.g 40,41,42 or M,L,XL">
-<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
-<label>Stock</label><input type="number" name="stock" value="1">
-<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
-</div>
-
-<button class="btn" type="submit">SAVE PRODUCT</button>
+<input type="hidden" name="category" id="f_category" value="">
+<input type="hidden" name="subcategory" id="f_subcategory" value="">
+<label>Product Name *</label><input name="name" required placeholder="e.g. Black Leather Boots">
+<label>Description</label><textarea name="description" placeholder="Describe the product..."></textarea>
+<label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="15000">
+<label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
+<label>Brand</label><input name="brand" placeholder="Brand name">
+<label>Sizes - tick all that apply</label>
+<div class="sizes" id="sizeBox"></div>
+<label>Or type size manually</label><input name="size" placeholder="e.g. 42 or L or 3 Yards">
+<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
+<label>More Images (optional)</label><input name="extra_images" type="file" accept="image/*" multiple>
+<button class="btn" type="submit">Publish Product</button>
 </form>
+</div>
+<div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div>
+</div>
 
-<nav class="bottom">
-<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
-</nav>
-
+</div>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 <script>
-var DATA = {
-"Men":{
-"Shoes":["Men-Shoes|All Shoes","Men-Shoes-Boots|Boots","Men-Shoes-Fashion-Sneakers|Fashion Sneakers","Men-Shoes-Loafers|Loafers & Slip-Ons","Men-Shoes-Outdoor|Outdoor","Men-Shoes-Sandal|Sandal","Men-Shoes-Slipper|Slipper","Men-Shoes-Cover|Cover Shoe","Men-Shoes-Canvas|Canvas","Men-Shoes-Corporate|Corporate Shoes","Men-Shoes-Sports|Sports Shoes","Men-Shoes-Athletic|Athletic"],
-"Bags":["Men-Bags|All Bags","Men-Bags-Backpacks|Backpacks","Men-Bags-Messenger|Messenger Bags","Men-Bags-Briefcases|Briefcases","Men-Bags-Duffel|Duffel Bags","Men-Bags-Crossbody|Crossbody Bags","Men-Bags-Tote|Tote Bags","Men-Bags-Laptop|Laptop Bags","Men-Bags-Waist|Waist Bags","Men-Bags-Travel|Travel Bags","Men-Bags-Handbags|Handbags","Men-Bags-Clutches|Clutches"],
-"Clothing":["Men-Clothing|All Clothing","Men-Clothing-Babban-Riga|Babban Riga","Men-Clothing-Kaftan|Kaftan","Men-Clothing-Agbada|Agbada","Men-Clothing-Senator|Senator Wear","Men-Clothing-Dashiki|Dashiki","Men-Clothing-Jalabiya|Jalabiya","Men-Clothing-Buba-Sokoto|Buba and Sokoto","Men-Clothing-Shirt-Long|Shirts - Long Sleeve","Men-Clothing-Shirt-Short|Shirts - Short Sleeve","Men-Clothing-TShirt|T-Shirts","Men-Clothing-Polo|Polo Shirts","Men-Clothing-Trouser-Native|Trousers - Native","Men-Clothing-Trouser-Jeans|Trousers - Jeans","Men-Clothing-Trouser-Chinos|Trousers - Chinos","Men-Clothing-Suit-Complete|Suits - Complete","Men-Clothing-Suit-Blazer|Suits - Blazer","Men-Clothing-Hoodie|Hoodies","Men-Clothing-Jacket|Jackets / Coats","Men-Clothing-Embroidery|Traditional Embroidery"],
-"Textiles":["Men-Textiles|All Textiles","Men-Textiles-Lace|Men Lace","Men-Textiles-Shadda|Shadda","Men-Textiles-Yadi|Yadi","Men-Textiles-Ankara|Ankara / Wax","Men-Textiles-Aso-Oke|Aso Oke","Men-Textiles-Guinea|Guinea Brocade","Men-Textiles-Swiss|Swiss Voile","Men-Textiles-Atiku|Atiku","Men-Textiles-Cashmere|Cashmere / Wool","Men-Textiles-Senator|Senator Material","Men-Textiles-Polish|Plain / Polish Cotton","Men-Textiles-Check|Check / Stripes","Men-Textiles-White|White / Off-White","Men-Textiles-Complete-Set|Complete Set - 3 / 5 Yards"],
-"Caps":["Men-Caps|All Caps","Men-Caps-Zanna|Zanna Bukar","Men-Caps-Dandalkowa|Dandalkowa","Men-Caps-Malafa|Malafa","Men-Caps-Harar|Harar / Fulani","Men-Caps-Kano|Kano Cap","Men-Caps-Borno|Borno Cap","Men-Caps-Tubo|Tubo Cap","Men-Caps-Prayer|Prayer Cap / Kufi","Men-Caps-Face|Face Cap","Men-Caps-Beanie|Beanie","Men-Caps-Bucket|Bucket Hat","Men-Caps-Fedora|Fedora"],
-"Accessories":["Men-Accessories|All Accessories","Men-Accessories-Scarf-Rawani|Rawani","Men-Accessories-Scarf-Neck|Neck Scarf","Men-Accessories-Necktie|Neckties","Men-Accessories-Bowtie|Bow Ties","Men-Accessories-Earmuffs|Earmuffs","Men-Accessories-Cufflinks|Cuff Links","Men-Accessories-Studs|Shirt Studs","Men-Accessories-Tieclip|Tie Clips","Men-Accessories-Belt-Leather|Leather Belt","Men-Accessories-Belt-Native|Native Belt","Men-Accessories-Wallet|Wallets","Men-Accessories-Handkerchief|Handkerchiefs","Men-Accessories-Gloves|Gloves","Men-Accessories-Rings|Men Rings","Men-Accessories-Bracelets|Men Bracelets","Men-Accessories-Beads|Men Beads","Men-Accessories-Walkingstick|Walking Stick"],
-"Underwear":["Men-Underwear|All Underwear","Men-Underwear-Boxers|Boxers","Men-Underwear-Briefs|Briefs","Men-Underwear-Boxerbriefs|Boxer Briefs","Men-Underwear-Singlet-White|Singlet White","Men-Underwear-Singlet-Coloured|Singlet Coloured","Men-Underwear-Undershirt-Long|Undershirts Long","Men-Underwear-Thermal|Thermal","Men-Underwear-Socks-Ankle|Ankle Socks","Men-Underwear-Socks-Long|Long Socks","Men-Underwear-Socks-Sports|Sports Socks","Men-Underwear-Complete-Set|Complete Set"]
-},
-"Women":{
-"Shoes":["Women-Shoes|All Shoes","Women-Shoes-Heels-Block|Block Heels","Women-Shoes-Flat|Flat Shoes","Women-Shoes-Sandal-Flat|Flat Sandals","Women-Shoes-Slipper-Home|Home Slippers","Women-Shoes-Sneakers|Sneakers","Women-Shoes-Loafers|Loafers","Women-Shoes-Canvas|Canvas","Women-Shoes-Cover|Cover Shoes","Women-Shoes-Traditional|Traditional Shoes"],
-"Bags":["Women-Bags|All Bags","Women-Bags-Handbags|Handbags","Women-Bags-Shoulder|Shoulder Bags","Women-Bags-Crossbody|Crossbody","Women-Bags-Tote|Tote Bags","Women-Bags-Clutches|Clutches","Women-Bags-Backpacks|Backpacks","Women-Bags-Waist|Waist Bags","Women-Bags-Laptop|Laptop Bags","Women-Bags-Travel|Travel Bags","Women-Bags-Wallets|Wallets","Women-Bags-Traditional|Traditional Bags","Women-Bags-Ankara|Ankara Bags"],
-"Clothing":["Women-Clothing|All Clothing","Women-Clothing-Abaya|Abaya","Women-Clothing-Hijab-Set|Hijab Set","Women-Clothing-Atamfa|Atamfa Gown","Women-Clothing-Lace|Lace Gown","Women-Clothing-Kaftan|Women Kaftan","Women-Clothing-Boubou|Boubou","Women-Clothing-Wrapper|Wrapper and Blouse","Women-Clothing-Skirt-Blouse|Skirt and Blouse","Women-Clothing-Tops|Tops","Women-Clothing-TShirt|T-Shirts","Women-Clothing-Palazzo|Palazzo","Women-Clothing-Dress-Long|Long Dress","Women-Clothing-Dress-Short|Short Dress","Women-Clothing-Suit|Women Suit","Women-Clothing-Hoodie|Hoodies","Women-Clothing-Jacket|Jackets","Women-Clothing-Embroidery|Embroidery Wear"],
-"Accessories":["Women-Accessories|All Accessories","Women-Accessories-Hijab-Patterned|Patterned Hijab","Women-Accessories-Scarf-Rawani|Rawani","Women-Accessories-Scarf-Neck|Neck Scarf","Women-Accessories-Gele|Gele","Women-Accessories-Hairband|Hair Bands","Women-Accessories-Earrings|Earrings","Women-Accessories-Necklace|Necklaces","Women-Accessories-Bracelets|Bracelets","Women-Accessories-Rings|Women Rings","Women-Accessories-Beads|Women Beads","Women-Accessories-Handkerchief|Handkerchiefs","Women-Accessories-Belt|Women Belts","Women-Accessories-Gloves|Women Gloves","Women-Accessories-Earmuffs|Earmuffs","Women-Accessories-Brooch|Brooches","Women-Accessories-Wigs|Wigs"],
-"Jewelry":["Women-Jewelry|All Jewelry","Women-Jewelry-Fashion|Fashion Jewelry","Women-Jewelry-Fine|Fine Jewelry","Women-Jewelry-Religious|Religious Jewelry","Women-Jewelry-Wedding-Engagement|Wedding & Engagement"]
-},
-"Babys":{
-"Tools":["Babys-Tools|All Baby Tools","Babys-Tools-Boys|Boys - All","Babys-Tools-Girls|Girls - All"],
-"Tools-Boys":["Babys-Tools-Boys|Boys All","Babys-Tools-Boys-Clothes-Newborn|Newborn Set","Babys-Tools-Boys-Clothes-Rompers|Rompers","Babys-Tools-Boys-Shoes|Shoes","Babys-Tools-Boys-Caps|Caps","Babys-Tools-Boys-Blankets|Blankets","Babys-Tools-Boys-Feeding-Bottles|Bottles","Babys-Tools-Boys-Feeding-Plates|Plates","Babys-Tools-Boys-Diapers|Diapers","Babys-Tools-Boys-Wipes|Wipes","Babys-Tools-Boys-Bath|Bath","Babys-Tools-Boys-Bed|Bed / Cot","Babys-Tools-Boys-Stroller|Stroller","Babys-Tools-Boys-Carrier|Carrier","Babys-Tools-Boys-Walker|Walker","Babys-Tools-Boys-Chair|Chair"],
-"Tools-Girls":["Babys-Tools-Girls|Girls All","Babys-Tools-Girls-Clothes-Newborn|Newborn Set","Babys-Tools-Girls-Clothes-Rompers|Rompers","Babys-Tools-Girls-Shoes|Shoes","Babys-Tools-Girls-Caps|Caps","Babys-Tools-Girls-Blankets|Blankets","Babys-Tools-Girls-Feeding-Bottles|Bottles","Babys-Tools-Girls-Feeding-Plates|Plates","Babys-Tools-Girls-Diapers|Diapers","Babys-Tools-Girls-Wipes|Wipes","Babys-Tools-Girls-Bath|Bath","Babys-Tools-Girls-Bed|Bed / Cot","Babys-Tools-Girls-Stroller|Stroller","Babys-Tools-Girls-Carrier|Carrier","Babys-Tools-Girls-Walker|Walker","Babys-Tools-Girls-Chair|Chair"],
-"Toys":["Babys-Toys|All Baby Toys","Babys-Toys-Soft|Soft Toys","Babys-Toys-Cars|Cars","Babys-Toys-Educational|Educational","Babys-Toys-Balls|Balls / Blocks","Babys-Toys-Musical|Musical","Babys-Toys-Building|Building","Babys-Toys-Outdoor|Outdoor"]
-},
-"Kids":{
-"Boys":["Kids-Boys|All Boys","Kids-Boys-Clothes-Shirts|Shirts","Kids-Boys-Clothes-Trousers|Trousers","Kids-Boys-Clothes-Traditional|Traditional","Kids-Boys-Shoes|Shoes","Kids-Boys-Caps|Caps","Kids-Boys-Accessories|Accessories","Kids-Boys-Toys|Toys"],
-"Girls":["Kids-Girls|All Girls","Kids-Girls-Clothes-Dresses|Dresses","Kids-Girls-Clothes-Tops|Tops / Skirts","Kids-Girls-Clothes-Traditional|Traditional","Kids-Girls-Shoes|Shoes","Kids-Girls-Hair|Hair Accessories","Kids-Girls-Accessories|Accessories","Kids-Girls-Toys|Toys"]
-},
-"Perfumes":{
-"Incense":["Perfumes-Incense|All Incense","Perfumes-Incense-Powder|Powder","Perfumes-Incense-Sticks|Sticks","Perfumes-Incense-Chips|Chips","Perfumes-Incense-Cones|Cones","Perfumes-Incense-Complete|Complete Set","Perfumes-Incense-Burner|Burner","Perfumes-Incense-Charcoal|Charcoal","Perfumes-Incense-Bakhoor|Bakhoor","Perfumes-Incense-Sandalwood|Sandalwood"],
-"BodySpray":["Perfumes-BodySpray|All Body Spray","Perfumes-BodySpray-Men|Men","Perfumes-BodySpray-Women|Women","Perfumes-BodySpray-Unisex|Unisex","Perfumes-BodySpray-Deodorant|Deodorant","Perfumes-BodySpray-Mist|Mist","Perfumes-BodySpray-Rollon-Men|Roll-On Men","Perfumes-BodySpray-Rollon-Women|Roll-On Women","Perfumes-BodySpray-Small|Small Bottle","Perfumes-BodySpray-Big|Big Bottle"],
-"Oud":["Perfumes-Oud|All Oud","Perfumes-Oud-Pure|Pure Oud","Perfumes-Oud-Mixed|Mixed Oud","Perfumes-Oud-Attar-Musk|Musk Attar","Perfumes-Oud-Attar-Rose|Rose Attar","Perfumes-Oud-Attar-Amber|Amber Attar","Perfumes-Oud-Attar-Sandal|Sandal Attar","Perfumes-Oud-Attar-Small|Small Bottle","Perfumes-Oud-Attar-Big|Big Bottle","Perfumes-Oud-Spray|Oud Spray","Perfumes-Oud-Chips|Oud Chips","Perfumes-Oud-Musk|Musk"]
-},
-"Watches":{
-"Men-Watches":["Men-Watches|All Men Watches","Men-Watches-Analog-Leather|Leather Strap","Men-Watches-Analog-Metal|Metal Chain","Men-Watches-Digital|Digital","Men-Watches-Smart|Smart","Men-Watches-Chronograph|Chronograph","Men-Watches-Luxury|Luxury","Men-Watches-Sports|Sports","Men-Watches-Quartz|Quartz","Men-Watches-Automatic|Automatic","Men-Watches-Straps|Straps","Men-Watches-Boxes|Boxes"],
-"Women-Watches":["Women-Watches|All Women Watches","Women-Watches-Analog-Leather|Leather Strap","Women-Watches-Analog-Metal|Metal Chain","Women-Watches-Digital|Digital","Women-Watches-Smart|Smart","Women-Watches-Luxury|Luxury","Women-Watches-Sports|Sports","Women-Watches-Quartz|Quartz","Women-Watches-Bracelet|Bracelet","Women-Watches-Straps|Straps","Women-Watches-Boxes|Boxes"]
-},
-"Sunglasses":{
-"Glasses":["Sunglasses|All Glasses","Sunglasses-Men|Men","Sunglasses-Women|Women","Sunglasses-Unisex|Unisex","Sunglasses-Kids|Kids","Sunglasses-Smart|Smart Glasses","Sunglasses-Photochromic|Photochromic","Sunglasses-Reading|Reading","Sunglasses-Bluelight|Blue Light","Sunglasses-Fashion|Fashion","Sunglasses-Night|Night Driving","Sunglasses-Sports|Sports","Sunglasses-Cases|Cases","Sunglasses-Cleaner|Cleaner"]
-}
-};
-function setType(){
-var g=document.getElementById('group').value;
-var t=document.getElementById('type');
-t.innerHTML='<option value="">-- Select Type --</option>';
-if(!g) return;
-Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
-document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
-}
-function setSub(){
-var g=document.getElementById('group').value;
-var ty=document.getElementById('type').value;
-var s=document.getElementById('subtype');
-s.innerHTML='<option value="">-- Select Subtype --</option>';
-if(!g||!ty) return;
-DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
-}
-function showFinal(){
-var v=document.getElementById('subtype').value;
-document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+let lastPanel='fashion';
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function showAdd(code,label){
+  document.getElementById('f_category').value=code;
+  document.getElementById('f_subcategory').value=code;
+  document.getElementById('addLabel').textContent=label;
+  document.getElementById('addCode').textContent=code;
+  document.getElementById('addTitle').textContent='Add - '+label;
+  // sizes by type
+  let sizes=[];
+  if(code.includes('Shoes')||code.includes('Sandal')||code.includes('Slipper')||code.includes('Cover')) sizes=['38','39','40','41','42','43','44','45','46'];
+  else if(code.includes('Clothing')||code.includes('Caps')||code.includes('Textiles')||code.includes('Underwear')) sizes=['S','M','L','XL','XXL','3XL'];
+  else if(code.includes('Babys')||code.includes('Kids')) sizes=['0-3M','3-6M','6-12M','1-2Y','2-3Y','3-4Y','5-6Y','7-8Y'];
+  else if(code.includes('Watches')||code.includes('Sunglasses')||code.includes('Perfumes')||code.includes('Jewelry')||code.includes('Accessories')||code.includes('Bags')) sizes=['One Size','Free Size'];
+  else sizes=['One Size','S','M','L','XL'];
+  document.getElementById('sizeBox').innerHTML=sizes.map(s=>'<label><input type="checkbox" name="sizes" value="'+s+'"> '+s+'</label>').join('');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-add').classList.add('active');
+  window.scrollTo({top:0});
 }
 </script>
 </body>

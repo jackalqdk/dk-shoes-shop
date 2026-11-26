@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Fashion | DAN KABO MART</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f1f1f2;color:#222;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
+.back{font-size:24px}
+.top h2{font-size:16px}
+.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
+.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
+label{font-size:13px;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
+textarea{height:90px;resize:vertical}
+.row2{display:flex;gap:10px}
+.row2>div{flex:1}
+.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
+.small{font-size:12px;color:#888;margin-top:6px}
+.hide{display:none}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom a.active{color:#f68b1e}
+</style>
+</head>
+<body>
+<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Fashion & Beauty</h2></div>
+
+<form action="/admin/add" method="POST" enctype="multipart/form-data">
+
+<div class="box"><h3>1. Choose Exact Place</h3>
+<label>Group</label>
+<select id="group" onchange="setType()">
+<option value="">-- Select Group --</option>
+<option value="Men">Men's Fashion</option>
+<option value="Women">Women's Fashion</option>
+<option value="Babys">Babys</option>
+<option value="Kids">Kids</option>
+<option value="Perfumes">Perfumes</option>
+<option value="Watches">Watches</option>
+<option value="Sunglasses">Glasses</option>
+</select>
+
+<label>Type</label>
+<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
+
+<label>Subtype - Final Category</label>
+<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
+<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+</div>
+
+<div class="box"><h3>2. Product Details</h3>
+<label>Product Name</label>
+<input type="text" name="name" placeholder="Product name" required>
+<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
+<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
+<label>Brand</label><input type="text" name="brand" placeholder="Brand">
+<label>Size / Sizes (comma)</label><input type="text" name="size" placeholder="e.g 40,41,42 or M,L,XL">
+<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
+<label>Stock</label><input type="number" name="stock" value="1">
+<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
+</div>
+
+<button class="btn" type="submit">SAVE PRODUCT</button>
+</form>
+
+<nav class="bottom">
+<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
+</nav>
+
+<script>
+var DATA = {
+"Men":{
+"Shoes":["Men-Shoes|All Shoes","Men-Shoes-Boots|Boots","Men-Shoes-Fashion-Sneakers|Fashion Sneakers","Men-Shoes-Loafers|Loafers & Slip-Ons","Men-Shoes-Outdoor|Outdoor","Men-Shoes-Sandal|Sandal","Men-Shoes-Slipper|Slipper","Men-Shoes-Cover|Cover Shoe","Men-Shoes-Canvas|Canvas","Men-Shoes-Corporate|Corporate Shoes","Men-Shoes-Sports|Sports Shoes","Men-Shoes-Athletic|Athletic"],
+"Bags":["Men-Bags|All Bags","Men-Bags-Backpacks|Backpacks","Men-Bags-Messenger|Messenger Bags","Men-Bags-Briefcases|Briefcases","Men-Bags-Duffel|Duffel Bags","Men-Bags-Crossbody|Crossbody Bags","Men-Bags-Tote|Tote Bags","Men-Bags-Laptop|Laptop Bags","Men-Bags-Waist|Waist Bags","Men-Bags-Travel|Travel Bags","Men-Bags-Handbags|Handbags","Men-Bags-Clutches|Clutches"],
+"Clothing":["Men-Clothing|All Clothing","Men-Clothing-Babban-Riga|Babban Riga","Men-Clothing-Kaftan|Kaftan","Men-Clothing-Agbada|Agbada","Men-Clothing-Senator|Senator Wear","Men-Clothing-Dashiki|Dashiki","Men-Clothing-Jalabiya|Jalabiya","Men-Clothing-Buba-Sokoto|Buba and Sokoto","Men-Clothing-Shirt-Long|Shirts - Long Sleeve","Men-Clothing-Shirt-Short|Shirts - Short Sleeve","Men-Clothing-TShirt|T-Shirts","Men-Clothing-Polo|Polo Shirts","Men-Clothing-Trouser-Native|Trousers - Native","Men-Clothing-Trouser-Jeans|Trousers - Jeans","Men-Clothing-Trouser-Chinos|Trousers - Chinos","Men-Clothing-Suit-Complete|Suits - Complete","Men-Clothing-Suit-Blazer|Suits - Blazer","Men-Clothing-Hoodie|Hoodies","Men-Clothing-Jacket|Jackets / Coats","Men-Clothing-Embroidery|Traditional Embroidery"],
+"Textiles":["Men-Textiles|All Textiles","Men-Textiles-Lace|Men Lace","Men-Textiles-Shadda|Shadda","Men-Textiles-Yadi|Yadi","Men-Textiles-Ankara|Ankara / Wax","Men-Textiles-Aso-Oke|Aso Oke","Men-Textiles-Guinea|Guinea Brocade","Men-Textiles-Swiss|Swiss Voile","Men-Textiles-Atiku|Atiku","Men-Textiles-Cashmere|Cashmere / Wool","Men-Textiles-Senator|Senator Material","Men-Textiles-Polish|Plain / Polish Cotton","Men-Textiles-Check|Check / Stripes","Men-Textiles-White|White / Off-White","Men-Textiles-Complete-Set|Complete Set - 3 / 5 Yards"],
+"Caps":["Men-Caps|All Caps","Men-Caps-Zanna|Zanna Bukar","Men-Caps-Dandalkowa|Dandalkowa","Men-Caps-Malafa|Malafa","Men-Caps-Harar|Harar / Fulani","Men-Caps-Kano|Kano Cap","Men-Caps-Borno|Borno Cap","Men-Caps-Tubo|Tubo Cap","Men-Caps-Prayer|Prayer Cap / Kufi","Men-Caps-Face|Face Cap","Men-Caps-Beanie|Beanie","Men-Caps-Bucket|Bucket Hat","Men-Caps-Fedora|Fedora"],
+"Accessories":["Men-Accessories|All Accessories","Men-Accessories-Scarf-Rawani|Rawani","Men-Accessories-Scarf-Neck|Neck Scarf","Men-Accessories-Necktie|Neckties","Men-Accessories-Bowtie|Bow Ties","Men-Accessories-Earmuffs|Earmuffs","Men-Accessories-Cufflinks|Cuff Links","Men-Accessories-Studs|Shirt Studs","Men-Accessories-Tieclip|Tie Clips","Men-Accessories-Belt-Leather|Leather Belt","Men-Accessories-Belt-Native|Native Belt","Men-Accessories-Wallet|Wallets","Men-Accessories-Handkerchief|Handkerchiefs","Men-Accessories-Gloves|Gloves","Men-Accessories-Rings|Men Rings","Men-Accessories-Bracelets|Men Bracelets","Men-Accessories-Beads|Men Beads","Men-Accessories-Walkingstick|Walking Stick"],
+"Underwear":["Men-Underwear|All Underwear","Men-Underwear-Boxers|Boxers","Men-Underwear-Briefs|Briefs","Men-Underwear-Boxerbriefs|Boxer Briefs","Men-Underwear-Singlet-White|Singlet White","Men-Underwear-Singlet-Coloured|Singlet Coloured","Men-Underwear-Undershirt-Long|Undershirts Long","Men-Underwear-Thermal|Thermal","Men-Underwear-Socks-Ankle|Ankle Socks","Men-Underwear-Socks-Long|Long Socks","Men-Underwear-Socks-Sports|Sports Socks","Men-Underwear-Complete-Set|Complete Set"]
+},
+"Women":{
+"Shoes":["Women-Shoes|All Shoes","Women-Shoes-Heels-Block|Block Heels","Women-Shoes-Flat|Flat Shoes","Women-Shoes-Sandal-Flat|Flat Sandals","Women-Shoes-Slipper-Home|Home Slippers","Women-Shoes-Sneakers|Sneakers","Women-Shoes-Loafers|Loafers","Women-Shoes-Canvas|Canvas","Women-Shoes-Cover|Cover Shoes","Women-Shoes-Traditional|Traditional Shoes"],
+"Bags":["Women-Bags|All Bags","Women-Bags-Handbags|Handbags","Women-Bags-Shoulder|Shoulder Bags","Women-Bags-Crossbody|Crossbody","Women-Bags-Tote|Tote Bags","Women-Bags-Clutches|Clutches","Women-Bags-Backpacks|Backpacks","Women-Bags-Waist|Waist Bags","Women-Bags-Laptop|Laptop Bags","Women-Bags-Travel|Travel Bags","Women-Bags-Wallets|Wallets","Women-Bags-Traditional|Traditional Bags","Women-Bags-Ankara|Ankara Bags"],
+"Clothing":["Women-Clothing|All Clothing","Women-Clothing-Abaya|Abaya","Women-Clothing-Hijab-Set|Hijab Set","Women-Clothing-Atamfa|Atamfa Gown","Women-Clothing-Lace|Lace Gown","Women-Clothing-Kaftan|Women Kaftan","Women-Clothing-Boubou|Boubou","Women-Clothing-Wrapper|Wrapper and Blouse","Women-Clothing-Skirt-Blouse|Skirt and Blouse","Women-Clothing-Tops|Tops","Women-Clothing-TShirt|T-Shirts","Women-Clothing-Palazzo|Palazzo","Women-Clothing-Dress-Long|Long Dress","Women-Clothing-Dress-Short|Short Dress","Women-Clothing-Suit|Women Suit","Women-Clothing-Hoodie|Hoodies","Women-Clothing-Jacket|Jackets","Women-Clothing-Embroidery|Embroidery Wear"],
+"Accessories":["Women-Accessories|All Accessories","Women-Accessories-Hijab-Patterned|Patterned Hijab","Women-Accessories-Scarf-Rawani|Rawani","Women-Accessories-Scarf-Neck|Neck Scarf","Women-Accessories-Gele|Gele","Women-Accessories-Hairband|Hair Bands","Women-Accessories-Earrings|Earrings","Women-Accessories-Necklace|Necklaces","Women-Accessories-Bracelets|Bracelets","Women-Accessories-Rings|Women Rings","Women-Accessories-Beads|Women Beads","Women-Accessories-Handkerchief|Handkerchiefs","Women-Accessories-Belt|Women Belts","Women-Accessories-Gloves|Women Gloves","Women-Accessories-Earmuffs|Earmuffs","Women-Accessories-Brooch|Brooches","Women-Accessories-Wigs|Wigs"],
+"Jewelry":["Women-Jewelry|All Jewelry","Women-Jewelry-Fashion|Fashion Jewelry","Women-Jewelry-Fine|Fine Jewelry","Women-Jewelry-Religious|Religious Jewelry","Women-Jewelry-Wedding-Engagement|Wedding & Engagement"]
+},
+"Babys":{
+"Tools":["Babys-Tools|All Baby Tools","Babys-Tools-Boys|Boys - All","Babys-Tools-Girls|Girls - All"],
+"Tools-Boys":["Babys-Tools-Boys|Boys All","Babys-Tools-Boys-Clothes-Newborn|Newborn Set","Babys-Tools-Boys-Clothes-Rompers|Rompers","Babys-Tools-Boys-Shoes|Shoes","Babys-Tools-Boys-Caps|Caps","Babys-Tools-Boys-Blankets|Blankets","Babys-Tools-Boys-Feeding-Bottles|Bottles","Babys-Tools-Boys-Feeding-Plates|Plates","Babys-Tools-Boys-Diapers|Diapers","Babys-Tools-Boys-Wipes|Wipes","Babys-Tools-Boys-Bath|Bath","Babys-Tools-Boys-Bed|Bed / Cot","Babys-Tools-Boys-Stroller|Stroller","Babys-Tools-Boys-Carrier|Carrier","Babys-Tools-Boys-Walker|Walker","Babys-Tools-Boys-Chair|Chair"],
+"Tools-Girls":["Babys-Tools-Girls|Girls All","Babys-Tools-Girls-Clothes-Newborn|Newborn Set","Babys-Tools-Girls-Clothes-Rompers|Rompers","Babys-Tools-Girls-Shoes|Shoes","Babys-Tools-Girls-Caps|Caps","Babys-Tools-Girls-Blankets|Blankets","Babys-Tools-Girls-Feeding-Bottles|Bottles","Babys-Tools-Girls-Feeding-Plates|Plates","Babys-Tools-Girls-Diapers|Diapers","Babys-Tools-Girls-Wipes|Wipes","Babys-Tools-Girls-Bath|Bath","Babys-Tools-Girls-Bed|Bed / Cot","Babys-Tools-Girls-Stroller|Stroller","Babys-Tools-Girls-Carrier|Carrier","Babys-Tools-Girls-Walker|Walker","Babys-Tools-Girls-Chair|Chair"],
+"Toys":["Babys-Toys|All Baby Toys","Babys-Toys-Soft|Soft Toys","Babys-Toys-Cars|Cars","Babys-Toys-Educational|Educational","Babys-Toys-Balls|Balls / Blocks","Babys-Toys-Musical|Musical","Babys-Toys-Building|Building","Babys-Toys-Outdoor|Outdoor"]
+},
+"Kids":{
+"Boys":["Kids-Boys|All Boys","Kids-Boys-Clothes-Shirts|Shirts","Kids-Boys-Clothes-Trousers|Trousers","Kids-Boys-Clothes-Traditional|Traditional","Kids-Boys-Shoes|Shoes","Kids-Boys-Caps|Caps","Kids-Boys-Accessories|Accessories","Kids-Boys-Toys|Toys"],
+"Girls":["Kids-Girls|All Girls","Kids-Girls-Clothes-Dresses|Dresses","Kids-Girls-Clothes-Tops|Tops / Skirts","Kids-Girls-Clothes-Traditional|Traditional","Kids-Girls-Shoes|Shoes","Kids-Girls-Hair|Hair Accessories","Kids-Girls-Accessories|Accessories","Kids-Girls-Toys|Toys"]
+},
+"Perfumes":{
+"Incense":["Perfumes-Incense|All Incense","Perfumes-Incense-Powder|Powder","Perfumes-Incense-Sticks|Sticks","Perfumes-Incense-Chips|Chips","Perfumes-Incense-Cones|Cones","Perfumes-Incense-Complete|Complete Set","Perfumes-Incense-Burner|Burner","Perfumes-Incense-Charcoal|Charcoal","Perfumes-Incense-Bakhoor|Bakhoor","Perfumes-Incense-Sandalwood|Sandalwood"],
+"BodySpray":["Perfumes-BodySpray|All Body Spray","Perfumes-BodySpray-Men|Men","Perfumes-BodySpray-Women|Women","Perfumes-BodySpray-Unisex|Unisex","Perfumes-BodySpray-Deodorant|Deodorant","Perfumes-BodySpray-Mist|Mist","Perfumes-BodySpray-Rollon-Men|Roll-On Men","Perfumes-BodySpray-Rollon-Women|Roll-On Women","Perfumes-BodySpray-Small|Small Bottle","Perfumes-BodySpray-Big|Big Bottle"],
+"Oud":["Perfumes-Oud|All Oud","Perfumes-Oud-Pure|Pure Oud","Perfumes-Oud-Mixed|Mixed Oud","Perfumes-Oud-Attar-Musk|Musk Attar","Perfumes-Oud-Attar-Rose|Rose Attar","Perfumes-Oud-Attar-Amber|Amber Attar","Perfumes-Oud-Attar-Sandal|Sandal Attar","Perfumes-Oud-Attar-Small|Small Bottle","Perfumes-Oud-Attar-Big|Big Bottle","Perfumes-Oud-Spray|Oud Spray","Perfumes-Oud-Chips|Oud Chips","Perfumes-Oud-Musk|Musk"]
+},
+"Watches":{
+"Men-Watches":["Men-Watches|All Men Watches","Men-Watches-Analog-Leather|Leather Strap","Men-Watches-Analog-Metal|Metal Chain","Men-Watches-Digital|Digital","Men-Watches-Smart|Smart","Men-Watches-Chronograph|Chronograph","Men-Watches-Luxury|Luxury","Men-Watches-Sports|Sports","Men-Watches-Quartz|Quartz","Men-Watches-Automatic|Automatic","Men-Watches-Straps|Straps","Men-Watches-Boxes|Boxes"],
+"Women-Watches":["Women-Watches|All Women Watches","Women-Watches-Analog-Leather|Leather Strap","Women-Watches-Analog-Metal|Metal Chain","Women-Watches-Digital|Digital","Women-Watches-Smart|Smart","Women-Watches-Luxury|Luxury","Women-Watches-Sports|Sports","Women-Watches-Quartz|Quartz","Women-Watches-Bracelet|Bracelet","Women-Watches-Straps|Straps","Women-Watches-Boxes|Boxes"]
+},
+"Sunglasses":{
+"Glasses":["Sunglasses|All Glasses","Sunglasses-Men|Men","Sunglasses-Women|Women","Sunglasses-Unisex|Unisex","Sunglasses-Kids|Kids","Sunglasses-Smart|Smart Glasses","Sunglasses-Photochromic|Photochromic","Sunglasses-Reading|Reading","Sunglasses-Bluelight|Blue Light","Sunglasses-Fashion|Fashion","Sunglasses-Night|Night Driving","Sunglasses-Sports|Sports","Sunglasses-Cases|Cases","Sunglasses-Cleaner|Cleaner"]
+}
+};
+function setType(){
+var g=document.getElementById('group').value;
+var t=document.getElementById('type');
+t.innerHTML='<option value="">-- Select Type --</option>';
+if(!g) return;
+Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
+document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
+}
+function setSub(){
+var g=document.getElementById('group').value;
+var ty=document.getElementById('type').value;
+var s=document.getElementById('subtype');
+s.innerHTML='<option value="">-- Select Subtype --</option>';
+if(!g||!ty) return;
+DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
+}
+function showFinal(){
+var v=document.getElementById('subtype').value;
+document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+}
+</script>
+</body>
+</html>

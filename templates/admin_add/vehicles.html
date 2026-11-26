@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Vehicles | DAN KABO MART</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f1f1f2;color:#222;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
+.back{font-size:24px}
+.top h2{font-size:16px}
+.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
+.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
+label{font-size:13px;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
+textarea{height:90px;resize:vertical}
+.row2{display:flex;gap:10px}
+.row2>div{flex:1}
+.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
+.small{font-size:12px;color:#888;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom a.active{color:#f68b1e}
+</style>
+</head>
+<body>
+<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Vehicles & Automobiles</h2></div>
+
+<form action="/admin/add" method="POST" enctype="multipart/form-data">
+
+<div class="box"><h3>1. Choose Exact Place</h3>
+<label>Group</label>
+<select id="group" onchange="setType()">
+<option value="">-- Select Group --</option>
+<option value="Automobiles">Automobiles - Car / Motorcycle / Bicycle</option>
+<option value="Vehicles">Vehicles - Cars / Motorcycles / Bicycles</option>
+</select>
+
+<label>Type</label>
+<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
+
+<label>Subtype - Final Category</label>
+<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
+<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+</div>
+
+<div class="box"><h3>2. Product Details</h3>
+<label>Product Name</label>
+<input type="text" name="name" placeholder="Product name" required>
+<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
+<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
+<label>Brand</label><input type="text" name="brand" placeholder="e.g 【entity-Toyota¦canonical_name=Toyota】, 【entity-Honda¦canonical_name=Honda】, Bajaj">
+<label>Size / Model</label><input type="text" name="size" placeholder="e.g Camry 2015, CG125">
+<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
+<label>Stock</label><input type="number" name="stock" value="1">
+<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
+</div>
+
+<button class="btn" type="submit">SAVE PRODUCT</button>
+</form>
+
+<nav class="bottom">
+<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
+</nav>
+
+<script>
+var DATA = {
+"Automobiles":{
+"Car-Parts":["Auto-Cars-Parts|All Car Parts","Auto-Cars-Parts-Engine|Engine Parts","Auto-Cars-Parts-Brake|Brake Parts","Auto-Cars-Parts-Suspension|Suspension","Auto-Cars-Parts-Lights|Lights","Auto-Cars-Parts-Battery|Battery"],
+"Car-Care":["Auto-Cars-Care|All Car Care","Auto-Cars-Care-Wash|Car Wash","Auto-Cars-Care-Polish|Polish / Wax","Auto-Cars-Care-Freshener|Freshener","Auto-Cars-Care-Cover|Cover / Shade","Auto-Cars-Care-Vacuum|Vacuum / Cleaning Kit"],
+"Car-Accessories":["Auto-Cars-Accessories|All Car Accessories","Auto-Cars-Accessories-Seat|Seat Cover","Auto-Cars-Accessories-Mat|Car Mat","Auto-Cars-Accessories-Holder|Phone Holder / Charger","Auto-Cars-Accessories-Speaker|Speaker / MP3 / Camera","Auto-Cars-Accessories-Tracker|Tracker / Alarm / Dash Cam"],
+"Motor-Parts":["Auto-Motor-Parts|All Motor Parts","Auto-Motor-Parts-Engine|Engine Parts","Auto-Motor-Parts-Brake|Brake Parts","Auto-Motor-Parts-Tyre|Tyre / Tube","Auto-Motor-Parts-Chain|Chain / Sprocket","Auto-Motor-Parts-Lights|Lights / Battery"],
+"Motor-Gear":["Auto-Motor-Gear|All Motor Gear","Auto-Motor-Gear-Helmet|Helmet","Auto-Motor-Gear-Jacket|Jacket / Gloves","Auto-Motor-Gear-Boots|Boots / Guard","Auto-Motor-Gear-Rain|Rain Coat"],
+"Motor-Accessories":["Auto-Motor-Accessories|All Motor Accessories","Auto-Motor-Accessories-Holder|Holder / Box","Auto-Motor-Accessories-Mirror|Mirror / Horn / Light","Auto-Motor-Accessories-Seat|Seat / Tank Cover","Auto-Motor-Accessories-Lock|Lock / Alarm"],
+"Bicycle-Parts":["Auto-Bicycle-Parts|All Bicycle Parts","Auto-Bicycle-Parts-Tyre|Tyre / Tube","Auto-Bicycle-Parts-Chain|Chain / Gear / Brake","Auto-Bicycle-Parts-Pedal|Pedal / Seat / Handle","Auto-Bicycle-Parts-Lights|Lights / Bell"],
+"Bicycle-Gear":["Auto-Bicycle-Gear|All Bicycle Gear","Auto-Bicycle-Gear-Helmet|Helmet","Auto-Bicycle-Gear-Gloves|Gloves / Guard","Auto-Bicycle-Gear-Jersey|Jersey / Shorts","Auto-Bicycle-Gear-Bottle|Water Bottle"],
+"Bicycle-Accessories":["Auto-Bicycle-Accessories|All Bicycle Accessories","Auto-Bicycle-Accessories-Lock|Lock / Pump","Auto-Bicycle-Accessories-Basket|Basket / Bag","Auto-Bicycle-Accessories-Holder|Holder / Speedometer","Auto-Bicycle-Accessories-Bicycle|Full Bicycle"]
+},
+"Vehicles":{
+"Cars":["Auto-Vehicles-Cars|All Cars","Auto-Vehicles-Cars-Sedan|Sedan / Saloon","Auto-Vehicles-Cars-SUV|SUV / Jeep","Auto-Vehicles-Cars-Bus|Bus / Van","Auto-Vehicles-Cars-Truck|Truck / Pickup"],
+"Motorcycles":["Auto-Vehicles-Motorcycles|All Motorcycles","Auto-Vehicles-Motorcycles-Standard|Standard / Okada","Auto-Vehicles-Motorcycles-Scooter|Scooter / Keke","Auto-Vehicles-Motorcycles-Sports|Sports Bike"],
+"Bicycles":["Auto-Vehicles-Bicycles|All Bicycles","Auto-Vehicles-Bicycles-Kids|Kids Bicycle","Auto-Vehicles-Bicycles-Adult|Adult Bicycle","Auto-Vehicles-Bicycles-Mountain|Mountain / Road Bike"]
+}
+};
+function setType(){
+var g=document.getElementById('group').value;
+var t=document.getElementById('type');
+t.innerHTML='<option value="">-- Select Type --</option>';
+if(!g) return;
+Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
+document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
+}
+function setSub(){
+var g=document.getElementById('group').value;
+var ty=document.getElementById('type').value;
+var s=document.getElementById('subtype');
+s.innerHTML='<option value="">-- Select Subtype --</option>';
+if(!g||!ty) return;
+DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
+}
+function showFinal(){
+var v=document.getElementById('subtype').value;
+document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+}
+</script>
+</body>
+</html>

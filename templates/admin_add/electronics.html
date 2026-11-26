@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Electronics | DAN KABO MART</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f1f1f2;color:#222;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
+.back{font-size:24px}
+.top h2{font-size:16px}
+.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
+.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
+label{font-size:13px;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
+textarea{height:90px;resize:vertical}
+.row2{display:flex;gap:10px}
+.row2>div{flex:1}
+.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
+.small{font-size:12px;color:#888;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom a.active{color:#f68b1e}
+</style>
+</head>
+<body>
+<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Electronics & Appliances</h2></div>
+
+<form action="/admin/add" method="POST" enctype="multipart/form-data">
+
+<div class="box"><h3>1. Choose Exact Place</h3>
+<label>Group</label>
+<select id="group" onchange="setType()">
+<option value="">-- Select Group --</option>
+<option value="TV">Televisions</option>
+<option value="Accessories">Accessories</option>
+<option value="Sockets">Sockets and Bulbs</option>
+<option value="Electric">Electric and Solar</option>
+<option value="Kitchen">Kitchen Electronics Machine</option>
+</select>
+
+<label>Type</label>
+<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
+
+<label>Subtype - Final Category</label>
+<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
+<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+</div>
+
+<div class="box"><h3>2. Product Details</h3>
+<label>Product Name</label>
+<input type="text" name="name" placeholder="Product name" required>
+<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
+<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
+<label>Brand</label><input type="text" name="brand" placeholder="e.g 【entity-LG¦canonical_name=LG】, 【entity-Samsung¦canonical_name=Samsung】, 【entity-Hisense¦canonical_name=Hisense】">
+<label>Size / Spec</label><input type="text" name="size" placeholder="e.g 43 Inch, 1.5HP, 200L">
+<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
+<label>Stock</label><input type="number" name="stock" value="1">
+<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
+</div>
+
+<button class="btn" type="submit">SAVE PRODUCT</button>
+</form>
+
+<nav class="bottom">
+<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
+</nav>
+
+<script>
+var DATA = {
+"TV":{
+"Smart":["Electronics-TV-Smart|All Smart TV","Electronics-TV-Smart-32|32 Inch","Electronics-TV-Smart-43|43 Inch","Electronics-TV-Smart-50|50 / 55 Inch","Electronics-TV-Smart-65|65 Inch+","Electronics-TV-Smart-Android|Android / Google TV"],
+"LED":["Electronics-TV-LED|All LED TV","Electronics-TV-LED-24|24 Inch","Electronics-TV-LED-32|32 Inch","Electronics-TV-LED-43|43 Inch","Electronics-TV-LED-50|50 Inch+","Electronics-TV-LED-Plasma|Plasma / Old TV"],
+"Mount":["Electronics-TV-Mount|All TV Mount","Electronics-TV-Mount-Fixed|Fixed Mount","Electronics-TV-Mount-Tilting|Tilting / Moving Mount","Electronics-TV-Mount-Stand|TV Stand","Electronics-TV-Mount-Protector|TV Protector"]
+},
+"Accessories":{
+"Remote":["Electronics-Accessories-Remote|All Remote","Electronics-Accessories-Remote-TV|TV Remote","Electronics-Accessories-Remote-DSTV|DSTV / GOTV Remote","Electronics-Accessories-Remote-AC|AC / Fan Remote","Electronics-Accessories-Remote-Battery|Remote Battery / Cover"],
+"Antenna":["Electronics-Accessories-Antenna|All Antenna","Electronics-Accessories-Antenna-Outdoor|Outdoor Antenna","Electronics-Accessories-Antenna-Indoor|Indoor Antenna","Electronics-Accessories-Antenna-Dish|Satellite Dish","Electronics-Accessories-Antenna-LNB|LNB"],
+"Cables":["Electronics-Accessories-Cables|All Cables","Electronics-Accessories-Cables-HDMI|HDMI / AV Cable","Electronics-Accessories-Cables-USB|USB Cable","Electronics-Accessories-Cables-Power|Power Cable","Electronics-Accessories-Cables-Antenna|Antenna Cable"]
+},
+"Sockets":{
+"Sockets":["Electronics-Sockets-Sockets|All Sockets","Electronics-Sockets-Sockets-Single|Single Socket","Electronics-Sockets-Sockets-Double|Double Socket","Electronics-Sockets-Sockets-Extension|Extension Socket","Electronics-Sockets-Sockets-USB|USB Socket"],
+"Bulbs":["Electronics-Sockets-Bulbs|All Bulbs","Electronics-Sockets-Bulbs-LED|LED Bulb","Electronics-Sockets-Bulbs-Energy|Energy Saving","Electronics-Sockets-Bulbs-Rechargeable|Rechargeable","Electronics-Sockets-Bulbs-Colour|Colour / Decor"],
+"Switches":["Electronics-Sockets-Switches|All Switches","Electronics-Sockets-Switches-Single|Single Switch","Electronics-Sockets-Switches-Double|Double Switch","Electronics-Sockets-Switches-Dimmer|Dimmer","Electronics-Sockets-Switches-Breaker|Breaker / Changeover"]
+},
+"Electric":{
+"Fans":["Electronics-Electric-Fans|All Fans","Electronics-Electric-Fans-Standing|Standing / Rechargeable","Electronics-Electric-Fans-Ceiling|Ceiling Fan","Electronics-Electric-Fans-Table|Table / Wall Fan","Electronics-Electric-Fans-Tower|Tower Fan / Air Cooler"],
+"Solar":["Electronics-Electric-Solar|All Solar","Electronics-Electric-Solar-Panel|Solar Panel","Electronics-Electric-Solar-Controller|Charge Controller","Electronics-Electric-Solar-Light|Solar Light","Electronics-Electric-Solar-Fan|Solar Fan / Fridge"],
+"Fridge":["Electronics-Electric-Fridge|All Fridge","Electronics-Electric-Fridge-Single|Single Door","Electronics-Electric-Fridge-Double|Double Door","Electronics-Electric-Fridge-Freezer|Chest Freezer","Electronics-Electric-Fridge-Mini|Mini Fridge"],
+"AC":["Electronics-Electric-AC|All AC","Electronics-Electric-AC-Split|Split AC","Electronics-Electric-AC-Window|Window AC","Electronics-Electric-AC-Portable|Portable AC","Electronics-Electric-AC-Accessories|AC Accessories"],
+"Inverter":["Electronics-Electric-Inverter|All Inverter","Electronics-Electric-Inverter-Small|1KVA / 2KVA / 3KVA","Electronics-Electric-Inverter-Big|5KVA+","Electronics-Electric-Inverter-UPS|UPS / Stabilizer","Electronics-Electric-Inverter-Accessories|Inverter Accessories"],
+"Battery":["Electronics-Electric-Battery|All Battery","Electronics-Electric-Battery-Tubular|Tubular","Electronics-Electric-Battery-Lithium|Lithium","Electronics-Electric-Battery-Dry|Dry Cell / AA / AAA","Electronics-Electric-Battery-Car|Car Battery"]
+},
+"Kitchen":{
+"Blender":["Electronics-Kitchen-Blender|All Blender","Electronics-Kitchen-Blender-2in1|2 in 1","Electronics-Kitchen-Blender-3in1|3 in 1","Electronics-Kitchen-Blender-Juice|Juice Extractor","Electronics-Kitchen-Blender-Hand|Hand Blender"],
+"Microwave":["Electronics-Kitchen-Microwave|All Microwave","Electronics-Kitchen-Microwave-Solo|Solo","Electronics-Kitchen-Microwave-Grill|Grill","Electronics-Kitchen-Microwave-Convection|Convection"],
+"Kettle":["Electronics-Kitchen-Kettle|All Kettle","Electronics-Kitchen-Kettle-Small|1.5L / 1.7L","Electronics-Kitchen-Kettle-Big|2L+","Electronics-Kitchen-Kettle-Flask|Thermos Flask"],
+"Rice":["Electronics-Kitchen-Rice|All Rice Cooker","Electronics-Kitchen-Rice-Small|Small 1L / 1.8L","Electronics-Kitchen-Rice-Big|Big 2.8L / 5L","Electronics-Kitchen-Rice-Slow|Slow / Pressure Cooker"],
+"Gas":["Electronics-Kitchen-Gas|All Gas Cooker","Electronics-Kitchen-Gas-2Burner|2 Burner","Electronics-Kitchen-Gas-34Burner|3 / 4 Burner","Electronics-Kitchen-Gas-Standing|Standing With Oven","Electronics-Kitchen-Gas-Cylinder|Cylinder / Regulator"],
+"Toaster":["Electronics-Kitchen-Toaster|All Toaster","Electronics-Kitchen-Toaster-Bread|Bread Toaster","Electronics-Kitchen-Toaster-Sandwich|Sandwich Maker","Electronics-Kitchen-Toaster-Popup|Pop Up / Grill","Electronics-Kitchen-Toaster-Hotplate|Hot Plate"]
+}
+};
+function setType(){
+var g=document.getElementById('group').value;
+var t=document.getElementById('type');
+t.innerHTML='<option value="">-- Select Type --</option>';
+if(!g) return;
+Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
+document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
+}
+function setSub(){
+var g=document.getElementById('group').value;
+var ty=document.getElementById('type').value;
+var s=document.getElementById('subtype');
+s.innerHTML='<option value="">-- Select Subtype --</option>';
+if(!g||!ty) return;
+DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
+}
+function showFinal(){
+var v=document.getElementById('subtype').value;
+document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+}
+</script>
+</body>
+</html>

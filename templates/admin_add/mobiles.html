@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Mobiles | DAN KABO MART</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f1f1f2;color:#222;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
+.back{font-size:24px}
+.top h2{font-size:16px}
+.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
+.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
+label{font-size:13px;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
+textarea{height:90px;resize:vertical}
+.row2{display:flex;gap:10px}
+.row2>div{flex:1}
+.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
+.small{font-size:12px;color:#888;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom a.active{color:#f68b1e}
+</style>
+</head>
+<body>
+<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Mobiles & Computers</h2></div>
+
+<form action="/admin/add" method="POST" enctype="multipart/form-data">
+
+<div class="box"><h3>1. Choose Exact Place</h3>
+<label>Group</label>
+<select id="group" onchange="setType()">
+<option value="">-- Select Group --</option>
+<option value="Phones">Smart and Cellphone</option>
+<option value="Tablets">Tablets</option>
+<option value="Accessories">Accessories</option>
+<option value="Computers">Comp and Accessories</option>
+</select>
+
+<label>Type</label>
+<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
+
+<label>Subtype - Final Category</label>
+<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
+<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+</div>
+
+<div class="box"><h3>2. Product Details</h3>
+<label>Product Name</label>
+<input type="text" name="name" placeholder="Product name" required>
+<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
+<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
+<label>Brand</label><input type="text" name="brand" placeholder="e.g 【entity-Samsung¦canonical_name=Samsung】, 【entity-Tecno¦canonical_name=Tecno】, iPhone, 【entity-HP¦canonical_name=HP】">
+<label>Size / Storage / RAM</label><input type="text" name="size" placeholder="e.g 128GB, 8GB RAM, 6.5 inch">
+<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
+<label>Stock</label><input type="number" name="stock" value="1">
+<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
+</div>
+
+<button class="btn" type="submit">SAVE PRODUCT</button>
+</form>
+
+<nav class="bottom">
+<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
+</nav>
+
+<script>
+var DATA = {
+"Phones":{
+"Android":["Mobiles-Phones-Android|All Android","Mobiles-Phones-Android-【entity-Samsung¦canonical_name=Samsung】|【entity-Samsung¦canonical_name=Samsung】","Mobiles-Phones-Android-【entity-Tecno¦canonical_name=Tecno】|【entity-Tecno¦canonical_name=Tecno】","Mobiles-Phones-Android-Infinix|Infinix","Mobiles-Phones-Android-Redmi|Redmi / Xiaomi / Poco","Mobiles-Phones-Android-Others|Itel / Oppo / Vivo / Huawei","Mobiles-Phones-Android-Used|UK Used / Fairly Used"],
+"iPhone":["Mobiles-Phones-iPhone|All iPhone","Mobiles-Phones-iPhone-2G|iPhone 2G-11","Mobiles-Phones-iPhone-12|iPhone 12-18","Mobiles-Phones-iPhone-Used|UK Used","Mobiles-Phones-iPhone-New|New / Factory Unlocked"],
+"Cell":["Mobiles-Phones-Cell|All Cell Phones","Mobiles-Phones-Cell-Button|Button Phone","Mobiles-Phones-Cell-Torch|Torch Phone","Mobiles-Phones-Cell-Flip|Flip Phone","Mobiles-Phones-Cell-Battery|Battery / Charger"]
+},
+"Tablets":{
+"AndroidTablet":["Mobiles-Tablets-Android|All Android Tablet","Mobiles-Tablets-Android-7|7 / 8 Inch","Mobiles-Tablets-Android-10|10 Inch","Mobiles-Tablets-Android-SIM|With SIM / WiFi Only","Mobiles-Tablets-Android-Used|UK Used"],
+"iPad":["Mobiles-Tablets-iPad|All iPad","Mobiles-Tablets-iPad-Models|Mini / Air / Pro","Mobiles-Tablets-iPad-SIM|With SIM / WiFi Only","Mobiles-Tablets-iPad-Used|UK Used"],
+"KidsTablet":["Mobiles-Tablets-Kids|All Kids Tablet","Mobiles-Tablets-Kids-SIM|With SIM","Mobiles-Tablets-Kids-WiFi|WiFi Only","Mobiles-Tablets-Kids-Cover|With Cover"]
+},
+"Accessories":{
+"Charger":["Mobiles-Accessories-Charger|All Chargers","Mobiles-Accessories-Charger-Fast|Fast Charger","Mobiles-Accessories-Charger-Normal|Normal Charger","Mobiles-Accessories-Charger-Wireless|Wireless Charger","Mobiles-Accessories-Charger-Car|Car Charger"],
+"Earphone":["Mobiles-Accessories-Earphone|All Earphone","Mobiles-Accessories-Earphone-Wired|Wired Earphone","Mobiles-Accessories-Earphone-Airpods|AirPods","Mobiles-Accessories-Earphone-Bluetooth|Bluetooth / Neckband","Mobiles-Accessories-Earphone-Headphones|Headphones"],
+"Cover":["Mobiles-Accessories-Cover|All Cover & Glass","Mobiles-Accessories-Cover-Case|Phone Cover","Mobiles-Accessories-Cover-Glass|Screen Guard","Mobiles-Accessories-Cover-Lens|Lens Protector","Mobiles-Accessories-Cover-Pouch|Pouch / Holder"],
+"PowerBank":["Mobiles-Accessories-PowerBank|All Power Bank","Mobiles-Accessories-PowerBank-10000|10000mAh","Mobiles-Accessories-PowerBank-20000|20000mAh","Mobiles-Accessories-PowerBank-30000|30000mAh+","Mobiles-Accessories-PowerBank-Solar|Solar Power Bank"]
+},
+"Computers":{
+"Computers":["Mobiles-Computers-Computers|All Computers","Mobiles-Computers-Computers-LaptopNew|Laptop New","Mobiles-Computers-Computers-LaptopUsed|Laptop UK Used","Mobiles-Computers-Computers-Desktop|Desktop","Mobiles-Computers-Computers-Mini|Mini PC / All-in-One"],
+"Parts":["Mobiles-Computers-Parts|All Parts","Mobiles-Computers-Parts-Storage|RAM / Hard Disk / SSD","Mobiles-Computers-Parts-Battery|Battery / Charger","Mobiles-Computers-Parts-Keyboard|Keyboard / Mouse","Mobiles-Computers-Parts-Screen|Screen / Bag / Cooling Pad"],
+"Printers":["Mobiles-Computers-Printers|All Printers","Mobiles-Computers-Printers-Inkjet|Inkjet","Mobiles-Computers-Printers-Laser|Laser","Mobiles-Computers-Printers-3in1|3 in 1","Mobiles-Computers-Printers-Ink|Ink / Toner / Paper"]
+}
+};
+function setType(){
+var g=document.getElementById('group').value;
+var t=document.getElementById('type');
+t.innerHTML='<option value="">-- Select Type --</option>';
+if(!g) return;
+Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
+document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
+}
+function setSub(){
+var g=document.getElementById('group').value;
+var ty=document.getElementById('type').value;
+var s=document.getElementById('subtype');
+s.innerHTML='<option value="">-- Select Subtype --</option>';
+if(!g||!ty) return;
+DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
+}
+function showFinal(){
+var v=document.getElementById('subtype').value;
+document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+}
+</script>
+</body>
+</html>

@@ -266,12 +266,7 @@ def shop():
     if search:
         query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
     if category:
-        if category in ("Fashion", "Fashion & Beauty", "Fashion and Beauty"):
-            query = query.filter(db.or_(Product.category.ilike("Men-%"), Product.category.ilike("Women-%"), Product.category.ilike("Babys%"), Product.category.ilike("Kids%"), Product.category.ilike("Perfumes%"), Product.category.ilike("Watches%"), Product.category.ilike("Sunglasses%"), Product.category.ilike("Fashion%"), Product.subcategory.ilike("Men-%"), Product.subcategory.ilike("Women-%")))
-        elif category in ("Shoes", "Men-Shoes", "Women-Shoes"):
-            query = query.filter(db.or_(Product.category.ilike("%-Shoes%"), Product.subcategory.ilike("%-Shoes%")))
-        else:
-            query = query.filter(db.or_(Product.category == category, Product.category.ilike(f"{category}-%"), Product.subcategory == category, Product.subcategory.ilike(f"{category}-%"), Product.category.ilike(f"%{category}%"), Product.subcategory.ilike(f"%{category}%")))
+        query = query.filter(db.or_(Product.category == category, Product.category.ilike(f"{category}-%"), Product.subcategory == category, Product.subcategory.ilike(f"{category}-%")))
     if subcategory:
         query = query.filter(db.or_(Product.subcategory == subcategory, Product.subcategory.ilike(f"{subcategory}-%"), Product.category == subcategory, Product.category.ilike(f"{subcategory}-%")))
     if size_filter:
@@ -644,18 +639,9 @@ def orders():
             pass
         order_products[o.id] = plist
     return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products)
-    
-    user = current_user()
-    if not user:
-        return redirect(url_for("login"))
-    if is_admin():
-        all_orders = Order.query.order_by(Order.id.desc()).all()
-    else:
-        all_orders = Order.query.filter_by(user_id=user.id).order_by(Order.id.desc()).all()
-    return render_template("orders.html", orders=all_orders)
 
-@app.route("/admin/add", methods=["GET", "POST"])
-def add_product():
+@app.route("/admin/add/<page>", methods=["GET", "POST"])
+def admin_add_page(page):
     if not is_admin():
         if not current_user():
             return redirect(url_for("login"))
@@ -674,17 +660,17 @@ def add_product():
         image = request.files.get("image")
         if not name or not price_text:
             flash("Product name and price are required.")
-            return redirect(f"/admin/add?cat={selected_cat}")
+            return redirect(f"/admin/add/{page}?cat={selected_cat}")
         try:
             price = float(price_text)
             old_price = float(old_price_text) if old_price_text else 0
         except:
             flash("Enter valid price.")
-            return redirect(f"/admin/add?cat={selected_cat}")
+            return redirect(f"/admin/add/{page}?cat={selected_cat}")
         filename = save_image(image)
         if not filename:
             flash("Upload valid image.")
-            return redirect(f"/admin/add?cat={selected_cat}")
+            return redirect(f"/admin/add/{page}?cat={selected_cat}")
         try:
             product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand)
             db.session.add(product)
@@ -701,7 +687,7 @@ def add_product():
             db.session.rollback()
             flash(f"Could not save: {e}")
         return redirect(url_for("admin"))
-    return render_template("add_product.html", selected_cat=selected_cat)
+    return render_template(f"admin_add/{page}.html", selected_cat=selected_cat)
 
 @app.route("/admin", methods=["GET", "POST"])
 def admin():

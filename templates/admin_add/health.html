@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Health | DAN KABO MART</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f1f1f2;color:#222;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
+.back{font-size:24px}
+.top h2{font-size:16px}
+.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
+.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
+label{font-size:13px;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
+textarea{height:90px;resize:vertical}
+.row2{display:flex;gap:10px}
+.row2>div{flex:1}
+.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
+.small{font-size:12px;color:#888;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom a.active{color:#f68b1e}
+</style>
+</head>
+<body>
+<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Health & Skin Care</h2></div>
+
+<form action="/admin/add" method="POST" enctype="multipart/form-data">
+
+<div class="box"><h3>1. Choose Exact Place</h3>
+<label>Group</label>
+<select id="group" onchange="setType()">
+<option value="">-- Select Group --</option>
+<option value="Medicines">Medicines</option>
+<option value="Herbal">Herbal / Traditional</option>
+<option value="Skin">Skin Care</option>
+<option value="Makeups">Makeups</option>
+<option value="Hair">Hair / Oral Care</option>
+<option value="Personal">Personal Care</option>
+<option value="Care">Health Care</option>
+</select>
+
+<label>Type</label>
+<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
+
+<label>Subtype - Final Category</label>
+<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
+<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+</div>
+
+<div class="box"><h3>2. Product Details</h3>
+<label>Product Name</label>
+<input type="text" name="name" placeholder="Product name" required>
+<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
+<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
+<label>Brand</label><input type="text" name="brand" placeholder="Brand">
+<label>Size</label><input type="text" name="size" placeholder="e.g 100ml, 250g, Pack">
+<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
+<label>Stock</label><input type="number" name="stock" value="1">
+<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
+</div>
+
+<button class="btn" type="submit">SAVE PRODUCT</button>
+</form>
+
+<nav class="bottom">
+<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
+</nav>
+
+<script>
+var DATA = {
+"Medicines":{
+"Pain":["Health-Medicines-Pain|All Pain Relief","Health-Medicines-Pain-Paracetamol|Paracetamol","Health-Medicines-Pain-Ibuprofen|Ibuprofen","Health-Medicines-Pain-Headache|Headache","Health-Medicines-Pain-Body|Body / Joint Pain","Health-Medicines-Pain-Balm|Pain Balm / Rub"],
+"Vitamins":["Health-Medicines-Vitamins|All Vitamins","Health-Medicines-Vitamins-C|Vitamin C","Health-Medicines-Vitamins-D|Vitamin D / Multivitamins","Health-Medicines-Vitamins-Iron|Iron / Blood Tonic","Health-Medicines-Vitamins-Calcium|Calcium","Health-Medicines-Vitamins-Children|Children Vitamins"],
+"Cold":["Health-Medicines-Cold|All Cold & Flu","Health-Medicines-Cold-Tablets|Cold Tablets","Health-Medicines-Cold-Cough-Adult|Cough Syrup Adult","Health-Medicines-Cold-Cough-Children|Cough Syrup Children","Health-Medicines-Cold-Catarrh|Catarrh / Flu","Health-Medicines-Cold-Lozenges|Lozenges"],
+"FirstAid":["Health-Medicines-FirstAid|All First Aid","Health-Medicines-FirstAid-Plaster|Plaster / Bandage","Health-Medicines-FirstAid-Antiseptic|Antiseptic","Health-Medicines-FirstAid-Box|First Aid Box","Health-Medicines-FirstAid-Spray|Wound Spray","Health-Medicines-FirstAid-Gloves|Gloves / Mask"]
+},
+"Herbal":{
+"Drinks":["Health-Herbal-Drinks|All Herbal Drinks","Health-Herbal-Drinks-Small|Small Bottle","Health-Herbal-Drinks-Big|Big Bottle","Health-Herbal-Drinks-Bitter|Bitter Leaf / Bitters","Health-Herbal-Drinks-Ginger|Ginger / Tumeric"],
+"Oils":["Health-Herbal-Oils|All Herbal Oils","Health-Herbal-Oils-Blackseed|Black Seed Oil","Health-Herbal-Oils-Coconut|Coconut Oil","Health-Herbal-Oils-Olive|Olive Oil","Health-Herbal-Oils-Shea|Shea Butter Oil","Health-Herbal-Oils-Massage|Massage Oil"],
+"Traditional":["Health-Herbal-Traditional|All Traditional","Health-Herbal-Traditional-Powder|Traditional Powder","Health-Herbal-Traditional-Roots|Roots / Herbs","Health-Herbal-Traditional-Soap|Black Soap","Health-Herbal-Traditional-Incense|Incense"],
+"Supplements":["Health-Herbal-Supplements|All Supplements","Health-Herbal-Supplements-Protein|Protein / Weight Gain","Health-Herbal-Supplements-Collagen|Collagen","Health-Herbal-Supplements-Capsules|Herbal Capsules","Health-Herbal-Supplements-Energy|Energy Supplements"]
+},
+"Skin":{
+"Face":["Health-Skin-Face|All Face","Health-Skin-Face-Wash|Face Wash","Health-Skin-Face-Cream|Face Cream","Health-Skin-Face-Serum|Face Serum","Health-Skin-Face-Mask|Face Mask / Scrub","Health-Skin-Face-Sunscreen|Face Sunscreen"],
+"Body":["Health-Skin-Body|All Body","Health-Skin-Body-Lotion|Body Lotion","Health-Skin-Body-Oil|Body Oil","Health-Skin-Body-Wash|Body Wash","Health-Skin-Body-Scrub|Body Scrub","Health-Skin-Body-Sunscreen|Body Sunscreen"],
+"Treatment":["Health-Skin-Treatment|All Treatment","Health-Skin-Treatment-Acne|Acne / Pimple","Health-Skin-Treatment-Darkspots|Dark Spots","Health-Skin-Treatment-Eczema|Eczema / Rashes","Health-Skin-Treatment-Stretch|Stretch Marks"]
+},
+"Makeups":{
+"FaceMakeup":["Health-Makeups-Face|All Face Makeup","Health-Makeups-Face-Foundation|Foundation","Health-Makeups-Face-Concealer|Concealer / Primer","Health-Makeups-Face-Powder|Face Powder","Health-Makeups-Face-Blush|Blush / Bronzer","Health-Makeups-Face-Spray|Setting Spray"],
+"Eyes":["Health-Makeups-Eyes|All Eyes","Health-Makeups-Eyes-Shadow|Eyeshadow","Health-Makeups-Eyes-Liner|Eyeliner / Mascara","Health-Makeups-Eyes-Brow|Eyebrow","Health-Makeups-Eyes-Lashes|False Lashes"],
+"Lips":["Health-Makeups-Lips|All Lips","Health-Makeups-Lips-Lipstick|Lipstick","Health-Makeups-Lips-Gloss|Lip Gloss","Health-Makeups-Lips-Liner|Lip Liner","Health-Makeups-Lips-Balm|Lip Balm"],
+"Tools":["Health-Makeups-Tools|All Makeup Tools","Health-Makeups-Tools-Brushes|Brushes Set","Health-Makeups-Tools-Blender|Beauty Blender","Health-Makeups-Tools-Mirror|Mirror / Bag","Health-Makeups-Tools-Remover|Remover / Wipes"]
+},
+"Hair":{
+"Hair":["Health-Hair-Hair|All Hair","Health-Hair-Hair-Oil|Hair Oil","Health-Hair-Hair-Shampoo|Shampoo / Conditioner","Health-Hair-Hair-Cream|Hair Cream / Relaxer","Health-Hair-Hair-Dye|Hair Dye","Health-Hair-Hair-Wigs|Wigs / Attachments","Health-Hair-Hair-Tools|Hair Tools"],
+"Oral":["Health-Hair-Oral|All Oral","Health-Hair-Oral-Paste|Toothpaste","Health-Hair-Oral-Brush|Toothbrush","Health-Hair-Oral-Mouthwash|Mouthwash","Health-Hair-Oral-Whitening|Teeth Whitening"],
+"Beard":["Health-Hair-Beard|All Beard","Health-Hair-Beard-Oil|Beard Oil / Balm","Health-Hair-Beard-Wash|Beard Wash","Health-Hair-Beard-Trimmer|Beard Trimmer","Health-Hair-Beard-Aftershave|After Shave"]
+},
+"Personal":{
+"Bath":["Health-Personal-Bath|All Bath","Health-Personal-Bath-Soap|Bath Soap","Health-Personal-Bath-Gel|Shower Gel","Health-Personal-Bath-Sponge|Sponge","Health-Personal-Bath-Towel|Towel"],
+"Deodorant":["Health-Personal-Deodorant|All Deodorant","Health-Personal-Deodorant-Rollon|Roll-On","Health-Personal-Deodorant-Spray|Body Spray","Health-Personal-Deodorant-Stick|Antiperspirant","Health-Personal-Deodorant-Perfume|Perfume"],
+"Baby":["Health-Personal-Baby|All Baby Care","Health-Personal-Baby-Soap|Baby Soap / Lotion","Health-Personal-Baby-Powder|Baby Powder / Oil","Health-Personal-Baby-Diapers|Diapers / Wipes","Health-Personal-Baby-Shampoo|Baby Shampoo"]
+},
+"Care":{
+"Devices":["Health-Care-Devices|All Devices","Health-Care-Devices-BP|Blood Pressure","Health-Care-Devices-Sugar|Blood Sugar","Health-Care-Devices-Thermometer|Thermometer","Health-Care-Devices-Scale|Weighing Scale","Health-Care-Devices-Oximeter|Pulse Oximeter"],
+"Support":["Health-Care-Support|All Support","Health-Care-Support-Knee|Knee / Ankle Support","Health-Care-Support-Back|Back Support","Health-Care-Support-Crutches|Crutches / Stick","Health-Care-Support-Glasses|Eye Glasses"],
+"Fitness":["Health-Care-Fitness|All Fitness","Health-Care-Fitness-Weights|Dumbbells / Weights","Health-Care-Fitness-Bands|Resistance Bands","Health-Care-Fitness-Mat|Yoga Mat","Health-Care-Fitness-Bottle|Gym Bottle","Health-Care-Fitness-Tracker|Fitness Tracker"]
+}
+};
+function setType(){
+var g=document.getElementById('group').value;
+var t=document.getElementById('type');
+t.innerHTML='<option value="">-- Select Type --</option>';
+if(!g) return;
+Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
+document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
+}
+function setSub(){
+var g=document.getElementById('group').value;
+var ty=document.getElementById('type').value;
+var s=document.getElementById('subtype');
+s.innerHTML='<option value="">-- Select Subtype --</option>';
+if(!g||!ty) return;
+DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
+}
+function showFinal(){
+var v=document.getElementById('subtype').value;
+document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Office | DAN KABO MART</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f1f1f2;color:#222;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
+.back{font-size:24px}
+.top h2{font-size:16px}
+.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
+.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
+label{font-size:13px;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
+textarea{height:90px;resize:vertical}
+.row2{display:flex;gap:10px}
+.row2>div{flex:1}
+.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
+.small{font-size:12px;color:#888;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom a.active{color:#f68b1e}
+</style>
+</head>
+<body>
+<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Office & School</h2></div>
+
+<form action="/admin/add" method="POST" enctype="multipart/form-data">
+
+<div class="box"><h3>1. Choose Exact Place</h3>
+<label>Group</label>
+<select id="group" onchange="setType()">
+<option value="">-- Select Group --</option>
+<option value="Supplies">Supplies</option>
+<option value="Electronics">Electronics</option>
+<option value="Furniture">Furniture</option>
+<option value="Books">Books & Learning</option>
+<option value="Bags">School Bags</option>
+</select>
+
+<label>Type</label>
+<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
+
+<label>Subtype - Final Category</label>
+<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
+<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+</div>
+
+<div class="box"><h3>2. Product Details</h3>
+<label>Product Name</label>
+<input type="text" name="name" placeholder="Product name" required>
+<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
+<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
+<label>Brand</label><input type="text" name="brand" placeholder="Brand">
+<label>Size</label><input type="text" name="size" placeholder="e.g A4, Pack of 12">
+<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
+<label>Stock</label><input type="number" name="stock" value="1">
+<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
+</div>
+
+<button class="btn" type="submit">SAVE PRODUCT</button>
+</form>
+
+<nav class="bottom">
+<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
+</nav>
+
+<script>
+var DATA = {
+"Supplies":{
+"Writing":["Office-Supplies-Writing|All Writing","Office-Supplies-Writing-Pens|Pens","Office-Supplies-Writing-Pencils|Pencils","Office-Supplies-Writing-Markers|Markers","Office-Supplies-Writing-Erasers|Erasers / Sharpeners","Office-Supplies-Writing-Correction|Correction Fluid"],
+"Paper":["Office-Supplies-Paper|All Paper","Office-Supplies-Paper-Exercise|Exercise Books","Office-Supplies-Paper-A4|A4 Paper","Office-Supplies-Paper-Cardboard|Cardboard","Office-Supplies-Paper-Sticky|Sticky Notes","Office-Supplies-Paper-Envelopes|Envelopes"],
+"Files":["Office-Supplies-Files|All Files","Office-Supplies-Files-Flat|Flat Files","Office-Supplies-Files-Folders|Folders","Office-Supplies-Files-Wallets|Document Wallets","Office-Supplies-Files-Dividers|Dividers / Labels","Office-Supplies-Files-Stapler|Stapler / Pins / Glue"],
+"Tools":["Office-Supplies-Tools|All Tools","Office-Supplies-Tools-Scissors|Scissors / Cutter","Office-Supplies-Tools-Tape|Tape","Office-Supplies-Tools-Calculator|Calculator","Office-Supplies-Tools-Stamp|Stamp / Ink Pad","Office-Supplies-Tools-Punch|Punch / Binding"]
+},
+"Electronics":{
+"Computers":["Office-Electronics-Computers|All Computers","Office-Electronics-Computers-Desktop|Desktop / Monitor","Office-Electronics-Computers-Laptop|Laptop","Office-Electronics-Computers-Keyboard|Keyboard / Mouse","Office-Electronics-Computers-Printer|Printer","Office-Electronics-Computers-Scanner|Scanner / Photocopy"],
+"Power":["Office-Electronics-Power|All Power","Office-Electronics-Power-Extension|Extension Box","Office-Electronics-Power-Powerbank|Power Bank","Office-Electronics-Power-Charger|Charger","Office-Electronics-Power-Battery|Battery","Office-Electronics-Power-Inverter|Inverter / UPS"],
+"Audio":["Office-Electronics-Audio|All Audio","Office-Electronics-Audio-Speakers|Speakers","Office-Electronics-Audio-Headphones|Headphones","Office-Electronics-Audio-Microphone|Microphone","Office-Electronics-Audio-Radio|Radio / MP3"],
+"Machines":["Office-Electronics-Machines|All Office Machines","Office-Electronics-Machines-Photocopy|Photocopy","Office-Electronics-Machines-Laminating|Laminating","Office-Electronics-Machines-Shredder|Shredder","Office-Electronics-Machines-Projector|Projector","Office-Electronics-Machines-CCTV|CCTV"]
+},
+"Furniture":{
+"Tables":["Office-Furniture-Tables|All Tables","Office-Furniture-Tables-Office|Office Table","Office-Furniture-Tables-Conference|Conference Table","Office-Furniture-Tables-Computer|Computer Table","Office-Furniture-Tables-Student|Student Table"],
+"Chairs":["Office-Furniture-Chairs|All Chairs","Office-Furniture-Chairs-Office|Office Chair","Office-Furniture-Chairs-Visitor|Visitor Chair","Office-Furniture-Chairs-Student|Student Chair","Office-Furniture-Chairs-Stool|Stool / Folding"],
+"Storage":["Office-Furniture-Storage|All Storage","Office-Furniture-Storage-Cabinet|Filing Cabinet","Office-Furniture-Storage-Bookshelf|Bookshelf","Office-Furniture-Storage-Box|Storage Box / Locker","Office-Furniture-Storage-Whiteboard|Whiteboard"]
+},
+"Books":{
+"Textbooks":["Office-Books-Textbooks|All Textbooks","Office-Books-Textbooks-Primary|Primary","Office-Books-Textbooks-Secondary|Secondary","Office-Books-Textbooks-University|University","Office-Books-Textbooks-Islamic|Islamic Books","Office-Books-Textbooks-Exam|Exam Prep"],
+"Story":["Office-Books-Story|All Story Books","Office-Books-Story-Children|Children Story","Office-Books-Story-Novels|Novels","Office-Books-Story-Comics|Comics","Office-Books-Story-Religious|Religious Story"],
+"Learning":["Office-Books-Learning|All Learning","Office-Books-Learning-Toys|Learning Toys","Office-Books-Learning-Flashcards|Flashcards / Charts","Office-Books-Learning-Drawing|Drawing Books","Office-Books-Learning-Dictionaries|Dictionaries"]
+},
+"Bags":{
+"Backpacks":["Office-Bags-Backpacks|All Backpacks","Office-Bags-Backpacks-Primary|Primary Backpack","Office-Bags-Backpacks-Secondary|Secondary Backpack","Office-Bags-Backpacks-University|University Backpack","Office-Bags-Backpacks-Trolley|Trolley Bag","Office-Bags-Backpacks-Kids|Kids Backpack"],
+"Lunch":["Office-Bags-Lunch|All Lunch","Office-Bags-Lunch-Box|Lunch Box","Office-Bags-Lunch-Bottle|Water Bottle","Office-Bags-Lunch-Bag|Lunch Bag","Office-Bags-Lunch-Cutlery|Cutlery Set"]
+}
+};
+function setType(){
+var g=document.getElementById('group').value;
+var t=document.getElementById('type');
+t.innerHTML='<option value="">-- Select Type --</option>';
+if(!g) return;
+Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
+document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
+}
+function setSub(){
+var g=document.getElementById('group').value;
+var ty=document.getElementById('type').value;
+var s=document.getElementById('subtype');
+s.innerHTML='<option value="">-- Select Subtype --</option>';
+if(!g||!ty) return;
+DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
+}
+function showFinal(){
+var v=document.getElementById('subtype').value;
+document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+}
+</script>
+</body>
+</html>

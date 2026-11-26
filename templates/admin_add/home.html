@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Home | DAN KABO MART</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f1f1f2;color:#222;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
+.back{font-size:24px}
+.top h2{font-size:16px}
+.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
+.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
+label{font-size:13px;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
+textarea{height:90px;resize:vertical}
+.row2{display:flex;gap:10px}
+.row2>div{flex:1}
+.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
+.small{font-size:12px;color:#888;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom a.active{color:#f68b1e}
+</style>
+</head>
+<body>
+<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Home & Kitchen</h2></div>
+
+<form action="/admin/add" method="POST" enctype="multipart/form-data">
+
+<div class="box"><h3>1. Choose Exact Place</h3>
+<label>Group</label>
+<select id="group" onchange="setType()">
+<option value="">-- Select Group --</option>
+<option value="Bedroom">Bedroom</option>
+<option value="Kitchen">Kitchen</option>
+<option value="Living">Living Room</option>
+<option value="Bathroom">Bathroom</option>
+<option value="Backyards">Backyards / Garden</option>
+<option value="Roof">Roof / Ground</option>
+<option value="Cleaning">Household Cleaning</option>
+</select>
+
+<label>Type</label>
+<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
+
+<label>Subtype - Final Category</label>
+<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
+<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+</div>
+
+<div class="box"><h3>2. Product Details</h3>
+<label>Product Name</label>
+<input type="text" name="name" placeholder="Product name" required>
+<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
+<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
+<label>Brand</label><input type="text" name="brand" placeholder="Brand">
+<label>Size</label><input type="text" name="size" placeholder="e.g 6x6, 3 Seater, 5L">
+<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
+<label>Stock</label><input type="number" name="stock" value="1">
+<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
+</div>
+
+<button class="btn" type="submit">SAVE PRODUCT</button>
+</form>
+
+<nav class="bottom">
+<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
+</nav>
+
+<script>
+var DATA = {
+"Bedroom":{
+"Bed":["Home-Bedroom-Bed|All Bed","Home-Bedroom-Bed-Frame|Bed Frame","Home-Bedroom-Bed-Wooden|Wooden / Metal","Home-Bedroom-Bed-Mattress|Mattress","Home-Bedroom-Bed-Pillows|Pillows","Home-Bedroom-Bed-Sheets|Bed Sheets / Duvet","Home-Bedroom-Bed-Net|Mosquito Net"],
+"Wardrobe":["Home-Bedroom-Wardrobe|All Wardrobe","Home-Bedroom-Wardrobe-Wooden|Wooden Wardrobe","Home-Bedroom-Wardrobe-Metal|Metal / Sliding","Home-Bedroom-Wardrobe-Rack|Clothes Rack","Home-Bedroom-Wardrobe-Shoe|Shoe Rack","Home-Bedroom-Wardrobe-Mirror|Mirror"],
+"Bedside":["Home-Bedroom-Bedside|All Bedside","Home-Bedroom-Bedside-Table|Bedside Table","Home-Bedroom-Bedside-Lamp|Bedside Lamp","Home-Bedroom-Bedside-Clock|Alarm Clock","Home-Bedroom-Bedside-Stand|Charger Stand"],
+"Curtains":["Home-Bedroom-Curtains|All Curtains","Home-Bedroom-Curtains-Plain|Plain Curtains","Home-Bedroom-Curtains-Patterned|Patterned Curtains","Home-Bedroom-Curtains-Rod|Curtain Rod","Home-Bedroom-Curtains-Throw|Throw Pillows","Home-Bedroom-Curtains-Pillows|Bed Pillows"],
+"Storage":["Home-Bedroom-Storage|All Storage","Home-Bedroom-Storage-Box|Storage Box","Home-Bedroom-Storage-Underbed|Under-Bed Storage","Home-Bedroom-Storage-Drawers|Drawers","Home-Bedroom-Storage-Laundry|Laundry Basket"]
+},
+"Kitchen":{
+"Cookware":["Home-Kitchen-Cookware|All Cookware","Home-Kitchen-Cookware-Pots|Pots","Home-Kitchen-Cookware-Pan|Frying Pan / Wok","Home-Kitchen-Cookware-Pressure|Pressure Pot","Home-Kitchen-Cookware-Kettle|Kettle","Home-Kitchen-Cookware-Tray|Baking Tray","Home-Kitchen-Cookware-Set|Pot Set"],
+"Utensils":["Home-Kitchen-Utensils|All Utensils","Home-Kitchen-Utensils-Cutlery|Cutlery Set","Home-Kitchen-Utensils-Cooking|Cooking Spoons","Home-Kitchen-Utensils-Plates|Plates / Bowls","Home-Kitchen-Utensils-Cups|Cups / Mugs","Home-Kitchen-Utensils-Board|Chopping Board","Home-Kitchen-Utensils-Grater|Grater / Peeler"],
+"Appliances":["Home-Kitchen-Appliances|All Appliances","Home-Kitchen-Appliances-Gas|Gas Cooker","Home-Kitchen-Appliances-Hotplate|Hot Plate","Home-Kitchen-Appliances-Blender|Blender","Home-Kitchen-Appliances-Microwave|Microwave / Oven","Home-Kitchen-Appliances-Rice|Rice Cooker / Kettle","Home-Kitchen-Appliances-Fridge|Fridge / Freezer"],
+"StorageKitchen":["Home-Kitchen-Storage|All Storage","Home-Kitchen-Storage-Containers|Containers","Home-Kitchen-Storage-Dishrack|Dish Rack","Home-Kitchen-Storage-Cabinet|Kitchen Cabinet","Home-Kitchen-Storage-Water|Water Dispenser"]
+},
+"Living":{
+"Sofa":["Home-Living-Sofa|All Sofa","Home-Living-Sofa-Seater|Sofa Seater","Home-Living-Sofa-Set|Sofa Set","Home-Living-Sofa-Armchair|Armchair","Home-Living-Sofa-Plastic|Plastic Chairs","Home-Living-Sofa-Cushions|Cushions"],
+"Tables":["Home-Living-Tables|All Tables","Home-Living-Tables-Centre|Centre Table","Home-Living-Tables-Dining|Dining Table","Home-Living-Tables-Side|Side Table","Home-Living-Tables-TV|TV Stand"],
+"Decor":["Home-Living-Decor|All Decor","Home-Living-Decor-Wallart|Wall Art","Home-Living-Decor-Clock|Wall Clock","Home-Living-Decor-Flowers|Flowers / Vases","Home-Living-Decor-Carpet|Carpet / Rug","Home-Living-Decor-Curtains|Living Curtains"],
+"Lighting":["Home-Living-Lighting|All Lighting","Home-Living-Lighting-Ceiling|Ceiling / Chandelier","Home-Living-Lighting-Wall|Wall Light","Home-Living-Lighting-Lamp|Table / Standing Lamp","Home-Living-Lighting-LED|LED Bulbs"]
+},
+"Bathroom":{
+"Bath":["Home-Bathroom-Bath|All Bath","Home-Bathroom-Bath-Shower|Shower","Home-Bathroom-Bath-Tub|Bathtub / Bucket","Home-Bathroom-Bath-Towels|Towels","Home-Bathroom-Bath-Mat|Bath Mat","Home-Bathroom-Bath-Soap|Soap Dish"],
+"Toilet":["Home-Bathroom-Toilet|All Toilet","Home-Bathroom-Toilet-Seat|Toilet Seat / WC","Home-Bathroom-Toilet-Brush|Brush / Plunger","Home-Bathroom-Toilet-Holder|Paper Holder","Home-Bathroom-Toilet-Freshener|Air Freshener"],
+"Care":["Home-Bathroom-Care|All Care","Home-Bathroom-Care-Toothbrush|Toothbrush Holder","Home-Bathroom-Care-Mirror|Bathroom Mirror","Home-Bathroom-Care-Laundry|Laundry Basket","Home-Bathroom-Care-Bucket|Bucket / Mop"]
+},
+"Backyards":{
+"Garden":["Home-Backyards-Garden|All Garden","Home-Backyards-Garden-Pots|Flower Pots","Home-Backyards-Garden-Seeds|Seeds / Plants","Home-Backyards-Garden-Soil|Soil / Fertilizer","Home-Backyards-Garden-Watering|Watering Can / Hose"],
+"Outdoor":["Home-Backyards-Outdoor|All Outdoor","Home-Backyards-Outdoor-Chairs|Outdoor Chairs","Home-Backyards-Outdoor-Table|Outdoor Table","Home-Backyards-Outdoor-Light|Outdoor Light","Home-Backyards-Outdoor-Hammock|Hammock / Swing"],
+"Tools":["Home-Backyards-Tools|All Tools","Home-Backyards-Tools-Cutlass|Cutlass / Hoe","Home-Backyards-Tools-Rake|Rake / Spade","Home-Backyards-Tools-Wheelbarrow|Wheelbarrow","Home-Backyards-Tools-Ladder|Ladder"]
+},
+"Roof":{
+"Roof":["Home-Roof-Roof|All Roof","Home-Roof-Roof-Sheet|Roofing Sheet","Home-Roof-Roof-Nails|Roof Nails","Home-Roof-Roof-Ceiling|Ceiling","Home-Roof-Roof-Tank|Water Tank"],
+"Floor":["Home-Roof-Floor|All Floor","Home-Roof-Floor-Tiles|Tiles","Home-Roof-Floor-Cement|Cement / Paint","Home-Roof-Floor-Carpet|Carpet / Rug","Home-Roof-Floor-Cleaner|Floor Cleaner / Mop"],
+"Repair":["Home-Roof-Repair|All Repair","Home-Roof-Repair-Tools|Tools","Home-Roof-Repair-Glue|Glue / Sealant","Home-Roof-Repair-Paint|Paint / Brush","Home-Roof-Repair-Ladder|Ladder"]
+},
+"Cleaning":{
+"Cleaning":["Home-Cleaning-Cleaning|All Cleaning","Home-Cleaning-Cleaning-Broom|Broom / Brush","Home-Cleaning-Cleaning-Mop|Mop / Bucket","Home-Cleaning-Cleaning-Dustpan|Dustpan","Home-Cleaning-Cleaning-Sponge|Sponge","Home-Cleaning-Cleaning-Gloves|Gloves"],
+"Detergents":["Home-Cleaning-Detergents|All Detergents","Home-Cleaning-Detergents-Powder|Washing Powder","Home-Cleaning-Detergents-Liquid|Liquid Soap","Home-Cleaning-Detergents-Bar|Bar Soap","Home-Cleaning-Detergents-Bleach|Bleach","Home-Cleaning-Detergents-Freshener|Air Freshener"],
+"Pest":["Home-Cleaning-Pest|All Pest","Home-Cleaning-Pest-Mosquito|Mosquito Spray","Home-Cleaning-Pest-Rat|Rat Poison","Home-Cleaning-Pest-Cockroach|Cockroach Spray","Home-Cleaning-Pest-Insect|Insect Killer"],
+"Laundry":["Home-Cleaning-Laundry|All Laundry","Home-Cleaning-Laundry-Machine|Washing Machine","Home-Cleaning-Laundry-Iron|Iron / Board","Home-Cleaning-Laundry-Line|Clothesline","Home-Cleaning-Laundry-Basket|Laundry Basket","Home-Cleaning-Laundry-Softener|Softener / Starch"]
+}
+};
+function setType(){
+var g=document.getElementById('group').value;
+var t=document.getElementById('type');
+t.innerHTML='<option value="">-- Select Type --</option>';
+if(!g) return;
+Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
+document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
+}
+function setSub(){
+var g=document.getElementById('group').value;
+var ty=document.getElementById('type').value;
+var s=document.getElementById('subtype');
+s.innerHTML='<option value="">-- Select Subtype --</option>';
+if(!g||!ty) return;
+DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
+}
+function showFinal(){
+var v=document.getElementById('subtype').value;
+document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+}
+</script>
+</body>
+</html>

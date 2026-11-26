@@ -640,6 +640,16 @@ def orders():
         order_products[o.id] = plist
     return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products)
 
+@app.route("/admin/add", methods=["GET", "POST"])
+def admin_add_old():
+    # Old forms in admin_add/*.html still post to /admin/add - accept them here
+    # so Fashion, Flash, Mobiles, Gaming, Electronics, Health, Office, Home, Vehicles, Machines all work
+    if request.method == "POST":
+        # Re-use the same save logic - page name does not matter for saving,
+        # category/subcategory come from the form itself
+        return admin_add_page("fashion")
+    return redirect(url_for("admin"))
+
 @app.route("/admin/add/<page>", methods=["GET", "POST"])
 def admin_add_page(page):
     if not is_admin():

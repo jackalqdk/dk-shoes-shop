@@ -1,114 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Add Gaming | DAN KABO MART</title>
+<title>Add Product - Gaming | DAN KABO MART</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#f1f1f2;color:#222;padding-bottom:90px}
-a{text-decoration:none;color:inherit}
-.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
-.back{font-size:24px}
-.top h2{font-size:16px}
-.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
-.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
-label{font-size:13px;display:block;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
-textarea{height:90px;resize:vertical}
-.row2{display:flex;gap:10px}
-.row2>div{flex:1}
-.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
-.small{font-size:12px;color:#888;margin-top:6px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
-.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottom a.active{color:#f68b1e}
+*{box-sizing:border-box}
+body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
+.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.wrap{max-width:900px;margin:15px auto;padding:0 12px}
+.panel{display:none}
+.panel.active{display:block}
+.white-box{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px}
+.group-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px}
+.group-head h3{margin:0;font-size:15px}
+.group-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.item{text-align:center;text-decoration:none;color:#222;font-size:12px}
+.item img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block}
+.item span{display:block;margin-top:4px}
+.list{background:#fff;border-radius:10px;overflow:hidden}
+.row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
+.row:last-child{border-bottom:none}
+.back{text-align:center;padding:12px}
+.back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:#777;font-size:12px}
+label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
+input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:70px}
+.btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
+.lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Gaming & Sports</h2></div>
+<div class="topbar">DAN KABO MART - ADD PRODUCT</div>
+<div class="head"><div><b style="font-size:18px">Gaming & Sports</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">Back to Admin</a></div>
+<div class="wrap">
 
-<form action="/admin/add" method="POST" enctype="multipart/form-data">
-
-<div class="box"><h3>1. Choose Exact Place</h3>
-<label>Group</label>
-<select id="group" onchange="setType()">
-<option value="">-- Select Group --</option>
-<option value="Consoles">Game Consoles</option>
-<option value="Team">Team Sport</option>
-<option value="Accessories">Accessories</option>
-<option value="Training">Training and Cardio Equipments</option>
-</select>
-
-<label>Type</label>
-<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
-
-<label>Subtype - Final Category</label>
-<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
-<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+<div class="panel active" id="panel-gaming">
+<div class="white-box"><a href="#" onclick="showAdd('Gaming','Gaming - All');return false;" style="display:flex;justify-content:space-between;text-decoration:none;color:#222;font-weight:700">All Products <span>›</span></a></div>
+<div class="white-box"><div class="group-head"><h3>Game Consoles</h3><a href="#" onclick="showAdd('Gaming-Consoles','Gaming Consoles - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('playstation');return false;"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=300&q=80"><span>PlayStati&#111;n</span></a>
+<a class="item" href="#" onclick="showCat('xbox');return false;"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=300&q=80"><span>Xb&#111;x</span></a>
+<a class="item" href="#" onclick="showCat('nintendo');return false;"><img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=300&q=80"><span>Nintend&#111;</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Team Sport</h3><a href="#" onclick="showAdd('Gaming-Team','Gaming Team - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('football');return false;"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&q=80"><span>Football</span></a>
+<a class="item" href="#" onclick="showCat('basketball');return false;"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=300&q=80"><span>Basketball</span></a>
+<a class="item" href="#" onclick="showCat('otherteam');return false;"><img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=300&q=80"><span>Other</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Accessories</h3><a href="#" onclick="showAdd('Gaming-Accessories','Gaming Accessories - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('controller');return false;"><img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80"><span>Controller</span></a>
+<a class="item" href="#" onclick="showCat('games');return false;"><img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=300&q=80"><span>Games</span></a>
+<a class="item" href="#" onclick="showCat('audiogaming');return false;"><img src="https://images.unsplash.com/photo-1599669454699-248893623440?w=300&q=80"><span>Audio</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Training and Cardio Equipments</h3><a href="#" onclick="showAdd('Gaming-Training','Gaming Training - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('weights');return false;"><img src="https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=300&q=80"><span>Weights</span></a>
+<a class="item" href="#" onclick="showCat('cardio');return false;"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=300&q=80"><span>Cardio</span></a>
+<a class="item" href="#" onclick="showCat('yoga');return false;"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=300&q=80"><span>Yoga</span></a>
+</div></div>
 </div>
 
-<div class="box"><h3>2. Product Details</h3>
-<label>Product Name</label>
-<input type="text" name="name" placeholder="Product name" required>
-<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
-<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
-<label>Brand</label><input type="text" name="brand" placeholder="e.g 【entity-PS5¦canonical_name=PS5】, 【entity-Xbox¦canonical_name=Xbox】, 【entity-Nike¦canonical_name=Nike】">
-<label>Size</label><input type="text" name="size" placeholder="e.g M,L,XL or 1TB, 500GB">
-<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
-<label>Stock</label><input type="number" name="stock" value="1">
-<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
-</div>
+<div class="panel" id="panel-playstation"><div class="card"><h2>PlayStati&#111;n</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStati&#111;n','PlayStati&#111;n - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStati&#111;n-【entity-PS5¦canonical_name=PS5】','PlayStati&#111;n 【entity-PS5¦canonical_name=PS5】');return false;">【entity-PS5¦canonical_name=PS5】 - Console - Disc / Digital <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStati&#111;n-【entity-PS4¦canonical_name=PS4】','PlayStati&#111;n 【entity-PS4¦canonical_name=PS4】');return false;">【entity-PS4¦canonical_name=PS4】 - Console - Slim / Pro <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStati&#111;n-PS3','PlayStati&#111;n PS3');return false;">PS3 - Console <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStati&#111;n-Controller','PlayStati&#111;n Controller');return false;">PS - Controller / Pad <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStati&#111;n-Games','PlayStati&#111;n Games');return false;">PS - Games - Disc <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
 
-<button class="btn" type="submit">SAVE PRODUCT</button>
+<div class="panel" id="panel-xbox"><div class="card"><h2>Xb&#111;x</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Xb&#111;x','Xb&#111;x - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Xb&#111;x-Series','Xb&#111;x Series');return false;">Xb&#111;x Series X / Series S <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Xb&#111;x-One','Xb&#111;x One');return false;">Xb&#111;x One - Console <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Xb&#111;x-Controller','Xb&#111;x Controller');return false;">Xb&#111;x - Controller / Pad <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Xb&#111;x-Games','Xb&#111;x Games');return false;">Xb&#111;x - Games - Disc <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-nintendo"><div class="card"><h2>Nintend&#111;</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Nintend&#111;','Nintend&#111; - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Nintend&#111;-Switch','Nintend&#111; Switch');return false;">Nintend&#111; Switch - OLED / Normal <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Nintend&#111;-Lite','Nintend&#111; Lite');return false;">Nintend&#111; Switch Lite <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Nintend&#111;-Controller','Nintend&#111; Controller');return false;">Nintend&#111; - Controller / Joy-Con <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Nintend&#111;-Games','Nintend&#111; Games');return false;">Nintend&#111; - Games - Cartridge <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-football"><div class="card"><h2>Football</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Football','Football - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Football-Ball','Football Ball');return false;">Football - Ball <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Football-Jersey','Football Jersey');return false;">Football Jersey - Club / National Team <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Football-Boots','Football Boots');return false;">Football Boots / Training Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Football-Socks','Football Socks');return false;">Football Socks / Shin Guard <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Football-Goal','Football Goal');return false;">Goal Post / Training Cones <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-basketball"><div class="card"><h2>Basketball</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Basketball','Basketball - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Basketball-Ball','Basketball Ball');return false;">Basketball - Ball <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Basketball-Jersey','Basketball Jersey');return false;">Basketball Jersey / Vest <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Basketball-Shoes','Basketball Shoes');return false;">Basketball Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Basketball-Hoop','Basketball Hoop');return false;">Basketball Hoop / Net <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-otherteam"><div class="card"><h2>Other Team</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Other','Other Team - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Other-Volleyball','Other Volleyball');return false;">Volleyball - Ball / Net <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Other-Handball','Other Handball');return false;">Handball / Hockey - Ball / Stick <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Other-Tennis','Other Tennis');return false;">Tennis / Badminton - Racket / Ball <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Team-Other-Table','Other Table');return false;">Table Tennis - Bat / Ball / Table <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-controller"><div class="card"><h2>Controller</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller','Controller - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-PS','Controller PS');return false;">Controller - 【entity-PS5¦canonical_name=PS5】 / 【entity-PS4¦canonical_name=PS4】 Controller <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-Xb&#111;x','Controller Xb&#111;x');return false;">Controller - Xb&#111;x Controller <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-Nintend&#111;','Controller Nintend&#111;');return false;">Controller - Nintend&#111; Joy-Con <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-PC','Controller PC');return false;">Controller - PC / Wireless Controller <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-Dock','Controller Dock');return false;">Controller - Charging Dock / Stand <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-games"><div class="card"><h2>Games</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games','Games - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-【entity-PS5¦canonical_name=PS5】','Games 【entity-PS5¦canonical_name=PS5】');return false;">【entity-PS5¦canonical_name=PS5】 Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-【entity-PS4¦canonical_name=PS4】','Games 【entity-PS4¦canonical_name=PS4】');return false;">【entity-PS4¦canonical_name=PS4】 Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-Xb&#111;x','Games Xb&#111;x');return false;">Xb&#111;x Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-Nintend&#111;','Games Nintend&#111;');return false;">Nintend&#111; Games - Cartridge <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-PC','Games PC');return false;">PC Games - Disc / Code <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-audiogaming"><div class="card"><h2>Audio</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Audio','Audio - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Audio-Wired','Audio Wired');return false;">Gaming Headset - Wired <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Audio-Wireless','Audio Wireless');return false;">Gaming Headset - Wireless / Bluetooth <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Audio-Speaker','Audio Speaker');return false;">Gaming Speaker / Sound Bar <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Audio-Mic','Audio Mic');return false;">Microphone - Gaming Mic <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-weights"><div class="card"><h2>Weights</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Weights','Weights - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Weights-Dumbbells','Weights Dumbbells');return false;">Dumbbells - Pair / Set <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Weights-Barbell','Weights Barbell');return false;">Barbell / Weight Plates <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Weights-Kettlebell','Weights Kettlebell');return false;">Kettlebell <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Weights-Bench','Weights Bench');return false;">Weight Bench / Squat Rack <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-cardio"><div class="card"><h2>Cardio</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Cardio','Cardio - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Cardio-Treadmill','Cardio Treadmill');return false;">Treadmill <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Cardio-Bike','Cardio Bike');return false;">Exercise Bike / Spinning Bike <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Cardio-Rope','Cardio Rope');return false;">Skipping Rope / Resistance Bands <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Cardio-Stepper','Cardio Stepper');return false;">Stepper / Rowing Machine <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-yoga"><div class="card"><h2>Yoga</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Yoga','Yoga - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Yoga-Mat','Yoga Mat');return false;">Yoga Mat / Exercise Mat <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Yoga-Block','Yoga Block');return false;">Yoga Block / Yoga Strap <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Yoga-Wear','Yoga Wear');return false;">Yoga Wear - Leggings / Top <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Training-Yoga-Roller','Yoga Roller');return false;">Foam Roller / Massage Ball <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-add">
+<div class="card"><h2 id="addTitle">Add Product</h2><p>Fill and Publish - it will show only in this category</p>
+<div class="lock">Posting to: <b id="addLabel">-</b><br>Code: <b id="addCode">-</b></div></div>
+<div class="card">
+<form action="/admin/add/gaming" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="category" id="f_category" value="">
+<input type="hidden" name="subcategory" id="f_subcategory" value="">
+<label>Product Name *</label><input name="name" required placeholder="e.g. PS5 Console">
+<label>Description</label><textarea name="description" placeholder="Describe the product... Condition, etc"></textarea>
+<label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="150000">
+<label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
+<label>Brand</label><input name="brand" placeholder="Brand name">
+<label>Size / Spec</label><input name="size" placeholder="e.g. Disc / Digital / New / UK Used">
+<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
+<label>More Images (optional)</label><input name="extra_images" type="file" accept="image/*" multiple>
+<button class="btn" type="submit">Publish Product</button>
 </form>
+</div>
+<div class="back"><a href="#" onclick="showCat('gaming');return false;">Back to Gaming</a></div>
+</div>
 
-<nav class="bottom">
-<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
-</nav>
-
+</div>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 <script>
-var DATA = {
-"Consoles":{
-"PlayStation":["Gaming-Consoles-PlayStation|All PlayStation","Gaming-Consoles-PlayStation-【entity-PS5¦canonical_name=PS5】|【entity-PS5¦canonical_name=PS5】 Console","Gaming-Consoles-PlayStation-PS4|PS4 Console","Gaming-Consoles-PlayStation-PS3|PS3 Console","Gaming-Consoles-PlayStation-Controller|PS Controller","Gaming-Consoles-PlayStation-Games|PS Games Disc"],
-"【entity-Xbox¦canonical_name=Xbox】":["Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】|All 【entity-Xbox¦canonical_name=Xbox】","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Series|Series X / S","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-One|【entity-Xbox¦canonical_name=Xbox】 One","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Controller|【entity-Xbox¦canonical_name=Xbox】 Controller","Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Games|【entity-Xbox¦canonical_name=Xbox】 Games Disc"],
-"Nintendo":["Gaming-Consoles-Nintendo|All Nintendo","Gaming-Consoles-Nintendo-Switch|Switch OLED / Normal","Gaming-Consoles-Nintendo-Lite|Switch Lite","Gaming-Consoles-Nintendo-Controller|Joy-Con","Gaming-Consoles-Nintendo-Games|Nintendo Games"]
-},
-"Team":{
-"Football":["Gaming-Team-Football|All Football","Gaming-Team-Football-Ball|Football Ball","Gaming-Team-Football-Jersey|Football Jersey","Gaming-Team-Football-Boots|Football Boots","Gaming-Team-Football-Socks|Socks / Shin Guard","Gaming-Team-Football-Goal|Goal Post / Cones"],
-"Basketball":["Gaming-Team-Basketball|All Basketball","Gaming-Team-Basketball-Ball|Basketball Ball","Gaming-Team-Basketball-Jersey|Basketball Jersey","Gaming-Team-Basketball-Shoes|Basketball Shoes","Gaming-Team-Basketball-Hoop|Hoop / Net"],
-"Other":["Gaming-Team-Other|All Other Team","Gaming-Team-Other-Volleyball|Volleyball","Gaming-Team-Other-Handball|Handball / Hockey","Gaming-Team-Other-Tennis|Tennis / Badminton","Gaming-Team-Other-Table|Table Tennis"]
-},
-"Accessories":{
-"Controller":["Gaming-Accessories-Controller|All Controller","Gaming-Accessories-Controller-PS|PS5 / PS4 Controller","Gaming-Accessories-Controller-Xbox|Xbox Controller","Gaming-Accessories-Controller-Nintendo|Nintendo Joy-Con","Gaming-Accessories-Controller-PC|PC / Wireless Controller","Gaming-Accessories-Controller-Dock|Charging Dock"],
-"Games":["Gaming-Accessories-Games|All Games","Gaming-Accessories-Games-PS5|PS5 Games","Gaming-Accessories-Games-PS4|PS4 Games","Gaming-Accessories-Games-Xbox|Xbox Games","Gaming-Accessories-Games-Nintendo|Nintendo Games","Gaming-Accessories-Games-PC|PC Games"],
-"Audio":["Gaming-Accessories-Audio|All Audio","Gaming-Accessories-Audio-Wired|Headset Wired","Gaming-Accessories-Audio-Wireless|Headset Wireless","Gaming-Accessories-Audio-Speaker|Speaker / Sound Bar","Gaming-Accessories-Audio-Mic|Gaming Mic"]
-},
-"Training":{
-"Weights":["Gaming-Training-Weights|All Weights","Gaming-Training-Weights-Dumbbells|Dumbbells","Gaming-Training-Weights-Barbell|Barbell / Plates","Gaming-Training-Weights-Kettlebell|Kettlebell","Gaming-Training-Weights-Bench|Bench / Squat Rack"],
-"Cardio":["Gaming-Training-Cardio|All Cardio","Gaming-Training-Cardio-Treadmill|Treadmill","Gaming-Training-Cardio-Bike|Exercise Bike","Gaming-Training-Cardio-Rope|Skipping Rope / Bands","Gaming-Training-Cardio-Stepper|Stepper / Rowing"],
-"Yoga":["Gaming-Training-Yoga|All Yoga","Gaming-Training-Yoga-Mat|Yoga Mat","Gaming-Training-Yoga-Block|Yoga Block / Strap","Gaming-Training-Yoga-Wear|Yoga Wear","Gaming-Training-Yoga-Roller|Foam Roller"]
-}
-};
-function setType(){
-var g=document.getElementById('group').value;
-var t=document.getElementById('type');
-t.innerHTML='<option value="">-- Select Type --</option>';
-if(!g) return;
-Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
-document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
-}
-function setSub(){
-var g=document.getElementById('group').value;
-var ty=document.getElementById('type').value;
-var s=document.getElementById('subtype');
-s.innerHTML='<option value="">-- Select Subtype --</option>';
-if(!g||!ty) return;
-DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
-}
-function showFinal(){
-var v=document.getElementById('subtype').value;
-document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+function showAdd(code,label){
+  document.getElementById('f_category').value=code;
+  document.getElementById('f_subcategory').value=code;
+  document.getElementById('addLabel').textContent=label;
+  document.getElementById('addCode').textContent=code;
+  document.getElementById('addTitle').textContent='Add - '+label;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-add').classList.add('active');
+  window.scrollTo({top:0});
 }
 </script>
 </body>

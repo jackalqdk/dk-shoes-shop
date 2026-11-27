@@ -1,96 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Add Machines | DAN KABO MART</title>
+<title>Add Product - Machines | DAN KABO MART</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#f1f1f2;color:#222;padding-bottom:90px}
-a{text-decoration:none;color:inherit}
-.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
-.back{font-size:24px}
-.top h2{font-size:16px}
-.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
-.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
-label{font-size:13px;display:block;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
-textarea{height:90px;resize:vertical}
-.row2{display:flex;gap:10px}
-.row2>div{flex:1}
-.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
-.small{font-size:12px;color:#888;margin-top:6px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
-.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottom a.active{color:#f68b1e}
+*{box-sizing:border-box}
+body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
+.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.wrap{max-width:900px;margin:15px auto;padding:0 12px}
+.panel{display:none}
+.panel.active{display:block}
+.white-box{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px}
+.group-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px}
+.group-head h3{margin:0;font-size:15px}
+.group-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.item{text-align:center;text-decoration:none;color:#222;font-size:12px}
+.item img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block}
+.item span{display:block;margin-top:4px}
+.list{background:#fff;border-radius:10px;overflow:hidden}
+.row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
+.row:last-child{border-bottom:none}
+.back{text-align:center;padding:12px}
+.back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:#777;font-size:12px}
+label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
+input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:70px}
+.btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
+.lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Machines & Engines</h2></div>
+<div class="topbar">DAN KABO MART - ADD PRODUCT</div>
+<div class="head"><div><b style="font-size:18px">Machines & Engines</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">Back to Admin</a></div>
+<div class="wrap">
 
-<form action="/admin/add" method="POST" enctype="multipart/form-data">
-
-<div class="box"><h3>1. Choose Exact Place</h3>
-<label>Group</label>
-<select id="group" onchange="setType()">
-<option value="">-- Select Group --</option>
-<option value="Machines">Machines</option>
-</select>
-
-<label>Type</label>
-<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
-
-<label>Subtype - Final Category</label>
-<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
-<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+<div class="panel active" id="panel-machines">
+<div class="white-box"><a href="#" onclick="showAdd('Machines','Machines - All');return false;" style="display:flex;justify-content:space-between;text-decoration:none;color:#222;font-weight:700">All Products <span>›</span></a></div>
+<div class="white-box"><div class="group-head"><h3>Machines</h3><a href="#" onclick="showAdd('Machines','Machines - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('machinesmechanics');return false;"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=300&q=80"><span>Mechanics</span></a>
+<a class="item" href="#" onclick="showCat('machineselectrics');return false;"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=300&q=80"><span>Electrics</span></a>
+<a class="item" href="#" onclick="showCat('machinesaccessories');return false;"><img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=300&q=80"><span>Accessories</span></a>
+</div></div>
 </div>
 
-<div class="box"><h3>2. Product Details</h3>
-<label>Product Name</label>
-<input type="text" name="name" placeholder="Product name" required>
-<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
-<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
-<label>Brand</label><input type="text" name="brand" placeholder="Brand">
-<label>Size / Power</label><input type="text" name="size" placeholder="e.g 5KVA, 2HP, 220V">
-<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
-<label>Stock</label><input type="number" name="stock" value="1">
-<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
-</div>
+<div class="panel" id="panel-machinesmechanics"><div class="card"><h2>Mechanics</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Machines-Mechanics','Mechanics - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Mechanics-Tools','Mechanics Tools');return false;">Tools <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Mechanics-Engine','Mechanics Engine');return false;">Engine <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Mechanics-Parts','Mechanics Parts');return false;">Parts <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Mechanics-Welding','Mechanics Welding');return false;">Welding <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('machines');return false;">Back to Machines</a></div></div>
 
-<button class="btn" type="submit">SAVE PRODUCT</button>
+<div class="panel" id="panel-machineselectrics"><div class="card"><h2>Electrics</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Machines-Electrics','Electrics - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Electrics-Motor','Electrics Motor');return false;">Motors <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Electrics-Generator','Electrics Generator');return false;">Generators <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Electrics-Wiring','Electrics Wiring');return false;">Wiring <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Electrics-Parts','Electrics Parts');return false;">Parts <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('machines');return false;">Back to Machines</a></div></div>
+
+<div class="panel" id="panel-machinesaccessories"><div class="card"><h2>Accessories - Machines</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Machines-Accessories','Accessories Machines - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Accessories-Safety','Accessories Machines Safety');return false;">Safety <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Accessories-Oil','Accessories Machines Oil');return false;">Oil / Lubricant <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Accessories-Covers','Accessories Machines Covers');return false;">Covers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Machines-Accessories-Parts','Accessories Machines Parts');return false;">Parts <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('machines');return false;">Back to Machines</a></div></div>
+
+<div class="panel" id="panel-add">
+<div class="card"><h2 id="addTitle">Add Product</h2><p>Fill and Publish - it will show only in this category</p>
+<div class="lock">Posting to: <b id="addLabel">-</b><br>Code: <b id="addCode">-</b></div></div>
+<div class="card">
+<form action="/admin/add/machines" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="category" id="f_category" value="">
+<input type="hidden" name="subcategory" id="f_subcategory" value="">
+<label>Product Name *</label><input name="name" required placeholder="e.g. Generator">
+<label>Description</label><textarea name="description" placeholder="Describe the product..."></textarea>
+<label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="150000">
+<label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
+<label>Brand</label><input name="brand" placeholder="Brand name">
+<label>Size / Spec</label><input name="size" placeholder="e.g. 5.5KVA / Petrol / Diesel">
+<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
+<label>More Images (optional)</label><input name="extra_images" type="file" accept="image/*" multiple>
+<button class="btn" type="submit">Publish Product</button>
 </form>
+</div>
+<div class="back"><a href="#" onclick="showCat('machines');return false;">Back to Machines</a></div>
+</div>
 
-<nav class="bottom">
-<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
-</nav>
-
+</div>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 <script>
-var DATA = {
-"Machines":{
-"Mechanics":["Machines-Mechanics|All Mechanics","Machines-Mechanics-Tools|Tools","Machines-Mechanics-Engine|Engine","Machines-Mechanics-Parts|Parts","Machines-Mechanics-Welding|Welding"],
-"Electrics":["Machines-Electrics|All Electrics","Machines-Electrics-Motor|Motors","Machines-Electrics-Generator|Generators","Machines-Electrics-Wiring|Wiring","Machines-Electrics-Parts|Parts"],
-"Accessories":["Machines-Accessories|All Accessories","Machines-Accessories-Safety|Safety","Machines-Accessories-Oil|Oil / Lubricant","Machines-Accessories-Covers|Covers","Machines-Accessories-Parts|Parts"]
-}
-};
-function setType(){
-var g=document.getElementById('group').value;
-var t=document.getElementById('type');
-t.innerHTML='<option value="">-- Select Type --</option>';
-if(!g) return;
-Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
-document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
-}
-function setSub(){
-var g=document.getElementById('group').value;
-var ty=document.getElementById('type').value;
-var s=document.getElementById('subtype');
-s.innerHTML='<option value="">-- Select Subtype --</option>';
-if(!g||!ty) return;
-DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
-}
-function showFinal(){
-var v=document.getElementById('subtype').value;
-document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+function showAdd(code,label){
+  document.getElementById('f_category').value=code;
+  document.getElementById('f_subcategory').value=code;
+  document.getElementById('addLabel').textContent=label;
+  document.getElementById('addCode').textContent=code;
+  document.getElementById('addTitle').textContent='Add - '+label;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-add').classList.add('active');
+  window.scrollTo({top:0});
 }
 </script>
 </body>

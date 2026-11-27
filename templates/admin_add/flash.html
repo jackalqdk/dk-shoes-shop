@@ -39,9 +39,10 @@ textarea{height:90px;resize:vertical}
 <option value="Gaming">Gaming and Sports</option>
 <option value="Electronics">Electronics and Appliances</option>
 <option value="Health">Health and Skin Care</option>
-<option value="Home">Home and Kitchen</option>
 <option value="Office">Office and School</option>
+<option value="Home">Home and Kitchen</option>
 <option value="Auto">Automobiles and Accessories</option>
+<option value="Machines">Machines and Engines</option>
 </select>
 
 <label>Type</label>
@@ -74,44 +75,82 @@ textarea{height:90px;resize:vertical}
 <script>
 var DATA = {
 "Fashion":{
-"Shoes":["Flash-Fashion-Shoes|Flash Sneakers / Shoes"],
-"Bags":["Flash-Fashion-Bags|Flash Bags"],
-"Watches":["Flash-Fashion-Watches|Flash Watches"]
+"Mens-Shoes":["Flash-Fashion-Mens-Shoes|All Mens Shoes","Flash-Fashion-Mens-Shoes-Sneakers|Fashion Sneakers","Flash-Fashion-Mens-Shoes-Boots|Boots","Flash-Fashion-Mens-Shoes-Sandal|Sandal","Flash-Fashion-Mens-Shoes-Slipper|Slipper","Flash-Fashion-Mens-Shoes-Cover|Cover Shoe","Flash-Fashion-Mens-Shoes-Loafers|Loafers","Flash-Fashion-Mens-Shoes-Canvas|Canvas","Flash-Fashion-Mens-Shoes-Corporate|Corporate","Flash-Fashion-Mens-Shoes-Sports|Sports"],
+"Mens-Clothing":["Flash-Fashion-Mens-Clothing|All Mens Clothing","Flash-Fashion-Mens-Clothing-Babban-Riga|Babban Riga","Flash-Fashion-Mens-Clothing-Kaftan|Kaftan","Flash-Fashion-Mens-Clothing-Agbada|Agbada","Flash-Fashion-Mens-Clothing-Senator|Senator","Flash-Fashion-Mens-Clothing-Dashiki|Dashiki","Flash-Fashion-Mens-Clothing-Jalabiya|Jalabiya","Flash-Fashion-Mens-Clothing-Buba-Sokoto|Buba Sokoto"],
+"Mens-Bags":["Flash-Fashion-Mens-Bags|All Mens Bags","Flash-Fashion-Mens-Bags-Backpacks|Backpacks","Flash-Fashion-Mens-Bags-Messenger|Messenger","Flash-Fashion-Mens-Bags-Briefcases|Briefcases","Flash-Fashion-Mens-Bags-Duffel|Duffel","Flash-Fashion-Mens-Bags-Crossbody|Crossbody","Flash-Fashion-Mens-Bags-Tote|Tote","Flash-Fashion-Mens-Bags-Laptop|Laptop","Flash-Fashion-Mens-Bags-Waist|Waist","Flash-Fashion-Mens-Bags-Travel|Travel"],
+"Mens-Caps":["Flash-Fashion-Mens-Caps|All Mens Caps"],
+"Mens-Watches":["Flash-Fashion-Mens-Watches|All Mens Watches"],
+"Mens-Perfume":["Flash-Fashion-Mens-Perfume|All Mens Perfume"],
+"Womens-Shoes":["Flash-Fashion-Womens-Shoes|All Womens Shoes","Flash-Fashion-Womens-Shoes-Sneakers|Sneakers","Flash-Fashion-Womens-Shoes-Heels|Heels","Flash-Fashion-Womens-Shoes-Sandal|Sandal","Flash-Fashion-Womens-Shoes-Slipper|Slipper","Flash-Fashion-Womens-Shoes-Cover|Cover Shoe"],
+"Womens-Bags":["Flash-Fashion-Womens-Bags|All Womens Bags","Flash-Fashion-Womens-Bags-Handbags|Handbags","Flash-Fashion-Womens-Bags-Clutches|Clutches","Flash-Fashion-Womens-Bags-Tote|Tote","Flash-Fashion-Womens-Bags-Crossbody|Crossbody"],
+"Womens-Clothing":["Flash-Fashion-Womens-Clothing|All Womens Clothing","Flash-Fashion-Womens-Clothing-Gown|Gown","Flash-Fashion-Womens-Clothing-Abaya|Abaya","Flash-Fashion-Womens-Clothing-Hijab|Hijab / Scarf"],
+"Womens-Hijab":["Flash-Fashion-Womens-Hijab|All Hijab / Scarf"],
+"Womens-Watches":["Flash-Fashion-Womens-Watches|All Womens Watches / Jewelry"],
+"Kids-Shoes":["Flash-Fashion-Kids-Shoes|All Kids Shoes"],
+"Kids-Clothing":["Flash-Fashion-Kids-Clothing|All Kids Clothing"],
+"Kids-Toys":["Flash-Fashion-Kids-Toys|All Kids Toys"],
+"Kids-Bags":["Flash-Fashion-Kids-Bags|All Kids Bags"],
+"Other-Caps":["Flash-Fashion-Other-Caps|All Other Caps"],
+"Other-Belts":["Flash-Fashion-Other-Belts|All Belts / Glasses"],
+"Other-Traditional":["Flash-Fashion-Other-Traditional|All Traditional Wear"]
 },
 "Mobiles":{
-"Phones":["Flash-Mobiles-Phones|Flash Smartphones"],
-"Laptops":["Flash-Mobiles-Laptops|Flash Laptops"],
-"Accessories":["Flash-Mobiles-Accessories|Flash Accessories"]
+"Smartphones":["Flash-Mobiles-Smartphones-【entity-Samsung¦canonical_name=Samsung】|【entity-Samsung¦canonical_name=Samsung】","Flash-Mobiles-Smartphones-iPhone|iPhone","Flash-Mobiles-Smartphones-【entity-Tecno¦canonical_name=Tecno】|【entity-Tecno¦canonical_name=Tecno】","Flash-Mobiles-Smartphones-Infinix|Infinix","Flash-Mobiles-Smartphones-Itel|Itel","Flash-Mobiles-Smartphones-Others|Other Brands"],
+"Tablets":["Flash-Mobiles-Tablets-【entity-Samsung¦canonical_name=Samsung】|【entity-Samsung¦canonical_name=Samsung】 Tablet","Flash-Mobiles-Tablets-iPad|iPad","Flash-Mobiles-Tablets-Others|Other Tablets"],
+"Accessories":["Flash-Mobiles-Accessories-Charger|Charger / Cable","Flash-Mobiles-Accessories-Case|Case / Cover","Flash-Mobiles-Accessories-Earphone|Earphone / AirPods","Flash-Mobiles-Accessories-Powerbank|Power Bank"],
+"Computer":["Flash-Mobiles-Computer-Laptop|Laptop","Flash-Mobiles-Computer-Desktop|Desktop / Monitor","Flash-Mobiles-Computer-Keyboard|Keyboard / Mouse"]
 },
 "Gaming":{
-"Consoles":["Flash-Gaming-Consoles|Flash Consoles"],
-"Football":["Flash-Gaming-Football|Flash Football"],
-"Weights":["Flash-Gaming-Weights|Flash Weights"]
+"Consoles-【entity-PlayStation¦canonical_name=PlayStation】":["Flash-Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS5¦canonical_name=PS5】|【entity-PS5¦canonical_name=PS5】 - Console","Flash-Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS4¦canonical_name=PS4】|【entity-PS4¦canonical_name=PS4】 - Console","Flash-Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Controller|PS Controller","Flash-Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Games|PS Games"],
+"Consoles-【entity-Xbox¦canonical_name=Xbox】":["Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Series|【entity-Xbox¦canonical_name=Xbox】 Series X / S","Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-One|【entity-Xbox¦canonical_name=Xbox】 One","Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Controller|【entity-Xbox¦canonical_name=Xbox】 Controller","Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Games|【entity-Xbox¦canonical_name=Xbox】 Games"],
+"Consoles-Nintendo":["Flash-Gaming-Consoles-Nintendo-Switch|Nintendo Switch","Flash-Gaming-Consoles-Nintendo-Controller|Nintendo Controller","Flash-Gaming-Consoles-Nintendo-Games|Nintendo Games"],
+"Team-Football":["Flash-Gaming-Team-Football|Football - Ball / Jersey / Boots"],
+"Team-Basketball":["Flash-Gaming-Team-Basketball|Basketball - Ball / Jersey / Shoes"],
+"Team-Other":["Flash-Gaming-Team-Other|Other - Volleyball / Tennis / Table Tennis"],
+"Accessories":["Flash-Gaming-Accessories-Controller|Controller","Flash-Gaming-Accessories-Games|Games - 【entity-PS5¦canonical_name=PS5】 / 【entity-PS4¦canonical_name=PS4】 / 【entity-Xbox¦canonical_name=Xbox】 / Nintendo","Flash-Gaming-Accessories-Audio|Audio - Headset / Speaker / Mic"],
+"Training":["Flash-Gaming-Training-Weights|Weights - Dumbbells / Barbell / Kettlebell","Flash-Gaming-Training-Cardio|Cardio - Treadmill / Bike / Rope","Flash-Gaming-Training-Yoga|Yoga - Mat / Block / Wear"]
 },
 "Electronics":{
-"TV":["Flash-Electronics-TV|Flash TV"],
-"Blender":["Flash-Electronics-Blender|Flash Blender"],
-"Fans":["Flash-Electronics-Fans|Flash Fans"]
+"TV":["Flash-Electronics-TV-Smart|Smart TV","Flash-Electronics-TV-LED|LED TV","Flash-Electronics-TV-Decoder|Decoder / Receiver"],
+"Audio":["Flash-Electronics-Audio-Speaker|Speaker / Sound Bar","Flash-Electronics-Audio-Headphone|Headphone / Earphone"],
+"Kitchen":["Flash-Electronics-Kitchen-Blender|Blender / Grinder","Flash-Electronics-Kitchen-Microwave|Microwave / Oven","Flash-Electronics-Kitchen-Kettle|Kettle / Rice Cooker"],
+"Home":["Flash-Electronics-Home-Fans|Fans","Flash-Electronics-Home-Fridge|Fridge / Freezer","Flash-Electronics-Home-Iron|Iron / Washing Machine"]
 },
 "Health":{
-"Skincare":["Flash-Health-Skincare|Flash Skincare"],
-"Makeup":["Flash-Health-Makeup|Flash Makeup"],
-"Vitamins":["Flash-Health-Vitamins|Flash Vitamins"]
-},
-"Home":{
-"Sofa":["Flash-Home-Sofa|Flash Sofa"],
-"Cookware":["Flash-Home-Cookware|Flash Cookware"],
-"Bed":["Flash-Home-Bed|Flash Bed"]
+"Medicines":["Flash-Health-Medicines-Pain|Pain - Paracetamol / Ibuprofen / Headache / Balm","Flash-Health-Medicines-Vitamins|Vitamins - C / D / Iron / Calcium","Flash-Health-Medicines-Cold|Cold & Flu - Tablets / Cough Syrup / Lozenges","Flash-Health-Medicines-FirstAid|First Aid - Plaster / Antiseptic / Box"],
+"Herbal":["Flash-Health-Herbal-Drinks|Herbal Drinks - Small / Big / Bitter / Ginger","Flash-Health-Herbal-Oils|Herbal Oils - Blackseed / Coconut / Olive / Shea","Flash-Health-Herbal-Traditional|Traditional - Powder / Roots / Soap","Flash-Health-Herbal-Supplements|Supplements - Protein / Collagen / Capsules"],
+"Skin":["Flash-Health-Skin-Face|Face - Wash / Cream / Serum / Mask / Sunscreen","Flash-Health-Skin-Body|Body - Lotion / Oil / Wash / Scrub","Flash-Health-Skin-Treatment|Treatment - Acne / Dark Spots / Eczema"],
+"Makeups":["Flash-Health-Makeups-Face|Face - Foundation / Concealer / Powder","Flash-Health-Makeups-Eyes|Eyes - Shadow / Liner / Brow / Lashes","Flash-Health-Makeups-Lips|Lips - Lipstick / Gloss / Liner / Balm","Flash-Health-Makeups-Tools|Tools - Brushes / Blender / Mirror"],
+"Hair":["Flash-Health-Hair-Hair|Hair - Oil / Shampoo / Cream / Dye / Wigs / Tools","Flash-Health-Hair-Oral|Oral - Paste / Brush / Mouthwash / Whitening","Flash-Health-Hair-Beard|Beard - Oil / Wash / Trimmer / Aftershave"],
+"Personal":["Flash-Health-Personal-Bath|Bath - Soap / Gel / Sponge / Towel","Flash-Health-Personal-Deodorant|Deodorant - Roll-On / Spray / Stick / Perfume","Flash-Health-Personal-Baby|Baby - Soap / Powder / Diapers / Shampoo"],
+"Care":["Flash-Health-Care-Devices|Devices - BP / Sugar / Thermometer / Scale","Flash-Health-Care-Support|Support - Knee / Back / Crutches / Glasses","Flash-Health-Care-Fitness|Fitness - Weights / Bands / Mat / Bottle"]
 },
 "Office":{
-"Backpack":["Flash-Office-Backpack|Flash Backpack"],
-"Books":["Flash-Office-Books|Flash Books"],
-"Tables":["Flash-Office-Tables|Flash Tables"]
+"Supplies":["Flash-Office-Supplies-Writing|Writing - Pens / Pencils / Markers / Erasers","Flash-Office-Supplies-Paper|Paper - Exercise / A4 / Cardboard / Sticky","Flash-Office-Supplies-Files|Files - Flat / Folders / Wallets / Stapler","Flash-Office-Supplies-Tools|Tools - Scissors / Tape / Calculator / Stamp"],
+"Electronics":["Flash-Office-Electronics-Computers|Computers - Desktop / Laptop / Keyboard / Printer","Flash-Office-Electronics-Power|Power - Extension / Power Bank / Charger / Battery","Flash-Office-Electronics-Audio|Audio - Speakers / Headphones / Mic / Radio","Flash-Office-Electronics-Machines|Machines - Photocopy / Laminating / Shredder / Projector"],
+"Furniture":["Flash-Office-Furniture-Tables|Tables - Office / Conference / Computer / Student","Flash-Office-Furniture-Chairs|Chairs - Office / Visitor / Student / Stool","Flash-Office-Furniture-Storage|Storage - Cabinet / Bookshelf / Box / Whiteboard"],
+"Books":["Flash-Office-Books-Textbooks|Textbooks - Primary / Secondary / University / Exam","Flash-Office-Books-Story|Story - Children / Novels / Comics","Flash-Office-Books-Learning|Learning - Toys / Flashcards / Drawing / Dictionaries"],
+"Bags":["Flash-Office-Bags-Backpacks|Backpacks - Primary / Secondary / University / Trolley","Flash-Office-Bags-Lunch|Lunch - Box / Bottle / Bag / Cutlery"]
+},
+"Home":{
+"Bedroom":["Flash-Home-Bedroom-Bed|Bed - Frame / Mattress / Pillows / Sheets / Net","Flash-Home-Bedroom-Wardrobe|Wardrobe - Wooden / Metal / Rack / Shoe / Mirror","Flash-Home-Bedroom-Bedside|Bedside - Table / Lamp / Clock","Flash-Home-Bedroom-Curtains|Curtains - Plain / Patterned / Rod / Pillows","Flash-Home-Bedroom-Storage|Storage - Box / Under-Bed / Drawers"],
+"Kitchen":["Flash-Home-Kitchen-Cookware|Cookware - Pots / Pan / Pressure / Kettle","Flash-Home-Kitchen-Utensils|Utensils - Cutlery / Plates / Cups / Board","Flash-Home-Kitchen-Appliances|Appliances - Gas / Hotplate / Blender / Microwave","Flash-Home-Kitchen-Storage|Storage - Containers / Dish Rack / Cabinet / Water"],
+"Living":["Flash-Home-Living-Sofa|Sofa - Seater / Set / Armchair / Plastic / Cushions","Flash-Home-Living-Tables|Tables - Centre / Dining / Side / TV","Flash-Home-Living-Decor|Decor - Wall Art / Clock / Flowers / Carpet","Flash-Home-Living-Lighting|Lighting - Ceiling / Wall / Lamp / LED"],
+"Bathroom":["Flash-Home-Bathroom-Bath|Bath - Shower / Tub / Towels / Mat / Soap","Flash-Home-Bathroom-Toilet|Toilet - Seat / Brush / Holder / Freshener","Flash-Home-Bathroom-Care|Care - Toothbrush / Mirror / Laundry / Bucket"],
+"Backyards":["Flash-Home-Backyards-Garden|Garden - Pots / Seeds / Soil / Watering","Flash-Home-Backyards-Outdoor|Outdoor - Chairs / Table / Light / Hammock","Flash-Home-Backyards-Tools|Tools - Cutlass / Rake / Wheelbarrow / Ladder"],
+"Roof":["Flash-Home-Roof-Roof|Roof - Sheet / Nails / Ceiling / Tank","Flash-Home-Roof-Floor|Floor - Tiles / Cement / Carpet / Cleaner","Flash-Home-Roof-Repair|Repair - Tools / Glue / Paint / Ladder"],
+"Cleaning":["Flash-Home-Cleaning-Cleaning|Cleaning - Broom / Mop / Dustpan / Sponge","Flash-Home-Cleaning-Detergents|Detergents - Powder / Liquid / Bar / Bleach","Flash-Home-Cleaning-Pest|Pest - Mosquito / Rat / Cockroach / Insect","Flash-Home-Cleaning-Laundry|Laundry - Machine / Iron / Line / Basket"]
 },
 "Auto":{
-"Parts":["Flash-Auto-Parts|Flash Car Parts"],
-"Motorcycle":["Flash-Auto-Motorcycle|Flash Motorcycle"],
-"Bicycle":["Flash-Auto-Bicycle|Flash Bicycle"]
+"Cars":["Flash-Auto-Cars-Parts|Car - Parts","Flash-Auto-Cars-Accessories|Car - Accessories"],
+"Motorcycle":["Flash-Auto-Motorcycle-Parts|Motorcycle - Parts","Flash-Auto-Motorcycle-Accessories|Motorcycle - Accessories"],
+"Bicycle":["Flash-Auto-Bicycle-Parts|Bicycle - Parts","Flash-Auto-Bicycle-Accessories|Bicycle - Accessories"],
+"Vehicles":["Flash-Auto-Vehicles-Cars|Cars - Sedan / SUV / Bus / Truck","Flash-Auto-Vehicles-Motorcycles|Motorcycles - Standard / Scooter / Sports","Flash-Auto-Vehicles-Bicycles|Bicycles - Kids / Adult / Mountain"]
+},
+"Machines":{
+"Mechanics":["Flash-Machines-Mechanics-Tools|Tools","Flash-Machines-Mechanics-Engine|Engine","Flash-Machines-Mechanics-Parts|Parts","Flash-Machines-Mechanics-Welding|Welding"],
+"Electrics":["Flash-Machines-Electrics-Motor|Motors","Flash-Machines-Electrics-Generator|Generators","Flash-Machines-Electrics-Wiring|Wiring","Flash-Machines-Electrics-Parts|Parts"],
+"Accessories":["Flash-Machines-Accessories-Safety|Safety","Flash-Machines-Accessories-Oil|Oil / Lubricant","Flash-Machines-Accessories-Covers|Covers","Flash-Machines-Accessories-Parts|Parts"]
 }
 };
 function setType(){

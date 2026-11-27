@@ -1,137 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Add Home | DAN KABO MART</title>
+<title>Add Product - Home | DAN KABO MART</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#f1f1f2;color:#222;padding-bottom:90px}
-a{text-decoration:none;color:inherit}
-.top{background:#fff;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}
-.back{font-size:24px}
-.top h2{font-size:16px}
-.box{background:#fff;margin:10px;border-radius:6px;padding:14px}
-.box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
-label{font-size:13px;display:block;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff;outline:none}
-textarea{height:90px;resize:vertical}
-.row2{display:flex;gap:10px}
-.row2>div{flex:1}
-.btn{width:calc(100% - 20px);margin:10px;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
-.small{font-size:12px;color:#888;margin-top:6px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
-.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottom a.active{color:#f68b1e}
+*{box-sizing:border-box}
+body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
+.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.wrap{max-width:900px;margin:15px auto;padding:0 12px}
+.panel{display:none}
+.panel.active{display:block}
+.white-box{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px}
+.group-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px}
+.group-head h3{margin:0;font-size:15px}
+.group-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.item{text-align:center;text-decoration:none;color:#222;font-size:12px}
+.item img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block}
+.item span{display:block;margin-top:4px}
+.list{background:#fff;border-radius:10px;overflow:hidden}
+.row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
+.row:last-child{border-bottom:none}
+.back{text-align:center;padding:12px}
+.back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:#777;font-size:12px}
+label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
+input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:70px}
+.btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
+.lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="top"><a href="/admin" class="back">←</a><h2>Add Product - Home & Kitchen</h2></div>
+<div class="topbar">DAN KABO MART - ADD PRODUCT</div>
+<div class="head"><div><b style="font-size:18px">Home & Kitchen</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">Back to Admin</a></div>
+<div class="wrap">
 
-<form action="/admin/add" method="POST" enctype="multipart/form-data">
-
-<div class="box"><h3>1. Choose Exact Place</h3>
-<label>Group</label>
-<select id="group" onchange="setType()">
-<option value="">-- Select Group --</option>
-<option value="Bedroom">Bedroom</option>
-<option value="Kitchen">Kitchen</option>
-<option value="Living">Living Room</option>
-<option value="Bathroom">Bathroom</option>
-<option value="Backyards">Backyards / Garden</option>
-<option value="Roof">Roof / Ground</option>
-<option value="Cleaning">Household Cleaning</option>
-</select>
-
-<label>Type</label>
-<select id="type" onchange="setSub()"><option value="">-- Select Type First --</option></select>
-
-<label>Subtype - Final Category</label>
-<select id="subtype" name="category" onchange="showFinal()"><option value="">-- Select Subtype --</option></select>
-<div class="small" id="finalShow">Final category will show here. Product will save ONLY there.</div>
+<div class="panel active" id="panel-home">
+<div class="white-box"><a href="#" onclick="showAdd('Home','Home - All');return false;" style="display:flex;justify-content:space-between;text-decoration:none;color:#222;font-weight:700">All Products <span>›</span></a></div>
+<div class="white-box"><div class="group-head"><h3>Bedroom</h3><a href="#" onclick="showAdd('Home-Bedroom','Home Bedroom - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('bed');return false;"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=300&q=80"><span>Bed</span></a>
+<a class="item" href="#" onclick="showCat('wardrobe');return false;"><img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=300&q=80"><span>Wardrobe</span></a>
+<a class="item" href="#" onclick="showCat('bedside');return false;"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=300&q=80"><span>Bedside</span></a>
+<a class="item" href="#" onclick="showCat('curtains');return false;"><img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=300&q=80"><span>Curtains & Pillows</span></a>
+<a class="item" href="#" onclick="showCat('storagebedroom');return false;"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=300&q=80"><span>Storage</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Kitchen</h3><a href="#" onclick="showAdd('Home-Kitchen','Home Kitchen - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('cookware');return false;"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&q=80"><span>Cookware</span></a>
+<a class="item" href="#" onclick="showCat('utensils');return false;"><img src="https://images.unsplash.com/photo-1584990347449-a2d4c2c7d1e1?w=300&q=80"><span>Utensils</span></a>
+<a class="item" href="#" onclick="showCat('kitchenappliances');return false;"><img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=300&q=80"><span>Appliances</span></a>
+<a class="item" href="#" onclick="showCat('storagekitchen');return false;"><img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=300&q=80"><span>Storage</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Living Room</h3><a href="#" onclick="showAdd('Home-Living','Home Living - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('sofa');return false;"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80"><span>Sofa & Chairs</span></a>
+<a class="item" href="#" onclick="showCat('tablesliving');return false;"><img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=300&q=80"><span>Tables</span></a>
+<a class="item" href="#" onclick="showCat('decor');return false;"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=300&q=80"><span>Decor</span></a>
+<a class="item" href="#" onclick="showCat('lighting');return false;"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=300&q=80"><span>Lighting</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Bathroom</h3><a href="#" onclick="showAdd('Home-Bathroom','Home Bathroom - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('bath');return false;"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=300&q=80"><span>Bath</span></a>
+<a class="item" href="#" onclick="showCat('toilet');return false;"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&q=80"><span>Toilet</span></a>
+<a class="item" href="#" onclick="showCat('carebathroom');return false;"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&q=80"><span>Care</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Backyards / Garden</h3><a href="#" onclick="showAdd('Home-Backyards','Home Backyards - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('garden');return false;"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&q=80"><span>Garden</span></a>
+<a class="item" href="#" onclick="showCat('outdoor');return false;"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=300&q=80"><span>Outdoor</span></a>
+<a class="item" href="#" onclick="showCat('toolsgarden');return false;"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&q=80"><span>Tools</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Roof / Ground</h3><a href="#" onclick="showAdd('Home-Roof','Home Roof - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('roof');return false;"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=300&q=80"><span>Roof</span></a>
+<a class="item" href="#" onclick="showCat('floor');return false;"><img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=300&q=80"><span>Floor</span></a>
+<a class="item" href="#" onclick="showCat('repair');return false;"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=300&q=80"><span>Repair</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Household Cleaning</h3><a href="#" onclick="showAdd('Home-Cleaning','Home Cleaning - All');return false;">Add All</a></div><div class="grid">
+<a class="item" href="#" onclick="showCat('cleaning');return false;"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&q=80"><span>Cleaning</span></a>
+<a class="item" href="#" onclick="showCat('detergents');return false;"><img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=300&q=80"><span>Detergents</span></a>
+<a class="item" href="#" onclick="showCat('pest');return false;"><img src="https://images.unsplash.com/photo-1587334274328-64186a80aeee?w=300&q=80"><span>Pest</span></a>
+<a class="item" href="#" onclick="showCat('laundry');return false;"><img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=300&q=80"><span>Laundry</span></a>
+</div></div>
 </div>
 
-<div class="box"><h3>2. Product Details</h3>
-<label>Product Name</label>
-<input type="text" name="name" placeholder="Product name" required>
-<div class="row2"><div><label>Price ₦</label><input type="number" name="price" required></div>
-<div><label>Old Price ₦</label><input type="number" name="old_price"></div></div>
-<label>Brand</label><input type="text" name="brand" placeholder="Brand">
-<label>Size</label><input type="text" name="size" placeholder="e.g 6x6, 3 Seater, 5L">
-<label>Description</label><textarea name="description" placeholder="Write description"></textarea>
-<label>Stock</label><input type="number" name="stock" value="1">
-<label>Product Images</label><input type="file" name="images" multiple accept="image/*">
-</div>
+<div class="panel" id="panel-bed"><div class="card"><h2>Bed</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bed','Bed - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bed-Frame','Bed Frame');return false;">Bed Frame - Single / Double <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bed-Wooden','Bed Wooden');return false;">Bed Frame - Wooden / Metal <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bed-Mattress','Bed Mattress');return false;">Mattress - Foam / Spring <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bed-Pillows','Bed Pillows');return false;">Pillows / Bolsters <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bed-Sheets','Bed Sheets');return false;">Bed Sheets / Duvet / Blanket <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bed-Net','Bed Net');return false;">Mosquito Net / Bed Net <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
 
-<button class="btn" type="submit">SAVE PRODUCT</button>
+<div class="panel" id="panel-wardrobe"><div class="card"><h2>Wardrobe</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Wardrobe','Wardrobe - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Wardrobe-Wooden','Wardrobe Wooden');return false;">Wardrobe - Wooden <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Wardrobe-Metal','Wardrobe Metal');return false;">Wardrobe - Metal / Sliding Door <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Wardrobe-Rack','Wardrobe Rack');return false;">Clothes Rack / Hangers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Wardrobe-Shoe','Wardrobe Shoe');return false;">Shoe Rack / Shoe Cabinet <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Wardrobe-Mirror','Wardrobe Mirror');return false;">Mirror - Full / Dressing Mirror <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-bedside"><div class="card"><h2>Bedside</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bedside','Bedside - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bedside-Table','Bedside Table');return false;">Bedside Table / Drawer <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bedside-Lamp','Bedside Lamp');return false;">Bedside Lamp <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bedside-Clock','Bedside Clock');return false;">Alarm Clock <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Bedside-Stand','Bedside Stand');return false;">Phone Charger Stand / Organiser <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-curtains"><div class="card"><h2>Curtains & Pillows</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Curtains','Curtains - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Curtains-Plain','Curtains Plain');return false;">Curtains - Plain Curtains <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Curtains-Patterned','Curtains Patterned');return false;">Curtains - Patterned / Flower Curtains <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Curtains-Rod','Curtains Rod');return false;">Curtain Rod / Hooks / Tiebacks <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Curtains-Throw','Curtains Throw');return false;">Throw Pillows / Cushions <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Curtains-Pillows','Curtains Pillows');return false;">Bed Pillows / Neck Pillows <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-storagebedroom"><div class="card"><h2>Storage - Bedroom</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Storage','Storage Bedroom - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Storage-Box','Storage Bedroom Box');return false;">Storage Box / Basket <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Storage-Underbed','Storage Bedroom Underbed');return false;">Under-Bed Storage <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Storage-Drawers','Storage Bedroom Drawers');return false;">Drawers / Chest of Drawers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bedroom-Storage-Laundry','Storage Bedroom Laundry');return false;">Laundry Basket <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-cookware"><div class="card"><h2>Cookware</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Cookware','Cookware - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Cookware-Pots','Cookware Pots');return false;">Pots - Aluminium / Non-Stick Pots <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Cookware-Pan','Cookware Pan');return false;">Frying Pan / Wok <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Cookware-Pressure','Cookware Pressure');return false;">Pressure Pot / Cooker <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Cookware-Kettle','Cookware Kettle');return false;">Kettle - Stovetop Kettle <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Cookware-Tray','Cookware Tray');return false;">Baking Tray / Oven Pan <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Cookware-Set','Cookware Set');return false;">Pot Set - Complete Set <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-utensils"><div class="card"><h2>Utensils</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Utensils','Utensils - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Utensils-Cutlery','Utensils Cutlery');return false;">Spoons / Forks / Knives - Cutlery Set <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Utensils-Cooking','Utensils Cooking');return false;">Cooking Spoons / Spatula / Ladle <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Utensils-Plates','Utensils Plates');return false;">Plates / Bowls <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Utensils-Cups','Utensils Cups');return false;">Cups / Mugs / Glasses <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Utensils-Board','Utensils Board');return false;">Chopping Board / Knife Set <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Utensils-Grater','Utensils Grater');return false;">Grater / Peeler / Sieve <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-kitchenappliances"><div class="card"><h2>Appliances - Kitchen</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Appliances','Kitchen Appliances - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Appliances-Gas','Kitchen Appliances Gas');return false;">Gas Cooker / Stove <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Appliances-Hotplate','Kitchen Appliances Hotplate');return false;">Hot Plate / Electric Stove <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Appliances-Blender','Kitchen Appliances Blender');return false;">Blender / Grinder <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Appliances-Microwave','Kitchen Appliances Microwave');return false;">Microwave / Oven <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Appliances-Rice','Kitchen Appliances Rice');return false;">Rice Cooker / Electric Kettle <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Appliances-Fridge','Kitchen Appliances Fridge');return false;">Fridge / Freezer - Small / Big <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-storagekitchen"><div class="card"><h2>Storage - Kitchen</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Storage','Storage Kitchen - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Storage-Containers','Storage Kitchen Containers');return false;">Food Containers / Storage Jars <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Storage-Dishrack','Storage Kitchen Dishrack');return false;">Dish Rack / Plate Rack <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Storage-Cabinet','Storage Kitchen Cabinet');return false;">Kitchen Cabinet / Shelf <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Kitchen-Storage-Water','Storage Kitchen Water');return false;">Water Dispenser / Water Drum / Jerry Can <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-sofa"><div class="card"><h2>Sofa & Chairs</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Living-Sofa','Sofa - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Sofa-Seater','Sofa Seater');return false;">Sofa - 3 Seater / 2 Seater / 1 Seater <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Sofa-Set','Sofa Set');return false;">Sofa Set - Complete Set <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Sofa-Armchair','Sofa Armchair');return false;">Armchair / Accent Chair <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Sofa-Plastic','Sofa Plastic');return false;">Plastic Chairs / Folding Chairs <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Sofa-Cushions','Sofa Cushions');return false;">Cushions / Throw Pillows <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-tablesliving"><div class="card"><h2>Tables - Living</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Living-Tables','Tables Living - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Tables-Centre','Tables Living Centre');return false;">Centre Table / Coffee Table <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Tables-Dining','Tables Living Dining');return false;">Dining Table + Chairs <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Tables-Side','Tables Living Side');return false;">Side Table / Corner Table <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Tables-TV','Tables Living TV');return false;">TV Stand / TV Table <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-decor"><div class="card"><h2>Decor</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Living-Decor','Decor - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Decor-Wallart','Decor Wallart');return false;">Wall Art / Frames / Pictures <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Decor-Clock','Decor Clock');return false;">Wall Clock <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Decor-Flowers','Decor Flowers');return false;">Artificial Flowers / Vases <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Decor-Carpet','Decor Carpet');return false;">Carpet / Rug / Mat <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Decor-Curtains','Decor Curtains');return false;">Curtains - Living Room Curtains <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-lighting"><div class="card"><h2>Lighting</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Living-Lighting','Lighting - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Lighting-Ceiling','Lighting Ceiling');return false;">Ceiling Light / Chandelier <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Lighting-Wall','Lighting Wall');return false;">Wall Light <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Lighting-Lamp','Lighting Lamp');return false;">Table Lamp / Standing Lamp <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Living-Lighting-LED','Lighting LED');return false;">LED Bulbs / Rechargeable Light <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-bath"><div class="card"><h2>Bath - Bathroom</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Bath','Bath - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Bath-Shower','Bath Shower');return false;">Shower / Shower Head <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Bath-Tub','Bath Tub');return false;">Bathtub / Bath Bucket <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Bath-Towels','Bath Towels');return false;">Towels - Bath Towel / Face Towel <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Bath-Mat','Bath Mat');return false;">Bath Mat / Bathroom Mat <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Bath-Soap','Bath Soap');return false;">Soap Dish / Soap Dispenser <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-toilet"><div class="card"><h2>Toilet</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Toilet','Toilet - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Toilet-Seat','Toilet Seat');return false;">Toilet Seat / WC <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Toilet-Brush','Toilet Brush');return false;">Toilet Brush / Plunger <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Toilet-Holder','Toilet Holder');return false;">Toilet Paper Holder <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Toilet-Freshener','Toilet Freshener');return false;">Air Freshener - Bathroom <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-carebathroom"><div class="card"><h2>Care - Bathroom</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Care','Care Bathroom - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Care-Toothbrush','Care Bathroom Toothbrush');return false;">Toothbrush / Toothpaste Holder <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Care-Mirror','Care Bathroom Mirror');return false;">Mirror - Bathroom Mirror <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Care-Laundry','Care Bathroom Laundry');return false;">Laundry Basket - Bathroom <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Bathroom-Care-Bucket','Care Bathroom Bucket');return false;">Bucket / Mop - Bathroom Cleaning <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-garden"><div class="card"><h2>Garden</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Garden','Garden - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Garden-Pots','Garden Pots');return false;">Flower Pots / Plant Pots <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Garden-Seeds','Garden Seeds');return false;">Seeds / Seedlings / Plants <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Garden-Soil','Garden Soil');return false;">Garden Soil / Fertilizer <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Garden-Watering','Garden Watering');return false;">Watering Can / Hose <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-outdoor"><div class="card"><h2>Outdoor</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Outdoor','Outdoor - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Outdoor-Chairs','Outdoor Chairs');return false;">Outdoor Chairs / Benches <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Outdoor-Table','Outdoor Table');return false;">Outdoor Table / Umbrella <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Outdoor-Light','Outdoor Light');return false;">Outdoor Light / Solar Light <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Outdoor-Hammock','Outdoor Hammock');return false;">Hammock / Swing <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-toolsgarden"><div class="card"><h2>Tools - Garden</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Tools','Tools Garden - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Tools-Cutlass','Tools Garden Cutlass');return false;">Cutlass / Hoe / Shovel <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Tools-Rake','Tools Garden Rake');return false;">Rake / Spade <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Tools-Wheelbarrow','Tools Garden Wheelbarrow');return false;">Wheelbarrow <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Backyards-Tools-Ladder','Tools Garden Ladder');return false;">Ladder <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-roof"><div class="card"><h2>Roof</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Roof-Roof','Roof - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Roof-Sheet','Roof Sheet');return false;">Roofing Sheet / Zinc <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Roof-Nails','Roof Nails');return false;">Roof Nails / Roofing Materials <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Roof-Ceiling','Roof Ceiling');return false;">Ceiling - PVC / POP Ceiling <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Roof-Tank','Roof Tank');return false;">Water Tank - Overhead Tank <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-floor"><div class="card"><h2>Floor</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Roof-Floor','Floor - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Floor-Tiles','Floor Tiles');return false;">Tiles / Floor Tiles <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Floor-Cement','Floor Cement');return false;">Cement / Floor Paint <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Floor-Carpet','Floor Carpet');return false;">Carpet / Rug / Mat - Floor <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Floor-Cleaner','Floor Cleaner');return false;">Floor Cleaner / Mop <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-repair"><div class="card"><h2>Repair</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Roof-Repair','Repair - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Repair-Tools','Repair Tools');return false;">Tools - Hammer / Screwdriver / Pliers <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Repair-Glue','Repair Glue');return false;">Glue / Sealant / Tape <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Repair-Paint','Repair Paint');return false;">Paint / Brush / Roller <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Roof-Repair-Ladder','Repair Ladder');return false;">Ladder / Scaffolding - Repair <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-cleaning"><div class="card"><h2>Cleaning</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Cleaning','Cleaning - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Cleaning-Broom','Cleaning Broom');return false;">Broom / Brush <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Cleaning-Mop','Cleaning Mop');return false;">Mop / Bucket <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Cleaning-Dustpan','Cleaning Dustpan');return false;">Dustpan / Duster <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Cleaning-Sponge','Cleaning Sponge');return false;">Sponge / Scrub Brush <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Cleaning-Gloves','Cleaning Gloves');return false;">Gloves - Cleaning Gloves <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-detergents"><div class="card"><h2>Detergents</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Detergents','Detergents - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Detergents-Powder','Detergents Powder');return false;">Washing Powder / Detergent Powder <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Detergents-Liquid','Detergents Liquid');return false;">Liquid Soap / Dish Soap <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Detergents-Bar','Detergents Bar');return false;">Bar Soap / Laundry Soap <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Detergents-Bleach','Detergents Bleach');return false;">Bleach / Disinfectant <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Detergents-Freshener','Detergents Freshener');return false;">Air Freshener / Room Spray <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-pest"><div class="card"><h2>Pest</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Pest','Pest - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Pest-Mosquito','Pest Mosquito');return false;">Mosquito Spray / Mosquito Coil <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Pest-Rat','Pest Rat');return false;">Rat Poison / Rat Trap <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Pest-Cockroach','Pest Cockroach');return false;">Cockroach Spray / Powder <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Pest-Insect','Pest Insect');return false;">Insect Killer - Raid / Baygon <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-laundry"><div class="card"><h2>Laundry</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Laundry','Laundry - All');return false;">All Products <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Laundry-Machine','Laundry Machine');return false;">Washing Machine - Manual / Automatic <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Laundry-Iron','Laundry Iron');return false;">Iron / Ironing Board <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Laundry-Line','Laundry Line');return false;">Clothesline / Drying Rack <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Laundry-Basket','Laundry Basket');return false;">Laundry Basket / Laundry Bag <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Home-Cleaning-Laundry-Softener','Laundry Softener');return false;">Fabric Softener / Starch <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div></div>
+
+<div class="panel" id="panel-add">
+<div class="card"><h2 id="addTitle">Add Product</h2><p>Fill and Publish - it will show only in this category</p>
+<div class="lock">Posting to: <b id="addLabel">-</b><br>Code: <b id="addCode">-</b></div></div>
+<div class="card">
+<form action="/admin/add/home" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="category" id="f_category" value="">
+<input type="hidden" name="subcategory" id="f_subcategory" value="">
+<label>Product Name *</label><input name="name" required placeholder="e.g. Non-Stick Pot Set">
+<label>Description</label><textarea name="description" placeholder="Describe the product..."></textarea>
+<label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="25000">
+<label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
+<label>Brand</label><input name="brand" placeholder="Brand name">
+<label>Size / Spec</label><input name="size" placeholder="e.g. 5pcs / Double / Wooden">
+<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
+<label>More Images (optional)</label><input name="extra_images" type="file" accept="image/*" multiple>
+<button class="btn" type="submit">Publish Product</button>
 </form>
+</div>
+<div class="back"><a href="#" onclick="showCat('home');return false;">Back to Home</a></div>
+</div>
 
-<nav class="bottom">
-<a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
-</nav>
-
+</div>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 <script>
-var DATA = {
-"Bedroom":{
-"Bed":["Home-Bedroom-Bed|All Bed","Home-Bedroom-Bed-Frame|Bed Frame","Home-Bedroom-Bed-Wooden|Wooden / Metal","Home-Bedroom-Bed-Mattress|Mattress","Home-Bedroom-Bed-Pillows|Pillows","Home-Bedroom-Bed-Sheets|Bed Sheets / Duvet","Home-Bedroom-Bed-Net|Mosquito Net"],
-"Wardrobe":["Home-Bedroom-Wardrobe|All Wardrobe","Home-Bedroom-Wardrobe-Wooden|Wooden Wardrobe","Home-Bedroom-Wardrobe-Metal|Metal / Sliding","Home-Bedroom-Wardrobe-Rack|Clothes Rack","Home-Bedroom-Wardrobe-Shoe|Shoe Rack","Home-Bedroom-Wardrobe-Mirror|Mirror"],
-"Bedside":["Home-Bedroom-Bedside|All Bedside","Home-Bedroom-Bedside-Table|Bedside Table","Home-Bedroom-Bedside-Lamp|Bedside Lamp","Home-Bedroom-Bedside-Clock|Alarm Clock","Home-Bedroom-Bedside-Stand|Charger Stand"],
-"Curtains":["Home-Bedroom-Curtains|All Curtains","Home-Bedroom-Curtains-Plain|Plain Curtains","Home-Bedroom-Curtains-Patterned|Patterned Curtains","Home-Bedroom-Curtains-Rod|Curtain Rod","Home-Bedroom-Curtains-Throw|Throw Pillows","Home-Bedroom-Curtains-Pillows|Bed Pillows"],
-"Storage":["Home-Bedroom-Storage|All Storage","Home-Bedroom-Storage-Box|Storage Box","Home-Bedroom-Storage-Underbed|Under-Bed Storage","Home-Bedroom-Storage-Drawers|Drawers","Home-Bedroom-Storage-Laundry|Laundry Basket"]
-},
-"Kitchen":{
-"Cookware":["Home-Kitchen-Cookware|All Cookware","Home-Kitchen-Cookware-Pots|Pots","Home-Kitchen-Cookware-Pan|Frying Pan / Wok","Home-Kitchen-Cookware-Pressure|Pressure Pot","Home-Kitchen-Cookware-Kettle|Kettle","Home-Kitchen-Cookware-Tray|Baking Tray","Home-Kitchen-Cookware-Set|Pot Set"],
-"Utensils":["Home-Kitchen-Utensils|All Utensils","Home-Kitchen-Utensils-Cutlery|Cutlery Set","Home-Kitchen-Utensils-Cooking|Cooking Spoons","Home-Kitchen-Utensils-Plates|Plates / Bowls","Home-Kitchen-Utensils-Cups|Cups / Mugs","Home-Kitchen-Utensils-Board|Chopping Board","Home-Kitchen-Utensils-Grater|Grater / Peeler"],
-"Appliances":["Home-Kitchen-Appliances|All Appliances","Home-Kitchen-Appliances-Gas|Gas Cooker","Home-Kitchen-Appliances-Hotplate|Hot Plate","Home-Kitchen-Appliances-Blender|Blender","Home-Kitchen-Appliances-Microwave|Microwave / Oven","Home-Kitchen-Appliances-Rice|Rice Cooker / Kettle","Home-Kitchen-Appliances-Fridge|Fridge / Freezer"],
-"StorageKitchen":["Home-Kitchen-Storage|All Storage","Home-Kitchen-Storage-Containers|Containers","Home-Kitchen-Storage-Dishrack|Dish Rack","Home-Kitchen-Storage-Cabinet|Kitchen Cabinet","Home-Kitchen-Storage-Water|Water Dispenser"]
-},
-"Living":{
-"Sofa":["Home-Living-Sofa|All Sofa","Home-Living-Sofa-Seater|Sofa Seater","Home-Living-Sofa-Set|Sofa Set","Home-Living-Sofa-Armchair|Armchair","Home-Living-Sofa-Plastic|Plastic Chairs","Home-Living-Sofa-Cushions|Cushions"],
-"Tables":["Home-Living-Tables|All Tables","Home-Living-Tables-Centre|Centre Table","Home-Living-Tables-Dining|Dining Table","Home-Living-Tables-Side|Side Table","Home-Living-Tables-TV|TV Stand"],
-"Decor":["Home-Living-Decor|All Decor","Home-Living-Decor-Wallart|Wall Art","Home-Living-Decor-Clock|Wall Clock","Home-Living-Decor-Flowers|Flowers / Vases","Home-Living-Decor-Carpet|Carpet / Rug","Home-Living-Decor-Curtains|Living Curtains"],
-"Lighting":["Home-Living-Lighting|All Lighting","Home-Living-Lighting-Ceiling|Ceiling / Chandelier","Home-Living-Lighting-Wall|Wall Light","Home-Living-Lighting-Lamp|Table / Standing Lamp","Home-Living-Lighting-LED|LED Bulbs"]
-},
-"Bathroom":{
-"Bath":["Home-Bathroom-Bath|All Bath","Home-Bathroom-Bath-Shower|Shower","Home-Bathroom-Bath-Tub|Bathtub / Bucket","Home-Bathroom-Bath-Towels|Towels","Home-Bathroom-Bath-Mat|Bath Mat","Home-Bathroom-Bath-Soap|Soap Dish"],
-"Toilet":["Home-Bathroom-Toilet|All Toilet","Home-Bathroom-Toilet-Seat|Toilet Seat / WC","Home-Bathroom-Toilet-Brush|Brush / Plunger","Home-Bathroom-Toilet-Holder|Paper Holder","Home-Bathroom-Toilet-Freshener|Air Freshener"],
-"Care":["Home-Bathroom-Care|All Care","Home-Bathroom-Care-Toothbrush|Toothbrush Holder","Home-Bathroom-Care-Mirror|Bathroom Mirror","Home-Bathroom-Care-Laundry|Laundry Basket","Home-Bathroom-Care-Bucket|Bucket / Mop"]
-},
-"Backyards":{
-"Garden":["Home-Backyards-Garden|All Garden","Home-Backyards-Garden-Pots|Flower Pots","Home-Backyards-Garden-Seeds|Seeds / Plants","Home-Backyards-Garden-Soil|Soil / Fertilizer","Home-Backyards-Garden-Watering|Watering Can / Hose"],
-"Outdoor":["Home-Backyards-Outdoor|All Outdoor","Home-Backyards-Outdoor-Chairs|Outdoor Chairs","Home-Backyards-Outdoor-Table|Outdoor Table","Home-Backyards-Outdoor-Light|Outdoor Light","Home-Backyards-Outdoor-Hammock|Hammock / Swing"],
-"Tools":["Home-Backyards-Tools|All Tools","Home-Backyards-Tools-Cutlass|Cutlass / Hoe","Home-Backyards-Tools-Rake|Rake / Spade","Home-Backyards-Tools-Wheelbarrow|Wheelbarrow","Home-Backyards-Tools-Ladder|Ladder"]
-},
-"Roof":{
-"Roof":["Home-Roof-Roof|All Roof","Home-Roof-Roof-Sheet|Roofing Sheet","Home-Roof-Roof-Nails|Roof Nails","Home-Roof-Roof-Ceiling|Ceiling","Home-Roof-Roof-Tank|Water Tank"],
-"Floor":["Home-Roof-Floor|All Floor","Home-Roof-Floor-Tiles|Tiles","Home-Roof-Floor-Cement|Cement / Paint","Home-Roof-Floor-Carpet|Carpet / Rug","Home-Roof-Floor-Cleaner|Floor Cleaner / Mop"],
-"Repair":["Home-Roof-Repair|All Repair","Home-Roof-Repair-Tools|Tools","Home-Roof-Repair-Glue|Glue / Sealant","Home-Roof-Repair-Paint|Paint / Brush","Home-Roof-Repair-Ladder|Ladder"]
-},
-"Cleaning":{
-"Cleaning":["Home-Cleaning-Cleaning|All Cleaning","Home-Cleaning-Cleaning-Broom|Broom / Brush","Home-Cleaning-Cleaning-Mop|Mop / Bucket","Home-Cleaning-Cleaning-Dustpan|Dustpan","Home-Cleaning-Cleaning-Sponge|Sponge","Home-Cleaning-Cleaning-Gloves|Gloves"],
-"Detergents":["Home-Cleaning-Detergents|All Detergents","Home-Cleaning-Detergents-Powder|Washing Powder","Home-Cleaning-Detergents-Liquid|Liquid Soap","Home-Cleaning-Detergents-Bar|Bar Soap","Home-Cleaning-Detergents-Bleach|Bleach","Home-Cleaning-Detergents-Freshener|Air Freshener"],
-"Pest":["Home-Cleaning-Pest|All Pest","Home-Cleaning-Pest-Mosquito|Mosquito Spray","Home-Cleaning-Pest-Rat|Rat Poison","Home-Cleaning-Pest-Cockroach|Cockroach Spray","Home-Cleaning-Pest-Insect|Insect Killer"],
-"Laundry":["Home-Cleaning-Laundry|All Laundry","Home-Cleaning-Laundry-Machine|Washing Machine","Home-Cleaning-Laundry-Iron|Iron / Board","Home-Cleaning-Laundry-Line|Clothesline","Home-Cleaning-Laundry-Basket|Laundry Basket","Home-Cleaning-Laundry-Softener|Softener / Starch"]
-}
-};
-function setType(){
-var g=document.getElementById('group').value;
-var t=document.getElementById('type');
-t.innerHTML='<option value="">-- Select Type --</option>';
-if(!g) return;
-Object.keys(DATA[g]).forEach(k=>{var o=document.createElement('option');o.value=k;o.text=k;t.appendChild(o);});
-document.getElementById('subtype').innerHTML='<option value="">-- Select Subtype --</option>';
-}
-function setSub(){
-var g=document.getElementById('group').value;
-var ty=document.getElementById('type').value;
-var s=document.getElementById('subtype');
-s.innerHTML='<option value="">-- Select Subtype --</option>';
-if(!g||!ty) return;
-DATA[g][ty].forEach(v=>{var p=v.split('|');var o=document.createElement('option');o.value=p[0];o.text=p[1];s.appendChild(o);});
-}
-function showFinal(){
-var v=document.getElementById('subtype').value;
-document.getElementById('finalShow').innerText = v ? 'Will save to: /shop?category='+v : 'Final category will show here.';
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+function showAdd(code,label){
+  document.getElementById('f_category').value=code;
+  document.getElementById('f_subcategory').value=code;
+  document.getElementById('addLabel').textContent=label;
+  document.getElementById('addCode').textContent=code;
+  document.getElementById('addTitle').textContent='Add - '+label;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-add').classList.add('active');
+  window.scrollTo({top:0});
 }
 </script>
 </body>

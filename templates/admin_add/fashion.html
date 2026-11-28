@@ -469,10 +469,22 @@ textarea{height:70px}
 <label>Sizes - tick all that apply</label>
 <div class="sizes" id="sizeBox"></div>
 <label>Or type size manually</label><input name="size" placeholder="e.g. 42 or L or 3 Yards">
-<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
+<label>Main Image *</label>
+<div id="mainPreviewBox" style="display:none;margin-bottom:6px">
+<img id="mainPreview" src="" style="width:100%;max-height:220px;object-fit:cover;border-radius:8px;display:block">
+<div style="display:flex;gap:6px;margin-top:6px">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="flex:1;padding:9px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">Change Photo</button>
+<button type="button" onclick="removeMain()" style="flex:1;padding:9px;background:#fff;color:#e00;border:1px solid #e00;border-radius:8px;font-weight:800;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" required onchange="previewMain(this)">
 <label>More Images (optional) - Add as many as you want</label>
 <div id="photoBox">
-<div><input name="extra_images" type="file" accept="image/*" style="margin-bottom:6px"></div>
+<div class="extraRow" style="margin-bottom:10px">
+<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px">
+<img class="extraPreview" src="" style="display:none;width:100%;max-height:160px;object-fit:cover;border-radius:8px">
+<button type="button" onclick="removeExtra(this)" style="display:none;width:100%;padding:8px;margin-top:4px;background:#fff;color:#e00;border:1px solid #e00;border-radius:8px;font-weight:800;cursor:pointer">Remove This Photo ✕</button>
+</div>
 </div>
 <button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
 <button class="btn" type="button" onclick="confirmPublish()">Publish Product</button>
@@ -494,9 +506,44 @@ if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK 
 document.getElementById('addForm').submit();
 }
 }
+function previewMain(input){
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){
+document.getElementById('mainPreview').src=e.target.result;
+document.getElementById('mainPreviewBox').style.display='block';
+};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeMain(){
+var inp=document.getElementById('mainImageInput');
+inp.value='';
+document.getElementById('mainPreview').src='';
+document.getElementById('mainPreviewBox').style.display='none';
+}
+function previewExtra(input){
+var row=input.parentElement;
+var img=row.querySelector('.extraPreview');
+var btn=row.querySelector('button');
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){img.src=e.target.result;img.style.display='block';btn.style.display='block';};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeExtra(btn){
+var row=btn.parentElement;
+row.querySelector('input').value='';
+row.querySelector('.extraPreview').src='';
+row.querySelector('.extraPreview').style.display='none';
+btn.style.display='none';
+}
 function addPhoto(){
 var d=document.createElement('div');
-d.innerHTML='<input name="extra_images" type="file" accept="image/*" style="margin-bottom:6px">';
+d.className='extraRow';
+d.style.marginBottom='10px';
+d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><img class="extraPreview" src="" style="display:none;width:100%;max-height:160px;object-fit:cover;border-radius:8px"><button type="button" onclick="removeExtra(this)" style="display:none;width:100%;padding:8px;margin-top:4px;background:#fff;color:#e00;border:1px solid #e00;border-radius:8px;font-weight:800;cursor:pointer">Remove This Photo ✕</button>';
 document.getElementById('photoBox').appendChild(d);
 }
 function showAdd(code,label){

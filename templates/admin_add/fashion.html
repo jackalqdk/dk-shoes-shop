@@ -284,7 +284,6 @@ textarea{height:70px}
 </div><div class="back"><a href="#" onclick="showCat('fashion');return false;">← Back to Fashion</a></div></div>
 
 <div class="panel" id="panel-babytools"><div class="card"><h2>Baby Tools</h2></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Babys-Tools','Babys Tools - All');return false;">All Baby Tools <span>›</span></a>
 <a href="#" class="row" onclick="showCat('babytoolsboys');return false;">Boys <span>›</span></a>
 <a href="#" class="row" onclick="showCat('babytoolsgirls');return false;">Girls <span>›</span></a>
 </div><div class="back"><a href="#" onclick="showCat('babys');return false;">← Back to Babys</a></div></div>
@@ -508,8 +507,8 @@ function showAdd(code,label){
   document.getElementById('addTitle').textContent='Add - '+label;
   // sizes by type
   let sizes=[];
-  if(code.includes('Babys')||code.includes('Kids')) sizes=['0-3M','3-6M','6-12M','1-2Y','2-3Y','3-4Y','5-6Y','7-8Y'];
-  else if(code.includes('Shoes')||code.includes('Sandal')||code.includes('Slipper')||code.includes('Cover')) sizes=['20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48'];
+  if(code.includes('Shoes')||code.includes('Sandal')||code.includes('Slipper')||code.includes('Cover')) sizes=['20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48'];
+  else if(code.includes('Babys')||code.includes('Kids')) sizes=['0-3M','3-6M','6-12M','1-2Y','2-3Y','3-4Y','5-6Y','7-8Y'];
   else if(code.includes('Clothing')||code.includes('Caps')||code.includes('Textiles')||code.includes('Underwear')) sizes=['S','M','L','XL','XXL','3XL'];
   else if(code.includes('Watches')||code.includes('Sunglasses')||code.includes('Perfumes')||code.includes('Jewelry')||code.includes('Accessories')||code.includes('Bags')) sizes=['One Size','Free Size'];
   else sizes=['One Size','S','M','L','XL'];

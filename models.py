@@ -13,7 +13,8 @@ class Product(db.Model):
     size = db.Column(db.String(200))  # e.g "38,39,40,41" or "M,L,XL"
     category = db.Column(db.String(100), default="Shoes")  # Main: Shoes, Bags, Wears...
     subcategory = db.Column(db.String(100), default="")  # Men, Women, Kids...
-    brand = db.Column(db.String(100), default="")  # Nike, Adidas, DK...
+    brand = db.Column(db.String(100))
+    delivery_time = db.Column(db.String(100), default="")
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class User(db.Model):

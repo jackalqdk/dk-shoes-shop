@@ -268,7 +268,7 @@ def shop():
     if category:
         # --- GROUP MAP: All / See All must show only that level ---
         GROUP_PREFIXES = {
-            "Fashion": ["Men-", "Women-", "Kids-", "Babys-", "Baby-", "Fashion"],
+            "Fashion": ["Men-", "Women-", "Kids-", "Babys-", "Baby-", "Perfumes-", "Sunglasses-", "Fashion"],
             "Men-Fashion": ["Men-"],
             "Women-Fashion": ["Women-"],
             "Kids-Fashion": ["Kids-"],
@@ -701,7 +701,11 @@ def admin_add_page(page):
             flash("Upload valid image.")
             return redirect(f"/admin/add/{page}?cat={selected_cat}")
         try:
-            product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand, delivery_time=delivery_time)
+            product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand)
+            try:
+                product.delivery_time = delivery_time
+            except Exception:
+                pass
             db.session.add(product)
             db.session.commit()
             extra_files = request.files.getlist('extra_images')

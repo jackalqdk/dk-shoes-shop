@@ -266,7 +266,25 @@ def shop():
     if search:
         query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
     if category:
-        query = query.filter(db.or_(Product.category == category, Product.category.ilike(f"{category}-%"), Product.subcategory == category, Product.subcategory.ilike(f"{category}-%")))
+        # --- GROUP MAP: All / See All must show only that level ---
+        GROUP_PREFIXES = {
+            "Fashion": ["Men-", "Women-", "Kids-", "Babys-", "Baby-", "Fashion"],
+            "Men-Fashion": ["Men-"],
+            "Women-Fashion": ["Women-"],
+            "Kids-Fashion": ["Kids-"],
+            "Babys-Fashion": ["Babys-", "Baby-"],
+        }
+        prefixes = GROUP_PREFIXES.get(category)
+        if prefixes:
+            conds = []
+            for p in prefixes:
+                conds.append(Product.category.ilike(f"{p}%"))
+                conds.append(Product.subcategory.ilike(f"{p}%"))
+                conds.append(Product.category == p.rstrip("-"))
+                conds.append(Product.subcategory == p.rstrip("-"))
+            query = query.filter(db.or_(*conds))
+        else:
+            query = query.filter(db.or_(Product.category == category, Product.category.ilike(f"{category}-%"), Product.subcategory == category, Product.subcategory.ilike(f"{category}-%")))
     if subcategory:
         query = query.filter(db.or_(Product.subcategory == subcategory, Product.subcategory.ilike(f"{subcategory}-%"), Product.category == subcategory, Product.category.ilike(f"{subcategory}-%")))
     if size_filter:
@@ -665,6 +683,7 @@ def admin_add_page(page):
         category = request.form.get("subcategory", "").strip() or request.form.get("category", "Fashion").strip()
         subcategory = request.form.get("subcategory", "").strip() or category
         brand = request.form.get("brand", "").strip()
+        delivery_time = request.form.get("delivery_time", "").strip()
         sizes = request.form.getlist("sizes")
         size = ",".join(sizes) if sizes else request.form.get("size", "").strip()
         image = request.files.get("image")
@@ -682,7 +701,7 @@ def admin_add_page(page):
             flash("Upload valid image.")
             return redirect(f"/admin/add/{page}?cat={selected_cat}")
         try:
-            product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand)
+            product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand, delivery_time=delivery_time)
             db.session.add(product)
             db.session.commit()
             extra_files = request.files.getlist('extra_images')
@@ -981,6 +1000,7 @@ with app.app_context():
             ("category", "VARCHAR(100)"),
             ("subcategory", "VARCHAR(100)"),
             ("brand", "VARCHAR(100)"),
+            ("delivery_time", "VARCHAR(100)"),
             ("old_price", "FLOAT"),
             ("created_at", "TIMESTAMP"),
         ]

@@ -470,11 +470,12 @@ textarea{height:70px}
 <div class="sizes" id="sizeBox"></div>
 <label>Or type size manually</label><input name="size" placeholder="e.g. 42 or L or 3 Yards">
 <label>Main Image *</label>
-<div id="mainPreviewBox" style="display:none;margin-bottom:6px">
-<img id="mainPreview" src="" style="width:100%;max-height:220px;object-fit:cover;border-radius:8px;display:block">
-<div style="display:flex;gap:6px;margin-top:6px">
-<button type="button" onclick="document.getElementById('mainImageInput').click()" style="flex:1;padding:9px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">Change Photo</button>
-<button type="button" onclick="removeMain()" style="flex:1;padding:9px;background:#fff;color:#e00;border:1px solid #e00;border-radius:8px;font-weight:800;cursor:pointer">Remove ✕</button>
+<div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
 </div>
 </div>
 <input id="mainImageInput" name="image" type="file" accept="image/*" required onchange="previewMain(this)">
@@ -482,8 +483,14 @@ textarea{height:70px}
 <div id="photoBox">
 <div class="extraRow" style="margin-bottom:10px">
 <input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px">
-<img class="extraPreview" src="" style="display:none;width:100%;max-height:160px;object-fit:cover;border-radius:8px">
-<button type="button" onclick="removeExtra(this)" style="display:none;width:100%;padding:8px;margin-top:4px;background:#fff;color:#e00;border:1px solid #e00;border-radius:8px;font-weight:800;cursor:pointer">Remove This Photo ✕</button>
+<div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px">
+<img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
 </div>
 </div>
 <button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
@@ -522,42 +529,51 @@ inp.value='';
 document.getElementById('mainPreview').src='';
 document.getElementById('mainPreviewBox').style.display='none';
 }
+function changeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').click();
+}
 function previewExtra(input){
 var row=input.parentElement;
 var img=row.querySelector('.extraPreview');
-var btn=row.querySelector('button');
+var btns=row.querySelectorAll('button');
 if(input.files && input.files[0]){
 var r=new FileReader();
-r.onload=function(e){img.src=e.target.result;img.style.display='block';btn.style.display='block';};
+r.onload=function(e){img.src=e.target.result;img.style.display='block';btns.forEach(b=>b.style.display='block');};
 r.readAsDataURL(input.files[0]);
 }
 }
 function removeExtra(btn){
-var row=btn.parentElement;
+var row=btn.parentElement.parentElement.parentElement;
 row.querySelector('input').value='';
 row.querySelector('.extraPreview').src='';
 row.querySelector('.extraPreview').style.display='none';
-btn.style.display='none';
+row.querySelectorAll('button').forEach(b=>b.style.display='none');
 }
 function addPhoto(){
 var d=document.createElement('div');
 d.className='extraRow';
 d.style.marginBottom='10px';
-d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><img class="extraPreview" src="" style="display:none;width:100%;max-height:160px;object-fit:cover;border-radius:8px"><button type="button" onclick="removeExtra(this)" style="display:none;width:100%;padding:8px;margin-top:4px;background:#fff;color:#e00;border:1px solid #e00;border-radius:8px;font-weight:800;cursor:pointer">Remove This Photo ✕</button>';
+d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>';
 document.getElementById('photoBox').appendChild(d);
 }
 function showAdd(code,label){
+  document.getElementById('addForm').reset();
+  var mi=document.getElementById('mainImageInput'); if(mi) mi.value='';
+  document.getElementById('mainPreview').src='';
+  document.getElementById('mainPreviewBox').style.display='none';
+  document.getElementById('photoBox').innerHTML='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
   document.getElementById('f_category').value=code;
   document.getElementById('f_subcategory').value=code;
   document.getElementById('addLabel').textContent=label;
   document.getElementById('addCode').textContent=code;
   document.getElementById('addTitle').textContent='Add - '+label;
-  // sizes by type
-  let sizes=[];
-  if(code.includes('Shoes')||code.includes('Sandal')||code.includes('Slipper')||code.includes('Cover')) sizes=['20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48'];
+    let sizes=[];
+  if(code.includes('Watches')||code.includes('Sunglasses')||code.includes('Perfumes')||code.includes('Jewelry')||code.includes('Accessories')||code.includes('Bags')||code.includes('Caps')) sizes=['One Size','Free Size'];
+  else if((code.includes('Babys')||code.includes('Kids'))&&(code.includes('Shoes')||code.includes('Sandal')||code.includes('Slipper')||code.includes('Cover'))) sizes=['20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35'];
+  else if(code.includes('Shoes')||code.includes('Sandal')||code.includes('Slipper')||code.includes('Cover')) sizes=['36','37','38','39','40','41','42','43','44','45','46','47','48'];
   else if(code.includes('Babys')||code.includes('Kids')) sizes=['0-3M','3-6M','6-12M','1-2Y','2-3Y','3-4Y','5-6Y','7-8Y'];
-  else if(code.includes('Clothing')||code.includes('Caps')||code.includes('Textiles')||code.includes('Underwear')) sizes=['S','M','L','XL','XXL','3XL'];
-  else if(code.includes('Watches')||code.includes('Sunglasses')||code.includes('Perfumes')||code.includes('Jewelry')||code.includes('Accessories')||code.includes('Bags')) sizes=['One Size','Free Size'];
+  else if(code.includes('Clothing')||code.includes('Textiles')||code.includes('Underwear')) sizes=['S','M','L','XL','XXL','3XL'];
   else sizes=['One Size','S','M','L','XL'];
   document.getElementById('sizeBox').innerHTML=sizes.map(s=>'<label><input type="checkbox" name="sizes" value="'+s+'"> '+s+'</label>').join('');
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));

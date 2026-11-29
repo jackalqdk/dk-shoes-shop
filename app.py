@@ -268,11 +268,33 @@ def shop():
     if category:
         # --- GROUP MAP: All / See All must show only that level ---
         GROUP_PREFIXES = {
-            "Fashion": ["Men-", "Women-", "Kids-", "Babys-", "Baby-", "Perfumes-", "Sunglasses-", "Fashion"],
+            "Fashion": ["Men-", "Women-", "Kids-", "Babys-", "Perfumes-", "Sunglasses-"],
             "Men-Fashion": ["Men-"],
+            "Men-": ["Men-"],
             "Women-Fashion": ["Women-"],
-            "Kids-Fashion": ["Kids-"],
-            "Babys-Fashion": ["Babys-", "Baby-"],
+            "Women-": ["Women-"],
+            "Fashion-Babys-Kids": ["Babys-", "Kids-"],
+            "Fashion-Other": ["Perfumes-", "Sunglasses-", "Men-Watches", "Women-Watches"],
+            "Mobiles": ["Mobiles-"],
+            "Gaming": ["Gaming-"],
+            "Electronics": ["Electronics-"],
+            "Health": ["Health-"],
+            "Office": ["Office-"],
+            "Home": ["Home-"],
+            "Auto": ["Auto-Car", "Auto-Moto", "Auto-Bike"],
+            "Auto-": ["Auto-Car", "Auto-Moto", "Auto-Bike"],
+            "Machines": ["Machines-"],
+            "Machines-": ["Machines-"],
+            "Flash": ["Flash-"],
+            "Flash-Fashion": ["Flash-Fashion-"],
+            "Flash-Mobiles": ["Flash-Mobiles-"],
+            "Flash-Gaming": ["Flash-Gaming-"],
+            "Flash-Electronics": ["Flash-Electronics-"],
+            "Flash-Health": ["Flash-Health-"],
+            "Flash-Office": ["Flash-Office-"],
+            "Flash-Home": ["Flash-Home-"],
+            "Flash-Auto": ["Flash-Auto-"],
+            "Flash-Machines": ["Flash-Machines-"],
         }
         prefixes = GROUP_PREFIXES.get(category)
         if prefixes:
@@ -284,7 +306,8 @@ def shop():
                 conds.append(Product.subcategory == p.rstrip("-"))
             query = query.filter(db.or_(*conds))
         else:
-            query = query.filter(db.or_(Product.category == category, Product.category.ilike(f"{category}-%"), Product.subcategory == category, Product.subcategory.ilike(f"{category}-%")))
+            cat = category.rstrip("-")
+            query = query.filter(db.or_(Product.category == cat, Product.category.ilike(f"{cat}-%"), Product.subcategory == cat, Product.subcategory.ilike(f"{cat}-%")))
     if subcategory:
         query = query.filter(db.or_(Product.subcategory == subcategory, Product.subcategory.ilike(f"{subcategory}-%"), Product.category == subcategory, Product.category.ilike(f"{subcategory}-%")))
     if size_filter:

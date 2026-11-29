@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
 .topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
-.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
 .head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
 .wrap{max-width:900px;margin:15px auto;padding:0 12px}
 .panel{display:none}
@@ -23,53 +23,54 @@ body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80p
 .list{background:#fff;border-radius:10px;overflow:hidden}
 .row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
 .row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
 .back{text-align:center;padding:12px}
 .back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
 .card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
 .card h2{margin:0 0 4px;font-size:17px}
 .card p{margin:0;color:#777;font-size:12px}
 label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
-input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
 textarea{height:70px}
 .btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
 .lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="topbar">DAN KABO MART - ADD PRODUCT</div>
-<div class="head"><div><b style="font-size:18px">Flash Sales</b><div style="font-size:11px;color:#888">Add to Flash only</div></div><a href="/admin">Back to Admin</a></div>
+<div class="head"><div><b style="font-size:18px">Flash Sales</b><div style="font-size:11px;color:#888">Add to Flash only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
 <!-- MAIN FLASH -->
 <div class="panel active" id="panel-flash">
-<div class="white-box"><a href="#" onclick="showAdd('Flash','Flash - All');return false;" style="display:flex;justify-content:space-between;text-decoration:none;color:#222;font-weight:700">All Flash Sales <span>›</span></a></div>
-<div class="white-box"><div class="group-head"><h3>Fashion & Beauty</h3><a href="#" onclick="showAdd('Flash-Fashion','Flash Fashion - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Fashion & Beauty</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('flashfashionmens');return false;"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=300&q=80"><span>Mens Wear</span></a>
 <a class="item" href="#" onclick="showCat('flashfashionwomens');return false;"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=300&q=80"><span>Womens</span></a>
 <a class="item" href="#" onclick="showCat('flashfashionkids');return false;"><img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=300&q=80"><span>Baby / Kids</span></a>
 <a class="item" href="#" onclick="showCat('flashfashionother');return false;"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=300&q=80"><span>Other</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Mobiles & Computers</h3><a href="#" onclick="showAdd('Flash-Mobiles','Flash Mobiles - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Mobiles & Computers</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('flashmobilessmart');return false;"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80"><span>Smartphones</span></a>
 <a class="item" href="#" onclick="showCat('flashmobilestablets');return false;"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&q=80"><span>Tablets</span></a>
 <a class="item" href="#" onclick="showCat('flashmobilesaccess');return false;"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80"><span>Accessories</span></a>
 <a class="item" href="#" onclick="showCat('flashmobilescomputer');return false;"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80"><span>Computer</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Gaming & Sports</h3><a href="#" onclick="showAdd('Flash-Gaming','Flash Gaming - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Gaming & Sports</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('flashgamingconsoles');return false;"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=300&q=80"><span>Consoles</span></a>
 <a class="item" href="#" onclick="showCat('flashgamingteam');return false;"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&q=80"><span>Team Sport</span></a>
 <a class="item" href="#" onclick="showCat('flashgamingaccess');return false;"><img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80"><span>Accessories</span></a>
 <a class="item" href="#" onclick="showCat('flashgamingtraining');return false;"><img src="https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=300&q=80"><span>Training</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Electronics & Appliances</h3><a href="#" onclick="showAdd('Flash-Electronics','Flash Electronics - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Electronics & Appliances</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('flashelectronicstv');return false;"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&q=80"><span>TV & Video</span></a>
 <a class="item" href="#" onclick="showCat('flashelectronicsaudio');return false;"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80"><span>Audio</span></a>
 <a class="item" href="#" onclick="showCat('flashelectronicskitchen');return false;"><img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=300&q=80"><span>Kitchen Appliances</span></a>
 <a class="item" href="#" onclick="showCat('flashelectronicshome');return false;"><img src="https://images.unsplash.com/photo-1565151443833-29d38d1a58c6?w=300&q=80"><span>Home Appliances</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Health & Skin Care</h3><a href="#" onclick="showAdd('Flash-Health','Flash Health - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Health & Skin Care</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('flashhealthmedicines');return false;"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&q=80"><span>Medicines</span></a>
 <a class="item" href="#" onclick="showCat('flashhealthherbal');return false;"><img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=300&q=80"><span>Herbal</span></a>
 <a class="item" href="#" onclick="showCat('flashhealthskin');return false;"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=300&q=80"><span>Skin Care</span></a>
@@ -78,14 +79,14 @@ textarea{height:70px}
 <a class="item" href="#" onclick="showCat('flashhealthpersonal');return false;"><img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=300&q=80"><span>Personal Care</span></a>
 <a class="item" href="#" onclick="showCat('flashhealthcare');return false;"><img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=300&q=80"><span>Health Care</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Office & School</h3><a href="#" onclick="showAdd('Flash-Office','Flash Office - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Office & School</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('flashofficesupplies');return false;"><img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=300&q=80"><span>Supplies</span></a>
 <a class="item" href="#" onclick="showCat('flashofficeelectronics');return false;"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80"><span>Electronics</span></a>
 <a class="item" href="#" onclick="showCat('flashofficefurniture');return false;"><img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=300&q=80"><span>Furniture</span></a>
 <a class="item" href="#" onclick="showCat('flashofficebooks');return false;"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&q=80"><span>Books</span></a>
 <a class="item" href="#" onclick="showCat('flashofficebags');return false;"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&q=80"><span>School Bags</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Home & Kitchen</h3><a href="#" onclick="showAdd('Flash-Home','Flash Home - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Home & Kitchen</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('flashhomebedroom');return false;"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=300&q=80"><span>Bedroom</span></a>
 <a class="item" href="#" onclick="showCat('flashhomekitchen');return false;"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&q=80"><span>Kitchen</span></a>
 <a class="item" href="#" onclick="showCat('flashhomeliving');return false;"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80"><span>Living Room</span></a>
@@ -94,11 +95,11 @@ textarea{height:70px}
 <a class="item" href="#" onclick="showCat('flashhomeroof');return false;"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=300&q=80"><span>Roof / Ground</span></a>
 <a class="item" href="#" onclick="showCat('flashhomecleaning');return false;"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&q=80"><span>Cleaning</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Vehicles & Automobiles</h3><a href="#" onclick="showAdd('Flash-Auto','Flash Auto - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Vehicles & Automobiles</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('flashautoauto');return false;"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=300&q=80"><span>Automobiles</span></a>
 <a class="item" href="#" onclick="showCat('flashautovehicles');return false;"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&q=80"><span>Vehicles</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Machines & Engines</h3><a href="#" onclick="showAdd('Flash-Machines','Flash Machines - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Machines & Engines</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('flashmachinesmechanics');return false;"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=300&q=80"><span>Mechanics</span></a>
 <a class="item" href="#" onclick="showCat('flashmachineselectrics');return false;"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=300&q=80"><span>Electrics</span></a>
 <a class="item" href="#" onclick="showCat('flashmachinesaccess');return false;"><img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=300&q=80"><span>Accessories</span></a>
@@ -107,313 +108,270 @@ textarea{height:70px}
 
 <!-- FASHION SUBS -->
 <div class="panel" id="panel-flashfashionmens"><div class="card"><h2>Flash - Fashion Mens</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens','Flash Fashion Mens - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showCat('flashfashionmensshoes');return false;">Shoes <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Caps','Flash Fashion Mens Caps');return false;">Caps <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Bags','Flash Fashion Mens Bags');return false;">Bags <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Clothing','Flash Fashion Mens Clothing');return false;">Clothing <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Watches','Flash Fashion Mens Watches');return false;">Watches <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Perfume','Flash Fashion Mens Perfume');return false;">Perfume <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashfashionmensshoes"><div class="card"><h2>Flash - Mens Shoes</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Shoes','Flash Mens Shoes - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Shoes-Sneakers','Flash Mens Shoes Sneakers');return false;">Sneakers <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Shoes-Boots','Flash Mens Shoes Boots');return false;">Boots <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Shoes-Sandal','Flash Mens Shoes Sandal');return false;">Sandal / Slipper <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Mens-Shoes-Cover','Flash Mens Shoes Cover');return false;">Cover Shoe <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flashfashionmens');return false;">Back to Mens</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flashfashionmens');return false;">← Back to Mens</a></div></div>
 <div class="panel" id="panel-flashfashionwomens"><div class="card"><h2>Flash - Fashion Womens</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Fashion-Womens','Flash Fashion Womens - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Womens-Shoes','Flash Womens Shoes');return false;">Shoes <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Womens-Bags','Flash Womens Bags');return false;">Bags <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Womens-Clothing','Flash Womens Clothing');return false;">Clothing <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Womens-Hijab','Flash Womens Hijab');return false;">Hijab / Scarf <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Womens-Watches','Flash Womens Watches');return false;">Watches / Jewelry <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashfashionkids"><div class="card"><h2>Flash - Fashion Kids</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Fashion-Kids','Flash Fashion Kids - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Kids-Shoes','Flash Kids Shoes');return false;">Shoes <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Kids-Clothing','Flash Kids Clothing');return false;">Clothing <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Kids-Toys','Flash Kids Toys');return false;">Toys <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Kids-Bags','Flash Kids Bags');return false;">Bags <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashfashionother"><div class="card"><h2>Flash - Fashion Other</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Fashion-Other','Flash Fashion Other - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Other-Caps','Flash Other Caps');return false;">Caps <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Other-Belts','Flash Other Belts');return false;">Belts / Glasses <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Fashion-Other-Traditional','Flash Other Traditional');return false;">Traditional Wear <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 
 <!-- MOBILES SUBS -->
 <div class="panel" id="panel-flashmobilessmart"><div class="card"><h2>Flash - Smartphones</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Mobiles-Smartphones','Flash Smartphones - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Smartphones-【entity-Samsung¦canonical_name=Samsung】','Flash Smartphones 【entity-Samsung¦canonical_name=Samsung】');return false;">【entity-Samsung¦canonical_name=Samsung】 <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Smartphones-iPhone','Flash Smartphones iPhone');return false;">iPhone <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Smartphones-【entity-Tecno¦canonical_name=Tecno】','Flash Smartphones 【entity-Tecno¦canonical_name=Tecno】');return false;">【entity-Tecno¦canonical_name=Tecno】 / Infinix / Itel <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Smartphones-Others','Flash Smartphones Others');return false;">Other Brands <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashmobilestablets"><div class="card"><h2>Flash - Tablets</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Mobiles-Tablets','Flash Tablets - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Tablets-【entity-Samsung¦canonical_name=Samsung】','Flash Tablets 【entity-Samsung¦canonical_name=Samsung】');return false;">【entity-Samsung¦canonical_name=Samsung】 Tablet <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Tablets-iPad','Flash Tablets iPad');return false;">iPad <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Tablets-Others','Flash Tablets Others');return false;">Other Tablets <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashmobilesaccess"><div class="card"><h2>Flash - Mobiles Accessories</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Mobiles-Accessories','Flash Mobiles Accessories - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Accessories-Charger','Flash Mobiles Accessories Charger');return false;">Charger / Cable <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Accessories-Case','Flash Mobiles Accessories Case');return false;">Case / Cover <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Accessories-Earphone','Flash Mobiles Accessories Earphone');return false;">Earphone / AirPods <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Accessories-Powerbank','Flash Mobiles Accessories Powerbank');return false;">Power Bank <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashmobilescomputer"><div class="card"><h2>Flash - Computer</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Mobiles-Computer','Flash Computer - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Computer-Laptop','Flash Computer Laptop');return false;">Laptop <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Computer-Desktop','Flash Computer Desktop');return false;">Desktop / Monitor <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Mobiles-Computer-Keyboard','Flash Computer Keyboard');return false;">Keyboard / Mouse <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 
-<!-- GAMING SUBS - MATCHES YOUR CODES -->
+<!-- GAMING SUBS -->
 <div class="panel" id="panel-flashgamingconsoles"><div class="card"><h2>Flash - Consoles</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles','Flash Consoles - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showCat('flashgamingps');return false;">【entity-PlayStation¦canonical_name=PlayStation】 <span>›</span></a>
 <a href="#" class="row" onclick="showCat('flashgamingxbox');return false;">【entity-Xbox¦canonical_name=Xbox】 <span>›</span></a>
 <a href="#" class="row" onclick="showCat('flashgamingnintendo');return false;">Nintendo <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashgamingps"><div class="card"><h2>Flash - 【entity-PlayStation¦canonical_name=PlayStation】</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】','Flash 【entity-PlayStation¦canonical_name=PlayStation】 - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS5¦canonical_name=PS5】','Flash 【entity-PlayStation¦canonical_name=PlayStation】 【entity-PS5¦canonical_name=PS5】');return false;">【entity-PS5¦canonical_name=PS5】 - Console <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS4¦canonical_name=PS4】','Flash 【entity-PlayStation¦canonical_name=PlayStation】 【entity-PS4¦canonical_name=PS4】');return false;">【entity-PS4¦canonical_name=PS4】 - Console <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Controller','Flash 【entity-PlayStation¦canonical_name=PlayStation】 Controller');return false;">PS Controller <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Games','Flash 【entity-PlayStation¦canonical_name=PlayStation】 Games');return false;">PS Games <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flashgamingconsoles');return false;">Back to Consoles</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flashgamingconsoles');return false;">← Back to Consoles</a></div></div>
 <div class="panel" id="panel-flashgamingxbox"><div class="card"><h2>Flash - 【entity-Xbox¦canonical_name=Xbox】</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】','Flash 【entity-Xbox¦canonical_name=Xbox】 - All');return false;">All Products <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Series','Flash Xbox Series');return false;">Xbox Series X / S <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-Xbox-One','Flash Xbox One');return false;">Xbox One <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-Xbox-Controller','Flash Xbox Controller');return false;">Xbox Controller <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-Xbox-Games','Flash Xbox Games');return false;">Xbox Games <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flashgamingconsoles');return false;">Back to Consoles</a></div></div>
+<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Series','Flash 【entity-Xbox¦canonical_name=Xbox】 Series');return false;">【entity-Xbox¦canonical_name=Xbox】 Series X / S <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-One','Flash 【entity-Xbox¦canonical_name=Xbox】 One');return false;">【entity-Xbox¦canonical_name=Xbox】 One <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Controller','Flash 【entity-Xbox¦canonical_name=Xbox】 Controller');return false;">【entity-Xbox¦canonical_name=Xbox】 Controller <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Games','Flash Xbox Games');return false;">Xbox Games <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('flashgamingconsoles');return false;">← Back to Consoles</a></div></div>
 <div class="panel" id="panel-flashgamingnintendo"><div class="card"><h2>Flash - Nintendo</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-Nintendo','Flash Nintendo - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-Nintendo-Switch','Flash Nintendo Switch');return false;">Nintendo Switch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-Nintendo-Controller','Flash Nintendo Controller');return false;">Nintendo Controller <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Consoles-Nintendo-Games','Flash Nintendo Games');return false;">Nintendo Games <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flashgamingconsoles');return false;">Back to Consoles</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flashgamingconsoles');return false;">← Back to Consoles</a></div></div>
 <div class="panel" id="panel-flashgamingteam"><div class="card"><h2>Flash - Team Sport</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Team','Flash Team - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Team-Football','Flash Team Football');return false;">Football - Ball / Jersey / Boots <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Team-Basketball','Flash Team Basketball');return false;">Basketball - Ball / Jersey / Shoes <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Team-Other','Flash Team Other');return false;">Other - Volleyball / Tennis / Table Tennis <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashgamingaccess"><div class="card"><h2>Flash - Gaming Accessories</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Accessories','Flash Gaming Accessories - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Accessories-Controller','Flash Gaming Accessories Controller');return false;">Controller <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Accessories-Games','Flash Gaming Accessories Games');return false;">Games - PS5 / PS4 / Xbox / Nintendo <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Flash-Gaming-Accessories-Games','Flash Gaming Accessories Games');return false;">Games - 【entity-PS5¦canonical_name=PS5】 / 【entity-PS4¦canonical_name=PS4】 / Xbox / Nintendo <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Accessories-Audio','Flash Gaming Accessories Audio');return false;">Audio - Headset / Speaker / Mic <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashgamingtraining"><div class="card"><h2>Flash - Training</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Gaming-Training','Flash Training - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Training-Weights','Flash Training Weights');return false;">Weights - Dumbbells / Barbell / Kettlebell <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Training-Cardio','Flash Training Cardio');return false;">Cardio - Treadmill / Bike / Rope <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Gaming-Training-Yoga','Flash Training Yoga');return false;">Yoga - Mat / Block / Wear <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 
 <!-- ELECTRONICS SUBS -->
 <div class="panel" id="panel-flashelectronicstv"><div class="card"><h2>Flash - TV & Video</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Electronics-TV','Flash TV - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-TV-Smart','Flash TV Smart');return false;">Smart TV <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-TV-LED','Flash TV LED');return false;">LED TV <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-TV-Decoder','Flash TV Decoder');return false;">Decoder / Receiver <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashelectronicsaudio"><div class="card"><h2>Flash - Audio</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Electronics-Audio','Flash Audio - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-Audio-Speaker','Flash Audio Speaker');return false;">Speaker / Sound Bar <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-Audio-Headphone','Flash Audio Headphone');return false;">Headphone / Earphone <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashelectronicskitchen"><div class="card"><h2>Flash - Kitchen Appliances</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Electronics-Kitchen','Flash Kitchen Appliances - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-Kitchen-Blender','Flash Kitchen Blender');return false;">Blender / Grinder <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-Kitchen-Microwave','Flash Kitchen Microwave');return false;">Microwave / Oven <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-Kitchen-Kettle','Flash Kitchen Kettle');return false;">Kettle / Rice Cooker <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashelectronicshome"><div class="card"><h2>Flash - Home Appliances</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Electronics-Home','Flash Home Appliances - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-Home-Fans','Flash Home Fans');return false;">Fans <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-Home-Fridge','Flash Home Fridge');return false;">Fridge / Freezer <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Electronics-Home-Iron','Flash Home Iron');return false;">Iron / Washing Machine <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 
-<!-- HEALTH SUBS - MATCHES YOUR CODES -->
+<!-- HEALTH SUBS -->
 <div class="panel" id="panel-flashhealthmedicines"><div class="card"><h2>Flash - Medicines</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Health-Medicines','Flash Medicines - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Medicines-Pain','Flash Medicines Pain');return false;">Pain - Paracetamol / Ibuprofen / Headache / Balm <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Medicines-Vitamins','Flash Medicines Vitamins');return false;">Vitamins - C / D / Iron / Calcium <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Medicines-Cold','Flash Medicines Cold');return false;">Cold & Flu - Tablets / Cough Syrup / Lozenges <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Medicines-FirstAid','Flash Medicines FirstAid');return false;">First Aid - Plaster / Antiseptic / Box <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhealthherbal"><div class="card"><h2>Flash - Herbal</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Health-Herbal','Flash Herbal - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Herbal-Drinks','Flash Herbal Drinks');return false;">Herbal Drinks - Small / Big / Bitter / Ginger <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Herbal-Oils','Flash Herbal Oils');return false;">Herbal Oils - Blackseed / Coconut / Olive / Shea <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Herbal-Traditional','Flash Herbal Traditional');return false;">Traditional - Powder / Roots / Soap <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Herbal-Supplements','Flash Herbal Supplements');return false;">Supplements - Protein / Collagen / Capsules <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhealthskin"><div class="card"><h2>Flash - Skin Care</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Health-Skin','Flash Skin - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Skin-Face','Flash Skin Face');return false;">Face - Wash / Cream / Serum / Mask / Sunscreen <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Skin-Body','Flash Skin Body');return false;">Body - Lotion / Oil / Wash / Scrub <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Skin-Treatment','Flash Skin Treatment');return false;">Treatment - Acne / Dark Spots / Eczema <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhealthmakeups"><div class="card"><h2>Flash - Makeups</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Health-Makeups','Flash Makeups - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Makeups-Face','Flash Makeups Face');return false;">Face - Foundation / Concealer / Powder <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Makeups-Eyes','Flash Makeups Eyes');return false;">Eyes - Shadow / Liner / Brow / Lashes <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Makeups-Lips','Flash Makeups Lips');return false;">Lips - Lipstick / Gloss / Liner / Balm <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Makeups-Tools','Flash Makeups Tools');return false;">Tools - Brushes / Blender / Mirror <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhealthhair"><div class="card"><h2>Flash - Hair / Oral</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Health-Hair','Flash Hair - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Hair-Hair','Flash Hair Hair');return false;">Hair - Oil / Shampoo / Cream / Dye / Wigs / Tools <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Hair-Oral','Flash Hair Oral');return false;">Oral - Paste / Brush / Mouthwash / Whitening <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Hair-Beard','Flash Hair Beard');return false;">Beard - Oil / Wash / Trimmer / Aftershave <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhealthpersonal"><div class="card"><h2>Flash - Personal Care</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Health-Personal','Flash Personal - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Personal-Bath','Flash Personal Bath');return false;">Bath - Soap / Gel / Sponge / Towel <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Personal-Deodorant','Flash Personal Deodorant');return false;">Deodorant - Roll-On / Spray / Stick / Perfume <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Personal-Baby','Flash Personal Baby');return false;">Baby - Soap / Powder / Diapers / Shampoo <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhealthcare"><div class="card"><h2>Flash - Health Care</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Health-Care','Flash Health Care - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Care-Devices','Flash Health Care Devices');return false;">Devices - BP / Sugar / Thermometer / Scale <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Care-Support','Flash Health Care Support');return false;">Support - Knee / Back / Crutches / Glasses <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Health-Care-Fitness','Flash Health Care Fitness');return false;">Fitness - Weights / Bands / Mat / Bottle <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 
-<!-- OFFICE SUBS - MATCHES YOUR CODES -->
+<!-- OFFICE SUBS -->
 <div class="panel" id="panel-flashofficesupplies"><div class="card"><h2>Flash - Office Supplies</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Office-Supplies','Flash Office Supplies - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Supplies-Writing','Flash Office Supplies Writing');return false;">Writing - Pens / Pencils / Markers / Erasers <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Supplies-Paper','Flash Office Supplies Paper');return false;">Paper - Exercise / A4 / Cardboard / Sticky <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Supplies-Files','Flash Office Supplies Files');return false;">Files - Flat / Folders / Wallets / Stapler <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Supplies-Tools','Flash Office Supplies Tools');return false;">Tools - Scissors / Tape / Calculator / Stamp <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashofficeelectronics"><div class="card"><h2>Flash - Office Electronics</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Office-Electronics','Flash Office Electronics - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Electronics-Computers','Flash Office Electronics Computers');return false;">Computers - Desktop / Laptop / Keyboard / Printer <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Electronics-Power','Flash Office Electronics Power');return false;">Power - Extension / Power Bank / Charger / Battery <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Electronics-Audio','Flash Office Electronics Audio');return false;">Audio - Speakers / Headphones / Mic / Radio <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Electronics-Machines','Flash Office Electronics Machines');return false;">Machines - Photocopy / Laminating / Shredder / Projector <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashofficefurniture"><div class="card"><h2>Flash - Office Furniture</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Office-Furniture','Flash Office Furniture - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Furniture-Tables','Flash Office Furniture Tables');return false;">Tables - Office / Conference / Computer / Student <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Furniture-Chairs','Flash Office Furniture Chairs');return false;">Chairs - Office / Visitor / Student / Stool <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Furniture-Storage','Flash Office Furniture Storage');return false;">Storage - Cabinet / Bookshelf / Box / Whiteboard <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashofficebooks"><div class="card"><h2>Flash - Office Books</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Office-Books','Flash Office Books - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Books-Textbooks','Flash Office Books Textbooks');return false;">Textbooks - Primary / Secondary / University / Exam <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Books-Story','Flash Office Books Story');return false;">Story - Children / Novels / Comics <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Books-Learning','Flash Office Books Learning');return false;">Learning - Toys / Flashcards / Drawing / Dictionaries <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashofficebags"><div class="card"><h2>Flash - School Bags</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Office-Bags','Flash Office Bags - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Bags-Backpacks','Flash Office Bags Backpacks');return false;">Backpacks - Primary / Secondary / University / Trolley <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Office-Bags-Lunch','Flash Office Bags Lunch');return false;">Lunch - Box / Bottle / Bag / Cutlery <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 
-<!-- HOME SUBS - MATCHES YOUR CODES -->
+<!-- HOME SUBS -->
 <div class="panel" id="panel-flashhomebedroom"><div class="card"><h2>Flash - Bedroom</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Home-Bedroom','Flash Bedroom - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Bedroom-Bed','Flash Bedroom Bed');return false;">Bed - Frame / Mattress / Pillows / Sheets / Net <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Bedroom-Wardrobe','Flash Bedroom Wardrobe');return false;">Wardrobe - Wooden / Metal / Rack / Shoe / Mirror <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Bedroom-Bedside','Flash Bedroom Bedside');return false;">Bedside - Table / Lamp / Clock <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Bedroom-Curtains','Flash Bedroom Curtains');return false;">Curtains - Plain / Patterned / Rod / Pillows <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Bedroom-Storage','Flash Bedroom Storage');return false;">Storage - Box / Under-Bed / Drawers <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhomekitchen"><div class="card"><h2>Flash - Kitchen</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Home-Kitchen','Flash Kitchen - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Kitchen-Cookware','Flash Kitchen Cookware');return false;">Cookware - Pots / Pan / Pressure / Kettle <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Kitchen-Utensils','Flash Kitchen Utensils');return false;">Utensils - Cutlery / Plates / Cups / Board <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Kitchen-Appliances','Flash Kitchen Appliances');return false;">Appliances - Gas / Hotplate / Blender / Microwave <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Kitchen-Storage','Flash Kitchen Storage');return false;">Storage - Containers / Dish Rack / Cabinet / Water <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhomeliving"><div class="card"><h2>Flash - Living Room</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Home-Living','Flash Living - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Living-Sofa','Flash Living Sofa');return false;">Sofa - Seater / Set / Armchair / Plastic / Cushions <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Living-Tables','Flash Living Tables');return false;">Tables - Centre / Dining / Side / TV <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Living-Decor','Flash Living Decor');return false;">Decor - Wall Art / Clock / Flowers / Carpet <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Living-Lighting','Flash Living Lighting');return false;">Lighting - Ceiling / Wall / Lamp / LED <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhomebathroom"><div class="card"><h2>Flash - Bathroom</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Home-Bathroom','Flash Bathroom - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Bathroom-Bath','Flash Bathroom Bath');return false;">Bath - Shower / Tub / Towels / Mat / Soap <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Bathroom-Toilet','Flash Bathroom Toilet');return false;">Toilet - Seat / Brush / Holder / Freshener <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Bathroom-Care','Flash Bathroom Care');return false;">Care - Toothbrush / Mirror / Laundry / Bucket <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhomebackyards"><div class="card"><h2>Flash - Backyards</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Home-Backyards','Flash Backyards - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Backyards-Garden','Flash Backyards Garden');return false;">Garden - Pots / Seeds / Soil / Watering <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Backyards-Outdoor','Flash Backyards Outdoor');return false;">Outdoor - Chairs / Table / Light / Hammock <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Backyards-Tools','Flash Backyards Tools');return false;">Tools - Cutlass / Rake / Wheelbarrow / Ladder <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhomeroof"><div class="card"><h2>Flash - Roof / Ground</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Home-Roof','Flash Roof - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Roof-Roof','Flash Roof Roof');return false;">Roof - Sheet / Nails / Ceiling / Tank <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Roof-Floor','Flash Roof Floor');return false;">Floor - Tiles / Cement / Carpet / Cleaner <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Roof-Repair','Flash Roof Repair');return false;">Repair - Tools / Glue / Paint / Ladder <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashhomecleaning"><div class="card"><h2>Flash - Cleaning</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Home-Cleaning','Flash Cleaning - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Cleaning-Cleaning','Flash Cleaning Cleaning');return false;">Cleaning - Broom / Mop / Dustpan / Sponge <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Cleaning-Detergents','Flash Cleaning Detergents');return false;">Detergents - Powder / Liquid / Bar / Bleach <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Cleaning-Pest','Flash Cleaning Pest');return false;">Pest - Mosquito / Rat / Cockroach / Insect <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Home-Cleaning-Laundry','Flash Cleaning Laundry');return false;">Laundry - Machine / Iron / Line / Basket <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 
-<!-- VEHICLES SUBS - MATCHES YOUR CODES -->
+<!-- VEHICLES SUBS -->
 <div class="panel" id="panel-flashautoauto"><div class="card"><h2>Flash - Automobiles</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Auto','Flash Auto - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Auto-Cars','Flash Auto Cars');return false;">Car - Parts / Care / Accessories <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Auto-Motor','Flash Auto Motor');return false;">Motorcycle - Parts / Gear / Accessories <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Auto-Bicycle','Flash Auto Bicycle');return false;">Bicycle - Parts / Gear / Accessories <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashautovehicles"><div class="card"><h2>Flash - Vehicles</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Auto-Vehicles','Flash Vehicles - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Auto-Vehicles-Cars','Flash Vehicles Cars');return false;">Cars - Sedan / SUV / Bus / Truck <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Auto-Vehicles-Motorcycles','Flash Vehicles Motorcycles');return false;">Motorcycles - Standard / Scooter / Sports <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Auto-Vehicles-Bicycles','Flash Vehicles Bicycles');return false;">Bicycles - Kids / Adult / Mountain <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 
-<!-- MACHINES SUBS - MATCHES YOUR CODES -->
+<!-- MACHINES SUBS -->
 <div class="panel" id="panel-flashmachinesmechanics"><div class="card"><h2>Flash - Mechanics</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Machines-Mechanics','Flash Mechanics - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Mechanics-Tools','Flash Mechanics Tools');return false;">Tools <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Mechanics-Engine','Flash Mechanics Engine');return false;">Engine <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Mechanics-Parts','Flash Mechanics Parts');return false;">Parts <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Mechanics-Welding','Flash Mechanics Welding');return false;">Welding <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashmachineselectrics"><div class="card"><h2>Flash - Electrics</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Machines-Electrics','Flash Electrics - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Electrics-Motor','Flash Electrics Motor');return false;">Motors <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Electrics-Generator','Flash Electrics Generator');return false;">Generators <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Electrics-Wiring','Flash Electrics Wiring');return false;">Wiring <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Electrics-Parts','Flash Electrics Parts');return false;">Parts <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 <div class="panel" id="panel-flashmachinesaccess"><div class="card"><h2>Flash - Machines Accessories</h2><p>Tap one</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Flash-Machines-Accessories','Flash Machines Accessories - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Accessories-Safety','Flash Machines Accessories Safety');return false;">Safety <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Accessories-Oil','Flash Machines Accessories Oil');return false;">Oil / Lubricant <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Accessories-Covers','Flash Machines Accessories Covers');return false;">Covers <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Flash-Machines-Accessories-Parts','Flash Machines Accessories Parts');return false;">Parts <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div></div>
 
+<!-- ========== ADD FORM ========== -->
 <div class="panel" id="panel-add">
 <div class="card"><h2 id="addTitle">Add Product</h2><p>Fill and Publish - it will show only in Flash</p>
 <div class="lock">Posting to: <b id="addLabel">-</b><br>Code: <b id="addCode">-</b></div></div>
 <div class="card">
-<form action="/admin/add/flash" method="POST" enctype="multipart/form-data">
+<form id="addForm" action="/admin/add/flash" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="category" id="f_category" value="">
 <input type="hidden" name="subcategory" id="f_subcategory" value="">
 <label>Product Name *</label><input name="name" required placeholder="e.g. Flash PS5">
@@ -421,20 +379,102 @@ textarea{height:70px}
 <label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="150000">
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
+<label>Delivery Time</label><input name="delivery_time" placeholder="e.g. 2-3 days / Same day in Kano">
 <label>Size / Spec</label><input name="size" placeholder="e.g. Disc / Digital / New">
-<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
-<label>More Images (optional)</label><input name="extra_images" type="file" accept="image/*" multiple>
-<button class="btn" type="submit">Publish Product</button>
+<label>Main Image *</label>
+<div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" required onchange="previewMain(this)">
+<label>More Images (optional) - Add as many as you want</label>
+<div id="photoBox">
+<div class="extraRow" style="margin-bottom:10px">
+<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px">
+<div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px">
+<img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+</div>
+</div>
+<button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
+<button class="btn" type="button" onclick="confirmPublish()">Publish Product</button>
 </form>
 </div>
-<div class="back"><a href="#" onclick="showCat('flash');return false;">Back to Flash</a></div>
+<div class="back"><a href="#" onclick="showCat('flash');return false;">← Back to Flash</a></div>
 </div>
 
 </div>
 <nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 <script>
-function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+let lastPanel='flash';
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function confirmPublish(){
+var name=document.querySelector('[name="name"]').value;
+var code=document.getElementById('addCode').textContent;
+if(!name){alert('Add Product Name first');return;}
+if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
+document.getElementById('addForm').submit();
+}
+}
+function previewMain(input){
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){
+document.getElementById('mainPreview').src=e.target.result;
+document.getElementById('mainPreviewBox').style.display='block';
+};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeMain(){
+var inp=document.getElementById('mainImageInput');
+inp.value='';
+document.getElementById('mainPreview').src='';
+document.getElementById('mainPreviewBox').style.display='none';
+}
+function changeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').click();
+}
+function previewExtra(input){
+var row=input.parentElement;
+var img=row.querySelector('.extraPreview');
+var btns=row.querySelectorAll('button');
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){img.src=e.target.result;img.style.display='block';btns.forEach(b=>b.style.display='block');};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').value='';
+row.querySelector('.extraPreview').src='';
+row.querySelector('.extraPreview').style.display='none';
+row.querySelectorAll('button').forEach(b=>b.style.display='none');
+}
+function addPhoto(){
+var d=document.createElement('div');
+d.className='extraRow';
+d.style.marginBottom='10px';
+d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>';
+document.getElementById('photoBox').appendChild(d);
+}
 function showAdd(code,label){
+  document.getElementById('addForm').reset();
+  var mi=document.getElementById('mainImageInput'); if(mi) mi.value='';
+  document.getElementById('mainPreview').src='';
+  document.getElementById('mainPreviewBox').style.display='none';
+  document.getElementById('photoBox').innerHTML='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
   document.getElementById('f_category').value=code;
   document.getElementById('f_subcategory').value=code;
   document.getElementById('addLabel').textContent=label;

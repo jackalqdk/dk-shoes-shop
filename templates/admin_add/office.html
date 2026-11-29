@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
 .topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
-.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
 .head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
 .wrap{max-width:900px;margin:15px auto;padding:0 12px}
 .panel{display:none}
@@ -23,197 +23,200 @@ body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80p
 .list{background:#fff;border-radius:10px;overflow:hidden}
 .row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
 .row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
 .back{text-align:center;padding:12px}
 .back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
 .card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
 .card h2{margin:0 0 4px;font-size:17px}
 .card p{margin:0;color:#777;font-size:12px}
 label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
-input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
 textarea{height:70px}
 .btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
 .lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="topbar">DAN KABO MART - ADD PRODUCT</div>
-<div class="head"><div><b style="font-size:18px">Office & School</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">Back to Admin</a></div>
+<div class="head"><div><b style="font-size:18px">Office & School</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
+<!-- ========== MAIN OFFICE ========== -->
 <div class="panel active" id="panel-office">
-<div class="white-box"><a href="#" onclick="showAdd('Office','Office - All');return false;" style="display:flex;justify-content:space-between;text-decoration:none;color:#222;font-weight:700">All Products <span>›</span></a></div>
-<div class="white-box"><div class="group-head"><h3>Supplies</h3><a href="#" onclick="showAdd('Office-Supplies','Office Supplies - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Supplies</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('writing');return false;"><img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=300&q=80"><span>Writing</span></a>
 <a class="item" href="#" onclick="showCat('paper');return false;"><img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=300&q=80"><span>Paper</span></a>
 <a class="item" href="#" onclick="showCat('files');return false;"><img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=300&q=80"><span>Files & Folders</span></a>
 <a class="item" href="#" onclick="showCat('toolsoffice');return false;"><img src="https://images.unsplash.com/photo-1517971129774-8a2b38fa128e?w=300&q=80"><span>Tools</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Electronics</h3><a href="#" onclick="showAdd('Office-Electronics','Office Electronics - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Electronics</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('computersoffice');return false;"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80"><span>Computers</span></a>
 <a class="item" href="#" onclick="showCat('power');return false;"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&q=80"><span>Power</span></a>
 <a class="item" href="#" onclick="showCat('audio');return false;"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80"><span>Audio</span></a>
 <a class="item" href="#" onclick="showCat('officemachines');return false;"><img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=300&q=80"><span>Office Machines</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Furniture</h3><a href="#" onclick="showAdd('Office-Furniture','Office Furniture - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Furniture</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('tablesoffice');return false;"><img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=300&q=80"><span>Tables</span></a>
 <a class="item" href="#" onclick="showCat('chairsoffice');return false;"><img src="https://images.unsplash.com/photo-1688578735352-9a6f2ac3b70a?w=300&q=80"><span>Chairs</span></a>
 <a class="item" href="#" onclick="showCat('storageoffice');return false;"><img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?w=300&q=80"><span>Storage</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Books & Learning</h3><a href="#" onclick="showAdd('Office-Books','Office Books - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Books & Learning</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('textbooks');return false;"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&q=80"><span>Textbooks</span></a>
 <a class="item" href="#" onclick="showCat('storybooks');return false;"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&q=80"><span>Story Books</span></a>
 <a class="item" href="#" onclick="showCat('learning');return false;"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=300&q=80"><span>Learning</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>School Bags</h3><a href="#" onclick="showAdd('Office-Bags','Office Bags - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>School Bags</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('backpacksschool');return false;"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&q=80"><span>Backpacks</span></a>
 <a class="item" href="#" onclick="showCat('lunch');return false;"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=300&q=80"><span>Lunch</span></a>
 </div></div>
 </div>
 
+<!-- ========== WRITING ========== -->
 <div class="panel" id="panel-writing"><div class="card"><h2>Writing</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Supplies-Writing','Writing - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Writing-Pens','Writing Pens');return false;">Pens - Ballpoint / Gel Pen <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Writing-Pencils','Writing Pencils');return false;">Pencils / Colour Pencils <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Writing-Markers','Writing Markers');return false;">Markers / Highlighters <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Writing-Erasers','Writing Erasers');return false;">Erasers / Sharpeners / Rulers <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Writing-Correction','Writing Correction');return false;">Correction Fluid / Correction Pen <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== PAPER ========== -->
 <div class="panel" id="panel-paper"><div class="card"><h2>Paper</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Supplies-Paper','Paper - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Paper-Exercise','Paper Exercise');return false;">Exercise Books / Notebooks <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Paper-A4','Paper A4');return false;">A4 Paper / Printing Paper <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Paper-Cardboard','Paper Cardboard');return false;">Cardboard / Card Paper <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Paper-Sticky','Paper Sticky');return false;">Sticky Notes / Memo Pads <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Paper-Envelopes','Paper Envelopes');return false;">Envelopes / Letter Papers <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== FILES ========== -->
 <div class="panel" id="panel-files"><div class="card"><h2>Files & Folders</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Supplies-Files','Files - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Files-Flat','Files Flat');return false;">Files - Flat Files / Lever Arch Files <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Files-Folders','Files Folders');return false;">Folders - Plastic / Card Folders <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Files-Wallets','Files Wallets');return false;">Document Wallets / Clear Bags <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Files-Dividers','Files Dividers');return false;">File Cabinet Dividers / Labels <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Files-Stapler','Files Stapler');return false;">Stapler / Pins / Paper Clips / Glue <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== TOOLS OFFICE ========== -->
 <div class="panel" id="panel-toolsoffice"><div class="card"><h2>Tools - Office</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Supplies-Tools','Tools Office - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Tools-Scissors','Tools Office Scissors');return false;">Scissors / Cutter <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Tools-Tape','Tools Office Tape');return false;">Tape / Sellotape / Dispenser <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Tools-Calculator','Tools Office Calculator');return false;">Calculator <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Tools-Stamp','Tools Office Stamp');return false;">Stamp / Ink Pad <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Supplies-Tools-Punch','Tools Office Punch');return false;">Punch / Binding Machine <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== COMPUTERS OFFICE ========== -->
 <div class="panel" id="panel-computersoffice"><div class="card"><h2>Computers - Office</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Electronics-Computers','Computers Office - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Computers-Desktop','Computers Office Desktop');return false;">Desktop Computer / Monitor <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Computers-Laptop','Computers Office Laptop');return false;">Laptop - New / UK Used <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Computers-Keyboard','Computers Office Keyboard');return false;">Keyboard / Mouse <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Computers-Printer','Computers Office Printer');return false;">Printer - Inkjet / Laser <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Computers-Scanner','Computers Office Scanner');return false;">Scanner / Photocopy Machine <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== POWER ========== -->
 <div class="panel" id="panel-power"><div class="card"><h2>Power</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Electronics-Power','Power - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Power-Extension','Power Extension');return false;">Extension Box / Power Strip <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Power-Powerbank','Power Powerbank');return false;">Power Bank <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Power-Charger','Power Charger');return false;">Charger - Phone / Laptop Charger <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Power-Battery','Power Battery');return false;">Battery - AA / AAA / Rechargeable <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Power-Inverter','Power Inverter');return false;">Inverter / UPS / Stabilizer <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== AUDIO ========== -->
 <div class="panel" id="panel-audio"><div class="card"><h2>Audio - Office</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Electronics-Audio','Audio Office - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Audio-Speakers','Audio Office Speakers');return false;">Speakers - Bluetooth Speaker <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Audio-Headphones','Audio Office Headphones');return false;">Headphones / Earphones <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Audio-Microphone','Audio Office Microphone');return false;">Microphone / Megaphone <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Audio-Radio','Audio Office Radio');return false;">Radio / MP3 Player <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== OFFICE MACHINES ========== -->
 <div class="panel" id="panel-officemachines"><div class="card"><h2>Office Machines</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Electronics-Machines','Office Machines - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Machines-Photocopy','Office Machines Photocopy');return false;">Photocopy Machine <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Machines-Laminating','Office Machines Laminating');return false;">Laminating Machine <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Machines-Shredder','Office Machines Shredder');return false;">Shredder Machine <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Machines-Projector','Office Machines Projector');return false;">Projector / Projector Screen <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Electronics-Machines-CCTV','Office Machines CCTV');return false;">CCTV Camera / Security Camera <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== TABLES OFFICE ========== -->
 <div class="panel" id="panel-tablesoffice"><div class="card"><h2>Tables - Office</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Furniture-Tables','Tables Office - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Tables-Office','Tables Office Office');return false;">Office Table / Work Desk <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Tables-Conference','Tables Office Conference');return false;">Conference Table / Meeting Table <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Tables-Computer','Tables Office Computer');return false;">Computer Table <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Tables-Student','Tables Office Student');return false;">Student Table / Reading Table <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== CHAIRS OFFICE ========== -->
 <div class="panel" id="panel-chairsoffice"><div class="card"><h2>Chairs - Office</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Furniture-Chairs','Chairs Office - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Chairs-Office','Chairs Office Office');return false;">Office Chair - Swivel / Executive <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Chairs-Visitor','Chairs Office Visitor');return false;">Visitor Chair / Waiting Chair <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Chairs-Student','Chairs Office Student');return false;">Student Chair / Plastic Chair <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Chairs-Stool','Chairs Office Stool');return false;">Stool / Folding Chair <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== STORAGE OFFICE ========== -->
 <div class="panel" id="panel-storageoffice"><div class="card"><h2>Storage - Office</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Furniture-Storage','Storage Office - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Storage-Cabinet','Storage Office Cabinet');return false;">Filing Cabinet / Drawer Cabinet <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Storage-Bookshelf','Storage Office Bookshelf');return false;">Bookshelf / Shelf <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Storage-Box','Storage Office Box');return false;">Storage Box / Locker <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Furniture-Storage-Whiteboard','Storage Office Whiteboard');return false;">Whiteboard / Notice Board <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== TEXTBOOKS ========== -->
 <div class="panel" id="panel-textbooks"><div class="card"><h2>Textbooks</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Books-Textbooks','Textbooks - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Textbooks-Primary','Textbooks Primary');return false;">Primary School Textbooks <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Textbooks-Secondary','Textbooks Secondary');return false;">Secondary School Textbooks <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Textbooks-University','Textbooks University');return false;">University / College Books <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Textbooks-Islamic','Textbooks Islamic');return false;">Islamic Books - Quran / Arabic Books <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Textbooks-Exam','Textbooks Exam');return false;">Exam Prep - JAMB / WAEC / NECO Books <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== STORYBOOKS ========== -->
 <div class="panel" id="panel-storybooks"><div class="card"><h2>Story Books</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Books-Story','Story Books - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Story-Children','Story Books Children');return false;">Children Story Books <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Story-Novels','Story Books Novels');return false;">Novels / Fiction Books <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Story-Comics','Story Books Comics');return false;">Comics / Picture Books <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Story-Religious','Story Books Religious');return false;">Religious Story Books <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== LEARNING ========== -->
 <div class="panel" id="panel-learning"><div class="card"><h2>Learning</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Books-Learning','Learning - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Learning-Toys','Learning Toys');return false;">Learning Toys / Educational Toys <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Learning-Flashcards','Learning Flashcards');return false;">Flashcards / Charts / Posters <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Learning-Drawing','Learning Drawing');return false;">Drawing Books / Colouring Books <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Books-Learning-Dictionaries','Learning Dictionaries');return false;">Dictionaries / Atlases <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== BACKPACKS SCHOOL ========== -->
 <div class="panel" id="panel-backpacksschool"><div class="card"><h2>Backpacks - School</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Bags-Backpacks','Backpacks School - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Bags-Backpacks-Primary','Backpacks School Primary');return false;">School Backpack - Primary <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Bags-Backpacks-Secondary','Backpacks School Secondary');return false;">School Backpack - Secondary <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Bags-Backpacks-University','Backpacks School University');return false;">School Backpack - University / Laptop Backpack <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Bags-Backpacks-Trolley','Backpacks School Trolley');return false;">Trolley Bag - Rolling School Bag <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Bags-Backpacks-Kids','Backpacks School Kids');return false;">Kids Backpack - Cartoon Backpack <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== LUNCH ========== -->
 <div class="panel" id="panel-lunch"><div class="card"><h2>Lunch</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Office-Bags-Lunch','Lunch - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Bags-Lunch-Box','Lunch Box');return false;">Lunch Box / Food Flask <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Bags-Lunch-Bottle','Lunch Bottle');return false;">Water Bottle / Flask <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Bags-Lunch-Bag','Lunch Bag');return false;">Lunch Bag - Insulated Bag <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Office-Bags-Lunch-Cutlery','Lunch Cutlery');return false;">Cutlery Set - School Cutlery <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
 
+<!-- ========== ADD FORM ========== -->
 <div class="panel" id="panel-add">
 <div class="card"><h2 id="addTitle">Add Product</h2><p>Fill and Publish - it will show only in this category</p>
 <div class="lock">Posting to: <b id="addLabel">-</b><br>Code: <b id="addCode">-</b></div></div>
 <div class="card">
-<form action="/admin/add/office" method="POST" enctype="multipart/form-data">
+<form id="addForm" action="/admin/add/office" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="category" id="f_category" value="">
 <input type="hidden" name="subcategory" id="f_subcategory" value="">
 <label>Product Name *</label><input name="name" required placeholder="e.g. A4 Paper">
@@ -221,20 +224,102 @@ textarea{height:70px}
 <label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="5000">
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
+<label>Delivery Time</label><input name="delivery_time" placeholder="e.g. 2-3 days / Same day in Kano">
 <label>Size / Spec</label><input name="size" placeholder="e.g. A4 / Pack / Set">
-<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
-<label>More Images (optional)</label><input name="extra_images" type="file" accept="image/*" multiple>
-<button class="btn" type="submit">Publish Product</button>
+<label>Main Image *</label>
+<div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" required onchange="previewMain(this)">
+<label>More Images (optional) - Add as many as you want</label>
+<div id="photoBox">
+<div class="extraRow" style="margin-bottom:10px">
+<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px">
+<div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px">
+<img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+</div>
+</div>
+<button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
+<button class="btn" type="button" onclick="confirmPublish()">Publish Product</button>
 </form>
 </div>
-<div class="back"><a href="#" onclick="showCat('office');return false;">Back to Office</a></div>
+<div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div>
 </div>
 
 </div>
 <nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 <script>
-function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+let lastPanel='office';
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function confirmPublish(){
+var name=document.querySelector('[name="name"]').value;
+var code=document.getElementById('addCode').textContent;
+if(!name){alert('Add Product Name first');return;}
+if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
+document.getElementById('addForm').submit();
+}
+}
+function previewMain(input){
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){
+document.getElementById('mainPreview').src=e.target.result;
+document.getElementById('mainPreviewBox').style.display='block';
+};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeMain(){
+var inp=document.getElementById('mainImageInput');
+inp.value='';
+document.getElementById('mainPreview').src='';
+document.getElementById('mainPreviewBox').style.display='none';
+}
+function changeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').click();
+}
+function previewExtra(input){
+var row=input.parentElement;
+var img=row.querySelector('.extraPreview');
+var btns=row.querySelectorAll('button');
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){img.src=e.target.result;img.style.display='block';btns.forEach(b=>b.style.display='block');};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').value='';
+row.querySelector('.extraPreview').src='';
+row.querySelector('.extraPreview').style.display='none';
+row.querySelectorAll('button').forEach(b=>b.style.display='none');
+}
+function addPhoto(){
+var d=document.createElement('div');
+d.className='extraRow';
+d.style.marginBottom='10px';
+d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>';
+document.getElementById('photoBox').appendChild(d);
+}
 function showAdd(code,label){
+  document.getElementById('addForm').reset();
+  var mi=document.getElementById('mainImageInput'); if(mi) mi.value='';
+  document.getElementById('mainPreview').src='';
+  document.getElementById('mainPreviewBox').style.display='none';
+  document.getElementById('photoBox').innerHTML='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
   document.getElementById('f_category').value=code;
   document.getElementById('f_subcategory').value=code;
   document.getElementById('addLabel').textContent=label;

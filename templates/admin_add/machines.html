@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
 .topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
-.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
 .head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
 .wrap{max-width:900px;margin:15px auto;padding:0 12px}
 .panel{display:none}
@@ -23,63 +23,66 @@ body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80p
 .list{background:#fff;border-radius:10px;overflow:hidden}
 .row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
 .row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
 .back{text-align:center;padding:12px}
 .back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
 .card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
 .card h2{margin:0 0 4px;font-size:17px}
 .card p{margin:0;color:#777;font-size:12px}
 label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
-input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
 textarea{height:70px}
 .btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
 .lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="topbar">DAN KABO MART - ADD PRODUCT</div>
-<div class="head"><div><b style="font-size:18px">Machines & Engines</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">Back to Admin</a></div>
+<div class="head"><div><b style="font-size:18px">Machines & Engines</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
+<!-- ========== MAIN MACHINES ========== -->
 <div class="panel active" id="panel-machines">
-<div class="white-box"><a href="#" onclick="showAdd('Machines','Machines - All');return false;" style="display:flex;justify-content:space-between;text-decoration:none;color:#222;font-weight:700">All Products <span>›</span></a></div>
-<div class="white-box"><div class="group-head"><h3>Machines</h3><a href="#" onclick="showAdd('Machines','Machines - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Machines</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('machinesmechanics');return false;"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=300&q=80"><span>Mechanics</span></a>
 <a class="item" href="#" onclick="showCat('machineselectrics');return false;"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=300&q=80"><span>Electrics</span></a>
 <a class="item" href="#" onclick="showCat('machinesaccessories');return false;"><img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=300&q=80"><span>Accessories</span></a>
 </div></div>
 </div>
 
+<!-- ========== MECHANICS ========== -->
 <div class="panel" id="panel-machinesmechanics"><div class="card"><h2>Mechanics</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Machines-Mechanics','Mechanics - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Mechanics-Tools','Mechanics Tools');return false;">Tools <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Mechanics-Engine','Mechanics Engine');return false;">Engine <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Mechanics-Parts','Mechanics Parts');return false;">Parts <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Mechanics-Welding','Mechanics Welding');return false;">Welding <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('machines');return false;">Back to Machines</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('machines');return false;">← Back to Machines</a></div></div>
 
+<!-- ========== ELECTRICS ========== -->
 <div class="panel" id="panel-machineselectrics"><div class="card"><h2>Electrics</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Machines-Electrics','Electrics - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Electrics-Motor','Electrics Motor');return false;">Motors <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Electrics-Generator','Electrics Generator');return false;">Generators <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Electrics-Wiring','Electrics Wiring');return false;">Wiring <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Electrics-Parts','Electrics Parts');return false;">Parts <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('machines');return false;">Back to Machines</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('machines');return false;">← Back to Machines</a></div></div>
 
+<!-- ========== ACCESSORIES MACHINES ========== -->
 <div class="panel" id="panel-machinesaccessories"><div class="card"><h2>Accessories - Machines</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Machines-Accessories','Accessories Machines - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Accessories-Safety','Accessories Machines Safety');return false;">Safety <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Accessories-Oil','Accessories Machines Oil');return false;">Oil / Lubricant <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Accessories-Covers','Accessories Machines Covers');return false;">Covers <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Machines-Accessories-Parts','Accessories Machines Parts');return false;">Parts <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('machines');return false;">Back to Machines</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('machines');return false;">← Back to Machines</a></div></div>
 
+<!-- ========== ADD FORM ========== -->
 <div class="panel" id="panel-add">
 <div class="card"><h2 id="addTitle">Add Product</h2><p>Fill and Publish - it will show only in this category</p>
 <div class="lock">Posting to: <b id="addLabel">-</b><br>Code: <b id="addCode">-</b></div></div>
 <div class="card">
-<form action="/admin/add/machines" method="POST" enctype="multipart/form-data">
+<form id="addForm" action="/admin/add/machines" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="category" id="f_category" value="">
 <input type="hidden" name="subcategory" id="f_subcategory" value="">
 <label>Product Name *</label><input name="name" required placeholder="e.g. Generator">
@@ -87,20 +90,102 @@ textarea{height:70px}
 <label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="150000">
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
+<label>Delivery Time</label><input name="delivery_time" placeholder="e.g. 2-3 days / Same day in Kano">
 <label>Size / Spec</label><input name="size" placeholder="e.g. 5.5KVA / Petrol / Diesel">
-<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
-<label>More Images (optional)</label><input name="extra_images" type="file" accept="image/*" multiple>
-<button class="btn" type="submit">Publish Product</button>
+<label>Main Image *</label>
+<div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" required onchange="previewMain(this)">
+<label>More Images (optional) - Add as many as you want</label>
+<div id="photoBox">
+<div class="extraRow" style="margin-bottom:10px">
+<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px">
+<div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px">
+<img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+</div>
+</div>
+<button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
+<button class="btn" type="button" onclick="confirmPublish()">Publish Product</button>
 </form>
 </div>
-<div class="back"><a href="#" onclick="showCat('machines');return false;">Back to Machines</a></div>
+<div class="back"><a href="#" onclick="showCat('machines');return false;">← Back to Machines</a></div>
 </div>
 
 </div>
 <nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 <script>
-function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+let lastPanel='machines';
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function confirmPublish(){
+var name=document.querySelector('[name="name"]').value;
+var code=document.getElementById('addCode').textContent;
+if(!name){alert('Add Product Name first');return;}
+if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
+document.getElementById('addForm').submit();
+}
+}
+function previewMain(input){
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){
+document.getElementById('mainPreview').src=e.target.result;
+document.getElementById('mainPreviewBox').style.display='block';
+};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeMain(){
+var inp=document.getElementById('mainImageInput');
+inp.value='';
+document.getElementById('mainPreview').src='';
+document.getElementById('mainPreviewBox').style.display='none';
+}
+function changeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').click();
+}
+function previewExtra(input){
+var row=input.parentElement;
+var img=row.querySelector('.extraPreview');
+var btns=row.querySelectorAll('button');
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){img.src=e.target.result;img.style.display='block';btns.forEach(b=>b.style.display='block');};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').value='';
+row.querySelector('.extraPreview').src='';
+row.querySelector('.extraPreview').style.display='none';
+row.querySelectorAll('button').forEach(b=>b.style.display='none');
+}
+function addPhoto(){
+var d=document.createElement('div');
+d.className='extraRow';
+d.style.marginBottom='10px';
+d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>';
+document.getElementById('photoBox').appendChild(d);
+}
 function showAdd(code,label){
+  document.getElementById('addForm').reset();
+  var mi=document.getElementById('mainImageInput'); if(mi) mi.value='';
+  document.getElementById('mainPreview').src='';
+  document.getElementById('mainPreviewBox').style.display='none';
+  document.getElementById('photoBox').innerHTML='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
   document.getElementById('f_category').value=code;
   document.getElementById('f_subcategory').value=code;
   document.getElementById('addLabel').textContent=label;

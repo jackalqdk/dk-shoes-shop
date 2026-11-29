@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
 .topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
-.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
 .head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
 .wrap{max-width:900px;margin:15px auto;padding:0 12px}
 .panel{display:none}
@@ -23,276 +23,279 @@ body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80p
 .list{background:#fff;border-radius:10px;overflow:hidden}
 .row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
 .row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
 .back{text-align:center;padding:12px}
 .back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
 .card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
 .card h2{margin:0 0 4px;font-size:17px}
 .card p{margin:0;color:#777;font-size:12px}
 label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
-input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
 textarea{height:70px}
 .btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
 .lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="topbar">DAN KABO MART - ADD PRODUCT</div>
-<div class="head"><div><b style="font-size:18px">Health & Skin Care</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">Back to Admin</a></div>
+<div class="head"><div><b style="font-size:18px">Health & Skin Care</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
+<!-- ========== MAIN HEALTH ========== -->
 <div class="panel active" id="panel-health">
-<div class="white-box"><a href="#" onclick="showAdd('Health','Health - All');return false;" style="display:flex;justify-content:space-between;text-decoration:none;color:#222;font-weight:700">All Products <span>›</span></a></div>
-<div class="white-box"><div class="group-head"><h3>Medicines</h3><a href="#" onclick="showAdd('Health-Medicines','Health Medicines - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Medicines</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('pain');return false;"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&q=80"><span>Pain Relief</span></a>
 <a class="item" href="#" onclick="showCat('vitamins');return false;"><img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300&q=80"><span>Vitamins</span></a>
 <a class="item" href="#" onclick="showCat('cold');return false;"><img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=300&q=80"><span>Cold & Flu</span></a>
 <a class="item" href="#" onclick="showCat('firstaid');return false;"><img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=300&q=80"><span>First Aid</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Herbal / Traditional</h3><a href="#" onclick="showAdd('Health-Herbal','Health Herbal - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Herbal / Traditional</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('herbaldrinks');return false;"><img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=300&q=80"><span>Herbal Drinks</span></a>
 <a class="item" href="#" onclick="showCat('herbaloils');return false;"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=300&q=80"><span>Herbal Oils</span></a>
 <a class="item" href="#" onclick="showCat('traditional');return false;"><img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?w=300&q=80"><span>Traditional</span></a>
 <a class="item" href="#" onclick="showCat('supplements');return false;"><img src="https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?w=300&q=80"><span>Supplements</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Skin Care</h3><a href="#" onclick="showAdd('Health-Skin','Health Skin - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Skin Care</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('faceskin');return false;"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=300&q=80"><span>Face</span></a>
 <a class="item" href="#" onclick="showCat('bodyskin');return false;"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=300&q=80"><span>Body</span></a>
 <a class="item" href="#" onclick="showCat('treatment');return false;"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300&q=80"><span>Treatment</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Makeups</h3><a href="#" onclick="showAdd('Health-Makeups','Health Makeups - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Makeups</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('facemakeup');return false;"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80"><span>Face</span></a>
 <a class="item" href="#" onclick="showCat('eyes');return false;"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&q=80"><span>Eyes</span></a>
 <a class="item" href="#" onclick="showCat('lips');return false;"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=300&q=80"><span>Lips</span></a>
 <a class="item" href="#" onclick="showCat('toolsmakeup');return false;"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=300&q=80"><span>Tools</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Hair / Oral Care</h3><a href="#" onclick="showAdd('Health-Hair','Health Hair - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Hair / Oral Care</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('hair');return false;"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=300&q=80"><span>Hair</span></a>
 <a class="item" href="#" onclick="showCat('oral');return false;"><img src="https://images.unsplash.com/photo-1559591937-abc3a5e51e5f?w=300&q=80"><span>Oral</span></a>
 <a class="item" href="#" onclick="showCat('beard');return false;"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=300&q=80"><span>Beard</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Personal Care</h3><a href="#" onclick="showAdd('Health-Personal','Health Personal - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Personal Care</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('bathpersonal');return false;"><img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=300&q=80"><span>Bath</span></a>
 <a class="item" href="#" onclick="showCat('deodorant');return false;"><img src="https://images.unsplash.com/photo-1585232351009-aa87416fca90?w=300&q=80"><span>Deodorant</span></a>
 <a class="item" href="#" onclick="showCat('babycare');return false;"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Baby Care</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Health Care</h3><a href="#" onclick="showAdd('Health-Care','Health Care - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Health Care</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('devices');return false;"><img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=300&q=80"><span>Devices</span></a>
 <a class="item" href="#" onclick="showCat('support');return false;"><img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=300&q=80"><span>Support</span></a>
 <a class="item" href="#" onclick="showCat('fitness');return false;"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&q=80"><span>Fitness</span></a>
 </div></div>
 </div>
 
+<!-- ========== PAIN ========== -->
 <div class="panel" id="panel-pain"><div class="card"><h2>Pain Relief</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Medicines-Pain','Pain - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Pain-Paracetamol','Pain Paracetamol');return false;">Paracetamol - Tablets / Syrup <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Pain-Ibuprofen','Pain Ibuprofen');return false;">Ibuprofen / Pain Tablets <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Pain-Headache','Pain Headache');return false;">Headache / Migraine Tablets <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Pain-Body','Pain Body');return false;">Body Pain / Joint Pain Tablets <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Pain-Balm','Pain Balm');return false;">Pain Relief Balm / Rub <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== VITAMINS ========== -->
 <div class="panel" id="panel-vitamins"><div class="card"><h2>Vitamins</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Medicines-Vitamins','Vitamins - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Vitamins-C','Vitamins C');return false;">Vitamin C <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Vitamins-D','Vitamins D');return false;">Vitamin D / Multivitamins <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Vitamins-Iron','Vitamins Iron');return false;">Iron / Blood Tonic <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Vitamins-Calcium','Vitamins Calcium');return false;">Calcium Tablets <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Vitamins-Children','Vitamins Children');return false;">Children Vitamins / Syrup <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== COLD ========== -->
 <div class="panel" id="panel-cold"><div class="card"><h2>Cold & Flu</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Medicines-Cold','Cold - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Cold-Tablets','Cold Tablets');return false;">Cold Tablets / Capsules <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Cold-Cough-Adult','Cold Cough Adult');return false;">Cough Syrup - Adult <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Cold-Cough-Children','Cold Cough Children');return false;">Cough Syrup - Children <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Cold-Catarrh','Cold Catarrh');return false;">Catarrh / Flu Tablets <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-Cold-Lozenges','Cold Lozenges');return false;">Throat Lozenges / Menthol <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== FIRST AID ========== -->
 <div class="panel" id="panel-firstaid"><div class="card"><h2>First Aid</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Medicines-FirstAid','FirstAid - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-FirstAid-Plaster','FirstAid Plaster');return false;">Plaster / Bandage / Cotton Wool <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-FirstAid-Antiseptic','FirstAid Antiseptic');return false;">Antiseptic - Dettol / Savlon <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-FirstAid-Box','FirstAid Box');return false;">First Aid Box / Kit <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-FirstAid-Spray','FirstAid Spray');return false;">Wound Spray / Iodine <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Medicines-FirstAid-Gloves','FirstAid Gloves');return false;">Gloves - Medical Gloves / Face Mask <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== HERBAL DRINKS ========== -->
 <div class="panel" id="panel-herbaldrinks"><div class="card"><h2>Herbal Drinks</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Herbal-Drinks','Herbal Drinks - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Drinks-Small','Herbal Drinks Small');return false;">Herbal Tea / Herbal Drink - Small Bottle <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Drinks-Big','Herbal Drinks Big');return false;">Herbal Drink - Big Bottle / Gallon <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Drinks-Bitter','Herbal Drinks Bitter');return false;">Bitter Leaf Drink / Herbal Bitters <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Drinks-Ginger','Herbal Drinks Ginger');return false;">Ginger Drink / Tumeric Drink <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== HERBAL OILS ========== -->
 <div class="panel" id="panel-herbaloils"><div class="card"><h2>Herbal Oils</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Herbal-Oils','Herbal Oils - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Oils-Blackseed','Herbal Oils Blackseed');return false;">Black Seed Oil / Habbatus Sauda Oil <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Oils-Coconut','Herbal Oils Coconut');return false;">Coconut Oil - Herbal <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Oils-Olive','Herbal Oils Olive');return false;">Olive Oil - Herbal <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Oils-Shea','Herbal Oils Shea');return false;">Shea Butter Oil / Body Oil <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Oils-Massage','Herbal Oils Massage');return false;">Massage Oil / Pain Oil <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== TRADITIONAL ========== -->
 <div class="panel" id="panel-traditional"><div class="card"><h2>Traditional</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Herbal-Traditional','Traditional - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Traditional-Powder','Traditional Powder');return false;">Traditional Powder - Maganin Gargajiya <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Traditional-Roots','Traditional Roots');return false;">Traditional Roots / Herbs <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Traditional-Soap','Traditional Soap');return false;">Traditional Soap - Black Soap <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Traditional-Incense','Traditional Incense');return false;">Traditional Incense / Herbal Incense <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== SUPPLEMENTS ========== -->
 <div class="panel" id="panel-supplements"><div class="card"><h2>Supplements</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Herbal-Supplements','Supplements - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Supplements-Protein','Supplements Protein');return false;">Protein Powder / Weight Gain <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Supplements-Collagen','Supplements Collagen');return false;">Collagen / Skin Supplements <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Supplements-Capsules','Supplements Capsules');return false;">Herbal Capsules / Tablets <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Herbal-Supplements-Energy','Supplements Energy');return false;">Man Power / Energy Supplements <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== FACE SKIN ========== -->
 <div class="panel" id="panel-faceskin"><div class="card"><h2>Face - Skin</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Skin-Face','Face Skin - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Face-Wash','Face Skin Wash');return false;">Face Wash / Face Cleanser <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Face-Cream','Face Skin Cream');return false;">Face Cream - Day / Night Cream <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Face-Serum','Face Skin Serum');return false;">Face Serum / Face Oil <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Face-Mask','Face Skin Mask');return false;">Face Mask / Face Scrub <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Face-Sunscreen','Face Skin Sunscreen');return false;">Sunscreen - Face Sunscreen <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== BODY SKIN ========== -->
 <div class="panel" id="panel-bodyskin"><div class="card"><h2>Body - Skin</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Skin-Body','Body Skin - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Body-Lotion','Body Skin Lotion');return false;">Body Lotion / Body Cream <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Body-Oil','Body Skin Oil');return false;">Body Oil / Body Butter <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Body-Wash','Body Skin Wash');return false;">Body Wash / Shower Gel <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Body-Scrub','Body Skin Scrub');return false;">Body Scrub / Exfoliating Soap <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Body-Sunscreen','Body Skin Sunscreen');return false;">Sunscreen - Body Sunscreen <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== TREATMENT ========== -->
 <div class="panel" id="panel-treatment"><div class="card"><h2>Treatment</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Skin-Treatment','Treatment - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Treatment-Acne','Treatment Acne');return false;">Acne / Pimple Treatment <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Treatment-Darkspots','Treatment Darkspots');return false;">Dark Spots / Whitening Cream <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Treatment-Eczema','Treatment Eczema');return false;">Eczema / Rashes Cream <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Skin-Treatment-Stretch','Treatment Stretch');return false;">Stretch Marks Oil / Cream <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== FACE MAKEUP ========== -->
 <div class="panel" id="panel-facemakeup"><div class="card"><h2>Face - Makeup</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Makeups-Face','Face Makeup - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Face-Foundation','Face Makeup Foundation');return false;">Foundation - Liquid / Powder <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Face-Concealer','Face Makeup Concealer');return false;">Concealer / Primer <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Face-Powder','Face Makeup Powder');return false;">Face Powder / Compact Powder <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Face-Blush','Face Makeup Blush');return false;">Blush / Bronzer <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Face-Spray','Face Makeup Spray');return false;">Setting Spray <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== EYES ========== -->
 <div class="panel" id="panel-eyes"><div class="card"><h2>Eyes</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Makeups-Eyes','Eyes - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Eyes-Shadow','Eyes Shadow');return false;">Eyeshadow Palette <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Eyes-Liner','Eyes Liner');return false;">Eyeliner / Mascara <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Eyes-Brow','Eyes Brow');return false;">Eyebrow Pencil / Kit <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Eyes-Lashes','Eyes Lashes');return false;">False Lashes / Lash Glue <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== LIPS ========== -->
 <div class="panel" id="panel-lips"><div class="card"><h2>Lips</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Makeups-Lips','Lips - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Lips-Lipstick','Lips Lipstick');return false;">Lipstick - Matte / Gloss <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Lips-Gloss','Lips Gloss');return false;">Lip Gloss / Lip Oil <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Lips-Liner','Lips Liner');return false;">Lip Liner / Lip Pencil <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Lips-Balm','Lips Balm');return false;">Lip Balm / Lip Scrub <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== TOOLS MAKEUP ========== -->
 <div class="panel" id="panel-toolsmakeup"><div class="card"><h2>Tools - Makeup</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Makeups-Tools','Tools Makeup - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Tools-Brushes','Tools Makeup Brushes');return false;">Makeup Brushes Set <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Tools-Blender','Tools Makeup Blender');return false;">Beauty Blender / Sponge <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Tools-Mirror','Tools Makeup Mirror');return false;">Makeup Mirror / Makeup Bag <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Makeups-Tools-Remover','Tools Makeup Remover');return false;">Makeup Remover / Wipes <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== HAIR ========== -->
 <div class="panel" id="panel-hair"><div class="card"><h2>Hair</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Hair-Hair','Hair - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Hair-Oil','Hair Oil');return false;">Hair Oil - Growth Oil / Coconut Oil <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Hair-Shampoo','Hair Shampoo');return false;">Shampoo / Conditioner <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Hair-Cream','Hair Cream');return false;">Hair Cream / Relaxer <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Hair-Dye','Hair Dye');return false;">Hair Dye / Colour <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Hair-Wigs','Hair Wigs');return false;">Wigs / Attachments / Weavon <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Hair-Tools','Hair Tools');return false;">Hair Tools - Dryer / Straightener / Clipper <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== ORAL ========== -->
 <div class="panel" id="panel-oral"><div class="card"><h2>Oral</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Hair-Oral','Oral - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Oral-Paste','Oral Paste');return false;">Toothpaste - Adult / Children <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Oral-Brush','Oral Brush');return false;">Toothbrush - Manual / Electric <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Oral-Mouthwash','Oral Mouthwash');return false;">Mouthwash / Dental Floss <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Oral-Whitening','Oral Whitening');return false;">Teeth Whitening - Paste / Kit <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== BEARD ========== -->
 <div class="panel" id="panel-beard"><div class="card"><h2>Beard</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Hair-Beard','Beard - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Beard-Oil','Beard Oil');return false;">Beard Oil / Beard Balm <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Beard-Wash','Beard Wash');return false;">Beard Shampoo / Beard Wash <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Beard-Trimmer','Beard Trimmer');return false;">Beard Trimmer / Shaving Kit <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Hair-Beard-Aftershave','Beard Aftershave');return false;">After Shave / Shaving Cream <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== BATH ========== -->
 <div class="panel" id="panel-bathpersonal"><div class="card"><h2>Bath</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Personal-Bath','Bath - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Bath-Soap','Bath Soap');return false;">Bath Soap - Bar Soap / Black Soap <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Bath-Gel','Bath Gel');return false;">Shower Gel / Body Wash <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Bath-Sponge','Bath Sponge');return false;">Sponge / Bath Gloves <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Bath-Towel','Bath Towel');return false;">Towel - Bath Towel <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== DEODORANT ========== -->
 <div class="panel" id="panel-deodorant"><div class="card"><h2>Deodorant</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Personal-Deodorant','Deodorant - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Deodorant-Rollon','Deodorant Rollon');return false;">Roll-On - Men / Women <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Deodorant-Spray','Deodorant Spray');return false;">Body Spray / Deodorant Spray <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Deodorant-Stick','Deodorant Stick');return false;">Antiperspirant / Stick Deodorant <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Deodorant-Perfume','Deodorant Perfume');return false;">Perfume - Small Perfume <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== BABY CARE ========== -->
 <div class="panel" id="panel-babycare"><div class="card"><h2>Baby Care</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Personal-Baby','Baby - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Baby-Soap','Baby Soap');return false;">Baby Soap / Baby Lotion <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Baby-Powder','Baby Powder');return false;">Baby Powder / Baby Oil <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Baby-Diapers','Baby Diapers');return false;">Baby Diapers / Wipes <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Personal-Baby-Shampoo','Baby Shampoo');return false;">Baby Shampoo / Baby Wash <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== DEVICES ========== -->
 <div class="panel" id="panel-devices"><div class="card"><h2>Devices</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Care-Devices','Devices - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Devices-BP','Devices BP');return false;">Blood Pressure Machine <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Devices-Sugar','Devices Sugar');return false;">Blood Sugar / Glucometer <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Devices-Thermometer','Devices Thermometer');return false;">Thermometer - Digital / Infrared <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Devices-Scale','Devices Scale');return false;">Weighing Scale <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Devices-Oximeter','Devices Oximeter');return false;">Pulse Oximeter <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== SUPPORT ========== -->
 <div class="panel" id="panel-support"><div class="card"><h2>Support</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Care-Support','Support - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Support-Knee','Support Knee');return false;">Knee Support / Ankle Support <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Support-Back','Support Back');return false;">Back Support / Waist Belt <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Support-Crutches','Support Crutches');return false;">Crutches / Walking Stick - Medical <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Support-Glasses','Support Glasses');return false;">Eye Glasses - Medical / Reading Glasses <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== FITNESS ========== -->
 <div class="panel" id="panel-fitness"><div class="card"><h2>Fitness</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Health-Care-Fitness','Fitness - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Fitness-Weights','Fitness Weights');return false;">Dumbbells / Weights <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Fitness-Bands','Fitness Bands');return false;">Resistance Bands / Skipping Rope <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Fitness-Mat','Fitness Mat');return false;">Yoga Mat / Exercise Mat <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Fitness-Bottle','Fitness Bottle');return false;">Water Bottle - Gym Bottle <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Health-Care-Fitness-Tracker','Fitness Tracker');return false;">Fitness Tracker / Smart Watch - Health <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
 
+<!-- ========== ADD FORM ========== -->
 <div class="panel" id="panel-add">
 <div class="card"><h2 id="addTitle">Add Product</h2><p>Fill and Publish - it will show only in this category</p>
 <div class="lock">Posting to: <b id="addLabel">-</b><br>Code: <b id="addCode">-</b></div></div>
 <div class="card">
-<form action="/admin/add/health" method="POST" enctype="multipart/form-data">
+<form id="addForm" action="/admin/add/health" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="category" id="f_category" value="">
 <input type="hidden" name="subcategory" id="f_subcategory" value="">
 <label>Product Name *</label><input name="name" required placeholder="e.g. Vitamin C">
@@ -300,20 +303,102 @@ textarea{height:70px}
 <label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="5000">
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
+<label>Delivery Time</label><input name="delivery_time" placeholder="e.g. 2-3 days / Same day in Kano">
 <label>Size / Spec</label><input name="size" placeholder="e.g. Tablets / Syrup / 100ml">
-<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
-<label>More Images (optional)</label><input name="extra_images" type="file" accept="image/*" multiple>
-<button class="btn" type="submit">Publish Product</button>
+<label>Main Image *</label>
+<div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" required onchange="previewMain(this)">
+<label>More Images (optional) - Add as many as you want</label>
+<div id="photoBox">
+<div class="extraRow" style="margin-bottom:10px">
+<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px">
+<div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px">
+<img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+</div>
+</div>
+<button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
+<button class="btn" type="button" onclick="confirmPublish()">Publish Product</button>
 </form>
 </div>
-<div class="back"><a href="#" onclick="showCat('health');return false;">Back to Health</a></div>
+<div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div>
 </div>
 
 </div>
 <nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 <script>
-function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+let lastPanel='health';
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function confirmPublish(){
+var name=document.querySelector('[name="name"]').value;
+var code=document.getElementById('addCode').textContent;
+if(!name){alert('Add Product Name first');return;}
+if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
+document.getElementById('addForm').submit();
+}
+}
+function previewMain(input){
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){
+document.getElementById('mainPreview').src=e.target.result;
+document.getElementById('mainPreviewBox').style.display='block';
+};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeMain(){
+var inp=document.getElementById('mainImageInput');
+inp.value='';
+document.getElementById('mainPreview').src='';
+document.getElementById('mainPreviewBox').style.display='none';
+}
+function changeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').click();
+}
+function previewExtra(input){
+var row=input.parentElement;
+var img=row.querySelector('.extraPreview');
+var btns=row.querySelectorAll('button');
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){img.src=e.target.result;img.style.display='block';btns.forEach(b=>b.style.display='block');};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').value='';
+row.querySelector('.extraPreview').src='';
+row.querySelector('.extraPreview').style.display='none';
+row.querySelectorAll('button').forEach(b=>b.style.display='none');
+}
+function addPhoto(){
+var d=document.createElement('div');
+d.className='extraRow';
+d.style.marginBottom='10px';
+d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>';
+document.getElementById('photoBox').appendChild(d);
+}
 function showAdd(code,label){
+  document.getElementById('addForm').reset();
+  var mi=document.getElementById('mainImageInput'); if(mi) mi.value='';
+  document.getElementById('mainPreview').src='';
+  document.getElementById('mainPreviewBox').style.display='none';
+  document.getElementById('photoBox').innerHTML='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
   document.getElementById('f_category').value=code;
   document.getElementById('f_subcategory').value=code;
   document.getElementById('addLabel').textContent=label;

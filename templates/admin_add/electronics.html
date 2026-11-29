@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
 .topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
-.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
 .head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
 .wrap{max-width:900px;margin:15px auto;padding:0 12px}
 .panel{display:none}
@@ -23,43 +23,45 @@ body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80p
 .list{background:#fff;border-radius:10px;overflow:hidden}
 .row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
 .row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
 .back{text-align:center;padding:12px}
 .back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
 .card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
 .card h2{margin:0 0 4px;font-size:17px}
 .card p{margin:0;color:#777;font-size:12px}
 label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
-input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
 textarea{height:70px}
 .btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
 .lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="topbar">DAN KABO MART - ADD PRODUCT</div>
-<div class="head"><div><b style="font-size:18px">Electronics & Appliances</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">Back to Admin</a></div>
+<div class="head"><div><b style="font-size:18px">Electronics & Appliances</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
+<!-- ========== MAIN ELECTRONICS ========== -->
 <div class="panel active" id="panel-electronics">
-<div class="white-box"><a href="#" onclick="showAdd('Electronics','Electronics - All');return false;" style="display:flex;justify-content:space-between;text-decoration:none;color:#222;font-weight:700">All Products <span>›</span></a></div>
-<div class="white-box"><div class="group-head"><h3>TV</h3><a href="#" onclick="showAdd('Electronics-TV','Electronics TV - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>TV</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('smarttv');return false;"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&q=80"><span>Smart TV</span></a>
 <a class="item" href="#" onclick="showCat('ledtv');return false;"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=300&q=80"><span>LED TV</span></a>
 <a class="item" href="#" onclick="showCat('tvmount');return false;"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=300&q=80"><span>TV Mount</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Accessories</h3><a href="#" onclick="showAdd('Electronics-Accessories','Electronics Accessories - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Accessories</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('remote');return false;"><img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=300&q=80"><span>Remote</span></a>
 <a class="item" href="#" onclick="showCat('antenna');return false;"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&q=80"><span>Antenna</span></a>
 <a class="item" href="#" onclick="showCat('cables');return false;"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=300&q=80"><span>Cables</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Sockets</h3><a href="#" onclick="showAdd('Electronics-Sockets','Electronics Sockets - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Sockets</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('sockets');return false;"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=300&q=80"><span>Sockets</span></a>
 <a class="item" href="#" onclick="showCat('bulbs');return false;"><img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=300&q=80"><span>Bulbs</span></a>
 <a class="item" href="#" onclick="showCat('switches');return false;"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=300&q=80"><span>Switches</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Electric</h3><a href="#" onclick="showAdd('Electronics-Electric','Electronics Electric - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Electric</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('fans');return false;"><img src="https://images.unsplash.com/photo-1565151443833-29bfb3e0a2e6?w=300&q=80"><span>Fans</span></a>
 <a class="item" href="#" onclick="showCat('solar');return false;"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=300&q=80"><span>Solar</span></a>
 <a class="item" href="#" onclick="showCat('refrigerator');return false;"><img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=300&q=80"><span>Fridge</span></a>
@@ -67,7 +69,7 @@ textarea{height:70px}
 <a class="item" href="#" onclick="showCat('inverter');return false;"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=300&q=80"><span>Inverter</span></a>
 <a class="item" href="#" onclick="showCat('battery');return false;"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&q=80"><span>Battery</span></a>
 </div></div>
-<div class="white-box"><div class="group-head"><h3>Kitchen</h3><a href="#" onclick="showAdd('Electronics-Kitchen','Electronics Kitchen - All');return false;">Add All</a></div><div class="grid">
+<div class="white-box"><div class="group-head"><h3>Kitchen</h3></div><div class="grid">
 <a class="item" href="#" onclick="showCat('blender');return false;"><img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=300&q=80"><span>Blender</span></a>
 <a class="item" href="#" onclick="showCat('microwave');return false;"><img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=300&q=80"><span>Microwave</span></a>
 <a class="item" href="#" onclick="showCat('kettle');return false;"><img src="https://images.unsplash.com/photo-1594213114663-d94db9b17125?w=300&q=80"><span>Kettle</span></a>
@@ -77,178 +79,179 @@ textarea{height:70px}
 </div></div>
 </div>
 
+<!-- ========== SMART TV ========== -->
 <div class="panel" id="panel-smarttv"><div class="card"><h2>Smart TV</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-TV-Smart','Smart TV - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-Smart-32','Smart TV 32');return false;">Smart TV - 32 Inch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-Smart-43','Smart TV 43');return false;">Smart TV - 43 Inch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-Smart-50','Smart TV 50');return false;">Smart TV - 50 Inch / 55 Inch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-Smart-65','Smart TV 65');return false;">Smart TV - 65 Inch and Above <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Electronics-TV-Smart-Andr&#111;id','Smart TV Andr&#111;id');return false;">Andr&#111;id TV / G&#111;&#111;gle TV <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+<a href="#" class="row" onclick="showAdd('Electronics-TV-Smart-Android','Smart TV Android');return false;">Android TV / Google TV <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== LED TV ========== -->
 <div class="panel" id="panel-ledtv"><div class="card"><h2>LED TV</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-TV-LED','LED TV - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-LED-24','LED TV 24');return false;">LED TV - 24 Inch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-LED-32','LED TV 32');return false;">LED TV - 32 Inch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-LED-43','LED TV 43');return false;">LED TV - 43 Inch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-LED-50','LED TV 50');return false;">LED TV - 50 Inch and Above <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-LED-Plasma','LED TV Plasma');return false;">Plasma / Old TV <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== TV MOUNT ========== -->
 <div class="panel" id="panel-tvmount"><div class="card"><h2>TV Mount</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-TV-Mount','TV Mount - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-Mount-Fixed','TV Mount Fixed');return false;">Wall Mount - Fixed Mount <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-Mount-Tilting','TV Mount Tilting');return false;">Wall Mount - Tilting / Moving Mount <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-Mount-Stand','TV Mount Stand');return false;">TV Stand / TV Table <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-TV-Mount-Protector','TV Mount Protector');return false;">TV Protector / Screen Guard <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== REMOTE ========== -->
 <div class="panel" id="panel-remote"><div class="card"><h2>Remote</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Remote','Remote - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Accessories-Remote-TV','Remote TV');return false;">TV Remote - Universal Remote <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Remote-DST&#86;','Remote DST&#86;');return false;">DST&#86; / G&#79;TV Remote <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Remote-DSTV','Remote DSTV');return false;">DSTV / GOTV Remote <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Accessories-Remote-AC','Remote AC');return false;">AC Remote / Fan Remote <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Accessories-Remote-Battery','Remote Battery');return false;">Remote Battery / Remote Cover <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== ANTENNA ========== -->
 <div class="panel" id="panel-antenna"><div class="card"><h2>Antenna</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Antenna','Antenna - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Accessories-Antenna-Outdoor','Antenna Outdoor');return false;">Antenna - Outdoor Antenna <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Accessories-Antenna-Indoor','Antenna Indoor');return false;">Antenna - Indoor Antenna <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Antenna-Dish','Antenna Dish');return false;">Satellite Dish / DST&#86; Dish <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Antenna-Dish','Antenna Dish');return false;">Satellite Dish / DSTV Dish <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Accessories-Antenna-LNB','Antenna LNB');return false;">LNB / Dish Accessories <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== CABLES ========== -->
 <div class="panel" id="panel-cables"><div class="card"><h2>Cables</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Cables','Cables - All');return false;">All Products <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Cables-HDM&#73;','Cables HDM&#73;');return false;">HDM&#73; Cable / AV Cable <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Cables-US&#66;','Cables US&#66;');return false;">US&#66; Cable / Charging Cable <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Cables-HDMI','Cables HDMI');return false;">HDMI Cable / AV Cable <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Electronics-Accessories-Cables-USB','Cables USB');return false;">USB Cable / Charging Cable <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Accessories-Cables-Power','Cables Power');return false;">Power Cable / Extension Cable <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Accessories-Cables-Antenna','Cables Antenna');return false;">Antenna Cable / Coaxial Cable <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== SOCKETS ========== -->
 <div class="panel" id="panel-sockets"><div class="card"><h2>Sockets</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Sockets-Sockets','Sockets - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Sockets-Single','Sockets Single');return false;">Socket - Single Socket <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Sockets-Double','Sockets Double');return false;">Socket - Double Socket <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Sockets-Extension','Sockets Extension');return false;">Socket - Extension Socket <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Electronics-Sockets-Sockets-US&#66;','Sockets US&#66;');return false;">Socket - US&#66; Socket <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+<a href="#" class="row" onclick="showAdd('Electronics-Sockets-Sockets-USB','Sockets USB');return false;">Socket - USB Socket <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== BULBS ========== -->
 <div class="panel" id="panel-bulbs"><div class="card"><h2>Bulbs</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Sockets-Bulbs','Bulbs - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Bulbs-LED','Bulbs LED');return false;">Bulb - LED Bulb - White / Warm <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Bulbs-Energy','Bulbs Energy');return false;">Bulb - Energy Saving Bulb <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Bulbs-Rechargeable','Bulbs Rechargeable');return false;">Bulb - Rechargeable Bulb <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Bulbs-Colour','Bulbs Colour');return false;">Bulb - Colour Bulb / Decor Bulb <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== SWITCHES ========== -->
 <div class="panel" id="panel-switches"><div class="card"><h2>Switches</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Sockets-Switches','Switches - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Switches-Single','Switches Single');return false;">Switch - Single Switch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Switches-Double','Switches Double');return false;">Switch - Double Switch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Switches-Dimmer','Switches Dimmer');return false;">Switch - Dimmer Switch <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Sockets-Switches-Breaker','Switches Breaker');return false;">Switch - Breaker / Changeover <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== FANS ========== -->
 <div class="panel" id="panel-fans"><div class="card"><h2>Fans</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Electric-Fans','Fans - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Fans-Standing','Fans Standing');return false;">Standing Fan / Rechargeable Fan <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Fans-Ceiling','Fans Ceiling');return false;">Ceiling Fan <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Fans-Table','Fans Table');return false;">Table Fan / Wall Fan <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Fans-Tower','Fans Tower');return false;">Tower Fan / Air Cooler <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== SOLAR ========== -->
 <div class="panel" id="panel-solar"><div class="card"><h2>Solar</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Electric-Solar','Solar - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Solar-Panel','Solar Panel');return false;">Solar Panel <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Solar-Controller','Solar Controller');return false;">Solar Charge Controller <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Solar-Light','Solar Light');return false;">Solar Light / Solar Lamp <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Solar-Fan','Solar Fan');return false;">Solar Fan / Solar Fridge <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== FRIDGE ========== -->
 <div class="panel" id="panel-refrigerator"><div class="card"><h2>Fridge</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Electric-Fridge','Fridge - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Fridge-Single','Fridge Single');return false;">Fridge - Single Door <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Fridge-Double','Fridge Double');return false;">Fridge - Double Door <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Fridge-Freezer','Fridge Freezer');return false;">Freezer - Chest Freezer <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Fridge-Mini','Fridge Mini');return false;">Fridge - Mini Fridge / Table Top <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== AC ========== -->
 <div class="panel" id="panel-aircon"><div class="card"><h2>AC</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Electric-AC','AC - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-AC-Split','AC Split');return false;">AC - Split AC - 1HP / 1.5HP / 2HP <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-AC-Window','AC Window');return false;">AC - Window AC <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-AC-Portable','AC Portable');return false;">AC - Portable AC / Air Cooler <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-AC-Accessories','AC Accessories');return false;">AC - Remote / AC Accessories <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== INVERTER ========== -->
 <div class="panel" id="panel-inverter"><div class="card"><h2>Inverter</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Electric-Inverter','Inverter - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Inverter-Small','Inverter Small');return false;">Inverter - 1KVA / 2KVA / 3KVA <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Inverter-Big','Inverter Big');return false;">Inverter - 5KVA and Above <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Inverter-UPS','Inverter UPS');return false;">UPS / Stabilizer <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Inverter-Accessories','Inverter Accessories');return false;">Inverter Accessories - Installation Kit <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== BATTERY ========== -->
 <div class="panel" id="panel-battery"><div class="card"><h2>Battery</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Electric-Battery','Battery - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Battery-Tubular','Battery Tubular');return false;">Battery - Tubular Battery <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Battery-Lithium','Battery Lithium');return false;">Battery - Lithium Battery <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Battery-Dry','Battery Dry');return false;">Battery - Dry Cell / AA / AAA <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Electric-Battery-Car','Battery Car');return false;">Battery - Car Battery <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== BLENDER ========== -->
 <div class="panel" id="panel-blender"><div class="card"><h2>Blender</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Blender','Blender - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Blender-2in1','Blender 2in1');return false;">Blender - 2 in 1 Blender <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Blender-3in1','Blender 3in1');return false;">Blender - 3 in 1 Blender / Grinder <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Blender-Juice','Blender Juice');return false;">Blender - Juice Extractor <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Blender-Hand','Blender Hand');return false;">Blender - Hand Blender <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== MICROWAVE ========== -->
 <div class="panel" id="panel-microwave"><div class="card"><h2>Microwave</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Microwave','Microwave - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Microwave-Solo','Microwave Solo');return false;">Microwave - Solo Microwave <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Microwave-Grill','Microwave Grill');return false;">Microwave - Grill Microwave <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Microwave-Convection','Microwave Convection');return false;">Microwave - Convection Microwave <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== KETTLE ========== -->
 <div class="panel" id="panel-kettle"><div class="card"><h2>Kettle</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Kettle','Kettle - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Kettle-Small','Kettle Small');return false;">Electric Kettle - 1.5L / 1.7L <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Kettle-Big','Kettle Big');return false;">Electric Kettle - 2L and Above <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Kettle-Flask','Kettle Flask');return false;">Thermos Flask / Hot Water Flask <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== RICE COOKER ========== -->
 <div class="panel" id="panel-ricecooker"><div class="card"><h2>Rice Cooker</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Rice','Rice - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Rice-Small','Rice Small');return false;">Rice Cooker - Small - 1L / 1.8L <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Rice-Big','Rice Big');return false;">Rice Cooker - Big - 2.8L / 5L <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Rice-Slow','Rice Slow');return false;">Slow Cooker / Pressure Cooker - Electric <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== GAS COOKER ========== -->
 <div class="panel" id="panel-gascooker"><div class="card"><h2>Gas Cooker</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Gas','Gas - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Gas-2Burner','Gas 2Burner');return false;">Gas Cooker - Table Top - 2 Burner <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Gas-34Burner','Gas 34Burner');return false;">Gas Cooker - Table Top - 3 / 4 Burner <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Gas-Standing','Gas Standing');return false;">Gas Cooker - Standing - With Oven <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Gas-Cylinder','Gas Cylinder');return false;">Gas Cylinder / Gas Regulator <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== TOASTER ========== -->
 <div class="panel" id="panel-toaster"><div class="card"><h2>Toaster</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Toaster','Toaster - All');return false;">All Products <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Toaster-Bread','Toaster Bread');return false;">Toaster - Bread Toaster - 2 Slice <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Toaster-Sandwich','Toaster Sandwich');return false;">Toaster - Sandwich Maker <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Toaster-Popup','Toaster Popup');return false;">Toaster - Pop Up Toaster / Grill Toaster <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Electronics-Kitchen-Toaster-Hotplate','Toaster Hotplate');return false;">Hot Plate / Electric Cooker <span>›</span></a>
-</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div></div>
+</div><div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div></div>
 
+<!-- ========== ADD FORM ========== -->
 <div class="panel" id="panel-add">
 <div class="card"><h2 id="addTitle">Add Product</h2><p>Fill and Publish - it will show only in this category</p>
 <div class="lock">Posting to: <b id="addLabel">-</b><br>Code: <b id="addCode">-</b></div></div>
 <div class="card">
-<form action="/admin/add/electronics" method="POST" enctype="multipart/form-data">
+<form id="addForm" action="/admin/add/electronics" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="category" id="f_category" value="">
 <input type="hidden" name="subcategory" id="f_subcategory" value="">
 <label>Product Name *</label><input name="name" required placeholder="e.g. Smart TV 43 Inch">
@@ -256,20 +259,102 @@ textarea{height:70px}
 <label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="150000">
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
+<label>Delivery Time</label><input name="delivery_time" placeholder="e.g. 2-3 days / Same day in Kano">
 <label>Size / Spec</label><input name="size" placeholder="e.g. 43 Inch / 1.5HP / 2KVA / New / UK Used">
-<label>Main Image *</label><input name="image" type="file" accept="image/*" required>
-<label>More Images (optional)</label><input name="extra_images" type="file" accept="image/*" multiple>
-<button class="btn" type="submit">Publish Product</button>
+<label>Main Image *</label>
+<div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" required onchange="previewMain(this)">
+<label>More Images (optional) - Add as many as you want</label>
+<div id="photoBox">
+<div class="extraRow" style="margin-bottom:10px">
+<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px">
+<div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px">
+<img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+</div>
+</div>
+<button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
+<button class="btn" type="button" onclick="confirmPublish()">Publish Product</button>
 </form>
 </div>
-<div class="back"><a href="#" onclick="showCat('electronics');return false;">Back to Electronics</a></div>
+<div class="back"><a href="#" onclick="showCat('electronics');return false;">← Back to Electronics</a></div>
 </div>
 
 </div>
 <nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 <script>
-function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+let lastPanel='electronics';
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function confirmPublish(){
+var name=document.querySelector('[name="name"]').value;
+var code=document.getElementById('addCode').textContent;
+if(!name){alert('Add Product Name first');return;}
+if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
+document.getElementById('addForm').submit();
+}
+}
+function previewMain(input){
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){
+document.getElementById('mainPreview').src=e.target.result;
+document.getElementById('mainPreviewBox').style.display='block';
+};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeMain(){
+var inp=document.getElementById('mainImageInput');
+inp.value='';
+document.getElementById('mainPreview').src='';
+document.getElementById('mainPreviewBox').style.display='none';
+}
+function changeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').click();
+}
+function previewExtra(input){
+var row=input.parentElement;
+var img=row.querySelector('.extraPreview');
+var btns=row.querySelectorAll('button');
+if(input.files && input.files[0]){
+var r=new FileReader();
+r.onload=function(e){img.src=e.target.result;img.style.display='block';btns.forEach(b=>b.style.display='block');};
+r.readAsDataURL(input.files[0]);
+}
+}
+function removeExtra(btn){
+var row=btn.parentElement.parentElement.parentElement;
+row.querySelector('input').value='';
+row.querySelector('.extraPreview').src='';
+row.querySelector('.extraPreview').style.display='none';
+row.querySelectorAll('button').forEach(b=>b.style.display='none');
+}
+function addPhoto(){
+var d=document.createElement('div');
+d.className='extraRow';
+d.style.marginBottom='10px';
+d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>';
+document.getElementById('photoBox').appendChild(d);
+}
 function showAdd(code,label){
+  document.getElementById('addForm').reset();
+  var mi=document.getElementById('mainImageInput'); if(mi) mi.value='';
+  document.getElementById('mainPreview').src='';
+  document.getElementById('mainPreviewBox').style.display='none';
+  document.getElementById('photoBox').innerHTML='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
   document.getElementById('f_category').value=code;
   document.getElementById('f_subcategory').value=code;
   document.getElementById('addLabel').textContent=label;

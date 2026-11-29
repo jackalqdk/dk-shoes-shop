@@ -1,4 +1,5 @@
 import os
+import re
 import uuid
 import requests
 from datetime import timedelta
@@ -263,51 +264,56 @@ def shop():
     brand_filter = request.args.get("brand", "").strip()
     sort = request.args.get("sort", "low").strip()
     query = Product.query
+
     if search:
         query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
+
     if category:
-        # --- GROUP MAP: All / See All must show only that level ---
-        GROUP_PREFIXES = {
-            "Fashion": ["Men-", "Women-", "Kids-", "Babys-", "Perfumes-", "Sunglasses-"],
-            "Men-Fashion": ["Men-"],
-            "Men-": ["Men-"],
-            "Women-Fashion": ["Women-"],
-            "Women-": ["Women-"],
-            "Fashion-Babys-Kids": ["Babys-", "Kids-"],
-            "Fashion-Other": ["Perfumes-", "Sunglasses-", "Men-Watches", "Women-Watches"],
-            "Mobiles": ["Mobiles-"],
-            "Gaming": ["Gaming-"],
-            "Electronics": ["Electronics-"],
-            "Health": ["Health-"],
-            "Office": ["Office-"],
-            "Home": ["Home-"],
-            "Auto": ["Auto-Car", "Auto-Moto", "Auto-Bike"],
-            "Auto-": ["Auto-Car", "Auto-Moto", "Auto-Bike"],
-            "Machines": ["Machines-"],
-            "Machines-": ["Machines-"],
-            "Flash": ["Flash-"],
-            "Flash-Fashion": ["Flash-Fashion-"],
-            "Flash-Mobiles": ["Flash-Mobiles-"],
-            "Flash-Gaming": ["Flash-Gaming-"],
-            "Flash-Electronics": ["Flash-Electronics-"],
-            "Flash-Health": ["Flash-Health-"],
-            "Flash-Office": ["Flash-Office-"],
-            "Flash-Home": ["Flash-Home-"],
-            "Flash-Auto": ["Flash-Auto-"],
-            "Flash-Machines": ["Flash-Machines-"],
-        }
-        prefixes = GROUP_PREFIXES.get(category)
-        if prefixes:
-            conds = []
-            for p in prefixes:
-                conds.append(Product.category.ilike(f"{p}%"))
-                conds.append(Product.subcategory.ilike(f"{p}%"))
-                conds.append(Product.category == p.rstrip("-"))
-                conds.append(Product.subcategory == p.rstrip("-"))
-            query = query.filter(db.or_(*conds))
+        cat = category.strip()
+        # DO NOT strip -12, -32, -10000 etc. They are real sub-types.
+
+        # Groups whose children do NOT share one prefix
+        if cat == "Fashion-Babys-Kids":
+            prefixes = ["Babys", "Kids", "Fashion-Babys", "Fashion-Kids"]
+        elif cat == "Fashion-Other":
+            prefixes = ["Perfumes", "Men-Watches", "Women-Watches", "Sunglasses", "Fashion-Other"]
+        elif cat == "Fashion":
+            prefixes = ["Men-", "Women-", "Babys", "Kids", "Perfumes", "Men-Watches", "Women-Watches", "Sunglasses", "Fashion"]
+        elif cat == "Watches":
+            prefixes = ["Men-Watches", "Women-Watches"]
+        elif cat == "Flash":
+            prefixes = ["Flash"]
+        elif cat in ("Men", "Men-"):
+            prefixes = ["Men-"]
+        elif cat in ("Women", "Women-"):
+            prefixes = ["Women-"]
+        elif cat == "Auto":
+            prefixes = ["Auto"]
+        elif cat == "Auto-":
+            prefixes = ["Auto-Cars", "Auto-Motor", "Auto-Bicycle"]
+        elif cat == "Machines":
+            prefixes = ["Machines"]
+        elif cat == "Machines-":
+            prefixes = ["Machines-"]
         else:
-            cat = category.rstrip("-")
-            query = query.filter(db.or_(Product.category == cat, Product.category.ilike(f"{cat}-%"), Product.subcategory == cat, Product.subcategory.ilike(f"{cat}-%")))
+            # Normal: Mobiles-Phones-iPhone, Men-Shoes, Home-Bedroom,
+            # Flash-Fashion-Mens, Electronics-TV-Smart-32, etc.
+            prefixes = [cat]
+
+        conds = []
+        for p in prefixes:
+            conds.append(Product.category.ilike(f"{p}%"))
+            conds.append(Product.subcategory.ilike(f"{p}%"))
+            conds.append(Product.category == p.rstrip("-"))
+            conds.append(Product.subcategory == p.rstrip("-"))
+        query = query.filter(db.or_(*conds))
+
+        # Flash must never show in normal, normal never in Flash
+        if cat.startswith("Flash"):
+            query = query.filter(Product.category.ilike("Flash%"))
+        else:
+            query = query.filter(~Product.category.ilike("Flash%"))
+
     if subcategory:
         query = query.filter(db.or_(Product.subcategory == subcategory, Product.subcategory.ilike(f"{subcategory}-%"), Product.category == subcategory, Product.category.ilike(f"{subcategory}-%")))
     if size_filter:
@@ -320,7 +326,7 @@ def shop():
             query = query.filter(Product.price >= float(low), Product.price <= float(high))
         except:
             pass
-    # If no filter = Home / Shop = random. If filtered = newest first
+
     if not category and not subcategory and not search:
         query = query.order_by(db.func.random())
     elif sort == "high":
@@ -329,6 +335,7 @@ def shop():
         query = query.order_by(Product.id.desc())
     else:
         query = query.order_by(Product.price.asc())
+
     products = query.all()
     wishlist_ids = set()
     if session.get("user_id"):
@@ -707,6 +714,18 @@ def admin_add_page(page):
         subcategory = request.form.get("subcategory", "").strip() or category
         brand = request.form.get("brand", "").strip()
         delivery_time = request.form.get("delivery_time", "").strip()
+        color = request.form.get("color", "").strip()
+        condition = request.form.get("condition", "New").strip()
+        stock_text = request.form.get("stock", "1").strip()
+        fits_model = request.form.get("fits_model", "").strip()
+        flash_end = request.form.get("flash_end", "").strip()
+        crop_data = request.form.get("crop_data", "").strip()
+        filter_data = request.form.get("filter_data", "").strip()
+        text_data = request.form.get("text_data", "").strip()
+        try:
+            stock = int(stock_text) if stock_text else 1
+        except:
+            stock = 1
         sizes = request.form.getlist("sizes")
         size = ",".join(sizes) if sizes else request.form.get("size", "").strip()
         image = request.files.get("image")
@@ -729,6 +748,11 @@ def admin_add_page(page):
                 product.delivery_time = delivery_time
             except Exception:
                 pass
+            for _field, _val in [("color", color), ("condition", condition), ("stock", stock), ("fits_model", fits_model), ("flash_end", flash_end), ("crop_data", crop_data), ("filter_data", filter_data), ("text_data", text_data)]:
+                try:
+                    setattr(product, _field, _val)
+                except Exception:
+                    pass
             db.session.add(product)
             db.session.commit()
             extra_files = request.files.getlist('extra_images')
@@ -757,8 +781,8 @@ def admin():
         description = request.form.get("description", "").strip()
         price_text = request.form.get("price", "").strip()
         old_price_text = request.form.get("old_price", "0").strip()
-        category = request.form.get("category", "Shoes").strip()
-        subcategory = request.form.get("subcategory", "").strip()
+        category = request.form.get("subcategory", "").strip() or request.form.get("category", "Shoes").strip()
+        subcategory = request.form.get("subcategory", "").strip() or category
         brand = request.form.get("brand", "").strip()
         # Size - from checkboxes OR text box
         sizes = request.form.getlist("sizes")
@@ -1028,6 +1052,14 @@ with app.app_context():
             ("subcategory", "VARCHAR(100)"),
             ("brand", "VARCHAR(100)"),
             ("delivery_time", "VARCHAR(100)"),
+            ("color", "VARCHAR(100)"),
+            ("condition", "VARCHAR(50)"),
+            ("stock", "INTEGER"),
+            ("fits_model", "VARCHAR(200)"),
+            ("flash_end", "VARCHAR(50)"),
+            ("crop_data", "TEXT"),
+            ("filter_data", "TEXT"),
+            ("text_data", "TEXT"),
             ("old_price", "FLOAT"),
             ("created_at", "TIMESTAMP"),
         ]

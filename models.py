@@ -15,6 +15,14 @@ class Product(db.Model):
     subcategory = db.Column(db.String(100), default="")  # Men, Women, Kids...
     brand = db.Column(db.String(100))
     delivery_time = db.Column(db.String(100), default="")
+    color = db.Column(db.String(100))
+    condition = db.Column(db.String(50))
+    stock = db.Column(db.Integer, default=1)
+    fits_model = db.Column(db.String(200))
+    flash_end = db.Column(db.String(50))
+    crop_data = db.Column(db.Text)
+    filter_data = db.Column(db.Text)
+    text_data = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class User(db.Model):

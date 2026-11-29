@@ -76,7 +76,7 @@ body{background:#f1f1f2;padding-bottom:140px}
 <div class="card">
 <h1 class="prod-name">{{ product.name }}</h1>
 <div class="rank-row">
-<span class="rating">⭐⭐⭐⭐⭐ {{ "%.1f"|format(avg_rating) if avg_rating else "4.8" }} • {{ reviews|length }} ratings | In Stock ✅</span>
+<span class="rating">⭐⭐⭐⭐⭐ {{ "%.1f"|format(avg_rating) if avg_rating else "4.8" }} • {{ reviews|length }} ratings | {% if product.stock is not none and product.stock <= 0 %}Out of Stock ❌{% else %}In Stock ✅{% endif %}</span>
 <div class="rank-actions">
 <form method="POST" action="/add_to_wishlist/{{ product.id }}" style="margin:0">
 <button type="submit" class="heart-btn" title="Add to Wishlist">♡</button>
@@ -116,6 +116,17 @@ body{background:#f1f1f2;padding-bottom:140px}
 <p style="font-size:11px;color:#888;margin-top:6px;text-align:center">👆 Click small photo to see it big • Click big photo for FULL image!</p>
 <div class="desc-title">Description</div>
 <p class="desc">{{ product.description or "Quality product from Dan Kabo Mart. Comfortable, durable and stylish. Perfect for everyday wear and special occasions." }}</p>
+
+{% if product.color or product.condition or product.stock or product.fits_model or product.brand or product.flash_end %}
+<div style="font-size:13px;line-height:2;margin-top:10px;color:#333">
+  {% if product.brand %}<div><b>Brand:</b> {{ product.brand }}</div>{% endif %}
+  {% if product.color %}<div><b>Color:</b> {{ product.color }}</div>{% endif %}
+  {% if product.condition %}<div><b>Condition:</b> {{ product.condition }}</div>{% endif %}
+  {% if product.stock is not none %}<div><b>Stock:</b> {{ product.stock }} available</div>{% endif %}
+  {% if product.fits_model %}<div><b>Fits / Model:</b> {{ product.fits_model }}</div>{% endif %}
+  {% if product.flash_end %}<div><b>Flash Ends:</b> {{ product.flash_end }}</div>{% endif %}
+</div>
+{% endif %}
 <div class="price-row">
 <span class="price">₦{{ "{:,.0f}".format(product.price) }}</span>
 {% if product.old_price and product.old_price > product.price %}
@@ -140,6 +151,7 @@ body{background:#f1f1f2;padding-bottom:140px}
 
 <div class="delivery">
 <b>🚚 Delivery to Kano</b><br>
+{% if product.delivery_time %}<b>⏱ Delivery Time:</b> {{ product.delivery_time }}<br>{% endif %}
 📍 Kano — ₦1,000 • Same Day Delivery<br>
 🚚 Outside Kano — ₦2,500 • 2-3 Day Delivery<br>
 <b>💰 Payment:</b> Card, Bank Transfer, WhatsApp Order<br>

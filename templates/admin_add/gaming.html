@@ -37,6 +37,7 @@ textarea{height:70px}
 .lock b{color:#e65100}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
 </style>
 </head>
 <body>
@@ -47,8 +48,8 @@ textarea{height:70px}
 <!-- ========== MAIN GAMING ========== -->
 <div class="panel active" id="panel-gaming">
 <div class="white-box"><div class="group-head"><h3>Game Consoles</h3></div><div class="grid">
-<a class="item" href="#" onclick="showCat('【entity-playstation¦canonical_name=PlayStation】');return false;"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=300&q=80"><span>【entity-PlayStation¦canonical_name=PlayStation】</span></a>
-<a class="item" href="#" onclick="showCat('【entity-xbox¦canonical_name=Xbox】');return false;"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=300&q=80"><span>【entity-Xbox¦canonical_name=Xbox】</span></a>
+<a class="item" href="#" onclick="showCat('playstation');return false;"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=300&q=80"><span>PlayStation</span></a>
+<a class="item" href="#" onclick="showCat('xbox');return false;"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=300&q=80"><span>Xbox</span></a>
 <a class="item" href="#" onclick="showCat('nintendo');return false;"><img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=300&q=80"><span>Nintendo</span></a>
 </div></div>
 <div class="white-box"><div class="group-head"><h3>Team Sport</h3></div><div class="grid">
@@ -70,11 +71,11 @@ textarea{height:70px}
 
 <!-- ========== PLAYSTATION ========== -->
 <div class="panel" id="panel-playstation"><div class="card"><h2>PlayStation</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS5¦canonical_name=PS5】','【entity-PlayStation¦canonical_name=PlayStation】 【entity-PS5¦canonical_name=PS5】');return false;">【entity-PS5¦canonical_name=PS5】 - Console - Disc / Digital <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS4¦canonical_name=PS4】','【entity-PlayStation¦canonical_name=PlayStation】 【entity-PS4¦canonical_name=PS4】');return false;">【entity-PS4¦canonical_name=PS4】 - Console - Slim / Pro <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-PS3','【entity-PlayStation¦canonical_name=PlayStation】 PS3');return false;">PS3 - Console <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Controller','【entity-PlayStation¦canonical_name=PlayStation】 Controller');return false;">PS - Controller / Pad <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Games','【entity-PlayStation¦canonical_name=PlayStation】 Games');return false;">PS - Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStation-PS5','PlayStation PS5');return false;">PS5 - Console - Disc / Digital <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStation-PS4','PlayStation PS4');return false;">PS4 - Console - Slim / Pro <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStation-PS3','PlayStation PS3');return false;">PS3 - Console <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStation-Controller','PlayStation Controller');return false;">PS - Controller / Pad <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-PlayStation-Games','PlayStation Games');return false;">PS - Games - Disc <span>›</span></a>
 </div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
 
 <!-- ========== XBOX ========== -->
@@ -82,7 +83,7 @@ textarea{height:70px}
 <a href="#" class="row" onclick="showAdd('Gaming-Consoles-Xbox-Series','Xbox Series');return false;">Xbox Series X / Series S <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Gaming-Consoles-Xbox-One','Xbox One');return false;">Xbox One - Console <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Gaming-Consoles-Xbox-Controller','Xbox Controller');return false;">Xbox - Controller / Pad <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-Games','【entity-Xbox¦canonical_name=Xbox】 Games');return false;">【entity-Xbox¦canonical_name=Xbox】 - Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Consoles-Xbox-Games','Xbox Games');return false;">Xbox - Games - Disc <span>›</span></a>
 </div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
 
 <!-- ========== NINTENDO ========== -->
@@ -120,7 +121,7 @@ textarea{height:70px}
 
 <!-- ========== CONTROLLER ========== -->
 <div class="panel" id="panel-controller"><div class="card"><h2>Controller</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-PS','Controller PS');return false;">Controller - 【entity-PS5¦canonical_name=PS5】 / 【entity-PS4¦canonical_name=PS4】 Controller <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-PS','Controller PS');return false;">Controller - PS5 / PS4 Controller <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-Xbox','Controller Xbox');return false;">Controller - Xbox Controller <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-Nintendo','Controller Nintendo');return false;">Controller - Nintendo Joy-Con <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Gaming-Accessories-Controller-PC','Controller PC');return false;">Controller - PC / Wireless Controller <span>›</span></a>
@@ -129,8 +130,8 @@ textarea{height:70px}
 
 <!-- ========== GAMES ========== -->
 <div class="panel" id="panel-games"><div class="card"><h2>Games</h2><p>Tap one - Add Form for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-【entity-PS5¦canonical_name=PS5】','Games 【entity-PS5¦canonical_name=PS5】');return false;">【entity-PS5¦canonical_name=PS5】 Games - Disc <span>›</span></a>
-<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-【entity-PS4¦canonical_name=PS4】','Games 【entity-PS4¦canonical_name=PS4】');return false;">【entity-PS4¦canonical_name=PS4】 Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-PS5','Games PS5');return false;">PS5 Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-PS4','Games PS4');return false;">PS4 Games - Disc <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-Xbox','Games Xbox');return false;">Xbox Games - Disc <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-Nintendo','Games Nintendo');return false;">Nintendo Games - Cartridge <span>›</span></a>
 <a href="#" class="row" onclick="showAdd('Gaming-Accessories-Games-PC','Games PC');return false;">PC Games - Disc / Code <span>›</span></a>
@@ -176,11 +177,16 @@ textarea{height:70px}
 <form id="addForm" action="/admin/add/gaming" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="category" id="f_category" value="">
 <input type="hidden" name="subcategory" id="f_subcategory" value="">
+<input type="hidden" name="crop_data" id="cropData">
+<input type="hidden" name="filter_data" id="filterData">
+<input type="hidden" name="text_data" id="textData">
 <label>Product Name *</label><input name="name" required placeholder="e.g. PS5 Console">
 <label>Description</label><textarea name="description" placeholder="Describe the product... Condition, etc"></textarea>
 <label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="150000">
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
+<div class="row2"><div><label>Color</label><input name="color" placeholder="e.g. Black, White"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
+<div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Storage / Edition</label><input name="storage" placeholder="e.g. Disc / Digital, 1TB, Slim"></div></div>
 <label>Delivery Time</label><input name="delivery_time" placeholder="e.g. 2-3 days / Same day in Kano">
 <label>Size / Spec</label><input name="size" placeholder="e.g. Disc / Digital / New / UK Used">
 <label>Main Image *</label>
@@ -188,7 +194,7 @@ textarea{height:70px}
 <img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
 <div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
 <button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
-<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="openCropMain()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button>
 <button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
 </div>
 </div>
@@ -201,7 +207,7 @@ textarea{height:70px}
 <img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto">
 <div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
 <button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
-<button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button>
+<button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button>
 <button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
 </div>
 </div>
@@ -215,9 +221,48 @@ textarea{height:70px}
 </div>
 
 </div>
+
+<!-- ========== CROP / EDIT POPUP ========== -->
+<div id="cropModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:10px;overflow:auto">
+  <div style="background:#fff;border-radius:12px;max-width:540px;margin:20px auto;padding:12px">
+    <div style="position:relative"><img id="cropImg" src="" style="max-width:100%;display:block"><div id="textPreview" style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;font-size:28px"></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+      <button type="button" onclick="cropper.rotate(-90)">↺ Rotate</button>
+      <button type="button" onclick="cropper.rotate(90)">↻ Rotate</button>
+      <button type="button" onclick="cropper.scaleX(-(cropper.getData().scaleX||1))">⇋ Flip</button>
+      <button type="button" onclick="cropper.setAspectRatio(1)">Square 1:1</button>
+      <button type="button" onclick="cropper.setAspectRatio(NaN)">Free</button>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Add Text On Image</b><br>
+      <input type="text" id="imgText" placeholder="e.g. NEW - ₦150,000" style="width:100%;padding:8px;margin-top:6px" oninput="updateTextPreview()">
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input type="color" id="imgTextColor" value="#ffffff" oninput="updateTextPreview()">
+        <select id="imgTextSize" onchange="updateTextPreview()"><option value="24">Small</option><option value="32" selected>Medium</option><option value="48">Big</option><option value="64">Very Big</option></select>
+        <select id="imgTextPos" onchange="updateTextPreview()"><option value="top">Top</option><option value="center">Center</option><option value="bottom" selected>Bottom</option></select>
+        <label><input type="checkbox" id="imgTextBg" onchange="updateTextPreview()"> Black Bg</label>
+      </div>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Filters</b><br>
+      Brightness <input type="range" id="fBright" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Contrast <input type="range" id="fContrast" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Saturation <input type="range" id="fSat" min="0" max="200" value="100" oninput="applyFilter()"><br>
+      Blur <input type="range" id="fBlur" min="0" max="5" value="0" step="0.5" oninput="applyFilter()"><br>
+      <label><input type="checkbox" id="fGray" onchange="applyFilter()"> Black &amp; White</label>
+      <label style="margin-left:10px"><input type="checkbox" id="fSharp" onchange="applyFilter()"> Sharpen</label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" onclick="saveCrop()" style="flex:1;background:#ff6a00;color:#fff;border:0;padding:10px;border-radius:8px">Done</button>
+      <button type="button" onclick="closeCrop()" style="flex:1;padding:10px;border-radius:8px">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 <script>
 let lastPanel='gaming';
+let cropper=null, cropTarget='main', cropExtraRow=null;
 function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
 function confirmPublish(){
 var name=document.querySelector('[name="name"]').value;
@@ -233,6 +278,7 @@ var r=new FileReader();
 r.onload=function(e){
 document.getElementById('mainPreview').src=e.target.result;
 document.getElementById('mainPreviewBox').style.display='block';
+openCropMain();
 };
 r.readAsDataURL(input.files[0]);
 }
@@ -242,13 +288,14 @@ var inp=document.getElementById('mainImageInput');
 inp.value='';
 document.getElementById('mainPreview').src='';
 document.getElementById('mainPreviewBox').style.display='none';
+document.getElementById('cropData').value='';document.getElementById('filterData').value='';document.getElementById('textData').value='';
 }
 function changeExtra(btn){
-var row=btn.parentElement.parentElement.parentElement;
+var row=btn.closest('.extraRow');
 row.querySelector('input').click();
 }
 function previewExtra(input){
-var row=input.parentElement;
+var row=input.closest('.extraRow');
 var img=row.querySelector('.extraPreview');
 var btns=row.querySelectorAll('button');
 if(input.files && input.files[0]){
@@ -258,7 +305,7 @@ r.readAsDataURL(input.files[0]);
 }
 }
 function removeExtra(btn){
-var row=btn.parentElement.parentElement.parentElement;
+var row=btn.closest('.extraRow');
 row.querySelector('input').value='';
 row.querySelector('.extraPreview').src='';
 row.querySelector('.extraPreview').style.display='none';
@@ -268,15 +315,69 @@ function addPhoto(){
 var d=document.createElement('div');
 d.className='extraRow';
 d.style.marginBottom='10px';
-d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>';
+d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>';
 document.getElementById('photoBox').appendChild(d);
+}
+function openCropMain(){ cropTarget='main'; cropExtraRow=null; openCrop(document.getElementById('mainPreview').src); }
+function openCropExtra(btn){ cropTarget='extra'; cropExtraRow=btn.closest('.extraRow'); openCrop(cropExtraRow.querySelector('.extraPreview').src); }
+function openCrop(src){
+if(!src) return;
+document.getElementById('cropImg').src=src;
+document.getElementById('cropModal').style.display='block';
+if(cropper) cropper.destroy();
+cropper=new Cropper(document.getElementById('cropImg'),{viewMode:1,autoCropArea:0.9});
+}
+function closeCrop(){ document.getElementById('cropModal').style.display='none'; if(cropper) cropper.destroy(); }
+function updateTextPreview(){
+let p=document.getElementById('textPreview');
+p.textContent=document.getElementById('imgText').value;
+p.style.color=document.getElementById('imgTextColor').value;
+p.style.fontSize=document.getElementById('imgTextSize').value+'px';
+let pos=document.getElementById('imgTextPos').value;
+p.style.top=pos=='top'?'12px':'auto'; p.style.bottom=pos=='bottom'?'12px':'auto';
+if(pos=='center'){p.style.top='45%';p.style.bottom='auto';}
+p.style.background=document.getElementById('imgTextBg').checked?'rgba(0,0,0,.6)':'transparent';
+}
+function applyFilter(){
+let b=document.getElementById('fBright').value,c=document.getElementById('fContrast').value,s=document.getElementById('fSat').value,blur=document.getElementById('fBlur').value,gray=document.getElementById('fGray').checked?'grayscale(100%)':'';
+document.getElementById('cropImg').style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${blur}px) ${gray}`;
+if(cropTarget=='main') document.getElementById('filterData').value=JSON.stringify({brightness:b,contrast:c,saturate:s,blur:blur,gray:gray?1:0,sharp:document.getElementById('fSharp').checked?1:0});
+}
+function saveCrop(){
+let d=cropper.getData(true);
+let canvas=cropper.getCroppedCanvas();
+if(!canvas){ closeCrop(); return; }
+let ctx=canvas.getContext('2d');
+let txt=document.getElementById('imgText').value;
+if(txt){
+  let sz=parseInt(document.getElementById('imgTextSize').value);
+  ctx.font='800 '+sz+'px Arial'; ctx.textAlign='center';
+  let y = document.getElementById('imgTextPos').value=='top' ? sz+20 : document.getElementById('imgTextPos').value=='center' ? canvas.height/2 : canvas.height-20;
+  if(document.getElementById('imgTextBg').checked){ let w=ctx.measureText(txt).width; ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(canvas.width/2-w/2-10, y-sz-6, w+20, sz+12); }
+  ctx.fillStyle=document.getElementById('imgTextColor').value; ctx.strokeStyle='#000'; ctx.lineWidth=2; ctx.strokeText(txt, canvas.width/2, y); ctx.fillText(txt, canvas.width/2, y);
+}
+if(cropTarget=='main'){
+  document.getElementById('cropData').value=JSON.stringify(d);
+  document.getElementById('textData').value=JSON.stringify({text:txt,color:document.getElementById('imgTextColor').value,size:document.getElementById('imgTextSize').value,pos:document.getElementById('imgTextPos').value,bg:document.getElementById('imgTextBg').checked?1:0});
+  document.getElementById('mainPreview').src=canvas.toDataURL('image/jpeg',0.9);
+} else if(cropExtraRow){
+  let img=cropExtraRow.querySelector('.extraPreview');
+  img.src=canvas.toDataURL('image/jpeg',0.9);
+  canvas.toBlob(function(blob){
+    let file=new File([blob],'edited.jpg',{type:'image/jpeg'});
+    let dt=new DataTransfer(); dt.items.add(file);
+    cropExtraRow.querySelector('input').files=dt.files;
+  },'image/jpeg',0.9);
+}
+closeCrop();
 }
 function showAdd(code,label){
   document.getElementById('addForm').reset();
   var mi=document.getElementById('mainImageInput'); if(mi) mi.value='';
   document.getElementById('mainPreview').src='';
   document.getElementById('mainPreviewBox').style.display='none';
-  document.getElementById('photoBox').innerHTML='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
+  document.getElementById('cropData').value='';document.getElementById('filterData').value='';document.getElementById('textData').value='';
+  document.getElementById('photoBox').innerHTML='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
   document.getElementById('f_category').value=code;
   document.getElementById('f_subcategory').value=code;
   document.getElementById('addLabel').textContent=label;

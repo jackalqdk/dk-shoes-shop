@@ -1217,5 +1217,86 @@ with app.app_context():
         print("Migration:", e)
         db.session.rollback()
 
+# ===== EDIT PRODUCT - FASHION =====
+@app.route('/admin/edit/<page>')
+def admin_edit_page(page):
+    # page = fashion, mobiles, etc.
+    # Loads templates/edit_product/<page>.html
+    products = Product.query.order_by(Product.id.desc()).all()
+    data = []
+    for p in products:
+        extras = []
+        try:
+            if getattr(p, 'extra_images', None):
+                extras = [e.image for e in p.extra_images]
+        except:
+            extras = []
+        data.append({
+            'id': p.id,
+            'name': p.name,
+            'description': p.description or '',
+            'price': float(p.price or 0),
+            'old_price': float(getattr(p, 'old_price', 0) or 0),
+            'brand': getattr(p, 'brand', '') or '',
+            'color': getattr(p, 'color', '') or '',
+            'condition': getattr(p, 'condition', 'New') or 'New',
+            'stock': getattr(p, 'stock', 1) or 1,
+            'material': getattr(p, 'material', '') or '',
+            'delivery_time': getattr(p, 'delivery_time', '') or '',
+            'size': getattr(p, 'size', '') or '',
+            'category': p.category or '',
+            'subcategory': getattr(p, 'subcategory', '') or p.category or '',
+            'image': p.image or '',
+            'extra_images': extras,
+        })
+    try:
+        return render_template(f'edit_product/{page}.html', products=data)
+    except:
+        return render_template('edit_product/fashion.html', products=data)
+
+@app.route('/admin/edit_product/<int:pid>', methods=['POST'])
+def admin_edit_save(pid):
+    p = Product.query.get_or_404(pid)
+    p.name = request.form.get('name', p.name)
+    p.description = request.form.get('description', p.description)
+    try: p.price = float(request.form.get('price', p.price or 0))
+    except: pass
+    try: p.old_price = float(request.form.get('old_price', p.old_price or 0))
+    except: pass
+    if hasattr(p, 'brand'): p.brand = request.form.get('brand', '')
+    if hasattr(p, 'color'): p.color = request.form.get('color', '')
+    if hasattr(p, 'condition'): p.condition = request.form.get('condition', 'New')
+    try:
+        if hasattr(p, 'stock'): p.stock = int(request.form.get('stock', 1))
+    except: pass
+    if hasattr(p, 'material'): p.material = request.form.get('material', '')
+    if hasattr(p, 'delivery_time'): p.delivery_time = request.form.get('delivery_time', '')
+    # sizes - ticked boxes + manual
+    sizes = request.form.getlist('sizes')
+    manual = request.form.get('size', '').strip()
+    if manual and manual not in sizes:
+        sizes.append(manual)
+    p.size = ','.join(sizes) if sizes else p.size
+    # category stays same - do NOT change to All
+    code = request.form.get('subcategory') or request.form.get('category')
+    if code:
+        p.category = code
+        if hasattr(p, 'subcategory'): p.subcategory = code
+    # main image - only if new one chosen
+    if 'image' in request.files and request.files['image'].filename != '':
+        f = request.files['image']
+        # use same upload logic as your add - save to static/uploads
+        import os, time
+        fn = str(int(time.time())) + '_' + f.filename
+        path = os.path.join('static', 'uploads', fn)
+        os.makedirs('static/uploads', exist_ok=True)
+        f.save(path)
+        p.image = 'static/uploads/' + fn
+    db.session.commit()
+    # Save & Edit Next - go back to same list
+    if request.args.get('next') == '1':
+        return redirect('/admin/edit/fashion')
+    return redirect('/admin/edit/fashion')
+    
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)

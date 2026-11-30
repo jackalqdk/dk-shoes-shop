@@ -819,12 +819,12 @@ def orders():
 
 @app.route("/admin/add", methods=["GET", "POST"])
 def admin_add_old():
-    # Old forms in admin_add/*.html still post to /admin/add - accept them here
-    # so Fashion, Flash, Mobiles, Gaming, Electronics, Health, Office, Home, Vehicles, Machines all work
     if request.method == "POST":
-        # Re-use the same save logic - page name does not matter for saving,
-        # category/subcategory come from the form itself
         return admin_add_page("fashion")
+    _cat = request.args.get("cat", "").strip().lower()
+    _back = {"fashion": "fashion", "flash sales": "flash", "flash": "flash", "mobiles": "mobiles", "gaming": "gaming", "electronics": "electronics", "health": "health", "office": "office", "home": "home", "automobiles": "automobiles", "vehicles": "automobiles", "machines": "machines", "food": "food"}
+    if _cat in _back:
+        return redirect(f"/admin/add/{_back[_cat]}?cat={request.args.get('cat', '')}")
     return redirect(url_for("admin"))
 
 @app.route("/admin/add/<page>", methods=["GET", "POST"])

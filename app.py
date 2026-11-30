@@ -270,10 +270,94 @@ def shop():
 
     if category:
         cat = category.strip()
+        # Categories links use fake codes like Electronics-smarttv-1
+        # Map them to the real codes saved by Add Product
+        import re as _re
+        # DO NOT strip -\d+ - it kills real codes like PowerBank-10000, Xbox-360, TV-32
+        # Old categories.html -1, -2, -3 links are handled by the alias table below
+        _alias = {
+            "Electronics-smarttv": "Electronics-TV", "Electronics-ledtv": "Electronics-TV-LED",
+            "Electronics-tvmount": "Electronics-TV-Mount", "Electronics-remote": "Electronics-TV",
+            "Electronics-antenna": "Electronics-TV-Antenna", "Electronics-cables": "Electronics-Cables",
+            "Electronics-sockets": "Electronics-Sockets", "Electronics-bulbs": "Electronics-Bulbs",
+            "Electronics-switches": "Electronics-Switches", "Electronics-fans": "Electronics-Fans",
+            "Electronics-solar": "Electronics-Solar", "Electronics-refrigerator": "Electronics-Refrigerator",
+            "Electronics-aircon": "Electronics-Aircon", "Electronics-inverter": "Electronics-Inverter",
+            "Electronics-battery": "Electronics-Battery", "Electronics-blender": "Electronics-Blender",
+            "Electronics-microwave": "Electronics-Microwave", "Electronics-kettle": "Electronics-Kettle",
+            "Electronics-ricecooker": "Electronics-RiceCooker", "Electronics-gascooker": "Electronics-GasCooker",
+            "Electronics-toaster": "Electronics-Kitchen",
+            "Gaming-playstation": "Gaming-Consoles-PlayStation", "Gaming-xbox": "Gaming-Consoles-Xbox",
+            "Gaming-nintendo": "Gaming-Consoles-Nintendo", "Gaming-football": "Gaming-Games",
+            "Gaming-basketball": "Gaming-Games", "Gaming-otherteam": "Gaming-Games",
+            "Gaming-controller": "Gaming-Controllers", "Gaming-games": "Gaming-Games",
+            "Gaming-audiogaming": "Gaming-Audio", "Gaming-weights": "Gaming-Accessories",
+            "Gaming-cardio": "Gaming-Accessories", "Gaming-yoga": "Gaming-Accessories",
+            "Auto-carparts": "Auto-CarParts", "Auto-carcare": "Auto-CarCare",
+            "Auto-caraccessories": "Auto-CarAccessories", "Auto-motoparts": "Auto-MotoParts",
+            "Auto-motogear": "Auto-MotoGear", "Auto-motoaccessories": "Auto-MotoAccessories",
+            "Auto-bikeparts": "Auto-BikeParts", "Auto-bikegear": "Auto-BikeGear",
+            "Auto-bikeaccessories": "Auto-BikeAccessories", "Auto-vehiclecars": "Auto-Car",
+            "Auto-vehiclemotorcycles": "Auto-Moto", "Auto-vehiclebicycles": "Auto-Bike",
+            "Machines-machinesmechanics": "Machines-Mechanics", "Machines-machineselectrics": "Machines-Electrics",
+            "Machines-machinesaccessories": "Machines-Accessories",
+            "Mobiles-android": "Mobiles-Phones", "Mobiles-iphone": "Mobiles-Phones",
+            "Mobiles-cellphones": "Mobiles-Phones", "Mobiles-androidtablet": "Mobiles-Tablets",
+            "Mobiles-ipad": "Mobiles-Tablets", "Mobiles-kidstablet": "Mobiles-Tablets",
+            "Mobiles-charger": "Mobiles-Accessories", "Mobiles-earphone": "Mobiles-Accessories",
+            "Mobiles-coverglass": "Mobiles-Accessories", "Mobiles-powerbank": "Mobiles-Accessories",
+            "Mobiles-computers": "Mobiles-Computers", "Mobiles-parts": "Mobiles-Computers",
+            "Mobiles-printers": "Mobiles-Computers",
+            "Health-pain": "Health-Medicine", "Health-vitamins": "Health-Medicine",
+            "Health-cold": "Health-Medicine", "Health-firstaid": "Health-Medicine",
+            "Health-herbaldrinks": "Health-Herbal", "Health-herbaloils": "Health-Herbal",
+            "Health-traditional": "Health-Herbal", "Health-supplements": "Health-Supplements",
+            "Health-faceskin": "Health-Skin", "Health-bodyskin": "Health-Skin",
+            "Health-treatment": "Health-Skin", "Health-facemakeup": "Health-Makeup",
+            "Health-eyes": "Health-Makeup", "Health-lips": "Health-Makeup",
+            "Health-toolsmakeup": "Health-Makeup", "Health-hair": "Health-Hair",
+            "Health-oral": "Health-Personal", "Health-beard": "Health-Personal",
+            "Health-bathpersonal": "Health-Personal", "Health-deodorant": "Health-Personal",
+            "Health-babycare": "Health-BabyCare", "Health-devices": "Health-Devices",
+            "Health-support": "Health-Support", "Health-fitness": "Health-Fitness",
+            "Home-bed": "Home-Bedroom", "Home-wardrobe": "Home-Bedroom",
+            "Home-bedside": "Home-Bedroom", "Home-curtains": "Home-Bedroom",
+            "Home-storagebedroom": "Home-Bedroom", "Home-cookware": "Home-Kitchen",
+            "Home-utensils": "Home-Kitchen", "Home-kitchenappliances": "Home-Kitchen",
+            "Home-storagekitchen": "Home-Kitchen", "Home-sofa": "Home-Living",
+            "Home-tablesliving": "Home-Living", "Home-decor": "Home-Living",
+            "Home-lighting": "Home-Living", "Home-bath": "Home-Bathroom",
+            "Home-toilet": "Home-Bathroom", "Home-carebathroom": "Home-Bathroom",
+            "Home-garden": "Home-Backyards", "Home-outdoor": "Home-Backyards",
+            "Home-toolsgarden": "Home-Backyards", "Home-roof": "Home-Roof",
+            "Home-floor": "Home-Roof", "Home-repair": "Home-Roof",
+            "Home-cleaning": "Home-Cleaning", "Home-detergents": "Home-Cleaning",
+            "Home-pest": "Home-Cleaning", "Home-laundry": "Home-Cleaning",
+            "Office-writing": "Office-Writing", "Office-paper": "Office-Paper",
+            "Office-files": "Office-Files", "Office-toolsoffice": "Office-Tools",
+            "Office-computersoffice": "Office-Computers", "Office-power": "Office-Power",
+            "Office-audio": "Office-Audio", "Office-officemachines": "Office-Machines",
+            "Office-tablesoffice": "Office-Tables", "Office-chairsoffice": "Office-Chairs",
+            "Office-storageoffice": "Office-Storage", "Office-textbooks": "Office-Paper",
+            "Office-storybooks": "Office-Paper", "Office-learning": "Office-Paper",
+            "Office-backpacksschool": "Office-Storage", "Office-lunch": "Office-Storage",
+        }
+        _lower_alias = {k.lower(): v for k, v in _alias.items()}
+        if cat in _alias:
+            cat = _alias[cat]
+        elif cat.lower() in _lower_alias:
+            cat = _lower_alias[cat.lower()]
+        elif _re.search(r"-\d+$", cat):
+            # Old categories.html fake index link, e.g. Auto-bikeaccessories-1
+            _base = _re.sub(r"-\d+$", "", cat)
+            if _base in _alias:
+                cat = _alias[_base]
+            elif _base.lower() in _lower_alias:
+                cat = _lower_alias[_base.lower()]
         # DO NOT strip -12, -32, -10000 etc. They are real sub-types.
 
         # Groups whose children do NOT share one prefix
-        if cat == "Fashion-Babys-Kids":
+        if cat in ("Fashion-Babys-Kids", "Babys-Kids"):
             prefixes = ["Babys", "Kids", "Fashion-Babys", "Fashion-Kids"]
         elif cat == "Fashion-Other":
             prefixes = ["Perfumes", "Men-Watches", "Women-Watches", "Sunglasses", "Fashion-Other"]
@@ -283,18 +367,56 @@ def shop():
             prefixes = ["Men-Watches", "Women-Watches"]
         elif cat == "Flash":
             prefixes = ["Flash"]
+        elif cat in ("Flash-Auto", "Flash-Auto-Cars-Motor-Bicycle", "Flash-Auto-Vehicles", "Flash-Auto-Cars", "Flash-Auto-Motor", "Flash-Auto-Bicycle"):
+            prefixes = ["Flash-Auto"]
         elif cat in ("Men", "Men-"):
             prefixes = ["Men-"]
         elif cat in ("Women", "Women-"):
             prefixes = ["Women-"]
-        elif cat == "Auto":
+        elif cat in ("Auto",):
             prefixes = ["Auto"]
-        elif cat == "Auto-":
-            prefixes = ["Auto-Cars", "Auto-Motor", "Auto-Bicycle"]
         elif cat == "Machines":
             prefixes = ["Machines"]
-        elif cat == "Machines-":
-            prefixes = ["Machines-"]
+        elif cat.startswith("Fashion-Mens-"):
+            prefixes = [cat.replace("Fashion-Mens-", "Men-", 1)]
+        elif cat.startswith("Fashion-Womens-"):
+            prefixes = [cat.replace("Fashion-Womens-", "Women-", 1)]
+        elif cat.startswith("Fashion-Other-Perfumes-"):
+            prefixes = [cat.replace("Fashion-Other-", "", 1)]
+        elif cat.startswith("Fashion-Babys-"):
+            prefixes = [cat.replace("Fashion-", "", 1)]
+        elif cat.startswith("Fashion-Kids-"):
+            prefixes = [cat.replace("Fashion-", "", 1)]
+        elif cat == "Kids":
+            prefixes = ["Kids", "Fashion-Kids", "Babys-Kids"]
+        elif cat in ("Men-Fashion", "Men"):
+            prefixes = ["Men-"]
+        elif cat in ("Women-Fashion", "Women"):
+            prefixes = ["Women-"]
+        elif cat == "Women-Jewelry":
+            prefixes = ["Women-Jewelry", "Women-Accessories", "Women-Jewellery"]
+        elif cat == "Health-Care":
+            prefixes = ["Health-Care", "Health-Devices", "Health-Support", "Health-Fitness", "Health-BabyCare"]
+        elif cat == "Health-Makeups":
+            prefixes = ["Health-Makeup"]
+        elif cat == "Health-Medicines":
+            prefixes = ["Health-Medicine"]
+        elif cat == "Office-Supplies":
+            prefixes = ["Office-"]
+        elif cat == "Office-Electronics":
+            prefixes = ["Office-Computers", "Office-Audio", "Office-Machines", "Office-Power"]
+        elif cat == "Office-Books":
+            prefixes = ["Office-Paper"]
+        elif cat == "Office-Bags":
+            prefixes = ["Office-Storage"]
+        elif cat == "Gaming-Team":
+            prefixes = ["Gaming-Games"]
+        elif cat == "Gaming-Training":
+            prefixes = ["Gaming-Accessories"]
+        elif cat == "Electronics-Accessories":
+            prefixes = ["Electronics-Electrical", "Electronics-Cables"]
+        elif cat == "Men-Shorts-Jeans":
+            prefixes = ["Men-Shorts"]
         else:
             # Normal: Mobiles-Phones-iPhone, Men-Shoes, Home-Bedroom,
             # Flash-Fashion-Mens, Electronics-TV-Smart-32, etc.
@@ -310,9 +432,9 @@ def shop():
 
         # Flash must never show in normal, normal never in Flash
         if cat.startswith("Flash"):
-            query = query.filter(Product.category.ilike("Flash%"))
+            query = query.filter(db.or_(Product.category.ilike("Flash%"), Product.subcategory.ilike("Flash%")))
         else:
-            query = query.filter(~Product.category.ilike("Flash%"))
+            query = query.filter(~Product.category.ilike("Flash%"), ~Product.subcategory.ilike("Flash%"))
 
     if subcategory:
         query = query.filter(db.or_(Product.subcategory == subcategory, Product.subcategory.ilike(f"{subcategory}-%"), Product.category == subcategory, Product.category.ilike(f"{subcategory}-%")))
@@ -393,16 +515,18 @@ def decrease_cart(product_id):
     qty = int(cart_items.get(key, 0))
     if qty <= 1:
         cart_items.pop(key, None)
+        session.get("cart_sizes", {}).pop(key, None)
     else:
         cart_items[key] = qty - 1
     session["cart"] = cart_items
     session.modified = True
-    return redirect(request.referrer or url_for("wishlist_page"))
+    return redirect(url_for("cart"))
 
 @app.route("/remove-from-cart/<int:product_id>", methods=["GET", "POST"])
 def remove_from_cart(product_id):
     cart_items = session.get("cart", {})
     cart_items.pop(str(product_id), None)
+    session.get("cart_sizes", {}).pop(str(product_id), None)
     session["cart"] = cart_items
     session.modified = True
     flash("Item removed from cart.")
@@ -489,12 +613,13 @@ def paystack_callback():
                 phone=phone,
                 address=address,
                 payment_method='Paystack - Paid',
-                items=str(session.get('cart', {})),
+                items=str({k: {"qty": v, "size": session.get("cart_sizes", {}).get(str(k), "")} for k, v in session.get('cart', {}).items()}),
                 total=total
             )
             db.session.add(order)
             db.session.commit()
             session['cart'] = {}
+            session.pop('cart_sizes', None)
             session.pop('cart_total', None)
             session.modified = True
             flash(f"Payment successful! Ref: {reference}", 'success')
@@ -549,10 +674,12 @@ def login():
         user = User.query.filter_by(email=email).first()
         if user and check_password_hash(user.password, password):
             saved_cart = session.get("cart", {})
+            saved_sizes = session.get("cart_sizes", {})
             session.clear()
             session.permanent = True
             session["user_id"] = user.id
             session["cart"] = saved_cart
+            session["cart_sizes"] = saved_sizes
             session.modified = True
             flash("Login successful.")
             return redirect('/privacy?popup=1')
@@ -647,8 +774,10 @@ def profile():
 @app.route("/logout")
 def logout():
     saved_cart = session.get("cart", {})
+    saved_sizes = session.get("cart_sizes", {})
     session.clear()
     session["cart"] = saved_cart
+    session["cart_sizes"] = saved_sizes
     flash("You have logged out.")
     return redirect(url_for("home"))
 
@@ -710,7 +839,7 @@ def admin_add_page(page):
         description = request.form.get("description", "").strip()
         price_text = request.form.get("price", "").strip()
         old_price_text = request.form.get("old_price", "0").strip()
-        category = request.form.get("subcategory", "").strip() or request.form.get("category", "Fashion").strip()
+        category = request.form.get("category", "Fashion").strip()
         subcategory = request.form.get("subcategory", "").strip() or category
         brand = request.form.get("brand", "").strip()
         delivery_time = request.form.get("delivery_time", "").strip()
@@ -767,7 +896,8 @@ def admin_add_page(page):
             db.session.rollback()
             flash(f"Could not save: {e}")
         return redirect(url_for("admin"))
-    return render_template(f"admin_add/{page}.html", selected_cat=selected_cat)
+    _map = {"fashion": "Fashion", "flash": "Flash Sales", "mobiles": "Mobiles", "gaming": "Gaming", "electronics": "Electronics", "health": "Health", "office": "Office", "home": "Home", "automobiles": "Automobiles", "auto": "Automobiles", "machines": "Machines", "food": "Food"}
+    return render_template("add_product.html", selected_cat=_map.get(page.lower(), selected_cat or page))
 
 @app.route("/admin", methods=["GET", "POST"])
 def admin():
@@ -781,7 +911,7 @@ def admin():
         description = request.form.get("description", "").strip()
         price_text = request.form.get("price", "").strip()
         old_price_text = request.form.get("old_price", "0").strip()
-        category = request.form.get("subcategory", "").strip() or request.form.get("category", "Shoes").strip()
+        category = request.form.get("category", "Shoes").strip()
         subcategory = request.form.get("subcategory", "").strip() or category
         brand = request.form.get("brand", "").strip()
         # Size - from checkboxes OR text box
@@ -977,10 +1107,12 @@ def google_callback():
             db.session.add(user)
             db.session.commit()
         saved_cart = session.get("cart", {})
+        saved_sizes = session.get("cart_sizes", {})
         session.clear()
         session.permanent = True
         session["user_id"] = user.id
         session["cart"] = saved_cart
+        session["cart_sizes"] = saved_sizes
         session.modified = True
         flash("You signed in with Google successfully.")
         return redirect('/privacy?popup=1')
@@ -1081,4 +1213,4 @@ with app.app_context():
         db.session.rollback()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=False)

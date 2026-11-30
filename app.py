@@ -896,8 +896,13 @@ def admin_add_page(page):
             db.session.rollback()
             flash(f"Could not save: {e}")
         return redirect(url_for("admin"))
-    _map = {"fashion": "Fashion", "flash": "Flash Sales", "mobiles": "Mobiles", "gaming": "Gaming", "electronics": "Electronics", "health": "Health", "office": "Office", "home": "Home", "automobiles": "Automobiles", "auto": "Automobiles", "machines": "Machines", "food": "Food"}
-    return render_template("add_product.html", selected_cat=_map.get(page.lower(), selected_cat or page))
+    _map = {"fashion": "Fashion", "flash": "Flash Sales", "mobiles": "Mobiles", "gaming": "Gaming", "electronics": "Electronics", "health": "Health", "office": "Office", "home": "Home", "automobiles": "Automobiles", "auto": "Automobiles", "vehicles": "Automobiles", "machines": "Machines", "food": "Food"}
+    _name = page.lower()
+    _cat = _map.get(_name, selected_cat or page)
+    try:
+        return render_template(f"admin_add/{_name}.html", selected_cat=_cat)
+    except Exception:
+        return render_template("add_product.html", selected_cat=_cat)
 
 @app.route("/admin", methods=["GET", "POST"])
 def admin():

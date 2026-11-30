@@ -1218,8 +1218,12 @@ with app.app_context():
         db.session.rollback()
 
 # ===== EDIT PRODUCT - FASHION =====
-@app.route('/admin/edit/<page>')
+@app.route('/admin/edit-page/<page>')
 def admin_edit_page(page):
+    if not is_admin():
+        if not current_user():
+            return redirect(url_for("login"))
+        return "Access denied: administrators only.", 403
     # page = fashion, mobiles, etc.
     # Loads templates/edit_product/<page>.html
     products = Product.query.order_by(Product.id.desc()).all()
@@ -1228,7 +1232,7 @@ def admin_edit_page(page):
         extras = []
         try:
             if getattr(p, 'extra_images', None):
-                extras = [e.image for e in p.extra_images]
+                extras = [e.image_url for e in p.extra_images]
         except:
             extras = []
         data.append({
@@ -1256,6 +1260,8 @@ def admin_edit_page(page):
 
 @app.route('/admin/edit_product/<int:pid>', methods=['POST'])
 def admin_edit_save(pid):
+    if not is_admin():
+        return "Access denied: administrators only.", 403
     p = Product.query.get_or_404(pid)
     p.name = request.form.get('name', p.name)
     p.description = request.form.get('description', p.description)
@@ -1284,19 +1290,20 @@ def admin_edit_save(pid):
         if hasattr(p, 'subcategory'): p.subcategory = code
     # main image - only if new one chosen
     if 'image' in request.files and request.files['image'].filename != '':
-        f = request.files['image']
-        # use same upload logic as your add - save to static/uploads
-        import os, time
-        fn = str(int(time.time())) + '_' + f.filename
-        path = os.path.join('static', 'uploads', fn)
-        os.makedirs('static/uploads', exist_ok=True)
-        f.save(path)
-        p.image = 'static/uploads/' + fn
+        fn = save_image(request.files['image'])
+        if fn:
+            p.image = fn
+    # extra images - add new ones
+    for f in request.files.getlist('extra_images'):
+        if f and f.filename:
+            url = save_image(f)
+            if url:
+                db.session.add(ProductImage(product_id=p.id, image_url=url))
     db.session.commit()
     # Save & Edit Next - go back to same list
     if request.args.get('next') == '1':
-        return redirect('/admin/edit/fashion')
-    return redirect('/admin/edit/fashion')
-    
+        return redirect('/admin/edit-page/fashion')
+    return redirect('/admin/edit-page/fashion')
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)

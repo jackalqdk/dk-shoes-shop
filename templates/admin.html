@@ -40,7 +40,7 @@ body{background:#f1f1f2;color:#222;font-family:Arial,sans-serif;margin:0;padding
 <div id="dashboardView">
 <div class="top-btns">
 <a href="/admin/orders" class="btn-orders">Manage<br>Orders</a>
-<a href="#" onclick="showManage();return false" class="btn-manage">Edit<br>Products ({{ products|length if products else 0 }})</a>
+<a href="/admin/edit-page/fashion" class="btn-manage">Edit<br>Products ({{ products|length if products else 0 }})</a>
 <a href="#" onclick="showCustomers();return false" class="btn-customers">Customers<br>Details</a>
 </div>
 
@@ -61,21 +61,6 @@ body{background:#f1f1f2;color:#222;font-family:Arial,sans-serif;margin:0;padding
 </div>
 <section class="admin-card"><h2>Welcome Admin</h2><p style="color:#777;font-size:13px;margin:0">Choose a category above to add new product. Click <b>Edit Products</b> to edit or delete products.</p></section>
 </div>
-<div id="manageView" class="hidden">
-<a href="#" class="back-btn" onclick="showDashboard();return false">Back to Dashboard</a>
-<section class="admin-card">
-<h2>Manage / Edit Products ({{ products|length if products else 0 }})</h2>
-{% for product in products %}
-<div class="product-row">
-{% if product.image and product.image.startswith('http') %}<img src="{{ product.image }}">{% elif product.image %}<img src="{{ url_for('static', filename='images/' + product.image) }}">{% else %}<img src="https://via.placeholder.com/80">{% endif %}
-<div style="flex:1"><h3 style="margin:0;font-size:14px">{{ product.name }}</h3>
-<p style="margin:3px 0;font-size:13px;font-weight:700">N{{ "{:,.0f}".format(product.price) }} {% if product.old_price and product.old_price > product.price %}<span style="color:#999;text-decoration:line-through;font-weight:400">N{{ "{:,.0f}".format(product.old_price) }}</span>{% endif %}</p>
-<p style="margin:0;font-size:11px;color:#777">{{ product.category if product.category else '' }} {% if product.subcategory %}• {{ product.subcategory }}{% endif %} {% if product.brand %}• Brand: {{ product.brand }}{% endif %} {% if product.size %}• Sizes: {{ product.size }}{% endif %}</p>
-<div style="display:flex;gap:8px;margin-top:8px"><a href="{{ url_for('edit_product', product_id=product.id) }}" style="background:#f68b1e;color:white;padding:6px 10px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700">Edit</a>
-<form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST" onsubmit="return confirm('Delete this product?');" style="margin:0"><button class="delete-btn">Delete</button></form></div></div></div>
-{% else %}<p>No products yet.</p>{% endfor %}
-</section>
-</div>
 <div id="customersView" class="hidden">
 <a href="#" class="back-btn" onclick="showDashboard();return false">Back to Dashboard</a>
 <section class="admin-card"><h2>Customers Details</h2><p style="color:#777;font-size:13px">Customers page coming soon.</p></section>
@@ -90,9 +75,8 @@ body{background:#f1f1f2;color:#222;font-family:Arial,sans-serif;margin:0;padding
 <a href="/account"><span>Account</span></a>
 </nav>
 <script>
-function showDashboard(){ document.getElementById('manageView').classList.add('hidden'); document.getElementById('customersView').classList.add('hidden'); document.getElementById('dashboardView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
-function showManage(){ document.getElementById('dashboardView').classList.add('hidden'); document.getElementById('customersView').classList.add('hidden'); document.getElementById('manageView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
-function showCustomers(){ document.getElementById('dashboardView').classList.add('hidden'); document.getElementById('manageView').classList.add('hidden'); document.getElementById('customersView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
+function showDashboard(){ document.getElementById('customersView').classList.add('hidden'); document.getElementById('dashboardView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
+function showCustomers(){ document.getElementById('dashboardView').classList.add('hidden'); document.getElementById('customersView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
 </script>
 </body>
 </html>

@@ -1217,6 +1217,34 @@ with app.app_context():
         print("Migration:", e)
         db.session.rollback()
 
+# ===== ADMIN - CUSTOMERS LIST =====
+@app.route('/admin/customers')
+def admin_customers():
+    if not is_admin():
+        if not current_user():
+            return redirect(url_for("login"))
+        return "Access denied: administrators only.", 403
+    users = User.query.order_by(User.id.desc()).all()
+    customers = []
+    total_orders = 0
+    total_spent = 0
+    for u in users:
+        orders = Order.query.filter_by(user_id=u.id).all()
+        spent = sum(float(o.total or 0) for o in orders)
+        customers.append({
+            'id': u.id,
+            'name': getattr(u, 'name', '') or '',
+            'email': getattr(u, 'email', '') or '',
+            'phone': getattr(u, 'phone', '') or '',
+            'address': getattr(u, 'address', '') or '',
+            'created_at': getattr(u, 'created_at', None),
+            'orders_count': len(orders),
+            'total_spent': spent,
+        })
+        total_orders += len(orders)
+        total_spent += spent
+    return render_template('admin_customers/customers.html', customers=customers, total_orders=total_orders, total_spent=total_spent)
+
 # ===== EDIT PRODUCT - HUB - LIST OF 10 CARTS =====
 @app.route('/admin/edit-products')
 def admin_edit_hub():

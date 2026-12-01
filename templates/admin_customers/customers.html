@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customers - DAN KABO MART</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
+.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.wrap{max-width:900px;margin:15px auto;padding:0 12px}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:#777;font-size:12px}
+.top-box{display:flex;gap:10px}
+.top-box .card{flex:1;text-align:center}
+.top-box b{font-size:22px;color:#f68b1e;display:block}
+.top-box span{font-size:12px;color:#777}
+input{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+.cust{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;border-left:4px solid #f68b1e}
+.cust b{font-size:15px;display:block}
+.cust span{font-size:12px;color:#555;display:block;margin-top:2px}
+.cust .row2{display:flex;gap:10px;margin-top:8px}
+.cust .row2 div{flex:1;background:#fff7ed;border-radius:8px;padding:8px;text-align:center}
+.cust .row2 b{font-size:15px;color:#222}
+.cust .row2 small{font-size:11px;color:#777}
+.btn{display:inline-block;margin-top:8px;background:#f68b1e;color:#fff;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px;text-decoration:none}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="topbar">DAN KABO MART - CUSTOMERS</div>
+<div class="head"><div><b style="font-size:18px">Customers Details</b><div style="font-size:11px;color:#888">All people registered on your website</div></div><a href="/admin">← Admin</a></div>
+<div class="wrap">
+
+<div class="top-box">
+<div class="card"><b>{{ customers|length }}</b><span>Total Customers</span></div>
+<div class="card"><b>{{ total_orders }}</b><span>Total Orders</span></div>
+<div class="card"><b>₦{{ "{:,.0f}".format(total_spent) }}</b><span>Total Spent</span></div>
+</div>
+
+<div class="card">
+<input type="text" id="searchBox" placeholder="Search name / email / phone..." oninput="filterCust()">
+</div>
+
+<div id="custList">
+{% for c in customers %}
+<div class="cust" data-search="{{ (c.name ~ ' ' ~ c.email ~ ' ' ~ (c.phone or ''))|lower }}">
+<b>{{ c.name }}</b>
+<span>📧 {{ c.email }}</span>
+<span>📞 {{ c.phone or 'No phone' }}</span>
+<span>📍 {{ c.address or 'No address' }}</span>
+<span>🗓 Joined: {{ c.created_at.strftime('%d %b %Y') if c.created_at else 'Unknown' }}</span>
+<div class="row2">
+<div><b>{{ c.orders_count }}</b><br><small>Orders</small></div>
+<div><b>₦{{ "{:,.0f}".format(c.total_spent) }}</b><br><small>Spent</small></div>
+</div>
+<a class="btn" href="/admin/orders?customer={{ c.id }}">View Orders →</a>
+</div>
+{% else %}
+<div class="card" style="text-align:center;color:#777">No customer registered yet.</div>
+{% endfor %}
+</div>
+
+</div>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<script>
+function filterCust(){
+  let q = document.getElementById('searchBox').value.toLowerCase();
+  document.querySelectorAll('.cust').forEach(function(el){
+    el.style.display = el.getAttribute('data-search').includes(q) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>

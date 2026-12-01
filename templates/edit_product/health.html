@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product - Health | DAN KABO MART</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
+.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.wrap{max-width:900px;margin:15px auto;padding:0 12px}
+.panel{display:none}
+.panel.active{display:block}
+.white-box{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px}
+.group-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px}
+.group-head h3{margin:0;font-size:15px}
+.group-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.item{text-align:center;text-decoration:none;color:#222;font-size:12px}
+.item img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block}
+.item span{display:block;margin-top:4px}
+.list{background:#fff;border-radius:10px;overflow:hidden}
+.row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
+.row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
+.back{text-align:center;padding:12px}
+.back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:#777;font-size:12px}
+label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:70px}
+.btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
+.btn2{width:100%;background:#fff;color:#f68b1e;border:2px solid #f68b1e;padding:12px;border-radius:10px;font-size:14px;font-weight:900;cursor:pointer;margin-top:8px}
+.lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sizes label{margin:0;font-weight:400;background:#f5f5f5;padding:7px 10px;border-radius:20px;cursor:pointer}
+.sizes input{width:auto}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+.edit-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;background:#fff}
+.edit-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.edit-row .info{flex:1}
+.edit-row .info b{font-size:14px;display:block}
+.edit-row .info span{font-size:12px;color:#777}
+.edit-btn{background:#f68b1e;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="topbar">DAN KABO MART - EDIT PRODUCT</div>
+<div class="head"><div><b style="font-size:18px">Health & Skin Care</b><div style="font-size:11px;color:#888">Edit only products in this category</div></div><a href="/admin">← Admin</a></div>
+<div class="wrap">
+
+<div class="panel active" id="panel-health">
+<div class="white-box"><div class="group-head"><h3>Medicines</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('pain');return false;"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&q=80"><span>Pain Relief</span></a>
+<a class="item" href="#" onclick="showCat('vitamins');return false;"><img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300&q=80"><span>Vitamins</span></a>
+<a class="item" href="#" onclick="showCat('cold');return false;"><img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=300&q=80"><span>Cold & Flu</span></a>
+<a class="item" href="#" onclick="showCat('firstaid');return false;"><img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=300&q=80"><span>First Aid</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Herbal / Traditional</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('herbaldrinks');return false;"><img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=300&q=80"><span>Herbal Drinks</span></a>
+<a class="item" href="#" onclick="showCat('herbaloils');return false;"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=300&q=80"><span>Herbal Oils</span></a>
+<a class="item" href="#" onclick="showCat('traditional');return false;"><img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?w=300&q=80"><span>Traditional</span></a>
+<a class="item" href="#" onclick="showCat('supplements');return false;"><img src="https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?w=300&q=80"><span>Supplements</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Skin Care</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('faceskin');return false;"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=300&q=80"><span>Face</span></a>
+<a class="item" href="#" onclick="showCat('bodyskin');return false;"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=300&q=80"><span>Body</span></a>
+<a class="item" href="#" onclick="showCat('treatment');return false;"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300&q=80"><span>Treatment</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Makeups</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('facemakeup');return false;"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80"><span>Face</span></a>
+<a class="item" href="#" onclick="showCat('eyes');return false;"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&q=80"><span>Eyes</span></a>
+<a class="item" href="#" onclick="showCat('lips');return false;"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=300&q=80"><span>Lips</span></a>
+<a class="item" href="#" onclick="showCat('toolsmakeup');return false;"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=300&q=80"><span>Tools</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Hair / Oral Care</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('hair');return false;"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=300&q=80"><span>Hair</span></a>
+<a class="item" href="#" onclick="showCat('oral');return false;"><img src="https://images.unsplash.com/photo-1559591937-abc3a5e51e5f?w=300&q=80"><span>Oral</span></a>
+<a class="item" href="#" onclick="showCat('beard');return false;"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=300&q=80"><span>Beard</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Personal Care</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('bathpersonal');return false;"><img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=300&q=80"><span>Bath</span></a>
+<a class="item" href="#" onclick="showCat('deodorant');return false;"><img src="https://images.unsplash.com/photo-1585232351009-aa87416fca90?w=300&q=80"><span>Deodorant</span></a>
+<a class="item" href="#" onclick="showCat('babycare');return false;"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"><span>Baby Care</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Health Care</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('devices');return false;"><img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=300&q=80"><span>Devices</span></a>
+<a class="item" href="#" onclick="showCat('support');return false;"><img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=300&q=80"><span>Support</span></a>
+<a class="item" href="#" onclick="showCat('fitness');return false;"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&q=80"><span>Fitness</span></a>
+</div></div>
+</div>
+
+<div class="panel" id="panel-pain"><div class="card"><h2>Pain Relief</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Pain-Paracetamol','Pain Paracetamol');return false;">Paracetamol - Tablets / Syrup <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Pain-Ibuprofen','Pain Ibuprofen');return false;">Ibuprofen / Pain Tablets <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Pain-Headache','Pain Headache');return false;">Headache / Migraine Tablets <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Pain-Body','Pain Body');return false;">Body Pain / Joint Pain Tablets <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Pain-Balm','Pain Balm');return false;">Pain Relief Balm / Rub <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-vitamins"><div class="card"><h2>Vitamins</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Vitamins-C','Vitamins C');return false;">Vitamin C <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Vitamins-D','Vitamins D');return false;">Vitamin D / Multivitamins <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Vitamins-Iron','Vitamins Iron');return false;">Iron / Blood Tonic <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Vitamins-Calcium','Vitamins Calcium');return false;">Calcium Tablets <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Vitamins-Children','Vitamins Children');return false;">Children Vitamins / Syrup <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-cold"><div class="card"><h2>Cold & Flu</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Cold-Tablets','Cold Tablets');return false;">Cold Tablets / Capsules <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Cold-Cough-Adult','Cold Cough Adult');return false;">Cough Syrup - Adult <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Cold-Cough-Children','Cold Cough Children');return false;">Cough Syrup - Children <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Cold-Catarrh','Cold Catarrh');return false;">Catarrh / Flu Tablets <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-Cold-Lozenges','Cold Lozenges');return false;">Throat Lozenges / Menthol <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-firstaid"><div class="card"><h2>First Aid</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Medicines-FirstAid-Plaster','FirstAid Plaster');return false;">Plaster / Bandage / Cotton Wool <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-FirstAid-Antiseptic','FirstAid Antiseptic');return false;">Antiseptic - Dettol / Savlon <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-FirstAid-Box','FirstAid Box');return false;">First Aid Box / Kit <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-FirstAid-Spray','FirstAid Spray');return false;">Wound Spray / Iodine <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Medicines-FirstAid-Gloves','FirstAid Gloves');return false;">Gloves - Medical Gloves / Face Mask <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-herbaldrinks"><div class="card"><h2>Herbal Drinks</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Drinks-Small','Herbal Drinks Small');return false;">Herbal Tea / Herbal Drink - Small Bottle <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Drinks-Big','Herbal Drinks Big');return false;">Herbal Drink - Big Bottle / Gallon <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Drinks-Bitter','Herbal Drinks Bitter');return false;">Bitter Leaf Drink / Herbal Bitters <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Drinks-Ginger','Herbal Drinks Ginger');return false;">Ginger Drink / Tumeric Drink <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-herbaloils"><div class="card"><h2>Herbal Oils</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Oils-Blackseed','Herbal Oils Blackseed');return false;">Black Seed Oil / Habbatus Sauda Oil <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Oils-Coconut','Herbal Oils Coconut');return false;">Coconut Oil - Herbal <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Oils-Olive','Herbal Oils Olive');return false;">Olive Oil - Herbal <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Oils-Shea','Herbal Oils Shea');return false;">Shea Butter Oil / Body Oil <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Oils-Massage','Herbal Oils Massage');return false;">Massage Oil / Pain Oil <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-traditional"><div class="card"><h2>Traditional</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Traditional-Powder','Traditional Powder');return false;">Traditional Powder - Maganin Gargajiya <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Traditional-Roots','Traditional Roots');return false;">Traditional Roots / Herbs <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Traditional-Soap','Traditional Soap');return false;">Traditional Soap - Black Soap <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Traditional-Incense','Traditional Incense');return false;">Traditional Incense / Herbal Incense <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-supplements"><div class="card"><h2>Supplements</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Supplements-Protein','Supplements Protein');return false;">Protein Powder / Weight Gain <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Supplements-Collagen','Supplements Collagen');return false;">Collagen / Skin Supplements <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Supplements-Capsules','Supplements Capsules');return false;">Herbal Capsules / Tablets <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Herbal-Supplements-Energy','Supplements Energy');return false;">Man Power / Energy Supplements <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-faceskin"><div class="card"><h2>Face - Skin</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Skin-Face-Wash','Face Skin Wash');return false;">Face Wash / Face Cleanser <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Face-Cream','Face Skin Cream');return false;">Face Cream - Day / Night Cream <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Face-Serum','Face Skin Serum');return false;">Face Serum / Face Oil <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Face-Mask','Face Skin Mask');return false;">Face Mask / Face Scrub <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Face-Sunscreen','Face Skin Sunscreen');return false;">Sunscreen - Face Sunscreen <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-bodyskin"><div class="card"><h2>Body - Skin</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Skin-Body-Lotion','Body Skin Lotion');return false;">Body Lotion / Body Cream <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Body-Oil','Body Skin Oil');return false;">Body Oil / Body Butter <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Body-Wash','Body Skin Wash');return false;">Body Wash / Shower Gel <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Body-Scrub','Body Skin Scrub');return false;">Body Scrub / Exfoliating Soap <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Body-Sunscreen','Body Skin Sunscreen');return false;">Sunscreen - Body Sunscreen <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-treatment"><div class="card"><h2>Treatment</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Skin-Treatment-Acne','Treatment Acne');return false;">Acne / Pimple Treatment <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Treatment-Darkspots','Treatment Darkspots');return false;">Dark Spots / Whitening Cream <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Treatment-Eczema','Treatment Eczema');return false;">Eczema / Rashes Cream <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Skin-Treatment-Stretch','Treatment Stretch');return false;">Stretch Marks Oil / Cream <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-facemakeup"><div class="card"><h2>Face - Makeup</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Face-Foundation','Face Makeup Foundation');return false;">Foundation - Liquid / Powder <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Face-Concealer','Face Makeup Concealer');return false;">Concealer / Primer <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Face-Powder','Face Makeup Powder');return false;">Face Powder / Compact Powder <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Face-Blush','Face Makeup Blush');return false;">Blush / Bronzer <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Face-Spray','Face Makeup Spray');return false;">Setting Spray <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-eyes"><div class="card"><h2>Eyes</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Eyes-Shadow','Eyes Shadow');return false;">Eyeshadow Palette <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Eyes-Liner','Eyes Liner');return false;">Eyeliner / Mascara <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Eyes-Brow','Eyes Brow');return false;">Eyebrow Pencil / Kit <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Eyes-Lashes','Eyes Lashes');return false;">False Lashes / Lash Glue <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-lips"><div class="card"><h2>Lips</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Lips-Lipstick','Lips Lipstick');return false;">Lipstick - Matte / Gloss <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Lips-Gloss','Lips Gloss');return false;">Lip Gloss / Lip Oil <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Lips-Liner','Lips Liner');return false;">Lip Liner / Lip Pencil <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Lips-Balm','Lips Balm');return false;">Lip Balm / Lip Scrub <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-toolsmakeup"><div class="card"><h2>Tools - Makeup</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Tools-Brushes','Tools Makeup Brushes');return false;">Makeup Brushes Set <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Tools-Blender','Tools Makeup Blender');return false;">Beauty Blender / Sponge <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Tools-Mirror','Tools Makeup Mirror');return false;">Makeup Mirror / Makeup Bag <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Makeups-Tools-Remover','Tools Makeup Remover');return false;">Makeup Remover / Wipes <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-hair"><div class="card"><h2>Hair</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Hair-Hair-Oil','Hair Oil');return false;">Hair Oil - Growth Oil / Coconut Oil <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Hair-Shampoo','Hair Shampoo');return false;">Shampoo / Conditioner <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Hair-Cream','Hair Cream');return false;">Hair Cream / Relaxer <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Hair-Dye','Hair Dye');return false;">Hair Dye / Colour <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Hair-Wigs','Hair Wigs');return false;">Wigs / Attachments / Weavon <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Hair-Tools','Hair Tools');return false;">Hair Tools - Dryer / Straightener / Clipper <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-oral"><div class="card"><h2>Oral</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Hair-Oral-Paste','Oral Paste');return false;">Toothpaste - Adult / Children <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Oral-Brush','Oral Brush');return false;">Toothbrush - Manual / Electric <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Oral-Mouthwash','Oral Mouthwash');return false;">Mouthwash / Dental Floss <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Oral-Whitening','Oral Whitening');return false;">Teeth Whitening - Paste / Kit <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-beard"><div class="card"><h2>Beard</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Hair-Beard-Oil','Beard Oil');return false;">Beard Oil / Beard Balm <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Beard-Wash','Beard Wash');return false;">Beard Shampoo / Beard Wash <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Beard-Trimmer','Beard Trimmer');return false;">Beard Trimmer / Shaving Kit <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Hair-Beard-Aftershave','Beard Aftershave');return false;">After Shave / Shaving Cream <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-bathpersonal"><div class="card"><h2>Bath</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Personal-Bath-Soap','Bath Soap');return false;">Bath Soap - Bar Soap / Black Soap <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Personal-Bath-Gel','Bath Gel');return false;">Shower Gel / Body Wash <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Personal-Bath-Sponge','Bath Sponge');return false;">Sponge / Bath Gloves <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Personal-Bath-Towel','Bath Towel');return false;">Towel - Bath Towel <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-deodorant"><div class="card"><h2>Deodorant</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Personal-Deodorant-Rollon','Deodorant Rollon');return false;">Roll-On - Men / Women <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Personal-Deodorant-Spray','Deodorant Spray');return false;">Body Spray / Deodorant Spray <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Personal-Deodorant-Stick','Deodorant Stick');return false;">Antiperspirant / Stick Deodorant <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Personal-Deodorant-Perfume','Deodorant Perfume');return false;">Perfume - Small Perfume <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-babycare"><div class="card"><h2>Baby Care</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Personal-Baby-Soap','Baby Soap');return false;">Baby Soap / Baby Lotion <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Personal-Baby-Powder','Baby Powder');return false;">Baby Powder / Baby Oil <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Personal-Baby-Diapers','Baby Diapers');return false;">Baby Diapers / Wipes <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Personal-Baby-Shampoo','Baby Shampoo');return false;">Baby Shampoo / Baby Wash <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-devices"><div class="card"><h2>Devices</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Care-Devices-BP','Devices BP');return false;">Blood Pressure Machine <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Devices-Sugar','Devices Sugar');return false;">Blood Sugar / Glucometer <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Devices-Thermometer','Devices Thermometer');return false;">Thermometer - Digital / Infrared <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Devices-Scale','Devices Scale');return false;">Weighing Scale <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Devices-Oximeter','Devices Oximeter');return false;">Pulse Oximeter <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-support"><div class="card"><h2>Support</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Care-Support-Knee','Support Knee');return false;">Knee Support / Ankle Support <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Support-Back','Support Back');return false;">Back Support / Waist Belt <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Support-Crutches','Support Crutches');return false;">Crutches / Walking Stick - Medical <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Support-Glasses','Support Glasses');return false;">Eye Glasses - Medical / Reading Glasses <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-fitness"><div class="card"><h2>Fitness</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Health-Care-Fitness-Weights','Fitness Weights');return false;">Dumbbells / Weights <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Fitness-Bands','Fitness Bands');return false;">Resistance Bands / Skipping Rope <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Fitness-Mat','Fitness Mat');return false;">Yoga Mat / Exercise Mat <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Fitness-Bottle','Fitness Bottle');return false;">Water Bottle - Gym Bottle <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Health-Care-Fitness-Tracker','Fitness Tracker');return false;">Fitness Tracker / Smart Watch - Health <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div></div>
+
+<div class="panel" id="panel-editlist">
+<div class="card"><h2 id="listTitle">Edit List</h2><p id="listSub">Products in this type only</p><div class="lock">Showing: <b id="listLabel">-</b><br>Code: <b id="listCode">-</b></div></div>
+<div class="card" id="listBox" style="padding:0;overflow:hidden"></div>
+<div class="back"><a href="#" onclick="showCat('health');return false;">← Back to Health</a></div>
+</div>
+
+<div class="panel" id="panel-edit">
+<div class="card"><h2 id="editTitle">Edit Product</h2><p>Edit and Save - it stays in same category</p>
+<div class="lock">Editing: <b id="editLabel">-</b><br>Code: <b id="editCode">-</b> | ID: <b id="editId">-</b></div></div>
+<div class="card">
+<form id="editForm" action="" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="category" id="e_category" value="">
+<input type="hidden" name="subcategory" id="e_subcategory" value="">
+<input type="hidden" name="crop_data" id="cropData">
+<input type="hidden" name="remove_main" id="removeMainFlag" value="0">
+<input type="hidden" name="main_edited" id="mainEditedFlag" value="0">
+<input type="hidden" name="filter_data" id="filterData">
+<input type="hidden" name="text_data" id="textData">
+<label>Product Name *</label><input name="name" id="e_name" required>
+<label>Description</label><textarea name="description" id="e_desc"></textarea>
+<label>Price (N) *</label><input name="price" id="e_price" type="number" step="0.01" required>
+<label>Old Price (N) - optional</label><input name="old_price" id="e_old" type="number" step="0.01" value="0">
+<label>Brand</label><input name="brand" id="e_brand">
+<div class="row2"><div><label>Color / Shade</label><input name="color" id="e_color"></div><div><label>Condition</label><select name="condition" id="e_cond"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
+<div class="row2"><div><label>Stock / Quantity</label><input name="stock" id="e_stock" type="number" min="1" value="1"></div><div><label>Expiry Date</label><input name="expiry" id="e_expiry" type="date"></div></div>
+<label>Dosage / Pack Size</label><input name="dosage" id="e_dosage" placeholder="e.g. 1000mg / 20 Tablets / 100ml / 250ml">
+<label>Delivery Time</label><input name="delivery_time" id="e_del">
+<label>Sizes - tick all that apply</label>
+<div class="sizes" id="sizeBox"></div>
+<label>Or type size manually</label><input name="size" id="e_size">
+<label>Main Image</label>
+<div id="mainPreviewBox" style="margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="openCropMain()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" onchange="previewMain(this)">
+<label>More Images - Add as many as you want</label>
+<div id="photoBox"></div>
+<button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
+<button class="btn" type="button" onclick="confirmSave()">Save Changes</button>
+<button class="btn2" type="button" onclick="confirmSaveNext()">Save & Edit Next</button>
+<button class="btn2" type="button" onclick="showCat(currentListPanel);showEditList(currentCode,currentLabel)" style="border-color:#999;color:#555">← Back to List</button>
+</form>
+</div>
+</div>
+
+</div>
+
+<div id="cropModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:10px;overflow:auto">
+  <div style="background:#fff;border-radius:12px;max-width:540px;margin:20px auto;padding:12px">
+    <div style="position:relative"><img id="cropImg" src="" style="max-width:100%;display:block"><div id="textPreview" style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;font-size:28px"></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+      <button type="button" onclick="cropper.rotate(-90)">↺ Rotate</button>
+      <button type="button" onclick="cropper.rotate(90)">↻ Rotate</button>
+      <button type="button" onclick="cropper.scaleX(-(cropper.getData().scaleX||1))">⇋ Flip</button>
+      <button type="button" onclick="cropper.setAspectRatio(1)">Square 1:1</button>
+      <button type="button" onclick="cropper.setAspectRatio(NaN)">Free</button>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Add Text On Image</b><br>
+      <input type="text" id="imgText" placeholder="e.g. NEW - ₦5,000" style="width:100%;padding:8px;margin-top:6px" oninput="updateTextPreview()">
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input type="color" id="imgTextColor" value="#ffffff" oninput="updateTextPreview()">
+        <select id="imgTextSize" onchange="updateTextPreview()"><option value="24">Small</option><option value="32" selected>Medium</option><option value="48">Big</option><option value="64">Very Big</option></select>
+        <select id="imgTextPos" onchange="updateTextPreview()"><option value="top">Top</option><option value="center">Center</option><option value="bottom" selected>Bottom</option></select>
+        <label><input type="checkbox" id="imgTextBg" onchange="updateTextPreview()"> Black Bg</label>
+      </div>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Filters</b><br>
+      Brightness <input type="range" id="fBright" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Contrast <input type="range" id="fContrast" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Saturation <input type="range" id="fSat" min="0" max="200" value="100" oninput="applyFilter()"><br>
+      Blur <input type="range" id="fBlur" min="0" max="5" value="0" step="0.5" oninput="applyFilter()"><br>
+      <label><input type="checkbox" id="fGray" onchange="applyFilter()"> Black &amp; White</label>
+      <label style="margin-left:10px"><input type="checkbox" id="fSharp" onchange="applyFilter()"> Sharpen</label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" onclick="saveCrop()" style="flex:1;background:#ff6a00;color:#fff;border:0;padding:10px;border-radius:8px">Done</button>
+      <button type="button" onclick="closeCrop()" style="flex:1;padding:10px;border-radius:8px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script>
+let currentCode='', currentLabel='', currentListPanel='health', currentList=[], currentIndex=-1;
+let cropper=null, cropTarget='main', cropExtraRow=null;
+let ALL = [];
+try{ ALL = {{ products|tojson|safe }}; }catch(e){ ALL = []; }
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+function getCommonCode(codes){
+  if(!codes.length) return '';
+  let p = codes[0];
+  for(let i=1;i<codes.length;i++){ let c=codes[i], j=0; while(j<p.length && j<c.length && p[j]==c[j]) j++; p = p.slice(0,j); }
+  let cut = p.lastIndexOf('-'); if(cut>0) p = p.slice(0,cut); return p;
+}
+function addViewAllButtons(){
+  document.querySelectorAll('.panel').forEach(function(panel){
+    if(panel.id=='panel-health' || panel.id=='panel-editlist' || panel.id=='panel-edit') return;
+    if(panel.querySelector('button')) return;
+    let card = panel.querySelector('.card'); if(!card) return;
+    let code='', title = card.querySelector('h2') ? card.querySelector('h2').textContent : '';
+    let codes=[]; panel.querySelectorAll('a[onclick*="showEditList"]').forEach(function(a){ let m=a.getAttribute('onclick').match(/showEditList\('([^']+)'/); if(m) codes.push(m[1]); });
+    if(codes.length) code = getCommonCode(codes);
+    if(!code) return;
+    let btn=document.createElement('button'); btn.type='button'; btn.textContent='View All '+title+' →';
+    btn.style.cssText='width:100%;margin:8px 0 0;background:#f68b1e;color:#fff;border:none;padding:11px;border-radius:8px;font-weight:800;cursor:pointer';
+    btn.onclick=function(){ showEditList(code, title+' - All'); }; card.appendChild(btn);
+  });
+  document.querySelectorAll('#panel-health .white-box').forEach(function(box){
+    let h=box.querySelector('.group-head h3'); if(!h || box.querySelector('.group-head a')) return;
+    let t=h.textContent.trim(); let code='', label='';
+    if(t=="Medicines"){ code='Health-Medicines'; label='Medicines - All Products'; }
+    else if(t.includes('Herbal')){ code='Health-Herbal'; label='Herbal / Traditional - All Products'; }
+    else if(t=="Skin Care"){ code='Health-Skin'; label='Skin Care - All Products'; }
+    else if(t=="Makeups"){ code='Health-Makeups'; label='Makeups - All Products'; }
+    else if(t.includes('Hair')){ code='Health-Hair'; label='Hair / Oral Care - All Products'; }
+    else if(t=="Personal Care"){ code='Health-Personal'; label='Personal Care - All Products'; }
+    else if(t=="Health Care"){ code='Health-Care'; label='Health Care - All Products'; }
+    if(!code) return;
+    let a=document.createElement('a'); a.href='#'; a.textContent='View All →';
+    a.style.cssText='color:#f68b1e;font-size:12px;font-weight:800;text-decoration:none';
+    a.onclick=function(e){ e.preventDefault(); showEditList(code,label); return false; };
+    box.querySelector('.group-head').appendChild(a);
+  });
+}
+document.addEventListener('DOMContentLoaded', addViewAllButtons);
+function showEditList(code,label){
+  currentCode=code; currentLabel=label;
+  document.getElementById('listTitle').textContent='Edit - '+label;
+  document.getElementById('listLabel').textContent=label;
+  document.getElementById('listCode').textContent=code;
+  let list = ALL.filter(p=>{
+    let cat=(p.category||''), sub=(p.subcategory||'');
+    return cat==code || sub==code || cat.startsWith(code+'-') || sub.startsWith(code+'-');
+  });
+  currentList=list;
+  let box=document.getElementById('listBox');
+  if(!list.length){ box.innerHTML='<div style="padding:16px;text-align:center;color:#777">No product yet in '+label+'<br>Go to Add Product to add one.</div>'; }
+  else{
+    box.innerHTML=list.map((p,i)=>{
+      let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
+      return '<div class="edit-row"><img src="'+img+'" onerror="this.src=\'https://via.placeholder.com/60\'"><div class="info"><b>'+(p.name||'')+'</b><span>₦'+(p.price||'')+' | '+(p.subcategory||p.category||'')+'</span></div><button type="button" class="edit-btn" onclick="openEdit('+i+')">Edit →</button></div>';
+    }).join('');
+  }
+  showCat('editlist');
+}
+function sizesFor(code){
+  if(code.includes('Drinks')) return ['Small Bottle','Big Bottle','Gallon','One Size'];
+  if(code.includes('Oils')) return ['50ml','100ml','200ml','500ml','One Size'];
+  if(code.includes('Face')||code.includes('Body')||code.includes('Skin')) return ['50ml','100ml','200ml','250ml','One Size'];
+  if(code.includes('Hair')||code.includes('Wigs')) return ['One Size','S','M','L'];
+  return ['Tablets','Syrup','100ml','200ml','One Size'];
+}
+function openEdit(i){
+  let p=currentList[i]; if(!p) return; currentIndex=i;
+  document.getElementById('editTitle').textContent='Edit - '+(p.name||'');
+  document.getElementById('editLabel').textContent=currentLabel;
+  document.getElementById('editCode').textContent=currentCode;
+  document.getElementById('editId').textContent=p.id;
+  document.getElementById('e_category').value=p.category||currentCode;
+  document.getElementById('e_subcategory').value=p.subcategory||currentCode;
+  document.getElementById('editForm').action='/admin/edit_product/'+p.id;
+  document.getElementById('e_name').value=p.name||'';
+  document.getElementById('e_desc').value=p.description||'';
+  document.getElementById('e_price').value=p.price||'';
+  document.getElementById('e_old').value=p.old_price||0;
+  document.getElementById('e_brand').value=p.brand||'';
+  document.getElementById('e_color').value=p.color||'';
+  document.getElementById('e_cond').value=p.condition||'New';
+  document.getElementById('e_stock').value=p.stock||1;
+  document.getElementById('e_expiry').value=p.expiry||'';
+  document.getElementById('e_dosage').value=p.dosage||'';
+  document.getElementById('e_del').value=p.delivery_time||'';
+  document.getElementById('e_size').value=p.size||'';
+  let saved=(p.size||'').split(',').map(s=>s.trim());
+  let sizes=sizesFor(currentCode);
+  document.getElementById('sizeBox').innerHTML=sizes.map(s=>'<label><input type="checkbox" name="sizes" value="'+s+'" '+(saved.includes(s)?'checked':'')+'> '+s+'</label>').join('');
+  let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
+  document.getElementById('mainPreview').src=img;
+  document.getElementById('mainImageInput').value='';
+  document.getElementById('removeMainFlag').value='0';
+  document.getElementById('mainEditedFlag').value='0';
+  let extras = p.extra_images||p.images||[];
+  let html='';
+  if(extras.length){
+    extras.forEach(u=>{
+      let uu=u; if(uu && !uu.startsWith('http') && !uu.startsWith('/')) uu='/'+uu;
+      html+='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="'+uu+'" style="width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div><input type="hidden" name="keep_extra" value="'+u+'"></div>';
+    });
+  }
+  if(!html) html='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
+  document.getElementById('photoBox').innerHTML=html;
+  document.getElementById('cropData').value='';document.getElementById('filterData').value='';document.getElementById('textData').value='';
+  showCat('edit');
+}
+function confirmSave(){ if(confirm('Save changes for:\n\n'+document.getElementById('e_name').value+'\nTo: '+currentCode+'\n\nPress OK to Save.')){ document.getElementById('editForm').submit(); } }
+function confirmSaveNext(){ if(confirm('Save this one and open next product in same list?')){ document.getElementById('editForm').action=document.getElementById('editForm').action+'?next=1'; document.getElementById('editForm').submit(); } }
+function previewMain(input){ if(input.files && input.files[0]){ document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='0'; var r=new FileReader(); r.onload=function(e){ document.getElementById('mainPreview').src=e.target.result; openCropMain(); }; r.readAsDataURL(input.files[0]); } }
+function removeMain(){ document.getElementById('mainImageInput').value=''; document.getElementById('mainPreview').src=''; document.getElementById('removeMainFlag').value='1'; document.getElementById('mainEditedFlag').value='0'; document.getElementById('cropData').value=''; document.getElementById('filterData').value=''; document.getElementById('textData').value=''; }
+function changeExtra(btn){ btn.closest('.extraRow').querySelector('input[type="file"]').click(); }
+function previewExtra(input){ var row=input.closest('.extraRow'); var img=row.querySelector('.extraPreview'); var btns=row.querySelectorAll('button'); let kk=row.querySelector('input[name="keep_extra"]'); if(kk) kk.value=''; if(input.files && input.files[0]){ var r=new FileReader(); r.onload=function(e){ img.src=e.target.result; img.style.display='block'; btns.forEach(b=>b.style.display='block'); }; r.readAsDataURL(input.files[0]); } }
+function removeExtra(btn){ var row=btn.closest('.extraRow'); row.querySelector('input[type="file"]').value=''; row.querySelector('.extraPreview').src=''; row.querySelector('.extraPreview').style.display='none'; let k=row.querySelector('input[name="keep_extra"]'); if(k) k.value=''; }
+function addPhoto(){ var d=document.createElement('div'); d.className='extraRow'; d.style.marginBottom='10px'; d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>'; document.getElementById('photoBox').appendChild(d); }
+function openCropMain(){ cropTarget='main'; cropExtraRow=null; openCrop(document.getElementById('mainPreview').src); }
+function openCropExtra(btn){ cropTarget='extra'; cropExtraRow=btn.closest('.extraRow'); openCrop(cropExtraRow.querySelector('.extraPreview').src); }
+function openCrop(src){ if(!src) return; document.getElementById('cropImg').crossOrigin='anonymous'; document.getElementById('cropImg').src=src; document.getElementById('cropModal').style.display='block'; if(cropper) cropper.destroy(); cropper=new Cropper(document.getElementById('cropImg'),{viewMode:1,autoCropArea:0.9}); }
+function closeCrop(){ document.getElementById('cropModal').style.display='none'; if(cropper) cropper.destroy(); }
+function updateTextPreview(){ let p=document.getElementById('textPreview'); p.textContent=document.getElementById('imgText').value; p.style.color=document.getElementById('imgTextColor').value; p.style.fontSize=document.getElementById('imgTextSize').value+'px'; let pos=document.getElementById('imgTextPos').value; p.style.top=pos=='top'?'12px':'auto'; p.style.bottom=pos=='bottom'?'12px':'auto'; if(pos=='center'){p.style.top='45%';p.style.bottom='auto';} p.style.background=document.getElementById('imgTextBg').checked?'rgba(0,0,0,.6)':'transparent'; }
+function applyFilter(){ let b=document.getElementById('fBright').value,c=document.getElementById('fContrast').value,s=document.getElementById('fSat').value,blur=document.getElementById('fBlur').value,gray=document.getElementById('fGray').checked?'grayscale(100%)':''; document.getElementById('cropImg').style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${blur}px) ${gray}`; if(cropTarget=='main') document.getElementById('filterData').value=JSON.stringify({brightness:b,contrast:c,saturate:s,blur:blur,gray:gray?1:0,sharp:document.getElementById('fSharp').checked?1:0}); }
+function saveCrop(){ let d=cropper.getData(true); let canvas=cropper.getCroppedCanvas(); if(!canvas){ closeCrop(); return; } let ctx=canvas.getContext('2d'); let txt=document.getElementById('imgText').value; if(txt){ let sz=parseInt(document.getElementById('imgTextSize').value); ctx.font='800 '+sz+'px Arial'; ctx.textAlign='center'; let y = document.getElementById('imgTextPos').value=='top' ? sz+20 : document.getElementById('imgTextPos').value=='center' ? canvas.height/2 : canvas.height-20; if(document.getElementById('imgTextBg').checked){ let w=ctx.measureText(txt).width; ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(canvas.width/2-w/2-10, y-sz-6, w+20, sz+12); } ctx.fillStyle=document.getElementById('imgTextColor').value; ctx.strokeStyle='#000'; ctx.lineWidth=2; ctx.strokeText(txt, canvas.width/2, y); ctx.fillText(txt, canvas.width/2, y); } if(cropTarget=='main'){ document.getElementById('cropData').value=''; document.getElementById('textData').value=JSON.stringify({text:txt,color:document.getElementById('imgTextColor').value,size:document.getElementById('imgTextSize').value,pos:document.getElementById('imgTextPos').value,bg:document.getElementById('imgTextBg').checked?1:0}); document.getElementById('mainPreview').src=canvas.toDataURL('image/jpeg',0.9); document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='1'; canvas.toBlob(function(blob){ let file=new File([blob],'edited-main.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); document.getElementById('mainImageInput').files=dt.files; },'image/jpeg',0.9); } else if(cropExtraRow){ let img=cropExtraRow.querySelector('.extraPreview'); img.src=canvas.toDataURL('image/jpeg',0.9); let k2=cropExtraRow.querySelector('input[name="keep_extra"]'); if(k2) k2.value=''; canvas.toBlob(function(blob){ let file=new File([blob],'edited.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); cropExtraRow.querySelector('input[type="file"]').files=dt.files; },'image/jpeg',0.9); } closeCrop(); }
+</script>
+</body>
+</html>

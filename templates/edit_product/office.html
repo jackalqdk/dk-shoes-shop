@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product - Office | DAN KABO MART</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
+.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.wrap{max-width:900px;margin:15px auto;padding:0 12px}
+.panel{display:none}
+.panel.active{display:block}
+.white-box{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px}
+.group-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px}
+.group-head h3{margin:0;font-size:15px}
+.group-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.item{text-align:center;text-decoration:none;color:#222;font-size:12px}
+.item img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block}
+.item span{display:block;margin-top:4px}
+.list{background:#fff;border-radius:10px;overflow:hidden}
+.row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
+.row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
+.back{text-align:center;padding:12px}
+.back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:#777;font-size:12px}
+label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:70px}
+.btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
+.btn2{width:100%;background:#fff;color:#f68b1e;border:2px solid #f68b1e;padding:12px;border-radius:10px;font-size:14px;font-weight:900;cursor:pointer;margin-top:8px}
+.lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sizes label{margin:0;font-weight:400;background:#f5f5f5;padding:7px 10px;border-radius:20px;cursor:pointer}
+.sizes input{width:auto}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+.edit-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;background:#fff}
+.edit-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.edit-row .info{flex:1}
+.edit-row .info b{font-size:14px;display:block}
+.edit-row .info span{font-size:12px;color:#777}
+.edit-btn{background:#f68b1e;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="topbar">DAN KABO MART - EDIT PRODUCT</div>
+<div class="head"><div><b style="font-size:18px">Office & School</b><div style="font-size:11px;color:#888">Edit only products in this category</div></div><a href="/admin">← Admin</a></div>
+<div class="wrap">
+
+<div class="panel active" id="panel-office">
+<div class="white-box"><div class="group-head"><h3>Supplies</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('writing');return false;"><img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=300&q=80"><span>Writing</span></a>
+<a class="item" href="#" onclick="showCat('paper');return false;"><img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=300&q=80"><span>Paper</span></a>
+<a class="item" href="#" onclick="showCat('files');return false;"><img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=300&q=80"><span>Files & Folders</span></a>
+<a class="item" href="#" onclick="showCat('toolsoffice');return false;"><img src="https://images.unsplash.com/photo-1517971129774-8a2b38fa128e?w=300&q=80"><span>Tools</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Electronics</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('computersoffice');return false;"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80"><span>Computers</span></a>
+<a class="item" href="#" onclick="showCat('power');return false;"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&q=80"><span>Power</span></a>
+<a class="item" href="#" onclick="showCat('audio');return false;"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80"><span>Audio</span></a>
+<a class="item" href="#" onclick="showCat('officemachines');return false;"><img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=300&q=80"><span>Office Machines</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Furniture</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('tablesoffice');return false;"><img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=300&q=80"><span>Tables</span></a>
+<a class="item" href="#" onclick="showCat('chairsoffice');return false;"><img src="https://images.unsplash.com/photo-1688578735352-9a6f2ac3b70a?w=300&q=80"><span>Chairs</span></a>
+<a class="item" href="#" onclick="showCat('storageoffice');return false;"><img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?w=300&q=80"><span>Storage</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Books & Learning</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('textbooks');return false;"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&q=80"><span>Textbooks</span></a>
+<a class="item" href="#" onclick="showCat('storybooks');return false;"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&q=80"><span>Story Books</span></a>
+<a class="item" href="#" onclick="showCat('learning');return false;"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=300&q=80"><span>Learning</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>School Bags</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('backpacksschool');return false;"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&q=80"><span>Backpacks</span></a>
+<a class="item" href="#" onclick="showCat('lunch');return false;"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=300&q=80"><span>Lunch</span></a>
+</div></div>
+</div>
+
+<div class="panel" id="panel-writing"><div class="card"><h2>Writing</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Writing-Pens','Writing Pens');return false;">Pens - Ballpoint / Gel Pen <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Writing-Pencils','Writing Pencils');return false;">Pencils / Colour Pencils <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Writing-Markers','Writing Markers');return false;">Markers / Highlighters <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Writing-Erasers','Writing Erasers');return false;">Erasers / Sharpeners / Rulers <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Writing-Correction','Writing Correction');return false;">Correction Fluid / Correction Pen <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-paper"><div class="card"><h2>Paper</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Paper-Exercise','Paper Exercise');return false;">Exercise Books / Notebooks <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Paper-A4','Paper A4');return false;">A4 Paper / Printing Paper <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Paper-Cardboard','Paper Cardboard');return false;">Cardboard / Card Paper <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Paper-Sticky','Paper Sticky');return false;">Sticky Notes / Memo Pads <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Paper-Envelopes','Paper Envelopes');return false;">Envelopes / Letter Papers <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-files"><div class="card"><h2>Files & Folders</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Files-Flat','Files Flat');return false;">Files - Flat Files / Lever Arch Files <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Files-Folders','Files Folders');return false;">Folders - Plastic / Card Folders <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Files-Wallets','Files Wallets');return false;">Document Wallets / Clear Bags <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Files-Dividers','Files Dividers');return false;">File Cabinet Dividers / Labels <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Files-Stapler','Files Stapler');return false;">Stapler / Pins / Paper Clips / Glue <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-toolsoffice"><div class="card"><h2>Tools - Office</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Tools-Scissors','Tools Office Scissors');return false;">Scissors / Cutter <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Tools-Tape','Tools Office Tape');return false;">Tape / Sellotape / Dispenser <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Tools-Calculator','Tools Office Calculator');return false;">Calculator <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Tools-Stamp','Tools Office Stamp');return false;">Stamp / Ink Pad <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Supplies-Tools-Punch','Tools Office Punch');return false;">Punch / Binding Machine <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-computersoffice"><div class="card"><h2>Computers - Office</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Computers-Desktop','Computers Office Desktop');return false;">Desktop Computer / Monitor <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Computers-Laptop','Computers Office Laptop');return false;">Laptop - New / UK Used <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Computers-Keyboard','Computers Office Keyboard');return false;">Keyboard / Mouse <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Computers-Printer','Computers Office Printer');return false;">Printer - Inkjet / Laser <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Computers-Scanner','Computers Office Scanner');return false;">Scanner / Photocopy Machine <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-power"><div class="card"><h2>Power</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Power-Extension','Power Extension');return false;">Extension Box / Power Strip <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Power-Powerbank','Power Powerbank');return false;">Power Bank <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Power-Charger','Power Charger');return false;">Charger - Phone / Laptop Charger <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Power-Battery','Power Battery');return false;">Battery - AA / AAA / Rechargeable <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Power-Inverter','Power Inverter');return false;">Inverter / UPS / Stabilizer <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-audio"><div class="card"><h2>Audio - Office</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Audio-Speakers','Audio Office Speakers');return false;">Speakers - Bluetooth Speaker <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Audio-Headphones','Audio Office Headphones');return false;">Headphones / Earphones <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Audio-Microphone','Audio Office Microphone');return false;">Microphone / Megaphone <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Audio-Radio','Audio Office Radio');return false;">Radio / MP3 Player <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-officemachines"><div class="card"><h2>Office Machines</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Machines-Photocopy','Office Machines Photocopy');return false;">Photocopy Machine <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Machines-Laminating','Office Machines Laminating');return false;">Laminating Machine <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Machines-Shredder','Office Machines Shredder');return false;">Shredder Machine <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Machines-Projector','Office Machines Projector');return false;">Projector / Projector Screen <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Electronics-Machines-CCTV','Office Machines CCTV');return false;">CCTV Camera / Security Camera <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-tablesoffice"><div class="card"><h2>Tables - Office</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Tables-Office','Tables Office Office');return false;">Office Table / Work Desk <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Tables-Conference','Tables Office Conference');return false;">Conference Table / Meeting Table <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Tables-Computer','Tables Office Computer');return false;">Computer Table <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Tables-Student','Tables Office Student');return false;">Student Table / Reading Table <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-chairsoffice"><div class="card"><h2>Chairs - Office</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Chairs-Office','Chairs Office Office');return false;">Office Chair - Swivel / Executive <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Chairs-Visitor','Chairs Office Visitor');return false;">Visitor Chair / Waiting Chair <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Chairs-Student','Chairs Office Student');return false;">Student Chair / Plastic Chair <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Chairs-Stool','Chairs Office Stool');return false;">Stool / Folding Chair <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-storageoffice"><div class="card"><h2>Storage - Office</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Storage-Cabinet','Storage Office Cabinet');return false;">Filing Cabinet / Drawer Cabinet <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Storage-Bookshelf','Storage Office Bookshelf');return false;">Bookshelf / Shelf <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Storage-Box','Storage Office Box');return false;">Storage Box / Locker <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Furniture-Storage-Whiteboard','Storage Office Whiteboard');return false;">Whiteboard / Notice Board <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-textbooks"><div class="card"><h2>Textbooks</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Books-Textbooks-Primary','Textbooks Primary');return false;">Primary School Textbooks <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Textbooks-Secondary','Textbooks Secondary');return false;">Secondary School Textbooks <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Textbooks-University','Textbooks University');return false;">University / College Books <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Textbooks-Islamic','Textbooks Islamic');return false;">Islamic Books - Quran / Arabic Books <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Textbooks-Exam','Textbooks Exam');return false;">Exam Prep - JAMB / WAEC / NECO Books <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-storybooks"><div class="card"><h2>Story Books</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Books-Story-Children','Story Books Children');return false;">Children Story Books <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Story-Novels','Story Books Novels');return false;">Novels / Fiction Books <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Story-Comics','Story Books Comics');return false;">Comics / Picture Books <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Story-Religious','Story Books Religious');return false;">Religious Story Books <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-learning"><div class="card"><h2>Learning</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Books-Learning-Toys','Learning Toys');return false;">Learning Toys / Educational Toys <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Learning-Flashcards','Learning Flashcards');return false;">Flashcards / Charts / Posters <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Learning-Drawing','Learning Drawing');return false;">Drawing Books / Colouring Books <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Books-Learning-Dictionaries','Learning Dictionaries');return false;">Dictionaries / Atlases <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-backpacksschool"><div class="card"><h2>Backpacks - School</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Bags-Backpacks-Primary','Backpacks School Primary');return false;">School Backpack - Primary <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Bags-Backpacks-Secondary','Backpacks School Secondary');return false;">School Backpack - Secondary <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Bags-Backpacks-University','Backpacks School University');return false;">School Backpack - University / Laptop Backpack <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Bags-Backpacks-Trolley','Backpacks School Trolley');return false;">Trolley Bag - Rolling School Bag <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Bags-Backpacks-Kids','Backpacks School Kids');return false;">Kids Backpack - Cartoon Backpack <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-lunch"><div class="card"><h2>Lunch</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Office-Bags-Lunch-Box','Lunch Box');return false;">Lunch Box / Food Flask <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Bags-Lunch-Bottle','Lunch Bottle');return false;">Water Bottle / Flask <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Bags-Lunch-Bag','Lunch Bag');return false;">Lunch Bag - Insulated Bag <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Office-Bags-Lunch-Cutlery','Lunch Cutlery');return false;">Cutlery Set - School Cutlery <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div></div>
+
+<div class="panel" id="panel-editlist">
+<div class="card"><h2 id="listTitle">Edit List</h2><p id="listSub">Products in this type only</p><div class="lock">Showing: <b id="listLabel">-</b><br>Code: <b id="listCode">-</b></div></div>
+<div class="card" id="listBox" style="padding:0;overflow:hidden"></div>
+<div class="back"><a href="#" onclick="showCat('office');return false;">← Back to Office</a></div>
+</div>
+
+<div class="panel" id="panel-edit">
+<div class="card"><h2 id="editTitle">Edit Product</h2><p>Edit and Save - it stays in same category</p>
+<div class="lock">Editing: <b id="editLabel">-</b><br>Code: <b id="editCode">-</b> | ID: <b id="editId">-</b></div></div>
+<div class="card">
+<form id="editForm" action="" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="category" id="e_category" value="">
+<input type="hidden" name="subcategory" id="e_subcategory" value="">
+<input type="hidden" name="crop_data" id="cropData">
+<input type="hidden" name="remove_main" id="removeMainFlag" value="0">
+<input type="hidden" name="main_edited" id="mainEditedFlag" value="0">
+<input type="hidden" name="filter_data" id="filterData">
+<input type="hidden" name="text_data" id="textData">
+<label>Product Name *</label><input name="name" id="e_name" required>
+<label>Description</label><textarea name="description" id="e_desc"></textarea>
+<label>Price (N) *</label><input name="price" id="e_price" type="number" step="0.01" required>
+<label>Old Price (N) - optional</label><input name="old_price" id="e_old" type="number" step="0.01" value="0">
+<label>Brand</label><input name="brand" id="e_brand">
+<div class="row2"><div><label>Color</label><input name="color" id="e_color"></div><div><label>Condition</label><select name="condition" id="e_cond"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
+<div class="row2"><div><label>Stock / Quantity</label><input name="stock" id="e_stock" type="number" min="1" value="1"></div><div><label>Pack / Quantity</label><input name="pack" id="e_pack"></div></div>
+<label>Delivery Time</label><input name="delivery_time" id="e_del">
+<label>Sizes - tick all that apply</label>
+<div class="sizes" id="sizeBox"></div>
+<label>Or type size manually</label><input name="size" id="e_size">
+<label>Main Image</label>
+<div id="mainPreviewBox" style="margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="openCropMain()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" onchange="previewMain(this)">
+<label>More Images - Add as many as you want</label>
+<div id="photoBox"></div>
+<button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
+<button class="btn" type="button" onclick="confirmSave()">Save Changes</button>
+<button class="btn2" type="button" onclick="confirmSaveNext()">Save & Edit Next</button>
+<button class="btn2" type="button" onclick="showCat(currentListPanel);showEditList(currentCode,currentLabel)" style="border-color:#999;color:#555">← Back to List</button>
+</form>
+</div>
+</div>
+
+</div>
+
+<div id="cropModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:10px;overflow:auto">
+  <div style="background:#fff;border-radius:12px;max-width:540px;margin:20px auto;padding:12px">
+    <div style="position:relative"><img id="cropImg" src="" style="max-width:100%;display:block"><div id="textPreview" style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;font-size:28px"></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+      <button type="button" onclick="cropper.rotate(-90)">↺ Rotate</button>
+      <button type="button" onclick="cropper.rotate(90)">↻ Rotate</button>
+      <button type="button" onclick="cropper.scaleX(-(cropper.getData().scaleX||1))">⇋ Flip</button>
+      <button type="button" onclick="cropper.setAspectRatio(1)">Square 1:1</button>
+      <button type="button" onclick="cropper.setAspectRatio(NaN)">Free</button>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Add Text On Image</b><br>
+      <input type="text" id="imgText" placeholder="e.g. NEW - ₦5,000" style="width:100%;padding:8px;margin-top:6px" oninput="updateTextPreview()">
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input type="color" id="imgTextColor" value="#ffffff" oninput="updateTextPreview()">
+        <select id="imgTextSize" onchange="updateTextPreview()"><option value="24">Small</option><option value="32" selected>Medium</option><option value="48">Big</option><option value="64">Very Big</option></select>
+        <select id="imgTextPos" onchange="updateTextPreview()"><option value="top">Top</option><option value="center">Center</option><option value="bottom" selected>Bottom</option></select>
+        <label><input type="checkbox" id="imgTextBg" onchange="updateTextPreview()"> Black Bg</label>
+      </div>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Filters</b><br>
+      Brightness <input type="range" id="fBright" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Contrast <input type="range" id="fContrast" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Saturation <input type="range" id="fSat" min="0" max="200" value="100" oninput="applyFilter()"><br>
+      Blur <input type="range" id="fBlur" min="0" max="5" value="0" step="0.5" oninput="applyFilter()"><br>
+      <label><input type="checkbox" id="fGray" onchange="applyFilter()"> Black &amp; White</label>
+      <label style="margin-left:10px"><input type="checkbox" id="fSharp" onchange="applyFilter()"> Sharpen</label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" onclick="saveCrop()" style="flex:1;background:#ff6a00;color:#fff;border:0;padding:10px;border-radius:8px">Done</button>
+      <button type="button" onclick="closeCrop()" style="flex:1;padding:10px;border-radius:8px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script>
+let currentCode='', currentLabel='', currentListPanel='office', currentList=[], currentIndex=-1;
+let cropper=null, cropTarget='main', cropExtraRow=null;
+let ALL = [];
+try{ ALL = {{ products|tojson|safe }}; }catch(e){ ALL = []; }
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+function getCommonCode(codes){
+  if(!codes.length) return '';
+  let p = codes[0];
+  for(let i=1;i<codes.length;i++){ let c=codes[i], j=0; while(j<p.length && j<c.length && p[j]==c[j]) j++; p = p.slice(0,j); }
+  let cut = p.lastIndexOf('-'); if(cut>0) p = p.slice(0,cut); return p;
+}
+function addViewAllButtons(){
+  document.querySelectorAll('.panel').forEach(function(panel){
+    if(panel.id=='panel-office' || panel.id=='panel-editlist' || panel.id=='panel-edit') return;
+    if(panel.querySelector('button')) return;
+    let card = panel.querySelector('.card'); if(!card) return;
+    let code='', title = card.querySelector('h2') ? card.querySelector('h2').textContent : '';
+    let codes=[]; panel.querySelectorAll('a[onclick*="showEditList"]').forEach(function(a){ let m=a.getAttribute('onclick').match(/showEditList\('([^']+)'/); if(m) codes.push(m[1]); });
+    if(codes.length) code = getCommonCode(codes);
+    if(!code) return;
+    let btn=document.createElement('button'); btn.type='button'; btn.textContent='View All '+title+' →';
+    btn.style.cssText='width:100%;margin:8px 0 0;background:#f68b1e;color:#fff;border:none;padding:11px;border-radius:8px;font-weight:800;cursor:pointer';
+    btn.onclick=function(){ showEditList(code, title+' - All'); }; card.appendChild(btn);
+  });
+  document.querySelectorAll('#panel-office .white-box').forEach(function(box){
+    let h=box.querySelector('.group-head h3'); if(!h || box.querySelector('.group-head a')) return;
+    let t=h.textContent.trim(); let code='', label='';
+    if(t=="Supplies"){ code='Office-Supplies'; label='Supplies - All Products'; }
+    else if(t=="Electronics"){ code='Office-Electronics'; label='Electronics - All Products'; }
+    else if(t=="Furniture"){ code='Office-Furniture'; label='Furniture - All Products'; }
+    else if(t=="Books & Learning"){ code='Office-Books'; label='Books & Learning - All Products'; }
+    else if(t=="School Bags"){ code='Office-Bags'; label='School Bags - All Products'; }
+    if(!code) return;
+    let a=document.createElement('a'); a.href='#'; a.textContent='View All →';
+    a.style.cssText='color:#f68b1e;font-size:12px;font-weight:800;text-decoration:none';
+    a.onclick=function(e){ e.preventDefault(); showEditList(code,label); return false; };
+    box.querySelector('.group-head').appendChild(a);
+  });
+}
+document.addEventListener('DOMContentLoaded', addViewAllButtons);
+function showEditList(code,label){
+  currentCode=code; currentLabel=label;
+  document.getElementById('listTitle').textContent='Edit - '+label;
+  document.getElementById('listLabel').textContent=label;
+  document.getElementById('listCode').textContent=code;
+  let list = ALL.filter(p=>{
+    let cat=(p.category||''), sub=(p.subcategory||'');
+    return cat==code || sub==code || cat.startsWith(code+'-') || sub.startsWith(code+'-');
+  });
+  currentList=list;
+  let box=document.getElementById('listBox');
+  if(!list.length){ box.innerHTML='<div style="padding:16px;text-align:center;color:#777">No product yet in '+label+'<br>Go to Add Product to add one.</div>'; }
+  else{
+    box.innerHTML=list.map((p,i)=>{
+      let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
+      return '<div class="edit-row"><img src="'+img+'" onerror="this.src=\'https://via.placeholder.com/60\'"><div class="info"><b>'+(p.name||'')+'</b><span>₦'+(p.price||'')+' | '+(p.subcategory||p.category||'')+'</span></div><button type="button" class="edit-btn" onclick="openEdit('+i+')">Edit →</button></div>';
+    }).join('');
+  }
+  showCat('editlist');
+}
+function sizesFor(code){
+  if(code.includes('Paper')) return ['A4','A3','Exercise','One Size'];
+  if(code.includes('Backpacks')||code.includes('Lunch')) return ['Small','Medium','Large','One Size'];
+  return ['One Size','S','M','L','Pack of 12','Pack of 6'];
+}
+function openEdit(i){
+  let p=currentList[i]; if(!p) return; currentIndex=i;
+  document.getElementById('editTitle').textContent='Edit - '+(p.name||'');
+  document.getElementById('editLabel').textContent=currentLabel;
+  document.getElementById('editCode').textContent=currentCode;
+  document.getElementById('editId').textContent=p.id;
+  document.getElementById('e_category').value=p.category||currentCode;
+  document.getElementById('e_subcategory').value=p.subcategory||currentCode;
+  document.getElementById('editForm').action='/admin/edit_product/'+p.id;
+  document.getElementById('e_name').value=p.name||'';
+  document.getElementById('e_desc').value=p.description||'';
+  document.getElementById('e_price').value=p.price||'';
+  document.getElementById('e_old').value=p.old_price||0;
+  document.getElementById('e_brand').value=p.brand||'';
+  document.getElementById('e_color').value=p.color||'';
+  document.getElementById('e_cond').value=p.condition||'New';
+  document.getElementById('e_stock').value=p.stock||1;
+  document.getElementById('e_pack').value=p.pack||'';
+  document.getElementById('e_del').value=p.delivery_time||'';
+  document.getElementById('e_size').value=p.size||'';
+  let saved=(p.size||'').split(',').map(s=>s.trim());
+  let sizes=sizesFor(currentCode);
+  document.getElementById('sizeBox').innerHTML=sizes.map(s=>'<label><input type="checkbox" name="sizes" value="'+s+'" '+(saved.includes(s)?'checked':'')+'> '+s+'</label>').join('');
+  let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
+  document.getElementById('mainPreview').src=img;
+  document.getElementById('mainImageInput').value='';
+  document.getElementById('removeMainFlag').value='0';
+  document.getElementById('mainEditedFlag').value='0';
+  let extras = p.extra_images||p.images||[];
+  let html='';
+  if(extras.length){
+    extras.forEach(u=>{
+      let uu=u; if(uu && !uu.startsWith('http') && !uu.startsWith('/')) uu='/'+uu;
+      html+='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="'+uu+'" style="width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div><input type="hidden" name="keep_extra" value="'+u+'"></div>';
+    });
+  }
+  if(!html) html='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
+  document.getElementById('photoBox').innerHTML=html;
+  document.getElementById('cropData').value='';document.getElementById('filterData').value='';document.getElementById('textData').value='';
+  showCat('edit');
+}
+function confirmSave(){ if(confirm('Save changes for:\n\n'+document.getElementById('e_name').value+'\nTo: '+currentCode+'\n\nPress OK to Save.')){ document.getElementById('editForm').submit(); } }
+function confirmSaveNext(){ if(confirm('Save this one and open next product in same list?')){ document.getElementById('editForm').action=document.getElementById('editForm').action+'?next=1'; document.getElementById('editForm').submit(); } }
+function previewMain(input){ if(input.files && input.files[0]){ document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='0'; var r=new FileReader(); r.onload=function(e){ document.getElementById('mainPreview').src=e.target.result; openCropMain(); }; r.readAsDataURL(input.files[0]); } }
+function removeMain(){ document.getElementById('mainImageInput').value=''; document.getElementById('mainPreview').src=''; document.getElementById('removeMainFlag').value='1'; document.getElementById('mainEditedFlag').value='0'; document.getElementById('cropData').value=''; document.getElementById('filterData').value=''; document.getElementById('textData').value=''; }
+function changeExtra(btn){ btn.closest('.extraRow').querySelector('input[type="file"]').click(); }
+function previewExtra(input){ var row=input.closest('.extraRow'); var img=row.querySelector('.extraPreview'); var btns=row.querySelectorAll('button'); let kk=row.querySelector('input[name="keep_extra"]'); if(kk) kk.value=''; if(input.files && input.files[0]){ var r=new FileReader(); r.onload=function(e){ img.src=e.target.result; img.style.display='block'; btns.forEach(b=>b.style.display='block'); }; r.readAsDataURL(input.files[0]); } }
+function removeExtra(btn){ var row=btn.closest('.extraRow'); row.querySelector('input[type="file"]').value=''; row.querySelector('.extraPreview').src=''; row.querySelector('.extraPreview').style.display='none'; let k=row.querySelector('input[name="keep_extra"]'); if(k) k.value=''; }
+function addPhoto(){ var d=document.createElement('div'); d.className='extraRow'; d.style.marginBottom='10px'; d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>'; document.getElementById('photoBox').appendChild(d); }
+function openCropMain(){ cropTarget='main'; cropExtraRow=null; openCrop(document.getElementById('mainPreview').src); }
+function openCropExtra(btn){ cropTarget='extra'; cropExtraRow=btn.closest('.extraRow'); openCrop(cropExtraRow.querySelector('.extraPreview').src); }
+function openCrop(src){ if(!src) return; document.getElementById('cropImg').crossOrigin='anonymous'; document.getElementById('cropImg').src=src; document.getElementById('cropModal').style.display='block'; if(cropper) cropper.destroy(); cropper=new Cropper(document.getElementById('cropImg'),{viewMode:1,autoCropArea:0.9}); }
+function closeCrop(){ document.getElementById('cropModal').style.display='none'; if(cropper) cropper.destroy(); }
+function updateTextPreview(){ let p=document.getElementById('textPreview'); p.textContent=document.getElementById('imgText').value; p.style.color=document.getElementById('imgTextColor').value; p.style.fontSize=document.getElementById('imgTextSize').value+'px'; let pos=document.getElementById('imgTextPos').value; p.style.top=pos=='top'?'12px':'auto'; p.style.bottom=pos=='bottom'?'12px':'auto'; if(pos=='center'){p.style.top='45%';p.style.bottom='auto';} p.style.background=document.getElementById('imgTextBg').checked?'rgba(0,0,0,.6)':'transparent'; }
+function applyFilter(){ let b=document.getElementById('fBright').value,c=document.getElementById('fContrast').value,s=document.getElementById('fSat').value,blur=document.getElementById('fBlur').value,gray=document.getElementById('fGray').checked?'grayscale(100%)':''; document.getElementById('cropImg').style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${blur}px) ${gray}`; if(cropTarget=='main') document.getElementById('filterData').value=JSON.stringify({brightness:b,contrast:c,saturate:s,blur:blur,gray:gray?1:0,sharp:document.getElementById('fSharp').checked?1:0}); }
+function saveCrop(){ let d=cropper.getData(true); let canvas=cropper.getCroppedCanvas(); if(!canvas){ closeCrop(); return; } let ctx=canvas.getContext('2d'); let txt=document.getElementById('imgText').value; if(txt){ let sz=parseInt(document.getElementById('imgTextSize').value); ctx.font='800 '+sz+'px Arial'; ctx.textAlign='center'; let y = document.getElementById('imgTextPos').value=='top' ? sz+20 : document.getElementById('imgTextPos').value=='center' ? canvas.height/2 : canvas.height-20; if(document.getElementById('imgTextBg').checked){ let w=ctx.measureText(txt).width; ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(canvas.width/2-w/2-10, y-sz-6, w+20, sz+12); } ctx.fillStyle=document.getElementById('imgTextColor').value; ctx.strokeStyle='#000'; ctx.lineWidth=2; ctx.strokeText(txt, canvas.width/2, y); ctx.fillText(txt, canvas.width/2, y); } if(cropTarget=='main'){ document.getElementById('cropData').value=''; document.getElementById('textData').value=JSON.stringify({text:txt,color:document.getElementById('imgTextColor').value,size:document.getElementById('imgTextSize').value,pos:document.getElementById('imgTextPos').value,bg:document.getElementById('imgTextBg').checked?1:0}); document.getElementById('mainPreview').src=canvas.toDataURL('image/jpeg',0.9); document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='1'; canvas.toBlob(function(blob){ let file=new File([blob],'edited-main.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); document.getElementById('mainImageInput').files=dt.files; },'image/jpeg',0.9); } else if(cropExtraRow){ let img=cropExtraRow.querySelector('.extraPreview'); img.src=canvas.toDataURL('image/jpeg',0.9); let k2=cropExtraRow.querySelector('input[name="keep_extra"]'); if(k2) k2.value=''; canvas.toBlob(function(blob){ let file=new File([blob],'edited.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); cropExtraRow.querySelector('input[type="file"]').files=dt.files; },'image/jpeg',0.9); } closeCrop(); }
+</script>
+</body>
+</html>

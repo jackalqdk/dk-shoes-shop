@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product - Gaming | DAN KABO MART</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
+.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.wrap{max-width:900px;margin:15px auto;padding:0 12px}
+.panel{display:none}
+.panel.active{display:block}
+.white-box{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px}
+.group-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px}
+.group-head h3{margin:0;font-size:15px}
+.group-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.item{text-align:center;text-decoration:none;color:#222;font-size:12px}
+.item img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block}
+.item span{display:block;margin-top:4px}
+.list{background:#fff;border-radius:10px;overflow:hidden}
+.row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
+.row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
+.back{text-align:center;padding:12px}
+.back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:#777;font-size:12px}
+label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:70px}
+.btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
+.btn2{width:100%;background:#fff;color:#f68b1e;border:2px solid #f68b1e;padding:12px;border-radius:10px;font-size:14px;font-weight:900;cursor:pointer;margin-top:8px}
+.lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sizes label{margin:0;font-weight:400;background:#f5f5f5;padding:7px 10px;border-radius:20px;cursor:pointer}
+.sizes input{width:auto}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+.edit-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;background:#fff}
+.edit-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.edit-row .info{flex:1}
+.edit-row .info b{font-size:14px;display:block}
+.edit-row .info span{font-size:12px;color:#777}
+.edit-btn{background:#f68b1e;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="topbar">DAN KABO MART - EDIT PRODUCT</div>
+<div class="head"><div><b style="font-size:18px">Gaming & Sports</b><div style="font-size:11px;color:#888">Edit only products in this category</div></div><a href="/admin">← Admin</a></div>
+<div class="wrap">
+
+<div class="panel active" id="panel-gaming">
+<div class="white-box"><div class="group-head"><h3>Game Consoles</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('【entity-playstation¦canonical_name=PlayStation】');return false;"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=300&q=80"><span>【entity-PlayStation¦canonical_name=PlayStation】</span></a>
+<a class="item" href="#" onclick="showCat('【entity-xbox¦canonical_name=Xbox】');return false;"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=300&q=80"><span>【entity-Xbox¦canonical_name=Xbox】</span></a>
+<a class="item" href="#" onclick="showCat('nintendo');return false;"><img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=300&q=80"><span>Nintendo</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Team Sport</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('football');return false;"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&q=80"><span>Football</span></a>
+<a class="item" href="#" onclick="showCat('basketball');return false;"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=300&q=80"><span>Basketball</span></a>
+<a class="item" href="#" onclick="showCat('otherteam');return false;"><img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=300&q=80"><span>Other</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Accessories</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('controller');return false;"><img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80"><span>Controller</span></a>
+<a class="item" href="#" onclick="showCat('games');return false;"><img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=300&q=80"><span>Games</span></a>
+<a class="item" href="#" onclick="showCat('audiogaming');return false;"><img src="https://images.unsplash.com/photo-1599669454699-248893623440?w=300&q=80"><span>Audio</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Training and Cardio Equipments</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('weights');return false;"><img src="https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=300&q=80"><span>Weights</span></a>
+<a class="item" href="#" onclick="showCat('cardio');return false;"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=300&q=80"><span>Cardio</span></a>
+<a class="item" href="#" onclick="showCat('yoga');return false;"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=300&q=80"><span>Yoga</span></a>
+</div></div>
+</div>
+
+<div class="panel" id="panel-playstation"><div class="card"><h2>PlayStation</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS5¦canonical_name=PS5】','【entity-PlayStation¦canonical_name=PlayStation】 【entity-PS5¦canonical_name=PS5】');return false;">【entity-PS5¦canonical_name=PS5】 - Console - Disc / Digital <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-【entity-PS4¦canonical_name=PS4】','【entity-PlayStation¦canonical_name=PlayStation】 【entity-PS4¦canonical_name=PS4】');return false;">【entity-PS4¦canonical_name=PS4】 - Console - Slim / Pro <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-PS3','【entity-PlayStation¦canonical_name=PlayStation】 PS3');return false;">PS3 - Console <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Controller','【entity-PlayStation¦canonical_name=PlayStation】 Controller');return false;">PS - Controller / Pad <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-【entity-PlayStation¦canonical_name=PlayStation】-Games','【entity-PlayStation¦canonical_name=PlayStation】 Games');return false;">PS - Games - Disc <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-xbox"><div class="card"><h2>Xbox</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-Xbox-Series','Xbox Series');return false;">Xbox Series X / Series S <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-【entity-Xbox¦canonical_name=Xbox】-One','【entity-Xbox¦canonical_name=Xbox】 One');return false;">【entity-Xbox¦canonical_name=Xbox】 One - Console <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-Xbox-Controller','Xbox Controller');return false;">Xbox - Controller / Pad <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-Xbox-Games','Xbox Games');return false;">Xbox - Games - Disc <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-nintendo"><div class="card"><h2>Nintendo</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-Nintendo-Switch','Nintendo Switch');return false;">Nintendo Switch - OLED / Normal <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-Nintendo-Lite','Nintendo Lite');return false;">Nintendo Switch Lite <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-Nintendo-Controller','Nintendo Controller');return false;">Nintendo - Controller / Joy-Con <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Consoles-Nintendo-Games','Nintendo Games');return false;">Nintendo - Games - Cartridge <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-football"><div class="card"><h2>Football</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Football-Ball','Football Ball');return false;">Football - Ball <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Football-Jersey','Football Jersey');return false;">Football Jersey - Club / National Team <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Football-Boots','Football Boots');return false;">Football Boots / Training Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Football-Socks','Football Socks');return false;">Football Socks / Shin Guard <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Football-Goal','Football Goal');return false;">Goal Post / Training Cones <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-basketball"><div class="card"><h2>Basketball</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Basketball-Ball','Basketball Ball');return false;">Basketball - Ball <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Basketball-Jersey','Basketball Jersey');return false;">Basketball Jersey / Vest <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Basketball-Shoes','Basketball Shoes');return false;">Basketball Shoes <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Basketball-Hoop','Basketball Hoop');return false;">Basketball Hoop / Net <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-otherteam"><div class="card"><h2>Other Team</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Other-Volleyball','Other Volleyball');return false;">Volleyball - Ball / Net <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Other-Handball','Other Handball');return false;">Handball / Hockey - Ball / Stick <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Other-Tennis','Other Tennis');return false;">Tennis / Badminton - Racket / Ball <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Team-Other-Table','Other Table');return false;">Table Tennis - Bat / Ball / Table <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-controller"><div class="card"><h2>Controller</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Controller-PS','Controller PS');return false;">Controller - 【entity-PS5¦canonical_name=PS5】 / 【entity-PS4¦canonical_name=PS4】 Controller <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Controller-Xbox','Controller Xbox');return false;">Controller - Xbox Controller <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Controller-Nintendo','Controller Nintendo');return false;">Controller - Nintendo Joy-Con <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Controller-PC','Controller PC');return false;">Controller - PC / Wireless Controller <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Controller-Dock','Controller Dock');return false;">Controller - Charging Dock / Stand <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-games"><div class="card"><h2>Games</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Games-【entity-PS5¦canonical_name=PS5】','Games 【entity-PS5¦canonical_name=PS5】');return false;">【entity-PS5¦canonical_name=PS5】 Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Games-【entity-PS4¦canonical_name=PS4】','Games 【entity-PS4¦canonical_name=PS4】');return false;">【entity-PS4¦canonical_name=PS4】 Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Games-Xbox','Games Xbox');return false;">Xbox Games - Disc <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Games-Nintendo','Games Nintendo');return false;">Nintendo Games - Cartridge <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Games-PC','Games PC');return false;">PC Games - Disc / Code <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-audiogaming"><div class="card"><h2>Audio</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Audio-Wired','Audio Wired');return false;">Gaming Headset - Wired <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Audio-Wireless','Audio Wireless');return false;">Gaming Headset - Wireless / Bluetooth <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Audio-Speaker','Audio Speaker');return false;">Gaming Speaker / Sound Bar <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Accessories-Audio-Mic','Audio Mic');return false;">Microphone - Gaming Mic <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-weights"><div class="card"><h2>Weights</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Weights-Dumbbells','Weights Dumbbells');return false;">Dumbbells - Pair / Set <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Weights-Barbell','Weights Barbell');return false;">Barbell / Weight Plates <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Weights-Kettlebell','Weights Kettlebell');return false;">Kettlebell <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Weights-Bench','Weights Bench');return false;">Weight Bench / Squat Rack <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-cardio"><div class="card"><h2>Cardio</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Cardio-Treadmill','Cardio Treadmill');return false;">Treadmill <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Cardio-Bike','Cardio Bike');return false;">Exercise Bike / Spinning Bike <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Cardio-Rope','Cardio Rope');return false;">Skipping Rope / Resistance Bands <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Cardio-Stepper','Cardio Stepper');return false;">Stepper / Rowing Machine <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-yoga"><div class="card"><h2>Yoga</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Yoga-Mat','Yoga Mat');return false;">Yoga Mat / Exercise Mat <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Yoga-Block','Yoga Block');return false;">Yoga Block / Yoga Strap <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Yoga-Wear','Yoga Wear');return false;">Yoga Wear - Leggings / Top <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Gaming-Training-Yoga-Roller','Yoga Roller');return false;">Foam Roller / Massage Ball <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div></div>
+
+<div class="panel" id="panel-editlist">
+<div class="card"><h2 id="listTitle">Edit List</h2><p id="listSub">Products in this type only</p><div class="lock">Showing: <b id="listLabel">-</b><br>Code: <b id="listCode">-</b></div></div>
+<div class="card" id="listBox" style="padding:0;overflow:hidden"></div>
+<div class="back"><a href="#" onclick="showCat('gaming');return false;">← Back to Gaming</a></div>
+</div>
+
+<div class="panel" id="panel-edit">
+<div class="card"><h2 id="editTitle">Edit Product</h2><p>Edit and Save - it stays in same category</p>
+<div class="lock">Editing: <b id="editLabel">-</b><br>Code: <b id="editCode">-</b> | ID: <b id="editId">-</b></div></div>
+<div class="card">
+<form id="editForm" action="" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="category" id="e_category" value="">
+<input type="hidden" name="subcategory" id="e_subcategory" value="">
+<input type="hidden" name="crop_data" id="cropData">
+<input type="hidden" name="remove_main" id="removeMainFlag" value="0">
+<input type="hidden" name="main_edited" id="mainEditedFlag" value="0">
+<input type="hidden" name="filter_data" id="filterData">
+<input type="hidden" name="text_data" id="textData">
+<label>Product Name *</label><input name="name" id="e_name" required>
+<label>Description</label><textarea name="description" id="e_desc"></textarea>
+<label>Price (N) *</label><input name="price" id="e_price" type="number" step="0.01" required>
+<label>Old Price (N) - optional</label><input name="old_price" id="e_old" type="number" step="0.01" value="0">
+<label>Brand</label><input name="brand" id="e_brand">
+<div class="row2"><div><label>Color</label><input name="color" id="e_color"></div><div><label>Condition</label><select name="condition" id="e_cond"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
+<div class="row2"><div><label>Stock / Quantity</label><input name="stock" id="e_stock" type="number" min="1" value="1"></div><div><label>Material / Fabric</label><input name="material" id="e_mat"></div></div>
+<label>Delivery Time</label><input name="delivery_time" id="e_del">
+<label>Sizes - tick all that apply</label>
+<div class="sizes" id="sizeBox"></div>
+<label>Or type size manually</label><input name="size" id="e_size">
+<label>Main Image</label>
+<div id="mainPreviewBox" style="margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="openCropMain()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" onchange="previewMain(this)">
+<label>More Images - Add as many as you want</label>
+<div id="photoBox"></div>
+<button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
+<button class="btn" type="button" onclick="confirmSave()">Save Changes</button>
+<button class="btn2" type="button" onclick="confirmSaveNext()">Save & Edit Next</button>
+<button class="btn2" type="button" onclick="showCat(currentListPanel);showEditList(currentCode,currentLabel)" style="border-color:#999;color:#555">← Back to List</button>
+</form>
+</div>
+</div>
+
+</div>
+
+<div id="cropModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:10px;overflow:auto">
+  <div style="background:#fff;border-radius:12px;max-width:540px;margin:20px auto;padding:12px">
+    <div style="position:relative"><img id="cropImg" src="" style="max-width:100%;display:block"><div id="textPreview" style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;font-size:28px"></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+      <button type="button" onclick="cropper.rotate(-90)">↺ Rotate</button>
+      <button type="button" onclick="cropper.rotate(90)">↻ Rotate</button>
+      <button type="button" onclick="cropper.scaleX(-(cropper.getData().scaleX||1))">⇋ Flip</button>
+      <button type="button" onclick="cropper.setAspectRatio(1)">Square 1:1</button>
+      <button type="button" onclick="cropper.setAspectRatio(NaN)">Free</button>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Add Text On Image</b><br>
+      <input type="text" id="imgText" placeholder="e.g. NEW - ₦150,000" style="width:100%;padding:8px;margin-top:6px" oninput="updateTextPreview()">
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input type="color" id="imgTextColor" value="#ffffff" oninput="updateTextPreview()">
+        <select id="imgTextSize" onchange="updateTextPreview()"><option value="24">Small</option><option value="32" selected>Medium</option><option value="48">Big</option><option value="64">Very Big</option></select>
+        <select id="imgTextPos" onchange="updateTextPreview()"><option value="top">Top</option><option value="center">Center</option><option value="bottom" selected>Bottom</option></select>
+        <label><input type="checkbox" id="imgTextBg" onchange="updateTextPreview()"> Black Bg</label>
+      </div>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Filters</b><br>
+      Brightness <input type="range" id="fBright" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Contrast <input type="range" id="fContrast" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Saturation <input type="range" id="fSat" min="0" max="200" value="100" oninput="applyFilter()"><br>
+      Blur <input type="range" id="fBlur" min="0" max="5" value="0" step="0.5" oninput="applyFilter()"><br>
+      <label><input type="checkbox" id="fGray" onchange="applyFilter()"> Black &amp; White</label>
+      <label style="margin-left:10px"><input type="checkbox" id="fSharp" onchange="applyFilter()"> Sharpen</label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" onclick="saveCrop()" style="flex:1;background:#ff6a00;color:#fff;border:0;padding:10px;border-radius:8px">Done</button>
+      <button type="button" onclick="closeCrop()" style="flex:1;padding:10px;border-radius:8px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script>
+let currentCode='', currentLabel='', currentListPanel='gaming', currentList=[], currentIndex=-1;
+let cropper=null, cropTarget='main', cropExtraRow=null;
+let ALL = [];
+try{ ALL = {{ products|tojson|safe }}; }catch(e){ ALL = []; }
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+function getCommonCode(codes){
+  if(!codes.length) return '';
+  let p = codes[0];
+  for(let i=1;i<codes.length;i++){ let c=codes[i], j=0; while(j<p.length && j<c.length && p[j]==c[j]) j++; p = p.slice(0,j); }
+  let cut = p.lastIndexOf('-'); if(cut>0) p = p.slice(0,cut); return p;
+}
+function addViewAllButtons(){
+  document.querySelectorAll('.panel').forEach(function(panel){
+    if(panel.id=='panel-gaming' || panel.id=='panel-editlist' || panel.id=='panel-edit') return;
+    if(panel.querySelector('button')) return;
+    let card = panel.querySelector('.card'); if(!card) return;
+    let code='', title = card.querySelector('h2') ? card.querySelector('h2').textContent : '';
+    let codes=[]; panel.querySelectorAll('a[onclick*="showEditList"]').forEach(function(a){ let m=a.getAttribute('onclick').match(/showEditList\('([^']+)'/); if(m) codes.push(m[1]); });
+    if(codes.length) code = getCommonCode(codes);
+    if(!code) return;
+    let btn=document.createElement('button'); btn.type='button'; btn.textContent='View All '+title+' →';
+    btn.style.cssText='width:100%;margin:8px 0 0;background:#f68b1e;color:#fff;border:none;padding:11px;border-radius:8px;font-weight:800;cursor:pointer';
+    btn.onclick=function(){ showEditList(code, title+' - All'); }; card.appendChild(btn);
+  });
+  document.querySelectorAll('#panel-gaming .white-box').forEach(function(box){
+    let h=box.querySelector('.group-head h3'); if(!h || box.querySelector('.group-head a')) return;
+    let t=h.textContent.trim(); let code='', label='';
+    if(t=="Game Consoles"){ code='Gaming-Consoles'; label='Game Consoles - All Products'; }
+    else if(t=="Team Sport"){ code='Gaming-Team'; label='Team Sport - All Products'; }
+    else if(t=="Accessories"){ code='Gaming-Accessories'; label='Accessories - All Products'; }
+    else if(t.includes('Training')){ code='Gaming-Training'; label='Training and Cardio - All Products'; }
+    if(!code) return;
+    let a=document.createElement('a'); a.href='#'; a.textContent='View All →';
+    a.style.cssText='color:#f68b1e;font-size:12px;font-weight:800;text-decoration:none';
+    a.onclick=function(e){ e.preventDefault(); showEditList(code,label); return false; };
+    box.querySelector('.group-head').appendChild(a);
+  });
+}
+document.addEventListener('DOMContentLoaded', addViewAllButtons);
+function showEditList(code,label){
+  currentCode=code; currentLabel=label;
+  document.getElementById('listTitle').textContent='Edit - '+label;
+  document.getElementById('listLabel').textContent=label;
+  document.getElementById('listCode').textContent=code;
+  let list = ALL.filter(p=>{
+    let cat=(p.category||''), sub=(p.subcategory||'');
+    return cat==code || sub==code || cat.startsWith(code+'-') || sub.startsWith(code+'-');
+  });
+  currentList=list;
+  let box=document.getElementById('listBox');
+  if(!list.length){ box.innerHTML='<div style="padding:16px;text-align:center;color:#777">No product yet in '+label+'<br>Go to Add Product to add one.</div>'; }
+  else{
+    box.innerHTML=list.map((p,i)=>{
+      let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
+      return '<div class="edit-row"><img src="'+img+'" onerror="this.src=\'https://via.placeholder.com/60\'"><div class="info"><b>'+(p.name||'')+'</b><span>₦'+(p.price||'')+' | '+(p.subcategory||p.category||'')+'</span></div><button type="button" class="edit-btn" onclick="openEdit('+i+')">Edit →</button></div>';
+    }).join('');
+  }
+  showCat('editlist');
+}
+function sizesFor(code){
+  if(code.includes('Jersey')||code.includes('Wear')) return ['S','M','L','XL','XXL'];
+  if(code.includes('Boots')||code.includes('Shoes')) return ['38','39','40','41','42','43','44','45'];
+  if(code.includes('PlayStation')||code.includes('Xbox')||code.includes('Nintendo')) return ['Disc','Digital','1TB','Slim','Pro','One Size'];
+  return ['One Size','S','M','L','XL'];
+}
+function openEdit(i){
+  let p=currentList[i]; if(!p) return; currentIndex=i;
+  document.getElementById('editTitle').textContent='Edit - '+(p.name||'');
+  document.getElementById('editLabel').textContent=currentLabel;
+  document.getElementById('editCode').textContent=currentCode;
+  document.getElementById('editId').textContent=p.id;
+  document.getElementById('e_category').value=p.category||currentCode;
+  document.getElementById('e_subcategory').value=p.subcategory||currentCode;
+  document.getElementById('editForm').action='/admin/edit_product/'+p.id;
+  document.getElementById('e_name').value=p.name||'';
+  document.getElementById('e_desc').value=p.description||'';
+  document.getElementById('e_price').value=p.price||'';
+  document.getElementById('e_old').value=p.old_price||0;
+  document.getElementById('e_brand').value=p.brand||'';
+  document.getElementById('e_color').value=p.color||'';
+  document.getElementById('e_cond').value=p.condition||'New';
+  document.getElementById('e_stock').value=p.stock||1;
+  document.getElementById('e_mat').value=p.material||'';
+  document.getElementById('e_del').value=p.delivery_time||'';
+  document.getElementById('e_size').value=p.size||'';
+  let saved=(p.size||'').split(',').map(s=>s.trim());
+  let sizes=sizesFor(currentCode);
+  document.getElementById('sizeBox').innerHTML=sizes.map(s=>'<label><input type="checkbox" name="sizes" value="'+s+'" '+(saved.includes(s)?'checked':'')+'> '+s+'</label>').join('');
+  let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
+  document.getElementById('mainPreview').src=img;
+  document.getElementById('mainImageInput').value='';
+  document.getElementById('removeMainFlag').value='0';
+  document.getElementById('mainEditedFlag').value='0';
+  let extras = p.extra_images||p.images||[];
+  let html='';
+  if(extras.length){
+    extras.forEach(u=>{
+      let uu=u; if(uu && !uu.startsWith('http') && !uu.startsWith('/')) uu='/'+uu;
+      html+='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="'+uu+'" style="width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div><input type="hidden" name="keep_extra" value="'+u+'"></div>';
+    });
+  }
+  if(!html) html='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
+  document.getElementById('photoBox').innerHTML=html;
+  document.getElementById('cropData').value='';document.getElementById('filterData').value='';document.getElementById('textData').value='';
+  showCat('edit');
+}
+function confirmSave(){ if(confirm('Save changes for:\n\n'+document.getElementById('e_name').value+'\nTo: '+currentCode+'\n\nPress OK to Save.')){ document.getElementById('editForm').submit(); } }
+function confirmSaveNext(){ if(confirm('Save this one and open next product in same list?')){ document.getElementById('editForm').action=document.getElementById('editForm').action+'?next=1'; document.getElementById('editForm').submit(); } }
+function previewMain(input){ if(input.files && input.files[0]){ document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='0'; var r=new FileReader(); r.onload=function(e){ document.getElementById('mainPreview').src=e.target.result; openCropMain(); }; r.readAsDataURL(input.files[0]); } }
+function removeMain(){ document.getElementById('mainImageInput').value=''; document.getElementById('mainPreview').src=''; document.getElementById('removeMainFlag').value='1'; document.getElementById('mainEditedFlag').value='0'; document.getElementById('cropData').value=''; document.getElementById('filterData').value=''; document.getElementById('textData').value=''; }
+function changeExtra(btn){ btn.closest('.extraRow').querySelector('input[type="file"]').click(); }
+function previewExtra(input){ var row=input.closest('.extraRow'); var img=row.querySelector('.extraPreview'); var btns=row.querySelectorAll('button'); let kk=row.querySelector('input[name="keep_extra"]'); if(kk) kk.value=''; if(input.files && input.files[0]){ var r=new FileReader(); r.onload=function(e){ img.src=e.target.result; img.style.display='block'; btns.forEach(b=>b.style.display='block'); }; r.readAsDataURL(input.files[0]); } }
+function removeExtra(btn){ var row=btn.closest('.extraRow'); row.querySelector('input[type="file"]').value=''; row.querySelector('.extraPreview').src=''; row.querySelector('.extraPreview').style.display='none'; let k=row.querySelector('input[name="keep_extra"]'); if(k) k.value=''; }
+function addPhoto(){ var d=document.createElement('div'); d.className='extraRow'; d.style.marginBottom='10px'; d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>'; document.getElementById('photoBox').appendChild(d); }
+function openCropMain(){ cropTarget='main'; cropExtraRow=null; openCrop(document.getElementById('mainPreview').src); }
+function openCropExtra(btn){ cropTarget='extra'; cropExtraRow=btn.closest('.extraRow'); openCrop(cropExtraRow.querySelector('.extraPreview').src); }
+function openCrop(src){ if(!src) return; document.getElementById('cropImg').crossOrigin='anonymous'; document.getElementById('cropImg').src=src; document.getElementById('cropModal').style.display='block'; if(cropper) cropper.destroy(); cropper=new Cropper(document.getElementById('cropImg'),{viewMode:1,autoCropArea:0.9}); }
+function closeCrop(){ document.getElementById('cropModal').style.display='none'; if(cropper) cropper.destroy(); }
+function updateTextPreview(){ let p=document.getElementById('textPreview'); p.textContent=document.getElementById('imgText').value; p.style.color=document.getElementById('imgTextColor').value; p.style.fontSize=document.getElementById('imgTextSize').value+'px'; let pos=document.getElementById('imgTextPos').value; p.style.top=pos=='top'?'12px':'auto'; p.style.bottom=pos=='bottom'?'12px':'auto'; if(pos=='center'){p.style.top='45%';p.style.bottom='auto';} p.style.background=document.getElementById('imgTextBg').checked?'rgba(0,0,0,.6)':'transparent'; }
+function applyFilter(){ let b=document.getElementById('fBright').value,c=document.getElementById('fContrast').value,s=document.getElementById('fSat').value,blur=document.getElementById('fBlur').value,gray=document.getElementById('fGray').checked?'grayscale(100%)':''; document.getElementById('cropImg').style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${blur}px) ${gray}`; if(cropTarget=='main') document.getElementById('filterData').value=JSON.stringify({brightness:b,contrast:c,saturate:s,blur:blur,gray:gray?1:0,sharp:document.getElementById('fSharp').checked?1:0}); }
+function saveCrop(){ let d=cropper.getData(true); let canvas=cropper.getCroppedCanvas(); if(!canvas){ closeCrop(); return; } let ctx=canvas.getContext('2d'); let txt=document.getElementById('imgText').value; if(txt){ let sz=parseInt(document.getElementById('imgTextSize').value); ctx.font='800 '+sz+'px Arial'; ctx.textAlign='center'; let y = document.getElementById('imgTextPos').value=='top' ? sz+20 : document.getElementById('imgTextPos').value=='center' ? canvas.height/2 : canvas.height-20; if(document.getElementById('imgTextBg').checked){ let w=ctx.measureText(txt).width; ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(canvas.width/2-w/2-10, y-sz-6, w+20, sz+12); } ctx.fillStyle=document.getElementById('imgTextColor').value; ctx.strokeStyle='#000'; ctx.lineWidth=2; ctx.strokeText(txt, canvas.width/2, y); ctx.fillText(txt, canvas.width/2, y); } if(cropTarget=='main'){ document.getElementById('cropData').value=''; document.getElementById('textData').value=JSON.stringify({text:txt,color:document.getElementById('imgTextColor').value,size:document.getElementById('imgTextSize').value,pos:document.getElementById('imgTextPos').value,bg:document.getElementById('imgTextBg').checked?1:0}); document.getElementById('mainPreview').src=canvas.toDataURL('image/jpeg',0.9); document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='1'; canvas.toBlob(function(blob){ let file=new File([blob],'edited-main.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); document.getElementById('mainImageInput').files=dt.files; },'image/jpeg',0.9); } else if(cropExtraRow){ let img=cropExtraRow.querySelector('.extraPreview'); img.src=canvas.toDataURL('image/jpeg',0.9); let k2=cropExtraRow.querySelector('input[name="keep_extra"]'); if(k2) k2.value=''; canvas.toBlob(function(blob){ let file=new File([blob],'edited.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); cropExtraRow.querySelector('input[type="file"]').files=dt.files; },'image/jpeg',0.9); } closeCrop(); }
+</script>
+</body>
+</html>

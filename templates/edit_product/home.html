@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product - Home | DAN KABO MART</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
+.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
+.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
+.wrap{max-width:900px;margin:15px auto;padding:0 12px}
+.panel{display:none}
+.panel.active{display:block}
+.white-box{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px}
+.group-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px}
+.group-head h3{margin:0;font-size:15px}
+.group-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.item{text-align:center;text-decoration:none;color:#222;font-size:12px}
+.item img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block}
+.item span{display:block;margin-top:4px}
+.list{background:#fff;border-radius:10px;overflow:hidden}
+.row{display:flex;justify-content:space-between;padding:13px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#222;font-size:14px}
+.row:last-child{border-bottom:none}
+.row:hover{background:#fff7ed}
+.back{text-align:center;padding:12px}
+.back a{font-size:13px;color:#f68b1e;font-weight:700;text-decoration:none}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:#777;font-size:12px}
+label{font-size:12px;font-weight:800;display:block;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:70px}
+.btn{width:100%;background:#f68b1e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px}
+.btn2{width:100%;background:#fff;color:#f68b1e;border:2px solid #f68b1e;padding:12px;border-radius:10px;font-size:14px;font-weight:900;cursor:pointer;margin-top:8px}
+.lock{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:8px;font-size:13px}
+.lock b{color:#e65100}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sizes label{margin:0;font-weight:400;background:#f5f5f5;padding:7px 10px;border-radius:20px;cursor:pointer}
+.sizes input{width:auto}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
+.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+.edit-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;background:#fff}
+.edit-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.edit-row .info{flex:1}
+.edit-row .info b{font-size:14px;display:block}
+.edit-row .info span{font-size:12px;color:#777}
+.edit-btn{background:#f68b1e;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="topbar">DAN KABO MART - EDIT PRODUCT</div>
+<div class="head"><div><b style="font-size:18px">Home & Kitchen</b><div style="font-size:11px;color:#888">Edit only products in this category</div></div><a href="/admin">← Admin</a></div>
+<div class="wrap">
+
+<div class="panel active" id="panel-home">
+<div class="white-box"><div class="group-head"><h3>Bedroom</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('bed');return false;"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=300&q=80"><span>Bed</span></a>
+<a class="item" href="#" onclick="showCat('wardrobe');return false;"><img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=300&q=80"><span>Wardrobe</span></a>
+<a class="item" href="#" onclick="showCat('bedside');return false;"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=300&q=80"><span>Bedside</span></a>
+<a class="item" href="#" onclick="showCat('curtains');return false;"><img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=300&q=80"><span>Curtains & Pillows</span></a>
+<a class="item" href="#" onclick="showCat('storagebedroom');return false;"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=300&q=80"><span>Storage</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Kitchen</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('cookware');return false;"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&q=80"><span>Cookware</span></a>
+<a class="item" href="#" onclick="showCat('utensils');return false;"><img src="https://images.unsplash.com/photo-1584990347449-a2d4c2c7d1e1?w=300&q=80"><span>Utensils</span></a>
+<a class="item" href="#" onclick="showCat('kitchenappliances');return false;"><img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=300&q=80"><span>Appliances</span></a>
+<a class="item" href="#" onclick="showCat('storagekitchen');return false;"><img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=300&q=80"><span>Storage</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Living Room</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('sofa');return false;"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80"><span>Sofa & Chairs</span></a>
+<a class="item" href="#" onclick="showCat('tablesliving');return false;"><img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=300&q=80"><span>Tables</span></a>
+<a class="item" href="#" onclick="showCat('decor');return false;"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=300&q=80"><span>Decor</span></a>
+<a class="item" href="#" onclick="showCat('lighting');return false;"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=300&q=80"><span>Lighting</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Bathroom</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('bath');return false;"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=300&q=80"><span>Bath</span></a>
+<a class="item" href="#" onclick="showCat('toilet');return false;"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&q=80"><span>Toilet</span></a>
+<a class="item" href="#" onclick="showCat('carebathroom');return false;"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&q=80"><span>Care</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Backyards / Garden</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('garden');return false;"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&q=80"><span>Garden</span></a>
+<a class="item" href="#" onclick="showCat('outdoor');return false;"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=300&q=80"><span>Outdoor</span></a>
+<a class="item" href="#" onclick="showCat('toolsgarden');return false;"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&q=80"><span>Tools</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Roof / Ground</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('roof');return false;"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=300&q=80"><span>Roof</span></a>
+<a class="item" href="#" onclick="showCat('floor');return false;"><img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=300&q=80"><span>Floor</span></a>
+<a class="item" href="#" onclick="showCat('repair');return false;"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=300&q=80"><span>Repair</span></a>
+</div></div>
+<div class="white-box"><div class="group-head"><h3>Household Cleaning</h3></div><div class="grid">
+<a class="item" href="#" onclick="showCat('cleaning');return false;"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&q=80"><span>Cleaning</span></a>
+<a class="item" href="#" onclick="showCat('detergents');return false;"><img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=300&q=80"><span>Detergents</span></a>
+<a class="item" href="#" onclick="showCat('pest');return false;"><img src="https://images.unsplash.com/photo-1587334274328-64186a80aeee?w=300&q=80"><span>Pest</span></a>
+<a class="item" href="#" onclick="showCat('laundry');return false;"><img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=300&q=80"><span>Laundry</span></a>
+</div></div>
+</div>
+
+<div class="panel" id="panel-bed"><div class="card"><h2>Bed</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bed-Frame','Bed Frame');return false;">Bed Frame - Single / Double <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bed-Wooden','Bed Wooden');return false;">Bed Frame - Wooden / Metal <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bed-Mattress','Bed Mattress');return false;">Mattress - Foam / Spring <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bed-Pillows','Bed Pillows');return false;">Pillows / Bolsters <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bed-Sheets','Bed Sheets');return false;">Bed Sheets / Duvet / Blanket <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bed-Net','Bed Net');return false;">Mosquito Net / Bed Net <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-wardrobe"><div class="card"><h2>Wardrobe</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Wardrobe-Wooden','Wardrobe Wooden');return false;">Wardrobe - Wooden <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Wardrobe-Metal','Wardrobe Metal');return false;">Wardrobe - Metal / Sliding Door <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Wardrobe-Rack','Wardrobe Rack');return false;">Clothes Rack / Hangers <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Wardrobe-Shoe','Wardrobe Shoe');return false;">Shoe Rack / Shoe Cabinet <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Wardrobe-Mirror','Wardrobe Mirror');return false;">Mirror - Full / Dressing Mirror <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-bedside"><div class="card"><h2>Bedside</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bedside-Table','Bedside Table');return false;">Bedside Table / Drawer <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bedside-Lamp','Bedside Lamp');return false;">Bedside Lamp <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bedside-Clock','Bedside Clock');return false;">Alarm Clock <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Bedside-Stand','Bedside Stand');return false;">Phone Charger Stand / Organiser <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-curtains"><div class="card"><h2>Curtains & Pillows</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Curtains-Plain','Curtains Plain');return false;">Curtains - Plain Curtains <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Curtains-Patterned','Curtains Patterned');return false;">Curtains - Patterned / Flower Curtains <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Curtains-Rod','Curtains Rod');return false;">Curtain Rod / Hooks / Tiebacks <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Curtains-Throw','Curtains Throw');return false;">Throw Pillows / Cushions <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Curtains-Pillows','Curtains Pillows');return false;">Bed Pillows / Neck Pillows <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-storagebedroom"><div class="card"><h2>Storage - Bedroom</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Storage-Box','Storage Bedroom Box');return false;">Storage Box / Basket <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Storage-Underbed','Storage Bedroom Underbed');return false;">Under-Bed Storage <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Storage-Drawers','Storage Bedroom Drawers');return false;">Drawers / Chest of Drawers <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bedroom-Storage-Laundry','Storage Bedroom Laundry');return false;">Laundry Basket <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-cookware"><div class="card"><h2>Cookware</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Cookware-Pots','Cookware Pots');return false;">Pots - Aluminium / Non-Stick Pots <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Cookware-Pan','Cookware Pan');return false;">Frying Pan / Wok <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Cookware-Pressure','Cookware Pressure');return false;">Pressure Pot / Cooker <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Cookware-Kettle','Cookware Kettle');return false;">Kettle - Stovetop Kettle <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Cookware-Tray','Cookware Tray');return false;">Baking Tray / Oven Pan <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Cookware-Set','Cookware Set');return false;">Pot Set - Complete Set <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-utensils"><div class="card"><h2>Utensils</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Utensils-Cutlery','Utensils Cutlery');return false;">Spoons / Forks / Knives - Cutlery Set <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Utensils-Cooking','Utensils Cooking');return false;">Cooking Spoons / Spatula / Ladle <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Utensils-Plates','Utensils Plates');return false;">Plates / Bowls <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Utensils-Cups','Utensils Cups');return false;">Cups / Mugs / Glasses <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Utensils-Board','Utensils Board');return false;">Chopping Board / Knife Set <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Utensils-Grater','Utensils Grater');return false;">Grater / Peeler / Sieve <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-kitchenappliances"><div class="card"><h2>Appliances - Kitchen</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Appliances-Gas','Kitchen Appliances Gas');return false;">Gas Cooker / Stove <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Appliances-Hotplate','Kitchen Appliances Hotplate');return false;">Hot Plate / Electric Stove <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Appliances-Blender','Kitchen Appliances Blender');return false;">Blender / Grinder <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Appliances-Microwave','Kitchen Appliances Microwave');return false;">Microwave / Oven <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Appliances-Rice','Kitchen Appliances Rice');return false;">Rice Cooker / Electric Kettle <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Appliances-Fridge','Kitchen Appliances Fridge');return false;">Fridge / Freezer - Small / Big <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-storagekitchen"><div class="card"><h2>Storage - Kitchen</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Storage-Containers','Storage Kitchen Containers');return false;">Food Containers / Storage Jars <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Storage-Dishrack','Storage Kitchen Dishrack');return false;">Dish Rack / Plate Rack <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Storage-Cabinet','Storage Kitchen Cabinet');return false;">Kitchen Cabinet / Shelf <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Kitchen-Storage-Water','Storage Kitchen Water');return false;">Water Dispenser / Water Drum / Jerry Can <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-sofa"><div class="card"><h2>Sofa & Chairs</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Living-Sofa-Seater','Sofa Seater');return false;">Sofa - 3 Seater / 2 Seater / 1 Seater <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Sofa-Set','Sofa Set');return false;">Sofa Set - Complete Set <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Sofa-Armchair','Sofa Armchair');return false;">Armchair / Accent Chair <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Sofa-Plastic','Sofa Plastic');return false;">Plastic Chairs / Folding Chairs <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Sofa-Cushions','Sofa Cushions');return false;">Cushions / Throw Pillows <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-tablesliving"><div class="card"><h2>Tables - Living</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Living-Tables-Centre','Tables Living Centre');return false;">Centre Table / Coffee Table <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Tables-Dining','Tables Living Dining');return false;">Dining Table + Chairs <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Tables-Side','Tables Living Side');return false;">Side Table / Corner Table <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Tables-TV','Tables Living TV');return false;">TV Stand / TV Table <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-decor"><div class="card"><h2>Decor</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Living-Decor-Wallart','Decor Wallart');return false;">Wall Art / Frames / Pictures <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Decor-Clock','Decor Clock');return false;">Wall Clock <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Decor-Flowers','Decor Flowers');return false;">Artificial Flowers / Vases <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Decor-Carpet','Decor Carpet');return false;">Carpet / Rug / Mat <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Decor-Curtains','Decor Curtains');return false;">Curtains - Living Room Curtains <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-lighting"><div class="card"><h2>Lighting</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Living-Lighting-Ceiling','Lighting Ceiling');return false;">Ceiling Light / Chandelier <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Lighting-Wall','Lighting Wall');return false;">Wall Light <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Lighting-Lamp','Lighting Lamp');return false;">Table Lamp / Standing Lamp <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Living-Lighting-LED','Lighting LED');return false;">LED Bulbs / Rechargeable Light <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-bath"><div class="card"><h2>Bath - Bathroom</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Bath-Shower','Bath Shower');return false;">Shower / Shower Head <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Bath-Tub','Bath Tub');return false;">Bathtub / Bath Bucket <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Bath-Towels','Bath Towels');return false;">Towels - Bath Towel / Face Towel <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Bath-Mat','Bath Mat');return false;">Bath Mat / Bathroom Mat <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Bath-Soap','Bath Soap');return false;">Soap Dish / Soap Dispenser <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-toilet"><div class="card"><h2>Toilet</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Toilet-Seat','Toilet Seat');return false;">Toilet Seat / WC <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Toilet-Brush','Toilet Brush');return false;">Toilet Brush / Plunger <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Toilet-Holder','Toilet Holder');return false;">Toilet Paper Holder <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Toilet-Freshener','Toilet Freshener');return false;">Air Freshener - Bathroom <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-carebathroom"><div class="card"><h2>Care - Bathroom</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Care-Toothbrush','Care Bathroom Toothbrush');return false;">Toothbrush / Toothpaste Holder <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Care-Mirror','Care Bathroom Mirror');return false;">Mirror - Bathroom Mirror <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Care-Laundry','Care Bathroom Laundry');return false;">Laundry Basket - Bathroom <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Bathroom-Care-Bucket','Care Bathroom Bucket');return false;">Bucket / Mop - Bathroom Cleaning <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-garden"><div class="card"><h2>Garden</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Garden-Pots','Garden Pots');return false;">Flower Pots / Plant Pots <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Garden-Seeds','Garden Seeds');return false;">Seeds / Seedlings / Plants <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Garden-Soil','Garden Soil');return false;">Garden Soil / Fertilizer <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Garden-Watering','Garden Watering');return false;">Watering Can / Hose <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-outdoor"><div class="card"><h2>Outdoor</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Outdoor-Chairs','Outdoor Chairs');return false;">Outdoor Chairs / Benches <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Outdoor-Table','Outdoor Table');return false;">Outdoor Table / Umbrella <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Outdoor-Light','Outdoor Light');return false;">Outdoor Light / Solar Light <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Outdoor-Hammock','Outdoor Hammock');return false;">Hammock / Swing <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-toolsgarden"><div class="card"><h2>Tools - Garden</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Tools-Cutlass','Tools Garden Cutlass');return false;">Cutlass / Hoe / Shovel <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Tools-Rake','Tools Garden Rake');return false;">Rake / Spade <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Tools-Wheelbarrow','Tools Garden Wheelbarrow');return false;">Wheelbarrow <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Backyards-Tools-Ladder','Tools Garden Ladder');return false;">Ladder <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-roof"><div class="card"><h2>Roof</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Roof-Roof-Sheet','Roof Sheet');return false;">Roofing Sheet / Zinc <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Roof-Roof-Nails','Roof Nails');return false;">Roof Nails / Roofing Materials <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Roof-Roof-Ceiling','Roof Ceiling');return false;">Ceiling - PVC / POP Ceiling <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Roof-Roof-Tank','Roof Tank');return false;">Water Tank - Overhead Tank <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-floor"><div class="card"><h2>Floor</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Roof-Floor-Tiles','Floor Tiles');return false;">Tiles / Floor Tiles <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Roof-Floor-Cement','Floor Cement');return false;">Cement / Floor Paint <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Roof-Floor-Carpet','Floor Carpet');return false;">Carpet / Rug / Mat - Floor <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Roof-Floor-Cleaner','Floor Cleaner');return false;">Floor Cleaner / Mop <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-repair"><div class="card"><h2>Repair</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Roof-Repair-Tools','Repair Tools');return false;">Tools - Hammer / Screwdriver / Pliers <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Roof-Repair-Glue','Repair Glue');return false;">Glue / Sealant / Tape <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Roof-Repair-Paint','Repair Paint');return false;">Paint / Brush / Roller <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Roof-Repair-Ladder','Repair Ladder');return false;">Ladder / Scaffolding - Repair <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-cleaning"><div class="card"><h2>Cleaning</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Cleaning-Broom','Cleaning Broom');return false;">Broom / Brush <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Cleaning-Mop','Cleaning Mop');return false;">Mop / Bucket <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Cleaning-Dustpan','Cleaning Dustpan');return false;">Dustpan / Duster <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Cleaning-Sponge','Cleaning Sponge');return false;">Sponge / Scrub Brush <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Cleaning-Gloves','Cleaning Gloves');return false;">Gloves - Cleaning Gloves <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-detergents"><div class="card"><h2>Detergents</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Detergents-Powder','Detergents Powder');return false;">Washing Powder / Detergent Powder <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Detergents-Liquid','Detergents Liquid');return false;">Liquid Soap / Dish Soap <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Detergents-Bar','Detergents Bar');return false;">Bar Soap / Laundry Soap <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Detergents-Bleach','Detergents Bleach');return false;">Bleach / Disinfectant <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Detergents-Freshener','Detergents Freshener');return false;">Air Freshener / Room Spray <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-pest"><div class="card"><h2>Pest</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Pest-Mosquito','Pest Mosquito');return false;">Mosquito Spray / Mosquito Coil <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Pest-Rat','Pest Rat');return false;">Rat Poison / Rat Trap <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Pest-Cockroach','Pest Cockroach');return false;">Cockroach Spray / Powder <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Pest-Insect','Pest Insect');return false;">Insect Killer - Raid / Baygon <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-laundry"><div class="card"><h2>Laundry</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Laundry-Machine','Laundry Machine');return false;">Washing Machine - Manual / Automatic <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Laundry-Iron','Laundry Iron');return false;">Iron / Ironing Board <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Laundry-Line','Laundry Line');return false;">Clothesline / Drying Rack <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Laundry-Basket','Laundry Basket');return false;">Laundry Basket / Laundry Bag <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Home-Cleaning-Laundry-Softener','Laundry Softener');return false;">Fabric Softener / Starch <span>›</span></a>
+</div><div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div></div>
+
+<div class="panel" id="panel-editlist">
+<div class="card"><h2 id="listTitle">Edit List</h2><p id="listSub">Products in this type only</p><div class="lock">Showing: <b id="listLabel">-</b><br>Code: <b id="listCode">-</b></div></div>
+<div class="card" id="listBox" style="padding:0;overflow:hidden"></div>
+<div class="back"><a href="#" onclick="showCat('home');return false;">← Back to Home</a></div>
+</div>
+
+<div class="panel" id="panel-edit">
+<div class="card"><h2 id="editTitle">Edit Product</h2><p>Edit and Save - it stays in same category</p>
+<div class="lock">Editing: <b id="editLabel">-</b><br>Code: <b id="editCode">-</b> | ID: <b id="editId">-</b></div></div>
+<div class="card">
+<form id="editForm" action="" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="category" id="e_category" value="">
+<input type="hidden" name="subcategory" id="e_subcategory" value="">
+<input type="hidden" name="crop_data" id="cropData">
+<input type="hidden" name="remove_main" id="removeMainFlag" value="0">
+<input type="hidden" name="main_edited" id="mainEditedFlag" value="0">
+<input type="hidden" name="filter_data" id="filterData">
+<input type="hidden" name="text_data" id="textData">
+<label>Product Name *</label><input name="name" id="e_name" required>
+<label>Description</label><textarea name="description" id="e_desc"></textarea>
+<label>Price (N) *</label><input name="price" id="e_price" type="number" step="0.01" required>
+<label>Old Price (N) - optional</label><input name="old_price" id="e_old" type="number" step="0.01" value="0">
+<label>Brand</label><input name="brand" id="e_brand">
+<div class="row2"><div><label>Color</label><input name="color" id="e_color"></div><div><label>Condition</label><select name="condition" id="e_cond"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
+<div class="row2"><div><label>Stock / Quantity</label><input name="stock" id="e_stock" type="number" min="1" value="1"></div><div><label>Material / Dimensions</label><input name="material" id="e_material"></div></div>
+<label>Delivery Time</label><input name="delivery_time" id="e_del">
+<label>Sizes - tick all that apply</label>
+<div class="sizes" id="sizeBox"></div>
+<label>Or type size manually</label><input name="size" id="e_size">
+<label>Main Image</label>
+<div id="mainPreviewBox" style="margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
+<img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+<button type="button" onclick="document.getElementById('mainImageInput').click()" style="padding:7px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button>
+<button type="button" onclick="openCropMain()" style="padding:7px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button>
+<button type="button" onclick="removeMain()" style="padding:7px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button>
+</div>
+</div>
+<input id="mainImageInput" name="image" type="file" accept="image/*" onchange="previewMain(this)">
+<label>More Images - Add as many as you want</label>
+<div id="photoBox"></div>
+<button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
+<button class="btn" type="button" onclick="confirmSave()">Save Changes</button>
+<button class="btn2" type="button" onclick="confirmSaveNext()">Save & Edit Next</button>
+<button class="btn2" type="button" onclick="showCat(currentListPanel);showEditList(currentCode,currentLabel)" style="border-color:#999;color:#555">← Back to List</button>
+</form>
+</div>
+</div>
+
+</div>
+
+<div id="cropModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:10px;overflow:auto">
+  <div style="background:#fff;border-radius:12px;max-width:540px;margin:20px auto;padding:12px">
+    <div style="position:relative"><img id="cropImg" src="" style="max-width:100%;display:block"><div id="textPreview" style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;font-size:28px"></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+      <button type="button" onclick="cropper.rotate(-90)">↺ Rotate</button>
+      <button type="button" onclick="cropper.rotate(90)">↻ Rotate</button>
+      <button type="button" onclick="cropper.scaleX(-(cropper.getData().scaleX||1))">⇋ Flip</button>
+      <button type="button" onclick="cropper.setAspectRatio(1)">Square 1:1</button>
+      <button type="button" onclick="cropper.setAspectRatio(NaN)">Free</button>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Add Text On Image</b><br>
+      <input type="text" id="imgText" placeholder="e.g. NEW - ₦25,000" style="width:100%;padding:8px;margin-top:6px" oninput="updateTextPreview()">
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input type="color" id="imgTextColor" value="#ffffff" oninput="updateTextPreview()">
+        <select id="imgTextSize" onchange="updateTextPreview()"><option value="24">Small</option><option value="32" selected>Medium</option><option value="48">Big</option><option value="64">Very Big</option></select>
+        <select id="imgTextPos" onchange="updateTextPreview()"><option value="top">Top</option><option value="center">Center</option><option value="bottom" selected>Bottom</option></select>
+        <label><input type="checkbox" id="imgTextBg" onchange="updateTextPreview()"> Black Bg</label>
+      </div>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid #eee;padding-top:10px"><b>Filters</b><br>
+      Brightness <input type="range" id="fBright" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Contrast <input type="range" id="fContrast" min="50" max="150" value="100" oninput="applyFilter()"><br>
+      Saturation <input type="range" id="fSat" min="0" max="200" value="100" oninput="applyFilter()"><br>
+      Blur <input type="range" id="fBlur" min="0" max="5" value="0" step="0.5" oninput="applyFilter()"><br>
+      <label><input type="checkbox" id="fGray" onchange="applyFilter()"> Black &amp; White</label>
+      <label style="margin-left:10px"><input type="checkbox" id="fSharp" onchange="applyFilter()"> Sharpen</label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" onclick="saveCrop()" style="flex:1;background:#ff6a00;color:#fff;border:0;padding:10px;border-radius:8px">Done</button>
+      <button type="button" onclick="closeCrop()" style="flex:1;padding:10px;border-radius:8px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script>
+let currentCode='', currentLabel='', currentListPanel='home', currentList=[], currentIndex=-1;
+let cropper=null, cropTarget='main', cropExtraRow=null;
+let ALL = [];
+try{ ALL = {{ products|tojson|safe }}; }catch(e){ ALL = []; }
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+function getCommonCode(codes){
+  if(!codes.length) return '';
+  let p = codes[0];
+  for(let i=1;i<codes.length;i++){ let c=codes[i], j=0; while(j<p.length && j<c.length && p[j]==c[j]) j++; p = p.slice(0,j); }
+  let cut = p.lastIndexOf('-'); if(cut>0) p = p.slice(0,cut); return p;
+}
+function addViewAllButtons(){
+  document.querySelectorAll('.panel').forEach(function(panel){
+    if(panel.id=='panel-home' || panel.id=='panel-editlist' || panel.id=='panel-edit') return;
+    if(panel.querySelector('button')) return;
+    let card = panel.querySelector('.card'); if(!card) return;
+    let code='', title = card.querySelector('h2') ? card.querySelector('h2').textContent : '';
+    let codes=[]; panel.querySelectorAll('a[onclick*="showEditList"]').forEach(function(a){ let m=a.getAttribute('onclick').match(/showEditList\('([^']+)'/); if(m) codes.push(m[1]); });
+    if(codes.length) code = getCommonCode(codes);
+    if(!code) return;
+    let btn=document.createElement('button'); btn.type='button'; btn.textContent='View All '+title+' →';
+    btn.style.cssText='width:100%;margin:8px 0 0;background:#f68b1e;color:#fff;border:none;padding:11px;border-radius:8px;font-weight:800;cursor:pointer';
+    btn.onclick=function(){ showEditList(code, title+' - All'); }; card.appendChild(btn);
+  });
+  document.querySelectorAll('#panel-home .white-box').forEach(function(box){
+    let h=box.querySelector('.group-head h3'); if(!h || box.querySelector('.group-head a')) return;
+    let t=h.textContent.trim(); let code='', label='';
+    if(t=="Bedroom"){ code='Home-Bedroom'; label='Bedroom - All Products'; }
+    else if(t=="Kitchen"){ code='Home-Kitchen'; label='Kitchen - All Products'; }
+    else if(t=="Living Room"){ code='Home-Living'; label='Living Room - All Products'; }
+    else if(t=="Bathroom"){ code='Home-Bathroom'; label='Bathroom - All Products'; }
+    else if(t.includes('Backyards')){ code='Home-Backyards'; label='Backyards / Garden - All Products'; }
+    else if(t.includes('Roof')){ code='Home-Roof'; label='Roof / Ground - All Products'; }
+    else if(t=="Household Cleaning"){ code='Home-Cleaning'; label='Household Cleaning - All Products'; }
+    if(!code) return;
+    let a=document.createElement('a'); a.href='#'; a.textContent='View All →';
+    a.style.cssText='color:#f68b1e;font-size:12px;font-weight:800;text-decoration:none';
+    a.onclick=function(e){ e.preventDefault(); showEditList(code,label); return false; };
+    box.querySelector('.group-head').appendChild(a);
+  });
+}
+document.addEventListener('DOMContentLoaded', addViewAllButtons);
+function showEditList(code,label){
+  currentCode=code; currentLabel=label;
+  document.getElementById('listTitle').textContent='Edit - '+label;
+  document.getElementById('listLabel').textContent=label;
+  document.getElementById('listCode').textContent=code;
+  let list = ALL.filter(p=>{
+    let cat=(p.category||''), sub=(p.subcategory||'');
+    return cat==code || sub==code || cat.startsWith(code+'-') || sub.startsWith(code+'-');
+  });
+  currentList=list;
+  let box=document.getElementById('listBox');
+  if(!list.length){ box.innerHTML='<div style="padding:16px;text-align:center;color:#777">No product yet in '+label+'<br>Go to Add Product to add one.</div>'; }
+  else{
+    box.innerHTML=list.map((p,i)=>{
+      let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
+      return '<div class="edit-row"><img src="'+img+'" onerror="this.src=\'https://via.placeholder.com/60\'"><div class="info"><b>'+(p.name||'')+'</b><span>₦'+(p.price||'')+' | '+(p.subcategory||p.category||'')+'</span></div><button type="button" class="edit-btn" onclick="openEdit('+i+')">Edit →</button></div>';
+    }).join('');
+  }
+  showCat('editlist');
+}
+function sizesFor(code){
+  if(code.includes('Bed')) return ['Single','Double','Queen','King','One Size'];
+  if(code.includes('Curtains')) return ['Small','Medium','Large','One Size'];
+  if(code.includes('Cookware')||code.includes('Utensils')) return ['2pcs','3pcs','5pcs','6pcs','One Size'];
+  if(code.includes('Sofa')) return ['1 Seater','2 Seater','3 Seater','One Size'];
+  return ['One Size','S','M','L','XL'];
+}
+function openEdit(i){
+  let p=currentList[i]; if(!p) return; currentIndex=i;
+  document.getElementById('editTitle').textContent='Edit - '+(p.name||'');
+  document.getElementById('editLabel').textContent=currentLabel;
+  document.getElementById('editCode').textContent=currentCode;
+  document.getElementById('editId').textContent=p.id;
+  document.getElementById('e_category').value=p.category||currentCode;
+  document.getElementById('e_subcategory').value=p.subcategory||currentCode;
+  document.getElementById('editForm').action='/admin/edit_product/'+p.id;
+  document.getElementById('e_name').value=p.name||'';
+  document.getElementById('e_desc').value=p.description||'';
+  document.getElementById('e_price').value=p.price||'';
+  document.getElementById('e_old').value=p.old_price||0;
+  document.getElementById('e_brand').value=p.brand||'';
+  document.getElementById('e_color').value=p.color||'';
+  document.getElementById('e_cond').value=p.condition||'New';
+  document.getElementById('e_stock').value=p.stock||1;
+  document.getElementById('e_material').value=p.material||'';
+  document.getElementById('e_del').value=p.delivery_time||'';
+  document.getElementById('e_size').value=p.size||'';
+  let saved=(p.size||'').split(',').map(s=>s.trim());
+  let sizes=sizesFor(currentCode);
+  document.getElementById('sizeBox').innerHTML=sizes.map(s=>'<label><input type="checkbox" name="sizes" value="'+s+'" '+(saved.includes(s)?'checked':'')+'> '+s+'</label>').join('');
+  let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
+  document.getElementById('mainPreview').src=img;
+  document.getElementById('mainImageInput').value='';
+  document.getElementById('removeMainFlag').value='0';
+  document.getElementById('mainEditedFlag').value='0';
+  let extras = p.extra_images||p.images||[];
+  let html='';
+  if(extras.length){
+    extras.forEach(u=>{
+      let uu=u; if(uu && !uu.startsWith('http') && !uu.startsWith('/')) uu='/'+uu;
+      html+='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="'+uu+'" style="width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div><input type="hidden" name="keep_extra" value="'+u+'"></div>';
+    });
+  }
+  if(!html) html='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div></div>';
+  document.getElementById('photoBox').innerHTML=html;
+  document.getElementById('cropData').value='';document.getElementById('filterData').value='';document.getElementById('textData').value='';
+  showCat('edit');
+}
+function confirmSave(){ if(confirm('Save changes for:\n\n'+document.getElementById('e_name').value+'\nTo: '+currentCode+'\n\nPress OK to Save.')){ document.getElementById('editForm').submit(); } }
+function confirmSaveNext(){ if(confirm('Save this one and open next product in same list?')){ document.getElementById('editForm').action=document.getElementById('editForm').action+'?next=1'; document.getElementById('editForm').submit(); } }
+function previewMain(input){ if(input.files && input.files[0]){ document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='0'; var r=new FileReader(); r.onload=function(e){ document.getElementById('mainPreview').src=e.target.result; openCropMain(); }; r.readAsDataURL(input.files[0]); } }
+function removeMain(){ document.getElementById('mainImageInput').value=''; document.getElementById('mainPreview').src=''; document.getElementById('removeMainFlag').value='1'; document.getElementById('mainEditedFlag').value='0'; document.getElementById('cropData').value=''; document.getElementById('filterData').value=''; document.getElementById('textData').value=''; }
+function changeExtra(btn){ btn.closest('.extraRow').querySelector('input[type="file"]').click(); }
+function previewExtra(input){ var row=input.closest('.extraRow'); var img=row.querySelector('.extraPreview'); var btns=row.querySelectorAll('button'); let kk=row.querySelector('input[name="keep_extra"]'); if(kk) kk.value=''; if(input.files && input.files[0]){ var r=new FileReader(); r.onload=function(e){ img.src=e.target.result; img.style.display='block'; btns.forEach(b=>b.style.display='block'); }; r.readAsDataURL(input.files[0]); } }
+function removeExtra(btn){ var row=btn.closest('.extraRow'); row.querySelector('input[type="file"]').value=''; row.querySelector('.extraPreview').src=''; row.querySelector('.extraPreview').style.display='none'; let k=row.querySelector('input[name="keep_extra"]'); if(k) k.value=''; }
+function addPhoto(){ var d=document.createElement('div'); d.className='extraRow'; d.style.marginBottom='10px'; d.innerHTML='<input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="display:none;padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="display:none;padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div>'; document.getElementById('photoBox').appendChild(d); }
+function openCropMain(){ cropTarget='main'; cropExtraRow=null; openCrop(document.getElementById('mainPreview').src); }
+function openCropExtra(btn){ cropTarget='extra'; cropExtraRow=btn.closest('.extraRow'); openCrop(cropExtraRow.querySelector('.extraPreview').src); }
+function openCrop(src){ if(!src) return; document.getElementById('cropImg').crossOrigin='anonymous'; document.getElementById('cropImg').src=src; document.getElementById('cropModal').style.display='block'; if(cropper) cropper.destroy(); cropper=new Cropper(document.getElementById('cropImg'),{viewMode:1,autoCropArea:0.9}); }
+function closeCrop(){ document.getElementById('cropModal').style.display='none'; if(cropper) cropper.destroy(); }
+function updateTextPreview(){ let p=document.getElementById('textPreview'); p.textContent=document.getElementById('imgText').value; p.style.color=document.getElementById('imgTextColor').value; p.style.fontSize=document.getElementById('imgTextSize').value+'px'; let pos=document.getElementById('imgTextPos').value; p.style.top=pos=='top'?'12px':'auto'; p.style.bottom=pos=='bottom'?'12px':'auto'; if(pos=='center'){p.style.top='45%';p.style.bottom='auto';} p.style.background=document.getElementById('imgTextBg').checked?'rgba(0,0,0,.6)':'transparent'; }
+function applyFilter(){ let b=document.getElementById('fBright').value,c=document.getElementById('fContrast').value,s=document.getElementById('fSat').value,blur=document.getElementById('fBlur').value,gray=document.getElementById('fGray').checked?'grayscale(100%)':''; document.getElementById('cropImg').style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${blur}px) ${gray}`; if(cropTarget=='main') document.getElementById('filterData').value=JSON.stringify({brightness:b,contrast:c,saturate:s,blur:blur,gray:gray?1:0,sharp:document.getElementById('fSharp').checked?1:0}); }
+function saveCrop(){ let d=cropper.getData(true); let canvas=cropper.getCroppedCanvas(); if(!canvas){ closeCrop(); return; } let ctx=canvas.getContext('2d'); let txt=document.getElementById('imgText').value; if(txt){ let sz=parseInt(document.getElementById('imgTextSize').value); ctx.font='800 '+sz+'px Arial'; ctx.textAlign='center'; let y = document.getElementById('imgTextPos').value=='top' ? sz+20 : document.getElementById('imgTextPos').value=='center' ? canvas.height/2 : canvas.height-20; if(document.getElementById('imgTextBg').checked){ let w=ctx.measureText(txt).width; ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(canvas.width/2-w/2-10, y-sz-6, w+20, sz+12); } ctx.fillStyle=document.getElementById('imgTextColor').value; ctx.strokeStyle='#000'; ctx.lineWidth=2; ctx.strokeText(txt, canvas.width/2, y); ctx.fillText(txt, canvas.width/2, y); } if(cropTarget=='main'){ document.getElementById('cropData').value=''; document.getElementById('textData').value=JSON.stringify({text:txt,color:document.getElementById('imgTextColor').value,size:document.getElementById('imgTextSize').value,pos:document.getElementById('imgTextPos').value,bg:document.getElementById('imgTextBg').checked?1:0}); document.getElementById('mainPreview').src=canvas.toDataURL('image/jpeg',0.9); document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='1'; canvas.toBlob(function(blob){ let file=new File([blob],'edited-main.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); document.getElementById('mainImageInput').files=dt.files; },'image/jpeg',0.9); } else if(cropExtraRow){ let img=cropExtraRow.querySelector('.extraPreview'); img.src=canvas.toDataURL('image/jpeg',0.9); let k2=cropExtraRow.querySelector('input[name="keep_extra"]'); if(k2) k2.value=''; canvas.toBlob(function(blob){ let file=new File([blob],'edited.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); cropExtraRow.querySelector('input[type="file"]').files=dt.files; },'image/jpeg',0.9); } closeCrop(); }
+</script>
+</body>
+</html>

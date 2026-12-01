@@ -1264,6 +1264,8 @@ def admin_edit_page(page):
             'stock': getattr(p, 'stock', 1) or 1,
             'material': getattr(p, 'material', '') or '',
             'delivery_time': getattr(p, 'delivery_time', '') or '',
+            'fits_model': getattr(p, 'fits_model', '') or '',
+            'flash_end': getattr(p, 'flash_end', '') or '',
             'size': getattr(p, 'size', '') or '',
             'category': p.category or '',
             'subcategory': getattr(p, 'subcategory', '') or p.category or '',
@@ -1294,6 +1296,8 @@ def admin_edit_save(pid):
     except: pass
     if hasattr(p, 'material'): p.material = request.form.get('material', '')
     if hasattr(p, 'delivery_time'): p.delivery_time = request.form.get('delivery_time', '')
+    if hasattr(p, 'fits_model'): p.fits_model = request.form.get('fits_model', '')
+    if hasattr(p, 'flash_end'): p.flash_end = request.form.get('flash_end', '')
     # sizes - ticked boxes + manual
     sizes = request.form.getlist('sizes')
     manual = request.form.get('size', '').strip()
@@ -1325,10 +1329,29 @@ def admin_edit_save(pid):
             if url:
                 db.session.add(ProductImage(product_id=p.id, image_url=url))
     db.session.commit()
-    # Save & Edit Next - go back to same list
-    if request.args.get('next') == '1':
-        return redirect('/admin/edit-page/fashion')
-    return redirect('/admin/edit-page/fashion')
+    # Go back to SAME edit page, not always Fashion
+    _c = (p.category or '').lower()
+    if _c.startswith('flash'):
+        _back = 'flash'
+    elif _c.startswith('auto'):
+        _back = 'vehicles'
+    elif _c.startswith('mobile'):
+        _back = 'mobiles'
+    elif _c.startswith('gaming'):
+        _back = 'gaming'
+    elif _c.startswith('electronic'):
+        _back = 'electronics'
+    elif _c.startswith('health'):
+        _back = 'health'
+    elif _c.startswith('office'):
+        _back = 'office'
+    elif _c.startswith('home'):
+        _back = 'home'
+    elif _c.startswith('machine'):
+        _back = 'machines'
+    else:
+        _back = 'fashion'
+    return redirect(f'/admin/edit-page/{_back}')
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)

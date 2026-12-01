@@ -1224,7 +1224,15 @@ def admin_edit_hub():
         if not current_user():
             return redirect(url_for("login"))
         return "Access denied: administrators only.", 403
-    return render_template('edit_product/index.html')
+    try:
+        return render_template('edit_product/index.html')
+    except Exception:
+        # Fallback - show 10 carts even if index.html is missing
+        html = "<h2 style='font-family:Arial;text-align:center'>Edit Products - Choose Category</h2><div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;max-width:600px;margin:auto'>"
+        for name, slug in [('Flash Sales','flash'),('Fashion & Beauty','fashion'),('Mobiles & Computers','mobiles'),('Gaming & Sports','gaming'),('Electronics & Appliances','electronics'),('Health & Skin Care','health'),('Office & School','office'),('Home & Kitchen','home'),('Vehicles & Automobiles','vehicles'),('Machines & Engines','machines')]:
+            html += f"<a href='/admin/edit-page/{slug}' style='background:#f68b1e;color:white;text-align:center;padding:20px 4px;border-radius:10px;text-decoration:none;font-weight:800'>{name}</a>"
+        html += "</div><p style='text-align:center'><a href='/admin'>Back to Admin</a></p>"
+        return html
 
 # ===== EDIT PRODUCT - FASHION =====
 @app.route('/admin/edit-page/<page>')

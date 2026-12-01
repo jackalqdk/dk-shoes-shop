@@ -1217,6 +1217,24 @@ with app.app_context():
         print("Migration:", e)
         db.session.rollback()
 
+# ===== MIGRATION - ADD phone/address/created_at TO user TABLE =====
+with app.app_context():
+    try:
+        from sqlalchemy import text as _text2
+        for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP")]:
+            try:
+                db.session.execute(_text2(f'SELECT "{_col}" FROM "user" LIMIT 1'))
+                db.session.commit()
+            except Exception:
+                db.session.rollback()
+                try:
+                    db.session.execute(_text2(f'ALTER TABLE "user" ADD COLUMN "{_col}" {_typ}'))
+                    db.session.commit()
+                except Exception:
+                    db.session.rollback()
+    except Exception:
+        pass
+
 # ===== ADMIN - CUSTOMERS LIST =====
 @app.route('/admin/customers')
 def admin_customers():

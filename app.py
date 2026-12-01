@@ -1300,17 +1300,25 @@ def admin_edit_save(pid):
     if manual and manual not in sizes:
         sizes.append(manual)
     p.size = ','.join(sizes) if sizes else p.size
-    # category stays same - do NOT change to All
-    code = request.form.get('subcategory') or request.form.get('category')
-    if code:
-        p.category = code
-        if hasattr(p, 'subcategory'): p.subcategory = code
-    # main image - only if new one chosen
-    if 'image' in request.files and request.files['image'].filename != '':
+    # category + subcategory - keep them separate, do NOT overwrite category with subcategory
+    _cat = request.form.get('category', '').strip()
+    _sub = request.form.get('subcategory', '').strip()
+    if _cat:
+        p.category = _cat
+    if _sub and hasattr(p, 'subcategory'):
+        p.subcategory = _sub
+    # main image - REMOVE first, then CHANGE / EDIT
+    if request.form.get('remove_main') == '1':
+        p.image = ''
+    elif 'image' in request.files and request.files['image'].filename != '':
         fn = save_image(request.files['image'])
         if fn:
             p.image = fn
-    # extra images - add new ones
+    # extra images - DELETE removed ones, then ADD new / changed ones
+    keep = request.form.getlist('keep_extra')
+    for old in ProductImage.query.filter_by(product_id=p.id).all():
+        if old.image_url not in keep:
+            db.session.delete(old)
     for f in request.files.getlist('extra_images'):
         if f and f.filename:
             url = save_image(f)

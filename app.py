@@ -1217,6 +1217,15 @@ with app.app_context():
         print("Migration:", e)
         db.session.rollback()
 
+# ===== EDIT PRODUCT - HUB - LIST OF 10 CARTS =====
+@app.route('/admin/edit-products')
+def admin_edit_hub():
+    if not is_admin():
+        if not current_user():
+            return redirect(url_for("login"))
+        return "Access denied: administrators only.", 403
+    return render_template('edit_product/index.html')
+
 # ===== EDIT PRODUCT - FASHION =====
 @app.route('/admin/edit-page/<page>')
 def admin_edit_page(page):

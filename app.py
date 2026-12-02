@@ -202,7 +202,8 @@ def get_cart_products():
         if product:
             subtotal = product.price * quantity
             cart_sizes = session.get("cart_sizes", {})
-            products.append({"product": product, "quantity": quantity, "subtotal": subtotal, "size": cart_sizes.get(str(product_id), "")})
+            cart_colors = session.get("cart_colors", {})
+            products.append({"product": product, "quantity": quantity, "subtotal": subtotal, "size": cart_sizes.get(str(product_id), ""), "color": cart_colors.get(str(product_id), "")})
             total += subtotal
     return products, total
 
@@ -943,7 +944,7 @@ def admin():
         description = request.form.get("description", "").strip()
         price_text = request.form.get("price", "").strip()
         old_price_text = request.form.get("old_price", "0").strip()
-        category = request.form.get("category", "Shoes").strip()
+        category = request.form.get("category", "Fashion").strip()
         subcategory = request.form.get("subcategory", "").strip() or category
         brand = request.form.get("brand", "").strip()
         # Size - from checkboxes OR text box
@@ -1105,26 +1106,24 @@ def product_detail(product_id):
     avg_rating = 0
     if reviews:
         avg_rating = sum(r.rating for r in reviews) / len(reviews)
-    wishlist_count = 0
     in_wishlist = False
     if session.get("user_id"):
-        wishlist_count = Wishlist.query.filter_by(user_id=session["user_id"]).count()
         in_wishlist = Wishlist.query.filter_by(user_id=session["user_id"], product_id=product_id).first() is not None
-    # Matched - same category, not this product
-    related = Product.query.filter(Product.category == product.category, Product.id != product.id).order_by(Product.id.desc()).limit(8).all()
+    # Matched - same category OR subcategory, not this product
+    related = Product.query.filter(db.or_(Product.category == product.category, Product.subcategory == product.category, Product.category == product.subcategory, Product.subcategory == product.subcategory), Product.id != product.id).order_by(Product.id.desc()).limit(8).all()
     if not related:
         related = Product.query.filter(Product.id != product.id).order_by(db.func.random()).limit(8).all()
     # Customers Review Products - products that have reviews
     reviewed_ids = [r[0] for r in db.session.query(Review.product_id).distinct().limit(20).all()]
     reviewed_products = Product.query.filter(Product.id.in_(reviewed_ids), Product.id != product.id).limit(8).all() if reviewed_ids else []
     if not reviewed_products:
-        reviewed_products = related
+        reviewed_products = []
     try:
         total_orders = Order.query.count()
     except Exception:
         total_orders = 0
-    seller_stats = {"positive": "98%", "orders": f"{total_orders}+"}
-    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, wishlist_count=wishlist_count, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=current_user())
+    seller_stats = {"positive": "", "orders": f"{total_orders}+"}
+    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=current_user())
 
 @app.route("/product/<int:product_id>/review", methods=["POST"])
 def add_review(product_id):
@@ -1180,6 +1179,7 @@ with app.app_context():
             ("filter_data", "TEXT"),
             ("text_data", "TEXT"),
             ("shipment_fee", "FLOAT"),
+            ("material", "VARCHAR(100)"),
             ("shipping_time", "VARCHAR(100)"),
             ("old_price", "FLOAT"),
             ("created_at", "TIMESTAMP"),

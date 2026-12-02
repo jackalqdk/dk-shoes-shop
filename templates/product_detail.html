@@ -167,9 +167,9 @@ body{background:#fff;padding-bottom:150px}
 <!-- SHIPPING & SERVICE - ADMIN ONLY -->
 <div class="box">
 <b>🚚 Shipping & Service</b><br>
-{% if product.shipment_fee is defined and product.shipment_fee not in [None,''] %}Shipment Fee: ₦{{ "{:,.0f}".format(product.shipment_fee|float) }}<br>{% endif %}
-{% if product.delivery_time %}Shipping Time: {{ product.delivery_time }}<br>{% endif %}
-{% if not product.delivery_time and not (product.shipment_fee is defined and product.shipment_fee not in [None,'']) %}Shipping info will be shown by seller.<br>{% endif %}
+{% if product.shipment_fee and product.shipment_fee|float > 0 %}Shipment Fee: ₦{{ "{:,.0f}".format(product.shipment_fee|float) }}<br>{% endif %}
+{% if product.shipping_time %}Shipping Time: {{ product.shipping_time }}<br>{% elif product.delivery_time %}Shipping Time: {{ product.delivery_time }}<br>{% endif %}
+{% if not product.shipping_time and not product.delivery_time and not (product.shipment_fee and product.shipment_fee|float > 0) %}Shipment: Contact us on WhatsApp 0907 248 8838<br>{% endif %}
 <b>↩ Returns:</b> Free returns within 7 days
 </div>
 
@@ -197,7 +197,7 @@ body{background:#fff;padding-bottom:150px}
 <div class="box"><b>↩ Return Policy Details</b><br>Free returns within 7 days if product is not as described. Contact seller on WhatsApp 0907 248 8838.</div>
 
 <!-- SELLER PERFORMANCE -->
-<div class="box"><b>🏪 Seller Performance — DAN KABO MART</b><br>⭐ Positive Score: {{ seller_stats.positive if seller_stats else '98%' }} • 📦 Orders: {{ seller_stats.orders if seller_stats else '100+' }} • 💬 Chat Response: Fast<br>📍 Zoo Road, Amana Plaza, Kano</div>
+<div class="box"><b>🏪 Seller Performance — DAN KABO MART</b><br>{% if seller_stats and seller_stats.positive %}⭐ Positive Score: {{ seller_stats.positive }} • {% endif %}📦 Orders: {{ seller_stats.orders if seller_stats else '0+' }} • 💬 Chat Response: Fast<br>📍 Zoo Road, Amana Plaza, Kano</div>
 
 <!-- MATCHED PRODUCTS -->
 {% if related %}
@@ -269,7 +269,26 @@ function pickSize(b,s){selSize=s;document.getElementById('sizeError').style.disp
 function pickColor(b,c){selColor=c;document.querySelectorAll('.color-btn').forEach(function(x){x.classList.remove('color-picked')});b.classList.add('color-picked');syncHidden();}
 function syncHidden(){document.getElementById('selected_size_input').value=selSize;document.getElementById('buy_size').value=selSize;document.getElementById('selected_color_input').value=selColor;document.getElementById('buy_color').value=selColor;document.getElementById('qty_input').value=qty;document.getElementById('buy_qty').value=qty;document.getElementById('addr_input').value=addrType;document.getElementById('buy_addr').value=addrType;}
 function checkAll(f){var box=document.getElementById('sizeBox');if(box&&!selSize){document.getElementById('sizeError').style.display='block';return false;}syncHidden();return true;}
-function changeQty(d){qty=Math.max(0,qty+d);document.getElementById('qtyLabel').textContent=qty;if(qty===0){document.getElementById('qtyWrap').style.display='none';document.getElementById('addBtnWrap').style.display='block';qty=1;}syncHidden();if(qty>1){/* keep qty */} }
+function changeQty(d){
+  var oldQty = qty;
+  qty = Math.max(0, qty + d);
+  document.getElementById('qtyLabel').textContent = qty;
+  syncHidden();
+  if(qty === 0){
+    // Remove from cart on server
+    fetch("/remove-from-cart/{{ product.id }}", {method: "POST"}).then(function(){ location.reload(); });
+    return;
+  }
+  if(d > 0){
+    // + : add 1 more on server
+    var fd = new FormData(document.getElementById('cartForm'));
+    fd.set("quantity", "1");
+    fetch("/add-to-cart/{{ product.id }}", {method: "POST", body: fd}).then(function(){});
+  } else {
+    // - : remove 1 on server
+    fetch("/decrease-cart/{{ product.id }}", {method: "POST"}).then(function(){});
+  }
+}
 document.getElementById('cartForm').addEventListener('submit',function(){setTimeout(function(){document.getElementById('addBtnWrap').style.display='none';document.getElementById('qtyWrap').style.display='flex';document.getElementById('qtyLabel').textContent=qty;},300)});
 function toggleMore(b){var m=document.getElementById('moreBox');var o=m.classList.toggle('open');b.textContent=o?'Show Less ↑':'Show More ↓';}
 function toggleReviews(b){var box=document.getElementById('hiddenReviews');var o=box.classList.toggle('open');b.textContent=o?'🙈 Hide Reviews ↑':'👁 Show Reviews ↓';}

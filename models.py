@@ -11,9 +11,10 @@ class Product(db.Model):
     old_price = db.Column(db.Float, default=0)
     image = db.Column(db.String(500))
     size = db.Column(db.String(200))  # e.g "38,39,40,41" or "M,L,XL"
-    category = db.Column(db.String(100), default="Shoes")  # Main: Shoes, Bags, Wears...
+    category = db.Column(db.String(100), default="Fashion")  # Main: Fashion, Mobiles, Gaming...
     subcategory = db.Column(db.String(100), default="")  # Men, Women, Kids...
     brand = db.Column(db.String(100))
+    material = db.Column(db.String(100))
     delivery_time = db.Column(db.String(100), default="")
     color = db.Column(db.String(100))
     condition = db.Column(db.String(50))

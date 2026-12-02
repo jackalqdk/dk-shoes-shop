@@ -231,7 +231,9 @@ def add_to_wishlist(product_id):
         db.session.commit()
         flash(f"{product.name} added to wishlist!")
     else:
-        flash("Already in wishlist.")
+        db.session.delete(exists)
+        db.session.commit()
+        flash("Removed from wishlist.")
     return redirect(request.referrer or url_for("shop"))
 
 @app.route("/remove-from-wishlist/<int:product_id>", methods=["GET", "POST"])
@@ -477,6 +479,17 @@ def cart():
 @app.route("/add-to-cart/<int:product_id>", methods=["POST", "GET"])
 def add_to_cart(product_id):
     product = db.session.get(Product, product_id)
+    # Shop Now - buy only this product
+    _buy_now = request.form.get("buy_now", "") == "1"
+    try:
+        _qty = int(request.form.get("quantity", "1") or 1)
+    except Exception:
+        _qty = 1
+    if _qty < 1:
+        _qty = 1
+    if _buy_now:
+        session["cart"] = {}
+        session["cart_sizes"] = {}
     is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
     if not product:
         if is_ajax:
@@ -494,15 +507,27 @@ def add_to_cart(product_id):
         session["cart_sizes"] = sizes
         session.modified = True
     # --- END SIZE ---
+    # Save delivery choice from Product Details
+    if request.form.get("addr_type"):
+        session["delivery_addr_type"] = request.form.get("addr_type")
+    if request.form.get("delivery_address"):
+        session["delivery_address_choice"] = request.form.get("delivery_address")
+    if request.form.get("color"):
+        session.setdefault("cart_colors", {})[str(product_id)] = request.form.get("color")
+        session.modified = True
     cart_items = session.get("cart", {})
     key = str(product_id)
     try:
         quantity = int(cart_items.get(key, 0))
     except:
         quantity = 0
-    cart_items[key] = max(0, quantity) + 1
+    cart_items[key] = max(0, quantity) + _qty
     session["cart"] = cart_items
     session.modified = True
+    if _buy_now:
+        session["cart"] = cart_items
+        session.modified = True
+        return redirect(url_for("checkout"))
     if is_ajax:
         return jsonify({"success": True, "message": f"{product.name} added to your cart."})
     flash(f"{product.name} added to your cart.")
@@ -843,6 +868,8 @@ def admin_add_page(page):
         subcategory = request.form.get("subcategory", "").strip() or category
         brand = request.form.get("brand", "").strip()
         delivery_time = request.form.get("delivery_time", "").strip()
+        shipment_fee = request.form.get("shipment_fee", "").strip()
+        shipping_time = request.form.get("shipping_time", "").strip() or delivery_time
         color = request.form.get("color", "").strip()
         condition = request.form.get("condition", "New").strip()
         stock_text = request.form.get("stock", "1").strip()
@@ -877,7 +904,7 @@ def admin_add_page(page):
                 product.delivery_time = delivery_time
             except Exception:
                 pass
-            for _field, _val in [("color", color), ("condition", condition), ("stock", stock), ("fits_model", fits_model), ("flash_end", flash_end), ("crop_data", crop_data), ("filter_data", filter_data), ("text_data", text_data)]:
+            for _field, _val in [("color", color), ("condition", condition), ("stock", stock), ("fits_model", fits_model), ("flash_end", flash_end), ("crop_data", crop_data), ("filter_data", filter_data), ("text_data", text_data), ("shipment_fee", shipment_fee), ("shipping_time", shipping_time)]:
                 try:
                     setattr(product, _field, _val)
                 except Exception:
@@ -966,69 +993,8 @@ def admin():
 
 @app.route("/admin/edit/<int:product_id>", methods=["GET", "POST"])
 def edit_product(product_id):
-    if not is_admin():
-        if not current_user():
-            return redirect(url_for("login"))
-        return "Access denied: administrators only.", 403
-    product = db.session.get(Product, product_id)
-    if not product:
-        return "Product not found.", 404
-    if request.method == "POST":
-        name = request.form.get("name", "").strip()
-        description = request.form.get("description", "").strip()
-        price_text = request.form.get("price", "").strip()
-        old_price_text = request.form.get("old_price", "0").strip()
-        category = request.form.get("category", "Shoes").strip()
-        subcategory = request.form.get("subcategory", "").strip()
-        brand = request.form.get("brand", "").strip()
-        sizes = request.form.getlist("sizes")
-        size = ",".join(sizes) if sizes else request.form.get("size", "").strip()
-        image = request.files.get("image")
-        if not name or not price_text:
-            flash("Product name and price are required.")
-            return redirect(url_for("edit_product", product_id=product.id))
-        try:
-            price = float(price_text)
-            old_price = float(old_price_text) if old_price_text else 0
-            if price <= 0: raise ValueError
-        except ValueError:
-            flash("Enter a valid price greater than zero.")
-            return redirect(url_for("edit_product", product_id=product.id))
-        product.name = name
-        product.description = description
-        product.price = price
-        product.old_price = old_price
-        product.category = category
-        product.subcategory = subcategory
-        product.brand = brand
-        product.size = size
-        if image and image.filename:
-            filename = save_image(image)
-            if not filename:
-                flash("Use a JPG, JPEG, PNG, or WEBP image.")
-                return redirect(url_for("edit_product", product_id=product.id))
-            product.image = filename
-        extra_files = request.files.getlist('extra_images')
-        for f in extra_files:
-            if f and f.filename:
-                url = save_image(f)
-                if url:
-                    db.session.add(ProductImage(product_id=product.id, image_url=url))
-        try:
-            db.session.commit()
-            flash("Product updated successfully!")
-            # MULTIPLE PRODUCT EDIT - Save & Edit Next
-            if request.form.get("action") == "next":
-                nxt = Product.query.filter(Product.id > product.id).order_by(Product.id.asc()).first()
-                if nxt:
-                    return redirect(url_for("edit_product", product_id=nxt.id))
-                flash("That was the last product!")
-                return redirect(url_for("admin"))
-            return redirect(url_for("admin"))
-        except Exception:
-            db.session.rollback()
-            flash("Could not update the product.")
-    return render_template("edit_product.html", product=product)
+    # Old route removed - new Edit lives in /admin/edit-products hub
+    return redirect(url_for("admin_edit_hub"))
 
 @app.route("/admin/delete/<int:product_id>", methods=["POST"])
 def delete_product(product_id):
@@ -1140,9 +1106,25 @@ def product_detail(product_id):
     if reviews:
         avg_rating = sum(r.rating for r in reviews) / len(reviews)
     wishlist_count = 0
+    in_wishlist = False
     if session.get("user_id"):
         wishlist_count = Wishlist.query.filter_by(user_id=session["user_id"]).count()
-    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, wishlist_count=wishlist_count)
+        in_wishlist = Wishlist.query.filter_by(user_id=session["user_id"], product_id=product_id).first() is not None
+    # Matched - same category, not this product
+    related = Product.query.filter(Product.category == product.category, Product.id != product.id).order_by(Product.id.desc()).limit(8).all()
+    if not related:
+        related = Product.query.filter(Product.id != product.id).order_by(db.func.random()).limit(8).all()
+    # Customers Review Products - products that have reviews
+    reviewed_ids = [r[0] for r in db.session.query(Review.product_id).distinct().limit(20).all()]
+    reviewed_products = Product.query.filter(Product.id.in_(reviewed_ids), Product.id != product.id).limit(8).all() if reviewed_ids else []
+    if not reviewed_products:
+        reviewed_products = related
+    try:
+        total_orders = Order.query.count()
+    except Exception:
+        total_orders = 0
+    seller_stats = {"positive": "98%", "orders": f"{total_orders}+"}
+    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, wishlist_count=wishlist_count, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=current_user())
 
 @app.route("/product/<int:product_id>/review", methods=["POST"])
 def add_review(product_id):
@@ -1197,6 +1179,8 @@ with app.app_context():
             ("crop_data", "TEXT"),
             ("filter_data", "TEXT"),
             ("text_data", "TEXT"),
+            ("shipment_fee", "FLOAT"),
+            ("shipping_time", "VARCHAR(100)"),
             ("old_price", "FLOAT"),
             ("created_at", "TIMESTAMP"),
         ]
@@ -1344,6 +1328,10 @@ def admin_edit_save(pid):
     if hasattr(p, 'delivery_time'): p.delivery_time = request.form.get('delivery_time', '')
     if hasattr(p, 'fits_model'): p.fits_model = request.form.get('fits_model', '')
     if hasattr(p, 'flash_end'): p.flash_end = request.form.get('flash_end', '')
+    if hasattr(p, 'shipment_fee'):
+        try: p.shipment_fee = float(request.form.get('shipment_fee', p.shipment_fee or 0) or 0)
+        except Exception: pass
+    if hasattr(p, 'shipping_time'): p.shipping_time = request.form.get('shipping_time', '')
     # sizes - ticked boxes + manual
     sizes = request.form.getlist('sizes')
     manual = request.form.get('size', '').strip()

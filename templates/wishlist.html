@@ -29,10 +29,12 @@ body{background:#f1f1f2;padding-bottom:80px}
 .old-price{font-size:12px;color:#75757a;text-decoration:line-through}
 .disc{background:#f68b1e;color:#fff;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:800}
 .out-stock{color:#e53935;font-size:11px;font-weight:700;margin:4px 0}
-.delivery-left{text-align:left;margin:6px 0 0;font-size:11px;color:#555;line-height:1.6}
+.left-col{flex-shrink:0;width:110px;margin-left:6px}
+.left-col img{width:100px;height:100px;object-fit:cover;background:#f9f9f9;border-radius:8px}
+.delivery-left{text-align:left;margin:6px 0 0 2px;font-size:11px;color:#555;line-height:1.6}
 .delivery-left b{color:#000}
 .delivery-left .free{color:#0a8a3a;font-weight:800}
-.item-total-left{font-size:13px;font-weight:800;color:#000;margin-top:4px}
+.item-total-left{font-size:12px;font-weight:800;color:#000;margin-top:4px}
 .show-more-btn{border:none;background:none;color:#f68b1e;font-size:11px;font-weight:700;cursor:pointer;padding:0;margin-top:2px}
 .full-desc{display:none;font-size:11px;color:#888;line-height:1.5;margin-top:4px}
 .action-row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
@@ -64,6 +66,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 {% set is_out = (item.product.stock is defined and item.product.stock == 0) %}
 {% set r = ratings[item.product.id] if ratings is defined and item.product.id in ratings else 0 %}
 <div class="wishlist-item" id="wish-{{ item.product.id }}">
+<div class="left-col">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
 {% if item.product.image and item.product.image.startswith('http') %}
 <img src="{{ item.product.image }}" alt="{{ item.product.name }}">
@@ -73,6 +76,12 @@ body{background:#f1f1f2;padding-bottom:80px}
 <img src="https://via.placeholder.com/500" alt="{{ item.product.name }}">
 {% endif %}
 </a>
+<div class="delivery-left">
+Time: <b>{% if item.product.shipping_time or item.product.delivery_time %}{{ item.product.shipping_time or item.product.delivery_time }}{% else %}—{% endif %}</b><br>
+Fee: <b>{% if item.product.shipment_fee and item.product.shipment_fee > 0 %}₦{{ "{:,.0f}".format(item.product.shipment_fee) }}{% else %}<span class="free">Free</span>{% endif %}</b>
+</div>
+<div class="item-total-left">Total: ₦{{ "{:,.0f}".format(item.product.price * (cart_qty if cart_qty and cart_qty > 0 else 1) + (item.product.shipment_fee or 0)) }}</div>
+</div>
 <div class="item-info">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}" style="text-decoration:none;color:#333"><p class="item-name">{{ item.product.name }}</p></a>
 <p class="item-desc">{{ (item.product.description or item.product.name)[:80] }}{% if item.product.description and item.product.description|length > 80 %}...{% endif %}</p>
@@ -89,11 +98,6 @@ body{background:#f1f1f2;padding-bottom:80px}
 {% endif %}
 </div>
 {% if is_out %}<p class="out-stock">Out of stock</p>{% endif %}
-<div class="delivery-left">
-Time: <b>{% if item.product.shipping_time or item.product.delivery_time %}{{ item.product.shipping_time or item.product.delivery_time }}{% else %}—{% endif %}</b><br>
-Fee: <b>{% if item.product.shipment_fee and item.product.shipment_fee > 0 %}₦{{ "{:,.0f}".format(item.product.shipment_fee) }}{% else %}<span class="free">Free</span>{% endif %}</b>
-</div>
-<div class="item-total-left">Total: ₦{{ "{:,.0f}".format(item.product.price * (cart_qty if cart_qty and cart_qty > 0 else 1) + (item.product.shipment_fee or 0)) }}</div>
 <div class="action-row">
 <button type="button" class="remove-link" onclick="removeWish({{ item.product.id }}, this)">Remove</button>
 {% if not is_out %}

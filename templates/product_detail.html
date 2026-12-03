@@ -149,7 +149,7 @@ body{background:#fff;padding-bottom:135px}
 <!-- WISH + SHARE LEFT, STARS RIGHT -->
 <div class="rating-row">
 <div class="rate-left">
-<form method="POST" action="/add-to-wishlist/{{ product.id }}" style="margin:0"><button type="submit" class="mini-icon {% if in_wishlist %}on{% endif %}" title="Wishlist">{% if in_wishlist %}♥{% else %}♡{% endif %}</button></form>
+<form id="wishForm" method="POST" action="/add-to-wishlist/{{ product.id }}" style="margin:0"><button type="submit" id="wishBtn" class="mini-icon {% if in_wishlist %}on{% endif %}" title="Wishlist">{% if in_wishlist %}♥{% else %}♡{% endif %}</button></form>
 <button type="button" class="mini-icon" onclick="shareProduct()" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
 </div>
 <div class="rate-right">
@@ -168,7 +168,7 @@ body{background:#fff;padding-bottom:135px}
 {% if reviews %}{% for r in reviews %}<div class="review"><b style="color:#f68b1e">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</b> - {{ r.comment or "Good product!" }}</div>{% endfor %}
 {% else %}<p style="font-size:12px;color:#777">Not yet — no reviews posted. Be the first!</p>{% endif %}
 {% if session.get('user_id') %}
-<form method="POST" action="/product/{{ product.id }}/review" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+<form id="reviewForm" method="POST" action="/product/{{ product.id }}/review" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
 <select name="rating" required style="padding:9px;border:1px solid #ddd;border-radius:8px;font-size:12px"><option value="">Rate...</option><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select>
 <input type="text" name="comment" placeholder="Write your review..." style="flex:1;padding:9px;border:1px solid #ddd;border-radius:8px;min-width:150px;font-size:12px" required>
 <button type="submit" style="background:#f68b1e;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:700;cursor:pointer;font-size:12px">Post</button>
@@ -238,7 +238,7 @@ Shipment fee: {% if product.shipment_fee and product.shipment_fee|float > 0 %}�
 <!-- FOOTER - ONLY CONTACT + ADD TO CART -->
 <div class="sticky">
 <a href="tel:+2349072488838" class="contact-btn">📞 Contact</a>
-<form id="cartForm" method="POST" action="/add-to-cart/{{ product.id }}" style="flex:1;margin:0;display:flex;gap:6px;align-items:center" onsubmit="return checkAll(this)">
+<form id="cartForm" method="POST" action="/add-to-cart/{{ product.id }}" style="flex:1;margin:0;display:flex;gap:6px;align-items:center">
 <input type="hidden" name="size" id="selected_size_input" value="">
 <input type="hidden" name="color" id="selected_color_input" value="">
 <input type="hidden" name="quantity" id="qty_input" value="1">
@@ -267,33 +267,37 @@ function buildDots(){var d=document.getElementById('dots');d.innerHTML='';slides
 function showSlide(i){if(!slides.length)return;cur=(i+slides.length)%slides.length;document.getElementById('mainImage').src=slides[cur];document.querySelectorAll('.thumb').forEach(function(t,ix){t.classList.toggle('active',ix===cur)});buildDots();}
 function goSlide(i,e){if(e)e.stopPropagation();showSlide(i);}
 buildDots();
-function openFull(){document.getElementById('fullImage').src=slides[cur]||document.getElementById('mainImage').src;document.getElementById('fullscreen').classList.add('open');}
+var _swiped=false;
+function openFull(){if(_swiped){_swiped=false;return;}document.getElementById('fullImage').src=slides[cur]||document.getElementById('mainImage').src;document.getElementById('fullscreen').classList.add('open');}
 function closeFull(){document.getElementById('fullscreen').classList.remove('open');}
 function fullNext(e){if(e)e.stopPropagation();showSlide(cur+1);document.getElementById('fullImage').src=slides[cur];}
 function fullPrev(e){if(e)e.stopPropagation();showSlide(cur-1);document.getElementById('fullImage').src=slides[cur];}
-var mx=0;var _mw=document.querySelector('.main-wrap');if(_mw){_mw.addEventListener('touchstart',function(e){mx=e.touches[0].clientX},{passive:true});_mw.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-mx;if(dx<-50)showSlide(cur+1);if(dx>50)showSlide(cur-1);},{passive:true});}
+var mx=0;var _mw=document.querySelector('.main-wrap');if(_mw){_mw.addEventListener('touchstart',function(e){mx=e.touches[0].clientX},{passive:true});_mw.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-mx;if(dx<-50){_swiped=true;showSlide(cur+1);}if(dx>50){_swiped=true;showSlide(cur-1);}},{passive:true});}
 var sx=0;document.getElementById('fullscreen').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 document.getElementById('fullscreen').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(dx<-50)fullNext();if(dx>50)fullPrev();},{passive:true});
-var selSize='',selColor='',qty={{ cart_qty or 0 }},addrType='pickup';
-if(qty>0){document.addEventListener('DOMContentLoaded',function(){document.getElementById('addBtnWrap').style.display='none';document.getElementById('qtyWrap').style.display='flex';document.getElementById('qtyLabel').textContent=qty;});}
+var selSize='',selColor='',qty={{ cart_qty or 1 }},addrType='{{ delivery_addr_type or "pickup" }}';
+var _cartQty={{ cart_qty or 0 }};
+if(_cartQty>0){document.addEventListener('DOMContentLoaded',function(){document.getElementById('addBtnWrap').style.display='none';document.getElementById('qtyWrap').style.display='flex';document.getElementById('qtyLabel').textContent=_cartQty;});}
 function pickSize(b,s){selSize=s;document.getElementById('sizeError').style.display='none';document.querySelectorAll('.size-btn').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');syncHidden();}
 function pickColor(b,c){selColor=c;document.querySelectorAll('.color-btn').forEach(function(x){x.classList.remove('color-picked')});b.classList.add('color-picked');syncHidden();}
 function syncHidden(){document.getElementById('selected_size_input').value=selSize;document.getElementById('selected_color_input').value=selColor;document.getElementById('qty_input').value=qty;document.getElementById('addr_input').value=addrType;}
 function checkAll(f){var box=document.getElementById('sizeBox');if(box&&!selSize){document.getElementById('sizeError').style.display='block';return false;}syncHidden();return true;}
-function changeQty(d){qty=Math.max(0,qty+d);document.getElementById('qtyLabel').textContent=qty;syncHidden();if(qty===0){fetch("/remove-from-cart/{{ product.id }}",{method:"POST"}).then(function(){location.reload();});return;}if(d>0){var fd=new FormData(document.getElementById('cartForm'));fd.set("quantity","1");fetch("/add-to-cart/{{ product.id }}",{method:"POST",body:fd}).then(function(){});}else{fetch("/decrease-cart/{{ product.id }}",{method:"POST"}).then(function(){});}}
-document.getElementById('cartForm').addEventListener('submit',function(){setTimeout(function(){document.getElementById('addBtnWrap').style.display='none';document.getElementById('qtyWrap').style.display='flex';document.getElementById('qtyLabel').textContent=qty;},300)});
+function changeQty(d){if(d>0&&document.getElementById('sizeBox')&&!selSize){document.getElementById('sizeError').style.display='block';return;}qty=Math.max(0,qty+d);document.getElementById('qtyLabel').textContent=qty;syncHidden();if(qty===0){fetch("/remove-from-cart/{{ product.id }}",{method:"POST",headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){_cartQty=0;qty=1;document.getElementById('qtyWrap').style.display='none';document.getElementById('addBtnWrap').style.display='flex';});return;}if(d>0){var fd=new FormData(document.getElementById('cartForm'));fd.set("quantity","1");fetch("/add-to-cart/{{ product.id }}",{method:"POST",headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(){});}else{fetch("/decrease-cart/{{ product.id }}",{method:"POST",headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){});}}
+document.getElementById('cartForm').addEventListener('submit',function(e){e.preventDefault();if(!checkAll(this))return;var fd=new FormData(this);fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){document.getElementById('sizeError').style.display='block';return;}qty=Math.max(1,_cartQty+1);_cartQty=qty;document.getElementById('addBtnWrap').style.display='none';document.getElementById('qtyWrap').style.display='flex';document.getElementById('qtyLabel').textContent=qty;});});
 function toggleMore(b){var m=document.getElementById('moreBox');var o=m.classList.toggle('open');b.textContent=o?'Show Less ↑':'Show More ↓';}
 function toggleReviews(b){var box=document.getElementById('hiddenReviews');var o=box.classList.toggle('open');b.textContent=o?'Hide reviews':'Show reviews';}
 function money(n){return '₦'+Number(n).toLocaleString();}
 function pickAddr(t){addrType=t;document.getElementById('optPickup').classList.toggle('sel',t==='pickup');document.getElementById('optOwner').classList.toggle('sel',t==='owner');document.querySelectorAll('input[name="addr_type"]').forEach(function(r){r.checked=(r.parentElement.id==='opt'+(t==='pickup'?'Pickup':'Owner'))});document.getElementById('newAddr').style.display=(t==='owner')?'block':'none';updateDelivery();}
-function updateDelivery(){var d=document.getElementById('deliveryDetails');var fee=SHIP_FEE;var feeTxt=fee>0?money(fee):'Free';var timeTxt=SHIP_TIME||'';var total=PRICE+fee;if(addrType==='pickup'){d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';}else{var txt=(document.getElementById('f_name').value||'')+' • '+(document.getElementById('f_phone').value||'')+' • '+(document.getElementById('f_house').value||'')+' • '+(document.getElementById('f_state').value||'')+' • '+(document.getElementById('f_lga').value||'');d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Owner Address — '+txt+'<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value=txt;}syncHidden();}
+function updateDelivery(){var d=document.getElementById('deliveryDetails');var fee=SHIP_FEE;var feeTxt=fee>0?money(fee):'Free';var timeTxt=SHIP_TIME||'';var total=(PRICE+fee)*Math.max(1,qty);if(addrType==='pickup'){d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';}else{var txt=(document.getElementById('f_name').value||'')+' • '+(document.getElementById('f_phone').value||'')+' • '+(document.getElementById('f_house').value||'')+' • '+(document.getElementById('f_state').value||'')+' • '+(document.getElementById('f_lga').value||'');d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Owner Address — '+txt+'<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value=txt;}syncHidden();}
 function saveAddr(){updateDelivery();alert('Address saved for this order. It will be used in Checkout + Cart.');}
 var STATES=["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara","FCT - Abuja"];
 var LGAS={"Kano":["Dala","Fagge","Gwale","Kano Municipal","Kumbotso","Nasarawa","Tarauni","Ungogo","Wudil","Rano","Bichi","Gwarzo","Karaye","Dawakin Tofa","Minjibir","Gezawa","Gabasawa","Tofa","Rimin Gado","Bagwai","Shanono","Kunchi","Tsanyawa","Bebeji","Kiru","Kura","Madobi","Garun Mallam","Bunkure","Kibiya","Takai","Sumaila","Garko","Albasu","Ajingi","Gaya","Dambatta","Makoda"],"Lagos":["Ikeja","Lekki","Surulere","Yaba","Ikorodu","Epe","Badagry","Ibeju-Lekki"],"Abuja":["AMAC","Gwagwalada","Kuje","Bwari","Kwali","Abaji"]};
 var st=document.getElementById('f_state');STATES.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;st.appendChild(o);});
 function loadLGA(){var s=document.getElementById('f_state').value;var lg=document.getElementById('f_lga');lg.innerHTML='<option value="">Select Local Govt</option>';(LGAS[s]||["Central","North","South","East","West"]).forEach(function(l){var o=document.createElement('option');o.value=l;o.textContent=l;lg.appendChild(o);});}
+document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';});});
+var _rf=document.getElementById('reviewForm');if(_rf){_rf.addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(this);var rating=fd.get('rating');var comment=fd.get('comment');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(){var box=document.getElementById('hiddenReviews');var d=document.createElement('div');d.className='review';var stars='';for(var i=0;i<rating;i++)stars+='★';for(var i=rating;i<5;i++)stars+='☆';d.innerHTML='<b style="color:#f68b1e">'+stars+'</b> - '+comment;box.insertBefore(d,box.firstChild);_rf.reset();});});}
 function shareProduct(){var u=window.location.href;if(navigator.share){navigator.share({title:"{{ product.name }} - Dan Kabo Mart",url:u});}else{navigator.clipboard.writeText(u);alert("Link copied!");}}
-updateDelivery();
+if(addrType==='owner'){pickAddr('owner');}else{updateDelivery();}
 </script>
 </body>
 </html>

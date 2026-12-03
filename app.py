@@ -186,6 +186,9 @@ def save_image(image):
         image.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
         return filename
 
+def is_fetch():
+    return request.headers.get("X-Requested-With") == "XMLHttpRequest" or "application/json" in (request.headers.get("Accept") or "")
+
 def get_cart_products():
     cart_items = session.get("cart", {})
     products = []
@@ -230,6 +233,8 @@ def wishlist_page():
 def add_to_wishlist(product_id):
     user = current_user()
     if not user:
+        if is_fetch():
+            return jsonify({"success": False, "login": True}), 401
         flash("Please log in to save items.")
         return redirect(url_for("login"))
     product = db.session.get(Product, product_id)
@@ -240,11 +245,14 @@ def add_to_wishlist(product_id):
     if not exists:
         db.session.add(Wishlist(user_id=user.id, product_id=product_id))
         db.session.commit()
-        flash(f"{product.name} added to wishlist!")
+        added = True
     else:
         db.session.delete(exists)
         db.session.commit()
-        flash("Removed from wishlist.")
+        added = False
+    if is_fetch():
+        return jsonify({"success": True, "added": added})
+    flash(f"{product.name} added to wishlist!" if added else "Removed from wishlist.")
     return redirect(request.referrer or url_for("shop"))
 
 @app.route("/remove-from-wishlist/<int:product_id>", methods=["GET", "POST"])
@@ -503,7 +511,7 @@ def add_to_cart(product_id):
         session["cart_sizes"] = {}
         session["cart_colors"] = {}
         session["cart_shipment"] = {}
-    is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
+    is_ajax = is_fetch()
     if not product:
         if is_ajax:
             return jsonify({"success": False, "message": "Product not found."}), 404
@@ -512,6 +520,8 @@ def add_to_cart(product_id):
     # --- SIZE CHECK ---
     chosen_size = request.form.get("size", "").strip()
     if product.size and not chosen_size:
+        if is_fetch():
+            return jsonify({"success": False, "message": "Please select a size first!"}), 400
         flash("Please select a size first!")
         return redirect(url_for("product_detail", product_id=product_id))
     if chosen_size:
@@ -553,7 +563,7 @@ def add_to_cart(product_id):
         session["cart"] = cart_items
         session.modified = True
         return redirect(url_for("checkout"))
-    if is_ajax:
+    if is_ajax or is_fetch():
         return jsonify({"success": True, "message": f"{product.name} added to your cart."})
     flash(f"{product.name} added to your cart.")
     return redirect(request.referrer or url_for("shop"))
@@ -1192,15 +1202,24 @@ def product_detail(product_id):
     except Exception:
         total_orders = 0
     seller_stats = {"positive": "", "orders": f"{total_orders}+"}
-    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=current_user())
+    _cart_qty = 0
+    try:
+        _cart_qty = int(session.get("cart", {}).get(str(product_id), 0))
+    except:
+        _cart_qty = 0
+    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=current_user(), cart_qty=_cart_qty, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", ""))
 
 @app.route("/product/<int:product_id>/review", methods=["POST"])
 def add_review(product_id):
     if not session.get("user_id"):
+        if is_fetch():
+            return jsonify({"success": False, "login": True}), 401
         return redirect(url_for("login"))
     rating = int(request.form.get("rating", 0))
     comment = request.form.get("comment", "").strip()
     if rating < 1 or rating > 5:
+        if is_fetch():
+            return jsonify({"success": False}), 400
         return redirect(url_for("product_detail", product_id=product_id))
     existing = Review.query.filter_by(user_id=session["user_id"], product_id=product_id).first()
     if existing:
@@ -1210,6 +1229,8 @@ def add_review(product_id):
         new_review = Review(user_id=session["user_id"], product_id=product_id, rating=rating, comment=comment)
         db.session.add(new_review)
     db.session.commit()
+    if is_fetch():
+        return jsonify({"success": True, "rating": rating, "comment": comment})
     return redirect(url_for("product_detail", product_id=product_id))
 
 with app.app_context():

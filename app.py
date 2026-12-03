@@ -227,7 +227,11 @@ def wishlist_page():
         flash("Please log in to view your wishlist.")
         return redirect(url_for("login"))
     items = Wishlist.query.filter_by(user_id=user.id).order_by(Wishlist.id.desc()).all()
-    return render_template("wishlist.html", items=items)
+    ratings = {}
+    for it in items:
+        rs = Review.query.filter_by(product_id=it.product.id).all()
+        ratings[it.product.id] = round(sum(r.rating for r in rs) / len(rs), 1) if rs else 0
+    return render_template("wishlist.html", items=items, ratings=ratings)
 
 @app.route("/add-to-wishlist/<int:product_id>", methods=["GET", "POST"])
 def add_to_wishlist(product_id):
@@ -264,7 +268,9 @@ def remove_from_wishlist(product_id):
     if item:
         db.session.delete(item)
         db.session.commit()
-        flash("Removed from wishlist.")
+    if is_fetch():
+        return jsonify({"success": True})
+    flash("Removed from wishlist.")
     return redirect(url_for("wishlist_page"))
 
 @app.route("/")
@@ -521,7 +527,7 @@ def add_to_cart(product_id):
     chosen_size = request.form.get("size", "").strip()
     if product.size and not chosen_size:
         if is_fetch():
-            return jsonify({"success": False, "message": "Please select a size first!"}), 400
+            return jsonify({"success": False, "need_size": True, "message": "Please select a size first!"}), 400
         flash("Please select a size first!")
         return redirect(url_for("product_detail", product_id=product_id))
     if chosen_size:
@@ -582,6 +588,8 @@ def decrease_cart(product_id):
         cart_items[key] = qty - 1
     session["cart"] = cart_items
     session.modified = True
+    if is_fetch():
+        return jsonify({"success": True})
     return redirect(url_for("cart"))
 
 @app.route("/remove-from-cart/<int:product_id>", methods=["GET", "POST"])
@@ -593,6 +601,8 @@ def remove_from_cart(product_id):
     session.get("cart_shipment", {}).pop(str(product_id), None)
     session["cart"] = cart_items
     session.modified = True
+    if is_fetch():
+        return jsonify({"success": True})
     flash("Item removed from cart.")
     return redirect(url_for("cart"))
 

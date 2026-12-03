@@ -1,133 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>My Wishlist - Dan Kabo Mart</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Wishlist - Dan Kabo Mart</title>
 <style>
-* { box-sizing:border-box; }
-body { background:#f1f1f2; margin:0; font-family:Arial,sans-serif; padding-bottom:80px; }
-.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .kabo{color:white}
-.topbar .shop{color:#0a1a3a}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f1f2;padding-bottom:80px}
+.header{background:#fff;padding:8px 10px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.back{font-size:20px;text-decoration:none;color:#333}
+.search{flex:1;display:flex;background:#f1f1f2;border-radius:20px;padding:6px 10px}
+.search input{flex:1;border:none;outline:none;background:transparent;font-size:12px}
+.search button{border:none;background:none;font-size:15px;cursor:pointer}
 .wrap{max-width:900px;margin:12px auto;padding:0 10px}
-.wishlist-main { background:white; border-radius:12px; padding:14px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
-.wishlist-item { display:flex; gap:12px; padding:14px 0; border-bottom:1px solid #eee; position:relative; }
+.wishlist-main{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.wishlist-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
 .wishlist-item:last-child{border-bottom:none}
-.wishlist-item img { width:100px; height:100px; object-fit:cover; background:#f9f9f9; border-radius:8px; flex-shrink:0; }
-.item-info { flex:1; min-width:0; }
-.item-name { font-size:13px; line-height:1.4; margin:0 0 4px 0; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; color:#333; }
+.wishlist-item img{width:100px;height:100px;object-fit:cover;background:#f9f9f9;border-radius:8px;flex-shrink:0}
+.item-info{flex:1;min-width:0}
+.item-name{font-size:13px;line-height:1.4;margin:0 0 4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;color:#333}
 .item-desc{font-size:11px;color:#888;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;margin:0 0 6px}
-.ranks{font-size:11px;color:#f68b1e;margin:4px 0}
-.price-row { display:flex; align-items:center; gap:8px; margin:6px 0; flex-wrap:wrap; }
-.cur-price { font-weight:800; font-size:16px; color:#000; }
-.old-price { font-size:12px; color:#75757a; text-decoration:line-through; }
-.disc { background:#fef3e9; color:#f68b1e; font-size:11px; padding:2px 5px; border-radius:3px; font-weight:700; }
+.ranks{font-size:12px;color:#f68b1e;margin:4px 0}
+.ranks span{color:#777;font-size:11px}
+.price-row{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.cur-price{font-weight:800;font-size:16px;color:#000}
+.old-price{font-size:12px;color:#75757a;text-decoration:line-through}
+.disc{background:#f68b1e;color:#fff;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:800}
 .out-stock{color:#e53935;font-size:11px;font-weight:700;margin:4px 0}
-.action-row { display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap; }
-.remove-link { color:#f68b1e; font-size:12px; background:#fef3e9; border:1px solid #f68b1e; cursor:pointer; padding:8px 12px; border-radius:20px; font-weight:700; }
-.add-cart-btn { background:#f68b1e; color:white; border:none; padding:9px 18px; border-radius:20px; font-weight:800; font-size:12px; cursor:pointer; }
-.qty-box { display:flex; align-items:center; gap:0; border:1px solid #f68b1e; border-radius:20px; overflow:hidden; }
-.qty-box a, .qty-box button { width:32px; height:32px; display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:18px; font-weight:900; border:none; cursor:pointer; background:white; color:#f68b1e; }
-.qty-box .qty-num { width:35px; text-align:center; font-weight:800; font-size:13px; background:#fef3e9; height:32px; display:flex; align-items:center; justify-content:center; }
-.heart{position:absolute;top:10px;right:0;color:#e53935;font-size:20px}
-.empty-wishlist { text-align:center; padding:50px 15px; }
-.pages{display:flex;gap:6px;justify-content:center;margin-top:16px}
-.pages a{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #ddd;border-radius:6px;text-decoration:none;color:#333;font-size:13px;background:white}
-.pages a.active{background:#f68b1e;color:white;border-color:#f68b1e;font-weight:800}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
-.bottom-nav a.active{color:#f68b1e;font-weight:700}
-.bottom-nav span{font-size:22px;display:block;line-height:1}
+.action-row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.remove-link{color:#f68b1e;font-size:12px;background:#fef3e9;border:1px solid #f68b1e;cursor:pointer;padding:8px 12px;border-radius:20px;font-weight:700}
+.add-cart-btn{background:#f68b1e;color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block}
+.qty-box{display:flex;align-items:center;border:1px solid #f68b1e;border-radius:20px;overflow:hidden}
+.qty-box button{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;border:none;cursor:pointer;background:#fff;color:#f68b1e}
+.qty-box .qty-num{width:35px;text-align:center;font-weight:800;font-size:13px;background:#fef3e9;height:32px;display:flex;align-items:center;justify-content:center}
+.empty-wishlist{text-align:center;padding:50px 15px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:5px 0 7px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:10px;flex:1;padding:3px 0;border-radius:12px}
+.bottom-nav a.active{color:#f68b1e;font-weight:800;background:#fef3e9}
+.bottom-nav span{display:flex;justify-content:center;line-height:1;margin-bottom:2px}
+.bottom-nav span svg{width:22px;height:22px}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
-<header style="background:white; padding:10px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100;">
-<a href="/" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DAN KABO MART</a>
-<a href="/shop" style="text-decoration:none; color:#333; font-size:13px; font-weight:700;">Shop</a>
+<header class="header">
+<a href="javascript:history.back()" class="back">←</a>
+<form action="/shop" method="GET" class="search"><input type="text" name="q" placeholder="Search products..."><button type="submit">🔍</button></form>
 </header>
 <div class="wrap">
 <div class="wishlist-main">
-<h2 style="font-size:16px; margin:0 0 4px 0;">Wishlist ({{ items|length if items else 0 }})</h2>
-<p style="font-size:12px;color:#888;margin:0 0 10px;">{{ items|length if items else 0 }} items saved to your favorites</p>
+<h2 style="font-size:16px;margin:0 0 4px">Wishlist (<span id="wishCount">{{ items|length if items else 0 }}</span>)</h2>
+<p style="font-size:12px;color:#888;margin:0 0 10px"><span id="wishCount2">{{ items|length if items else 0 }}</span> items saved to your favorites</p>
 {% if items %}
 {% for item in items %}
 {% set cart_qty = session.get('cart', {}).get(item.product.id|string, 0) %}
 {% set is_out = (item.product.stock is defined and item.product.stock == 0) %}
-<div class="wishlist-item">
-<span class="heart">❤️</span>
+{% set r = ratings[item.product.id] if ratings is defined and item.product.id in ratings else 0 %}
+<div class="wishlist-item" id="wish-{{ item.product.id }}">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
 {% if item.product.image and item.product.image.startswith('http') %}
 <img src="{{ item.product.image }}" alt="{{ item.product.name }}">
 {% elif item.product.image %}
 <img src="{{ url_for('static', filename='images/' + item.product.image) }}" alt="{{ item.product.name }}">
 {% else %}
-<img src="{{ url_for('static', filename='images/no-image.png') }}" alt="{{ item.product.name }}">
+<img src="https://via.placeholder.com/500" alt="{{ item.product.name }}">
 {% endif %}
 </a>
 <div class="item-info">
-<a href="{{ url_for('product_detail', product_id=item.product.id) }}" style="text-decoration:none; color:#333;">
-<p class="item-name">{{ item.product.name }}</p>
-</a>
+<a href="{{ url_for('product_detail', product_id=item.product.id) }}" style="text-decoration:none;color:#333"><p class="item-name">{{ item.product.name }}</p></a>
 <p class="item-desc">{{ item.product.description if item.product.description else item.product.name }}</p>
-<p class="ranks">⭐⭐⭐⭐☆ (4.5)</p>
+<p class="ranks">{% if r and r > 0 %}{% for i in range(r|round|int) %}★{% endfor %}{% for i in range(5 - (r|round|int)) %}☆{% endfor %} <span>({{ r }})</span>{% else %}<span style="color:#999">Not yet rated</span>{% endif %}</p>
 <div class="price-row">
 <span class="cur-price">₦{{ "{:,.0f}".format(item.product.price) }}</span>
-<span class="old-price">₦{{ "{:,.0f}".format((item.product.price*1.4)|float) }}</span>
-<span class="disc">{{ ((item.product.price*0.4 / (item.product.price*1.4))*100)|int }}%</span>
+{% if item.product.old_price and item.product.old_price > item.product.price %}
+<span class="old-price">₦{{ "{:,.0f}".format(item.product.old_price) }}</span>
+<span class="disc">-{{ ((item.product.old_price - item.product.price) / item.product.old_price * 100)|int }}%</span>
+{% endif %}
 </div>
 {% if is_out %}<p class="out-stock">Out of stock</p>{% endif %}
 <div class="action-row">
-<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=item.product.id) }}">
-<button type="submit" class="remove-link">Remove</button>
-</form>
+<button type="button" class="remove-link" onclick="removeWish({{ item.product.id }}, this)">Remove</button>
 {% if not is_out %}
-{% if cart_qty and cart_qty > 0 %}
-<div class="qty-box">
-<form method="POST" action="{{ url_for('decrease_cart', product_id=item.product.id) }}" style="display:inline;"><button type="submit">−</button></form>
-<span class="qty-num">{{ cart_qty }}</span>
-<form method="POST" action="{{ url_for('add_to_cart', product_id=item.product.id) }}" style="display:inline;"><button type="submit">+</button></form>
+{% if item.product.size %}
+<a href="{{ url_for('product_detail', product_id=item.product.id) }}" class="add-cart-btn">Select Size →</a>
+{% elif cart_qty and cart_qty > 0 %}
+<div class="qty-box" id="qtybox-{{ item.product.id }}">
+<button type="button" onclick="changeQty({{ item.product.id }}, -1, this)">−</button>
+<span class="qty-num" id="qty-{{ item.product.id }}">{{ cart_qty }}</span>
+<button type="button" onclick="changeQty({{ item.product.id }}, 1, this)">+</button>
 </div>
 {% else %}
-<form method="POST" action="{{ url_for('add_to_cart', product_id=item.product.id) }}">
-<button type="submit" class="add-cart-btn">Add to Cart</button>
-</form>
+<button type="button" class="add-cart-btn" id="add-{{ item.product.id }}" onclick="addWishCart({{ item.product.id }}, this, '{{ item.product.shipment_fee or 0 }}', '{{ item.product.shipping_time or item.product.delivery_time or '' }}')">Add to Cart</button>
 {% endif %}
 {% endif %}
 </div>
 </div>
 </div>
 {% endfor %}
-<div class="pages"><a href="#" class="active">1</a><a href="#">2</a><a href="#">3</a></div>
 {% else %}
-<div class="empty-wishlist">
-<h2>Your wishlist is empty 😢</h2>
-<p style="font-size:13px; color:#777;">Save your favorite shoes here</p>
-<a href="{{ url_for('shop') }}" style="display:inline-block; margin-top:15px; padding:10px 20px; background:#f68b1e; color:white; text-decoration:none; border-radius:25px; font-weight:700;">Go Shopping</a>
+<div class="empty-wishlist" id="emptyBox">
+<h2>Your wishlist is empty</h2>
+<p style="font-size:13px;color:#777;margin-top:8px">Save your favorite products here</p>
+<a href="{{ url_for('shop') }}" style="display:inline-block;margin-top:15px;padding:10px 20px;background:#f68b1e;color:#fff;text-decoration:none;border-radius:25px;font-weight:700">Go Shopping</a>
 </div>
 {% endif %}
 </div>
 </div>
-<div style="text-align:center;padding:12px;font-size:12px;color:#888;">© 2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd.</div>
+<div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 Dan Kabo Mart</div>
 <nav class="bottom-nav">
-<a href="/"><span>🏠</span>Home</a>
-<a href="/categories"><span>📂</span>Categories</a>
-<a href="/shop"><span>🛍</span>Shop</a>
-<a href="/cart"><span>🛒</span>Cart</a>
-<a href="/account"><span>👤</span>Account</a>
+<a href="/"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>Home</a>
+<a href="/categories"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span>Categories</a>
+<a href="/shop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h15l-1.5 12h-12L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>Shop</a>
+<a href="/cart"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3h2l2.5 12h11L21 7H6"/></svg></span>Cart</a>
+<a href="/account"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span>Account</a>
 </nav>
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/static/sw.js');
-}
+function updateCount(d){var c1=document.getElementById('wishCount');var c2=document.getElementById('wishCount2');if(c1)c1.textContent=Number(c1.textContent)+d;if(c2)c2.textContent=Number(c2.textContent)+d;}
+function removeWish(id, btn){fetch('/remove-from-wishlist/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var el=document.getElementById('wish-'+id);if(el)el.remove();updateCount(-1);if(!document.querySelector('.wishlist-item')){location.reload();}});}
+function addWishCart(id, btn, fee, time){var fd=new FormData();fd.append('quantity','1');fd.append('shipment_fee',fee);fd.append('shipping_time',time);fd.append('addr_type','pickup');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){window.location.href='/product/'+id;return;}var box=document.createElement('div');box.className='qty-box';box.id='qtybox-'+id;box.innerHTML='<button type="button" onclick="changeQty('+id+',-1,this)">−</button><span class="qty-num" id="qty-'+id+'">1</span><button type="button" onclick="changeQty('+id+',1,this)">+</button>';btn.replaceWith(box);});}
+function changeQty(id, d, btn){var el=document.getElementById('qty-'+id);var q=Number(el.textContent)+d;if(q<=0){fetch('/remove-from-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var box=document.getElementById('qtybox-'+id);var b=document.createElement('button');b.className='add-cart-btn';b.textContent='Add to Cart';b.onclick=function(){addWishCart(id,b,'0','');};box.replaceWith(b);});return;}el.textContent=q;if(d>0){var fd=new FormData();fd.append('quantity','1');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd});}else{fetch('/decrease-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}});}}
 </script>
 </body>
 </html>

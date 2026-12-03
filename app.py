@@ -190,6 +190,7 @@ def get_cart_products():
     cart_items = session.get("cart", {})
     products = []
     total = 0
+    shipment_total = 0
     for product_id, quantity in cart_items.items():
         try:
             product_id = int(product_id)
@@ -203,9 +204,18 @@ def get_cart_products():
             subtotal = product.price * quantity
             cart_sizes = session.get("cart_sizes", {})
             cart_colors = session.get("cart_colors", {})
-            products.append({"product": product, "quantity": quantity, "subtotal": subtotal, "size": cart_sizes.get(str(product_id), ""), "color": cart_colors.get(str(product_id), "")})
+            cart_ship = session.get("cart_shipment", {})
+            ship_fee = 0
+            try:
+                ship_fee = float(getattr(product, "shipment_fee", 0) or 0)
+            except:
+                ship_fee = 0
+            ship_time = getattr(product, "shipping_time", "") or getattr(product, "delivery_time", "") or ""
+            products.append({"product": product, "quantity": quantity, "subtotal": subtotal, "size": cart_sizes.get(str(product_id), ""), "color": cart_colors.get(str(product_id), ""), "shipment_fee": ship_fee, "shipping_time": ship_time, "shipment_total": ship_fee * quantity})
             total += subtotal
-    return products, total
+            shipment_total += ship_fee * quantity
+    grand_total = total + shipment_total
+    return products, total, shipment_total, grand_total
 
 @app.route("/wishlist")
 def wishlist_page():
@@ -474,8 +484,8 @@ def categories():
 
 @app.route("/cart")
 def cart():
-    products, total = get_cart_products()
-    return render_template("cart.html", products=products, total=total)
+    products, total, shipment_total, grand_total = get_cart_products()
+    return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", "Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838"))
 
 @app.route("/add-to-cart/<int:product_id>", methods=["POST", "GET"])
 def add_to_cart(product_id):
@@ -491,6 +501,8 @@ def add_to_cart(product_id):
     if _buy_now:
         session["cart"] = {}
         session["cart_sizes"] = {}
+        session["cart_colors"] = {}
+        session["cart_shipment"] = {}
     is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
     if not product:
         if is_ajax:
@@ -514,8 +526,20 @@ def add_to_cart(product_id):
     if request.form.get("delivery_address"):
         session["delivery_address_choice"] = request.form.get("delivery_address")
     if request.form.get("color"):
-        session.setdefault("cart_colors", {})[str(product_id)] = request.form.get("color")
+        _cc = session.get("cart_colors", {})
+        _cc[str(product_id)] = request.form.get("color")
+        session["cart_colors"] = _cc
         session.modified = True
+    # Save shipment fee + time from Product Details / Admin
+    try:
+        _sf = float(request.form.get("shipment_fee", "") or getattr(product, "shipment_fee", 0) or 0)
+    except:
+        _sf = 0
+    _st = request.form.get("shipping_time", "") or getattr(product, "shipping_time", "") or getattr(product, "delivery_time", "") or ""
+    _cs = session.get("cart_shipment", {})
+    _cs[str(product_id)] = {"fee": _sf, "time": _st}
+    session["cart_shipment"] = _cs
+    session.modified = True
     cart_items = session.get("cart", {})
     key = str(product_id)
     try:
@@ -542,6 +566,8 @@ def decrease_cart(product_id):
     if qty <= 1:
         cart_items.pop(key, None)
         session.get("cart_sizes", {}).pop(key, None)
+        session.get("cart_colors", {}).pop(key, None)
+        session.get("cart_shipment", {}).pop(key, None)
     else:
         cart_items[key] = qty - 1
     session["cart"] = cart_items
@@ -553,6 +579,8 @@ def remove_from_cart(product_id):
     cart_items = session.get("cart", {})
     cart_items.pop(str(product_id), None)
     session.get("cart_sizes", {}).pop(str(product_id), None)
+    session.get("cart_colors", {}).pop(str(product_id), None)
+    session.get("cart_shipment", {}).pop(str(product_id), None)
     session["cart"] = cart_items
     session.modified = True
     flash("Item removed from cart.")
@@ -560,7 +588,7 @@ def remove_from_cart(product_id):
 
 @app.route("/checkout", methods=["GET", "POST"])
 def checkout():
-    products, total = get_cart_products()
+    products, total, shipment_total, grand_total = get_cart_products()
     if not products:
         flash("Your cart is empty.")
         return redirect(url_for("shop"))
@@ -573,14 +601,15 @@ def checkout():
         payment_method = request.form.get("payment_method", "pay_on_delivery")
         if not name or not phone or not address:
             flash("Please complete all delivery details.")
-            return render_template("checkout.html", products=products, total=total)
+            return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", ""))
         session['delivery_name'] = name
         session['delivery_phone'] = phone
         session['delivery_email'] = email
         session['delivery_address'] = address + ", " + city
         session['delivery_type'] = request.form.get("delivery_type", "door")
         session['payment_method'] = payment_method
-        session['cart_total'] = total
+        session['cart_total'] = grand_total
+        session['shipment_total'] = shipment_total
         if payment_method == "pay_on_delivery":
             user = current_user()
             order = Order(
@@ -589,18 +618,20 @@ def checkout():
                 phone=phone,
                 address=address + ", " + city,
                 payment_method='Pay on Delivery',
-                items=str({k: {"qty": v, "size": session.get("cart_sizes", {}).get(str(k), "")} for k, v in session.get('cart', {}).items()}),
-                total=total
+                items=str({k: {"qty": v, "size": session.get("cart_sizes", {}).get(str(k), ""), "color": session.get("cart_colors", {}).get(str(k), ""), "shipment_fee": session.get("cart_shipment", {}).get(str(k), {}).get("fee", 0), "shipping_time": session.get("cart_shipment", {}).get(str(k), {}).get("time", "")} for k, v in session.get('cart', {}).items()}),
+                total=grand_total
             )
             db.session.add(order)
             db.session.commit()
             session['cart'] = {}
             session.pop('cart_sizes', None)
+            session.pop('cart_colors', None)
+            session.pop('cart_shipment', None)
             session.modified = True
             flash("Order placed! Pay on delivery. Thank you!")
             return redirect(url_for("orders"))
         return redirect(url_for("payment_page"))
-    return render_template("checkout.html", products=products, total=total)
+    return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", ""))
 
 @app.route("/payment", methods=["GET", "POST"])
 def payment_page():
@@ -610,12 +641,13 @@ def payment_page():
         session['delivery_email'] = request.form.get('email', '')
         session['delivery_address'] = request.form.get('address', '')
         session['delivery_type'] = request.form.get('delivery_type', 'door')
-    products, total = get_cart_products()
+    products, total, shipment_total, grand_total = get_cart_products()
     if not products:
         flash("Your cart is empty.")
         return redirect(url_for("shop"))
-    session['cart_total'] = total
-    return render_template("payment.html", products=products, total=total)
+    session['cart_total'] = grand_total
+    session['shipment_total'] = shipment_total
+    return render_template("payment.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total)
 
 @app.route('/paystack/callback')
 def paystack_callback():
@@ -631,7 +663,7 @@ def paystack_callback():
             name = session.get('delivery_name', 'Customer')
             phone = session.get('delivery_phone', '')
             address = session.get('delivery_address', '')
-            products, total = get_cart_products()
+            products, total, shipment_total, grand_total = get_cart_products()
             user = current_user()
             order = Order(
                 user_id=user.id if user else None,
@@ -639,13 +671,15 @@ def paystack_callback():
                 phone=phone,
                 address=address,
                 payment_method='Paystack - Paid',
-                items=str({k: {"qty": v, "size": session.get("cart_sizes", {}).get(str(k), "")} for k, v in session.get('cart', {}).items()}),
-                total=total
+                items=str({k: {"qty": v, "size": session.get("cart_sizes", {}).get(str(k), ""), "color": session.get("cart_colors", {}).get(str(k), ""), "shipment_fee": session.get("cart_shipment", {}).get(str(k), {}).get("fee", 0)} for k, v in session.get('cart', {}).items()}),
+                total=grand_total
             )
             db.session.add(order)
             db.session.commit()
             session['cart'] = {}
             session.pop('cart_sizes', None)
+            session.pop('cart_colors', None)
+            session.pop('cart_shipment', None)
             session.pop('cart_total', None)
             session.modified = True
             flash(f"Payment successful! Ref: {reference}", 'success')
@@ -701,11 +735,19 @@ def login():
         if user and check_password_hash(user.password, password):
             saved_cart = session.get("cart", {})
             saved_sizes = session.get("cart_sizes", {})
+            saved_colors = session.get("cart_colors", {})
+            saved_ship = session.get("cart_shipment", {})
+            saved_addr_type = session.get("delivery_addr_type", "pickup")
+            saved_addr_choice = session.get("delivery_address_choice", "")
             session.clear()
             session.permanent = True
             session["user_id"] = user.id
             session["cart"] = saved_cart
             session["cart_sizes"] = saved_sizes
+            session["cart_colors"] = saved_colors
+            session["cart_shipment"] = saved_ship
+            session["delivery_addr_type"] = saved_addr_type
+            session["delivery_address_choice"] = saved_addr_choice
             session.modified = True
             flash("Login successful.")
             return redirect('/privacy?popup=1')
@@ -801,9 +843,17 @@ def profile():
 def logout():
     saved_cart = session.get("cart", {})
     saved_sizes = session.get("cart_sizes", {})
+    saved_colors = session.get("cart_colors", {})
+    saved_ship = session.get("cart_shipment", {})
+    saved_addr_type = session.get("delivery_addr_type", "pickup")
+    saved_addr_choice = session.get("delivery_address_choice", "")
     session.clear()
     session["cart"] = saved_cart
     session["cart_sizes"] = saved_sizes
+    session["cart_colors"] = saved_colors
+    session["cart_shipment"] = saved_ship
+    session["delivery_addr_type"] = saved_addr_type
+    session["delivery_address_choice"] = saved_addr_choice
     flash("You have logged out.")
     return redirect(url_for("home"))
 
@@ -833,11 +883,17 @@ def orders():
                     if p:
                         # qty can be 2 OR {"qty":2, "size":"42"}
                         size = ""
+                        color = ""
+                        ship_fee = 0
+                        ship_time = ""
                         q = qty
                         if isinstance(qty, dict):
                             q = qty.get("qty", 1)
                             size = qty.get("size", "")
-                        plist.append({"product": p, "qty": int(q), "subtotal": p.price * int(q), "size": size})
+                            color = qty.get("color", "")
+                            ship_fee = qty.get("shipment_fee", 0) or 0
+                            ship_time = qty.get("shipping_time", "") or ""
+                        plist.append({"product": p, "qty": int(q), "subtotal": p.price * int(q), "size": size, "color": color, "shipment_fee": ship_fee, "shipping_time": ship_time})
         except:
             pass
         order_products[o.id] = plist
@@ -868,6 +924,7 @@ def admin_add_page(page):
         category = request.form.get("category", "Fashion").strip()
         subcategory = request.form.get("subcategory", "").strip() or category
         brand = request.form.get("brand", "").strip()
+        material = request.form.get("material", "").strip()
         delivery_time = request.form.get("delivery_time", "").strip()
         shipment_fee = request.form.get("shipment_fee", "").strip()
         shipping_time = request.form.get("shipping_time", "").strip() or delivery_time
@@ -905,7 +962,11 @@ def admin_add_page(page):
                 product.delivery_time = delivery_time
             except Exception:
                 pass
-            for _field, _val in [("color", color), ("condition", condition), ("stock", stock), ("fits_model", fits_model), ("flash_end", flash_end), ("crop_data", crop_data), ("filter_data", filter_data), ("text_data", text_data), ("shipment_fee", shipment_fee), ("shipping_time", shipping_time)]:
+            try:
+                _ship_fee = float(shipment_fee) if str(shipment_fee).strip() else 0
+            except:
+                _ship_fee = 0
+            for _field, _val in [("color", color), ("condition", condition), ("stock", stock), ("fits_model", fits_model), ("flash_end", flash_end), ("crop_data", crop_data), ("filter_data", filter_data), ("text_data", text_data), ("shipment_fee", _ship_fee), ("shipping_time", shipping_time), ("material", material)]:
                 try:
                     setattr(product, _field, _val)
                 except Exception:
@@ -1080,11 +1141,19 @@ def google_callback():
             db.session.commit()
         saved_cart = session.get("cart", {})
         saved_sizes = session.get("cart_sizes", {})
+        saved_colors = session.get("cart_colors", {})
+        saved_ship = session.get("cart_shipment", {})
+        saved_addr_type = session.get("delivery_addr_type", "pickup")
+        saved_addr_choice = session.get("delivery_address_choice", "")
         session.clear()
         session.permanent = True
         session["user_id"] = user.id
         session["cart"] = saved_cart
         session["cart_sizes"] = saved_sizes
+        session["cart_colors"] = saved_colors
+        session["cart_shipment"] = saved_ship
+        session["delivery_addr_type"] = saved_addr_type
+        session["delivery_address_choice"] = saved_addr_choice
         session.modified = True
         flash("You signed in with Google successfully.")
         return redirect('/privacy?popup=1')
@@ -1102,7 +1171,7 @@ def apple_login():
 @app.route("/product/<int:product_id>")
 def product_detail(product_id):
     product = Product.query.get_or_404(product_id)
-    reviews = Review.query.filter_by(product_id=product_id).order_by(Review.created_at.desc()).all()
+    reviews = Review.query.filter_by(product_id=product_id).order_by(Review.created_at.asc()).all()
     avg_rating = 0
     if reviews:
         avg_rating = sum(r.rating for r in reviews) / len(reviews)
@@ -1296,6 +1365,8 @@ def admin_edit_page(page):
             'delivery_time': getattr(p, 'delivery_time', '') or '',
             'fits_model': getattr(p, 'fits_model', '') or '',
             'flash_end': getattr(p, 'flash_end', '') or '',
+            'shipment_fee': getattr(p, 'shipment_fee', 0) or 0,
+            'shipping_time': getattr(p, 'shipping_time', '') or getattr(p, 'delivery_time', '') or '',
             'size': getattr(p, 'size', '') or '',
             'category': p.category or '',
             'subcategory': getattr(p, 'subcategory', '') or p.category or '',

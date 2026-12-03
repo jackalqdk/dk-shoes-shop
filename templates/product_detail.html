@@ -106,7 +106,7 @@ body{background:#fff;padding-bottom:135px}
 
 <h1 class="prod-name">{{ product.name }}</h1>
 <p class="desc">{{ product.description or "Quality product from Dan Kabo Mart. Durable and stylish. Perfect for everyday use." }}</p>
-{% if product.brand or product.condition or product.stock is not none or product.color or product.fits_model or product.flash_end %}
+{% if product.brand or product.condition or product.stock is not none or product.color or product.fits_model or product.flash_end or product.material %}
 <button class="showmore" onclick="toggleMore(this)">Show More ↓</button>
 <div class="more-box" id="moreBox">
 {% if product.brand %}<div><b>Brand:</b> {{ product.brand }}</div>{% endif %}
@@ -115,6 +115,9 @@ body{background:#fff;padding-bottom:135px}
 {% if product.color %}<div><b>Color:</b> {{ product.color }}</div>{% endif %}
 {% if product.fits_model %}<div><b>Fits / Model:</b> {{ product.fits_model }}</div>{% endif %}
 {% if product.flash_end %}<div><b>Flash Ends:</b> {{ product.flash_end }}</div>{% endif %}
+{% if product.material %}<div><b>Material:</b> {{ product.material }}</div>{% endif %}
+{% if product.shipping_time or product.delivery_time %}<div><b>Shipment Time:</b> {{ product.shipping_time or product.delivery_time }}</div>{% endif %}
+{% if product.shipment_fee %}<div><b>Shipment Fee:</b> ₦{{ "{:,.0f}".format(product.shipment_fee|float) }}</div>{% endif %}
 </div>
 {% endif %}
 
@@ -144,7 +147,7 @@ body{background:#fff;padding-bottom:135px}
 <!-- RATINGS + WISH + SHARE ON LEFT SIDE OF RATINGS -->
 <div class="rating-row">
 {% if reviews %}
-<span class="rating-stars">{% for i in range(reviews[0].rating) %}★{% endfor %}{% for i in range(5 - reviews[0].rating) %}☆{% endfor %}</span>
+<span class="rating-stars">{% for i in range(avg_rating|round|int) %}★{% endfor %}{% for i in range(5 - (avg_rating|round|int)) %}☆{% endfor %}</span>
 <span class="rating-count">({{ reviews|length }})</span>
 {% else %}
 <span class="rating-stars" style="color:#999;font-size:12px">Not yet rated</span>
@@ -256,16 +259,17 @@ var SHIP_TIME="{{ product.shipping_time or product.delivery_time or '' }}";
 var PRICE={{ product.price or 0 }};
 function buildDots(){var d=document.getElementById('dots');d.innerHTML='';slides.forEach(function(_,i){var s=document.createElement('span');if(i===cur)s.className='on';d.appendChild(s)});}
 function showSlide(i){if(!slides.length)return;cur=(i+slides.length)%slides.length;document.getElementById('mainImage').src=slides[cur];document.querySelectorAll('.thumb').forEach(function(t,ix){t.classList.toggle('active',ix===cur)});buildDots();}
-function goSlide(i,e){if(e)e.stopPropagation();showSlide(i);restart();}
-function restart(){clearInterval(timer);timer=setInterval(function(){showSlide(cur+1)},5000);}
-buildDots();restart();
+function goSlide(i,e){if(e)e.stopPropagation();showSlide(i);}
+buildDots();
 function openFull(){document.getElementById('fullImage').src=slides[cur]||document.getElementById('mainImage').src;document.getElementById('fullscreen').classList.add('open');}
 function closeFull(){document.getElementById('fullscreen').classList.remove('open');}
 function fullNext(e){if(e)e.stopPropagation();showSlide(cur+1);document.getElementById('fullImage').src=slides[cur];}
 function fullPrev(e){if(e)e.stopPropagation();showSlide(cur-1);document.getElementById('fullImage').src=slides[cur];}
+var mx=0;var _mw=document.querySelector('.main-wrap');if(_mw){_mw.addEventListener('touchstart',function(e){mx=e.touches[0].clientX},{passive:true});_mw.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-mx;if(dx<-50)showSlide(cur+1);if(dx>50)showSlide(cur-1);},{passive:true});}
 var sx=0;document.getElementById('fullscreen').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 document.getElementById('fullscreen').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(dx<-50)fullNext();if(dx>50)fullPrev();},{passive:true});
-var selSize='',selColor='',qty=1,addrType='pickup';
+var selSize='',selColor='',qty={{ cart_qty or 0 }},addrType='pickup';
+if(qty>0){document.addEventListener('DOMContentLoaded',function(){document.getElementById('addBtnWrap').style.display='none';document.getElementById('qtyWrap').style.display='flex';document.getElementById('qtyLabel').textContent=qty;});}
 function pickSize(b,s){selSize=s;document.getElementById('sizeError').style.display='none';document.querySelectorAll('.size-btn').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');syncHidden();}
 function pickColor(b,c){selColor=c;document.querySelectorAll('.color-btn').forEach(function(x){x.classList.remove('color-picked')});b.classList.add('color-picked');syncHidden();}
 function syncHidden(){document.getElementById('selected_size_input').value=selSize;document.getElementById('selected_color_input').value=selColor;document.getElementById('qty_input').value=qty;document.getElementById('addr_input').value=addrType;}
@@ -284,8 +288,6 @@ var st=document.getElementById('f_state');STATES.forEach(function(s){var o=docum
 function loadLGA(){var s=document.getElementById('f_state').value;var lg=document.getElementById('f_lga');lg.innerHTML='<option value="">Select Local Govt</option>';(LGAS[s]||["Central","North","South","East","West"]).forEach(function(l){var o=document.createElement('option');o.value=l;o.textContent=l;lg.appendChild(o);});}
 function shareProduct(){var u=window.location.href;if(navigator.share){navigator.share({title:"{{ product.name }} - Dan Kabo Mart",url:u});}else{navigator.clipboard.writeText(u);alert("Link copied!");}}
 updateDelivery();
-setInterval(function(){var r=document.getElementById('matchedRow');if(r)r.scrollLeft+=150;if(r&&r.scrollLeft+r.clientWidth>=r.scrollWidth)r.scrollLeft=0;},5000);
-setInterval(function(){var r=document.getElementById('reviewRow');if(r)r.scrollLeft+=150;if(r&&r.scrollLeft+r.clientWidth>=r.scrollWidth)r.scrollLeft=0;},6000);
 </script>
 </body>
 </html>

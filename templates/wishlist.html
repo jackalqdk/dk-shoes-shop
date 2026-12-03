@@ -29,6 +29,12 @@ body{background:#f1f1f2;padding-bottom:80px}
 .old-price{font-size:12px;color:#75757a;text-decoration:line-through}
 .disc{background:#f68b1e;color:#fff;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:800}
 .out-stock{color:#e53935;font-size:11px;font-weight:700;margin:4px 0}
+.delivery-left{text-align:left;margin:6px 0 0;font-size:11px;color:#555;line-height:1.6}
+.delivery-left b{color:#000}
+.delivery-left .free{color:#0a8a3a;font-weight:800}
+.item-total-left{font-size:13px;font-weight:800;color:#000;margin-top:4px}
+.show-more-btn{border:none;background:none;color:#f68b1e;font-size:11px;font-weight:700;cursor:pointer;padding:0;margin-top:2px}
+.full-desc{display:none;font-size:11px;color:#888;line-height:1.5;margin-top:4px}
 .action-row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
 .remove-link{color:#f68b1e;font-size:12px;background:#fef3e9;border:1px solid #f68b1e;cursor:pointer;padding:8px 12px;border-radius:20px;font-weight:700}
 .add-cart-btn{background:#f68b1e;color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block}
@@ -69,7 +75,11 @@ body{background:#f1f1f2;padding-bottom:80px}
 </a>
 <div class="item-info">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}" style="text-decoration:none;color:#333"><p class="item-name">{{ item.product.name }}</p></a>
-<p class="item-desc">{{ item.product.description if item.product.description else item.product.name }}</p>
+<p class="item-desc">{{ (item.product.description or item.product.name)[:80] }}{% if item.product.description and item.product.description|length > 80 %}...{% endif %}</p>
+{% if item.product.description and item.product.description|length > 80 %}
+<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More ▾</button>
+<p class="full-desc">{{ item.product.description }}</p>
+{% endif %}
 <p class="ranks">{% if r and r > 0 %}{% for i in range(r|round|int) %}★{% endfor %}{% for i in range(5 - (r|round|int)) %}☆{% endfor %} <span>({{ r }})</span>{% else %}<span style="color:#999">Not yet rated</span>{% endif %}</p>
 <div class="price-row">
 <span class="cur-price">₦{{ "{:,.0f}".format(item.product.price) }}</span>
@@ -79,6 +89,11 @@ body{background:#f1f1f2;padding-bottom:80px}
 {% endif %}
 </div>
 {% if is_out %}<p class="out-stock">Out of stock</p>{% endif %}
+<div class="delivery-left">
+Time: <b>{% if item.product.shipping_time or item.product.delivery_time %}{{ item.product.shipping_time or item.product.delivery_time }}{% else %}—{% endif %}</b><br>
+Fee: <b>{% if item.product.shipment_fee and item.product.shipment_fee > 0 %}₦{{ "{:,.0f}".format(item.product.shipment_fee) }}{% else %}<span class="free">Free</span>{% endif %}</b>
+</div>
+<div class="item-total-left">Total: ₦{{ "{:,.0f}".format(item.product.price * (cart_qty if cart_qty and cart_qty > 0 else 1) + (item.product.shipment_fee or 0)) }}</div>
 <div class="action-row">
 <button type="button" class="remove-link" onclick="removeWish({{ item.product.id }}, this)">Remove</button>
 {% if not is_out %}
@@ -120,6 +135,13 @@ function updateCount(d){var c1=document.getElementById('wishCount');var c2=docum
 function removeWish(id, btn){fetch('/remove-from-wishlist/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var el=document.getElementById('wish-'+id);if(el)el.remove();updateCount(-1);if(!document.querySelector('.wishlist-item')){document.querySelector('.wishlist-main').innerHTML='<div class="empty-wishlist"><h2>Your wishlist is empty</h2><p style="font-size:13px;color:#777;margin-top:8px">Save your favorite products here</p><a href="/shop" style="display:inline-block;margin-top:15px;padding:10px 20px;background:#f68b1e;color:#fff;text-decoration:none;border-radius:25px;font-weight:700">Go Shopping</a></div>';}});}
 function addWishCart(id, btn, fee, time){var fd=new FormData();fd.append('quantity','1');fd.append('shipment_fee',fee);fd.append('shipping_time',time);fd.append('addr_type','pickup');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){window.location.href='/product/'+id;return;}var box=document.createElement('div');box.className='qty-box';box.id='qtybox-'+id;box.innerHTML='<button type="button" onclick="changeQty('+id+',-1,this)">−</button><span class="qty-num" id="qty-'+id+'">1</span><button type="button" onclick="changeQty('+id+',1,this)">+</button>';btn.replaceWith(box);});}
 function changeQty(id, d, btn){var el=document.getElementById('qty-'+id);var q=Number(el.textContent)+d;if(q<=0){fetch('/remove-from-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var box=document.getElementById('qtybox-'+id);var b=document.createElement('button');b.className='add-cart-btn';b.textContent='Add to Cart';b.onclick=function(){addWishCart(id,b,'0','');};box.replaceWith(b);});return;}el.textContent=q;if(d>0){var fd=new FormData();fd.append('quantity','1');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd});}else{fetch('/decrease-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}});}}
+function toggleDesc(btn){
+var full = btn.nextElementSibling;
+if(!full) return;
+var open = full.style.display === 'block';
+full.style.display = open ? 'none' : 'block';
+btn.textContent = open ? 'Show More ▾' : 'Show Less ▴';
+}
 </script>
 </body>
 </html>

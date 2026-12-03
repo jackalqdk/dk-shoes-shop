@@ -41,7 +41,9 @@ body{background:#fff;padding-bottom:135px}
 .err{color:red;font-size:11px;display:none;margin-top:5px}
 .box{background:#f9f9f9;border-radius:8px;padding:10px;margin-top:11px;font-size:12px;line-height:1.8}
 .box b{color:#333}
-.rating-row{display:flex;align-items:center;gap:8px;margin:8px 0 2px;flex-wrap:wrap}
+.rating-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px;flex-wrap:wrap}
+.rate-left{display:flex;align-items:center;gap:10px}
+.rate-right{display:flex;align-items:center;gap:6px}
 .rating-stars{color:#f68b1e;font-size:15px;letter-spacing:1px}
 .rating-count{font-size:11px;color:#777}
 .mini-icon{width:32px;height:32px;border-radius:50%;border:1px solid #f68b1e;background:#fff;color:#f68b1e;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -144,16 +146,20 @@ body{background:#fff;padding-bottom:135px}
 </div>
 {% endif %}
 
-<!-- RATINGS + WISH + SHARE ON LEFT SIDE OF RATINGS -->
+<!-- WISH + SHARE LEFT, STARS RIGHT -->
 <div class="rating-row">
+<div class="rate-left">
+<form method="POST" action="/add-to-wishlist/{{ product.id }}" style="margin:0"><button type="submit" class="mini-icon {% if in_wishlist %}on{% endif %}" title="Wishlist">{% if in_wishlist %}♥{% else %}♡{% endif %}</button></form>
+<button type="button" class="mini-icon" onclick="shareProduct()" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
+</div>
+<div class="rate-right">
 {% if reviews %}
 <span class="rating-stars">{% for i in range(avg_rating|round|int) %}★{% endfor %}{% for i in range(5 - (avg_rating|round|int)) %}☆{% endfor %}</span>
 <span class="rating-count">({{ reviews|length }})</span>
 {% else %}
 <span class="rating-stars" style="color:#999;font-size:12px">Not yet rated</span>
 {% endif %}
-<form method="POST" action="/add-to-wishlist/{{ product.id }}" style="margin:0"><button type="submit" class="mini-icon {% if in_wishlist %}on{% endif %}" title="Wishlist">{% if in_wishlist %}♥{% else %}♡{% endif %}</button></form>
-<button type="button" class="mini-icon" onclick="shareProduct()" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
+</div>
 </div>
 
 <div class="reviews">
@@ -174,7 +180,7 @@ body{background:#fff;padding-bottom:135px}
 <!-- SHIPMENT & SERVICE -->
 <div class="box">
 <b>Shipment & Service</b><br>
-Shipment time: {% if product.shipping_time %}{{ product.shipping_time }}{% elif product.delivery_time %}{{ product.delivery_time }}{% else %}Ask on WhatsApp{% endif %}<br>
+Shipment time: {% if product.shipping_time %}{{ product.shipping_time }}{% elif product.delivery_time %}{{ product.delivery_time }}{% endif %}<br>
 Shipment fee: {% if product.shipment_fee and product.shipment_fee|float > 0 %}₦{{ "{:,.0f}".format(product.shipment_fee|float) }}{% else %}Free{% endif %}<br>
 <b>Returns:</b> Free returns within 7 days
 </div>
@@ -280,7 +286,7 @@ function toggleMore(b){var m=document.getElementById('moreBox');var o=m.classLis
 function toggleReviews(b){var box=document.getElementById('hiddenReviews');var o=box.classList.toggle('open');b.textContent=o?'Hide reviews':'Show reviews';}
 function money(n){return '₦'+Number(n).toLocaleString();}
 function pickAddr(t){addrType=t;document.getElementById('optPickup').classList.toggle('sel',t==='pickup');document.getElementById('optOwner').classList.toggle('sel',t==='owner');document.querySelectorAll('input[name="addr_type"]').forEach(function(r){r.checked=(r.parentElement.id==='opt'+(t==='pickup'?'Pickup':'Owner'))});document.getElementById('newAddr').style.display=(t==='owner')?'block':'none';updateDelivery();}
-function updateDelivery(){var d=document.getElementById('deliveryDetails');var fee=SHIP_FEE;var feeTxt=fee>0?money(fee):'Free';var timeTxt=SHIP_TIME||'Ask on WhatsApp';var total=PRICE+fee;if(addrType==='pickup'){d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';}else{var txt=(document.getElementById('f_name').value||'')+' • '+(document.getElementById('f_phone').value||'')+' • '+(document.getElementById('f_house').value||'')+' • '+(document.getElementById('f_state').value||'')+' • '+(document.getElementById('f_lga').value||'');d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Owner Address — '+txt+'<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value=txt;}syncHidden();}
+function updateDelivery(){var d=document.getElementById('deliveryDetails');var fee=SHIP_FEE;var feeTxt=fee>0?money(fee):'Free';var timeTxt=SHIP_TIME||'';var total=PRICE+fee;if(addrType==='pickup'){d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';}else{var txt=(document.getElementById('f_name').value||'')+' • '+(document.getElementById('f_phone').value||'')+' • '+(document.getElementById('f_house').value||'')+' • '+(document.getElementById('f_state').value||'')+' • '+(document.getElementById('f_lga').value||'');d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Owner Address — '+txt+'<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value=txt;}syncHidden();}
 function saveAddr(){updateDelivery();alert('Address saved for this order. It will be used in Checkout + Cart.');}
 var STATES=["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara","FCT - Abuja"];
 var LGAS={"Kano":["Dala","Fagge","Gwale","Kano Municipal","Kumbotso","Nasarawa","Tarauni","Ungogo","Wudil","Rano","Bichi","Gwarzo","Karaye","Dawakin Tofa","Minjibir","Gezawa","Gabasawa","Tofa","Rimin Gado","Bagwai","Shanono","Kunchi","Tsanyawa","Bebeji","Kiru","Kura","Madobi","Garun Mallam","Bunkure","Kibiya","Takai","Sumaila","Garko","Albasu","Ajingi","Gaya","Dambatta","Makoda"],"Lagos":["Ikeja","Lekki","Surulere","Yaba","Ikorodu","Epe","Badagry","Ibeju-Lekki"],"Abuja":["AMAC","Gwagwalada","Kuje","Bwari","Kwali","Abaji"]};

@@ -190,35 +190,44 @@ def is_fetch():
     return request.headers.get("X-Requested-With") == "XMLHttpRequest" or "application/json" in (request.headers.get("Accept") or "")
 
 def get_cart_products():
-    cart_items = session.get("cart", {})
+    cart_items = session.get("cart", {}) or {}
     products = []
     total = 0
     shipment_total = 0
-    for product_id, quantity in cart_items.items():
+    cart_sizes = session.get("cart_sizes", {}) or {}
+    cart_colors = session.get("cart_colors", {}) or {}
+    for product_id, quantity in list(cart_items.items()):
         try:
-            product_id = int(product_id)
-            quantity = int(quantity)
+            pid = int(product_id)
+            qty = int(quantity)
         except:
             continue
-        if quantity < 1:
+        if qty < 1:
             continue
-        product = db.session.get(Product, product_id)
-        if product:
-            subtotal = product.price * quantity
-            cart_sizes = session.get("cart_sizes", {})
-            cart_colors = session.get("cart_colors", {})
-            cart_ship = session.get("cart_shipment", {})
+        try:
+            product = db.session.get(Product, pid)
+        except Exception:
+            db.session.rollback()
+            continue
+        if not product:
+            continue
+        try:
+            price = float(product.price or 0)
+        except:
+            price = 0
+        try:
+            ship_fee = float(getattr(product, "shipment_fee", 0) or 0)
+        except:
             ship_fee = 0
-            try:
-                ship_fee = float(getattr(product, "shipment_fee", 0) or 0)
-            except:
-                ship_fee = 0
+        try:
             ship_time = getattr(product, "shipping_time", "") or getattr(product, "delivery_time", "") or ""
-            products.append({"product": product, "quantity": quantity, "subtotal": subtotal, "size": cart_sizes.get(str(product_id), ""), "color": cart_colors.get(str(product_id), ""), "shipment_fee": ship_fee, "shipping_time": ship_time, "shipment_total": ship_fee * quantity})
-            total += subtotal
-            shipment_total += ship_fee * quantity
-    grand_total = total + shipment_total
-    return products, total, shipment_total, grand_total
+        except:
+            ship_time = ""
+        subtotal = price * qty
+        products.append({"product": product, "quantity": qty, "subtotal": subtotal, "size": cart_sizes.get(str(pid), ""), "color": cart_colors.get(str(pid), ""), "shipment_fee": ship_fee, "shipping_time": ship_time, "shipment_total": ship_fee * qty})
+        total += subtotal
+        shipment_total += ship_fee * qty
+    return products, total, shipment_total, total + shipment_total
 
 @app.route("/wishlist")
 def wishlist_page():
@@ -498,7 +507,12 @@ def categories():
 
 @app.route("/cart")
 def cart():
-    products, total, shipment_total, grand_total = get_cart_products()
+    try:
+        products, total, shipment_total, grand_total = get_cart_products()
+    except Exception as e:
+        print("CART ERROR:", e)
+        db.session.rollback()
+        products, total, shipment_total, grand_total = [], 0, 0, 0
     return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", "Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838"))
 
 @app.route("/add-to-cart/<int:product_id>", methods=["POST", "GET"])

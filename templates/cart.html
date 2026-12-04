@@ -103,7 +103,7 @@ Fee: <b>{% if item.shipment_fee and item.shipment_fee > 0 %}₦{{ "{:,.0f}".form
 <button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More ▾</button>
 <p class="full-desc">{{ item.product.description }}</p>
 {% endif %}
-{% if item.product.stock is defined and item.product.stock == 0 %}<p class="stock out">Out of stock</p>{% else %}<p class="stock">In Stock</p>{% endif %}
+<p class="stock">In Stock</p>
 {% if item.size %}<span class="size-badge">Size: {{ item.size }}</span>{% endif %}
 {% if item.color %}<span class="color-badge">Color: {{ item.color }}</span>{% endif %}
 <div class="price-row">

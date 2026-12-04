@@ -189,6 +189,18 @@ def save_image(image):
 def is_fetch():
     return request.headers.get("X-Requested-With") == "XMLHttpRequest" or "application/json" in (request.headers.get("Accept") or "")
 
+def parse_shipping_days(text):
+    import re as _re2
+    if not text:
+        return 0
+    nums = _re2.findall(r"\d+", str(text))
+    if not nums:
+        return 0
+    try:
+        return int(max(nums, key=lambda x: int(x)))
+    except:
+        return 0
+
 def get_cart_products():
     cart_items = session.get("cart", {}) or {}
     products = []
@@ -196,6 +208,11 @@ def get_cart_products():
     shipment_total = 0
     cart_sizes = session.get("cart_sizes", {}) or {}
     cart_colors = session.get("cart_colors", {}) or {}
+    cart_addr = session.get("cart_address", {}) or {}
+    # Group delivery: highest fee per address group, once. Pickup = FREE
+    groups = {}
+    max_days = 0
+    max_time_text = "—"
     for product_id, quantity in list(cart_items.items()):
         try:
             pid = int(product_id)
@@ -223,10 +240,38 @@ def get_cart_products():
             ship_time = getattr(product, "shipping_time", "") or getattr(product, "delivery_time", "") or ""
         except:
             ship_time = ""
+        days = parse_shipping_days(ship_time)
+        if days > max_days:
+            max_days = days
+            max_time_text = ship_time or "—"
+        # Per-product address — saved from Product Details
+        a = cart_addr.get(str(pid), {}) or {}
+        if isinstance(a, str):
+            a = {"type": a}
+        addr_type = a.get("type", session.get("delivery_addr_type", "pickup") or "pickup")
+        addr_label = a.get("label", "")
+        if not addr_label:
+            if addr_type == "pickup":
+                addr_label = "My Pickup"
+            elif addr_type == "owner":
+                addr_label = "My Address"
+            elif addr_type == "new":
+                addr_label = "New Address"
+            else:
+                addr_label = "My Pickup"
+                addr_type = "pickup"
+        # Group key: pickup = one group, owner = one group, custom = its full address
+        group_key = "pickup" if addr_type == "pickup" else ("owner" if addr_type == "owner" else ("custom:" + (a.get("address", "") or addr_label)))
+        if group_key == "pickup":
+            groups[group_key] = 0
+        else:
+            if group_key not in groups or ship_fee > groups[group_key]:
+                groups[group_key] = ship_fee
         subtotal = price * qty
-        products.append({"product": product, "quantity": qty, "subtotal": subtotal, "size": cart_sizes.get(str(pid), ""), "color": cart_colors.get(str(pid), ""), "shipment_fee": ship_fee, "shipping_time": ship_time, "shipment_total": ship_fee * qty})
+        products.append({"product": product, "quantity": qty, "subtotal": subtotal, "size": cart_sizes.get(str(pid), ""), "color": cart_colors.get(str(pid), ""), "shipment_fee": ship_fee, "shipping_time": ship_time, "shipping_days": days, "shipment_total": ship_fee * qty, "delivery_addr": addr_type if addr_type in ("pickup", "owner") else group_key, "delivery_addr_label": addr_label})
         total += subtotal
-        shipment_total += ship_fee * qty
+    for k, v in groups.items():
+        shipment_total += v
     return products, total, shipment_total, total + shipment_total
 
 @app.route("/wishlist")
@@ -531,6 +576,7 @@ def add_to_cart(product_id):
         session["cart_sizes"] = {}
         session["cart_colors"] = {}
         session["cart_shipment"] = {}
+        session["cart_address"] = {}
     is_ajax = is_fetch()
     if not product:
         if is_ajax:
@@ -539,7 +585,8 @@ def add_to_cart(product_id):
         return redirect(url_for("shop"))
     # --- SIZE CHECK ---
     chosen_size = request.form.get("size", "").strip()
-    if product.size and not chosen_size:
+    _already_in_cart = str(product_id) in (session.get("cart", {}) or {})
+    if product.size and not chosen_size and not _already_in_cart:
         if is_fetch():
             return jsonify({"success": False, "need_size": True, "message": "Please select a size first!"}), 400
         flash("Please select a size first!")
@@ -550,11 +597,20 @@ def add_to_cart(product_id):
         session["cart_sizes"] = sizes
         session.modified = True
     # --- END SIZE ---
-    # Save delivery choice from Product Details
-    if request.form.get("addr_type"):
-        session["delivery_addr_type"] = request.form.get("addr_type")
-    if request.form.get("delivery_address"):
-        session["delivery_address_choice"] = request.form.get("delivery_address")
+    # Save delivery choice from Product Details - PER PRODUCT
+    _addr_type = (request.form.get("addr_type") or "").strip()
+    _addr_text = (request.form.get("delivery_address") or "").strip()
+    if _addr_type:
+        session["delivery_addr_type"] = _addr_type
+        if _addr_text:
+            session["delivery_address_choice"] = _addr_text
+        _ca = session.get("cart_address", {}) or {}
+        _label = "My Pickup" if _addr_type == "pickup" else ("My Address" if _addr_type == "owner" else ("New Address" if _addr_type == "new" else "My Pickup"))
+        _ca[str(product_id)] = {"type": _addr_type, "label": _label, "address": _addr_text}
+        session["cart_address"] = _ca
+        session.modified = True
+    elif _addr_text:
+        session["delivery_address_choice"] = _addr_text
     if request.form.get("color"):
         _cc = session.get("cart_colors", {})
         _cc[str(product_id)] = request.form.get("color")
@@ -598,6 +654,7 @@ def decrease_cart(product_id):
         session.get("cart_sizes", {}).pop(key, None)
         session.get("cart_colors", {}).pop(key, None)
         session.get("cart_shipment", {}).pop(key, None)
+        session.get("cart_address", {}).pop(key, None)
     else:
         cart_items[key] = qty - 1
     session["cart"] = cart_items
@@ -613,6 +670,7 @@ def remove_from_cart(product_id):
     session.get("cart_sizes", {}).pop(str(product_id), None)
     session.get("cart_colors", {}).pop(str(product_id), None)
     session.get("cart_shipment", {}).pop(str(product_id), None)
+    session.get("cart_address", {}).pop(str(product_id), None)
     session["cart"] = cart_items
     session.modified = True
     if is_fetch():
@@ -623,9 +681,20 @@ def remove_from_cart(product_id):
 @app.route("/save-delivery", methods=["POST"])
 def save_delivery():
     j = request.get_json() or {}
-    session["delivery_addr_type"] = j.get("addr_type", "pickup")
-    session["delivery_address_choice"] = j.get("delivery_address", "")
+    _t = j.get("addr_type", "pickup") or "pickup"
+    _addr = j.get("delivery_address", "") or ""
+    session["delivery_addr_type"] = _t
+    if _addr:
+        session["delivery_address_choice"] = _addr
     session.modified = True
+    # Top 3 boxes in Cart: apply this address to ALL products in cart
+    if j.get("apply_to_all"):
+        _ca = {}
+        _label = "My Pickup" if _t == "pickup" else ("My Address" if _t == "owner" else "New Address")
+        for _pid in list((session.get("cart", {}) or {}).keys()):
+            _ca[str(_pid)] = {"type": _t, "label": _label, "address": _addr}
+        session["cart_address"] = _ca
+        session.modified = True
     return jsonify({"success": True})
 
 @app.route("/checkout", methods=["GET", "POST"])
@@ -669,6 +738,7 @@ def checkout():
             session.pop('cart_sizes', None)
             session.pop('cart_colors', None)
             session.pop('cart_shipment', None)
+            session.pop('cart_address', None)
             session.modified = True
             flash("Order placed! Pay on delivery. Thank you!")
             return redirect(url_for("orders"))
@@ -722,6 +792,7 @@ def paystack_callback():
             session.pop('cart_sizes', None)
             session.pop('cart_colors', None)
             session.pop('cart_shipment', None)
+            session.pop('cart_address', None)
             session.pop('cart_total', None)
             session.modified = True
             flash(f"Payment successful! Ref: {reference}", 'success')
@@ -779,6 +850,7 @@ def login():
             saved_sizes = session.get("cart_sizes", {})
             saved_colors = session.get("cart_colors", {})
             saved_ship = session.get("cart_shipment", {})
+            saved_cart_addr = session.get("cart_address", {})
             saved_addr_type = session.get("delivery_addr_type", "pickup")
             saved_addr_choice = session.get("delivery_address_choice", "")
             session.clear()
@@ -788,6 +860,7 @@ def login():
             session["cart_sizes"] = saved_sizes
             session["cart_colors"] = saved_colors
             session["cart_shipment"] = saved_ship
+            session["cart_address"] = saved_cart_addr
             session["delivery_addr_type"] = saved_addr_type
             session["delivery_address_choice"] = saved_addr_choice
             session.modified = True
@@ -887,6 +960,7 @@ def logout():
     saved_sizes = session.get("cart_sizes", {})
     saved_colors = session.get("cart_colors", {})
     saved_ship = session.get("cart_shipment", {})
+    saved_cart_addr = session.get("cart_address", {})
     saved_addr_type = session.get("delivery_addr_type", "pickup")
     saved_addr_choice = session.get("delivery_address_choice", "")
     session.clear()
@@ -894,6 +968,7 @@ def logout():
     session["cart_sizes"] = saved_sizes
     session["cart_colors"] = saved_colors
     session["cart_shipment"] = saved_ship
+    session["cart_address"] = saved_cart_addr
     session["delivery_addr_type"] = saved_addr_type
     session["delivery_address_choice"] = saved_addr_choice
     flash("You have logged out.")
@@ -1185,6 +1260,7 @@ def google_callback():
         saved_sizes = session.get("cart_sizes", {})
         saved_colors = session.get("cart_colors", {})
         saved_ship = session.get("cart_shipment", {})
+        saved_cart_addr = session.get("cart_address", {})
         saved_addr_type = session.get("delivery_addr_type", "pickup")
         saved_addr_choice = session.get("delivery_address_choice", "")
         session.clear()
@@ -1194,6 +1270,7 @@ def google_callback():
         session["cart_sizes"] = saved_sizes
         session["cart_colors"] = saved_colors
         session["cart_shipment"] = saved_ship
+        session["cart_address"] = saved_cart_addr
         session["delivery_addr_type"] = saved_addr_type
         session["delivery_address_choice"] = saved_addr_choice
         session.modified = True

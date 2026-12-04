@@ -249,19 +249,19 @@ def get_cart_products():
         if isinstance(a, str):
             a = {"type": a}
         addr_type = a.get("type", session.get("delivery_addr_type", "pickup") or "pickup")
+        if addr_type not in ("pickup", "owner"):
+            addr_type = "pickup"
         addr_label = a.get("label", "")
         if not addr_label:
             if addr_type == "pickup":
                 addr_label = "My Pickup"
             elif addr_type == "owner":
                 addr_label = "My Address"
-            elif addr_type == "new":
-                addr_label = "New Address"
             else:
                 addr_label = "My Pickup"
                 addr_type = "pickup"
         # Group key: pickup = one group, owner = one group, custom = its full address
-        group_key = "pickup" if addr_type == "pickup" else ("owner" if addr_type == "owner" else ("custom:" + (a.get("address", "") or addr_label)))
+        group_key = "pickup" if addr_type == "pickup" else "owner"
         if group_key == "pickup":
             groups[group_key] = 0
         else:
@@ -585,7 +585,9 @@ def cart():
         matched_items = Product.query.filter(~Product.id.in_(_cart_ids)).order_by(db.func.random()).limit(8).all() if _cart_ids else Product.query.order_by(db.func.random()).limit(8).all()
     except Exception:
         matched_items = []
-    return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", "Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838"), wishlist_items=wishlist_items, recent_items=recent_items, matched_items=matched_items)
+    _u2 = current_user()
+    _owner_addr2 = (getattr(_u2, "address", "") or "").strip() if _u2 else ""
+    return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", "Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838"), wishlist_items=wishlist_items, recent_items=recent_items, matched_items=matched_items, owner_address=_owner_addr2)
 
 @app.route("/add-to-cart/<int:product_id>", methods=["POST", "GET"])
 def add_to_cart(product_id):
@@ -654,13 +656,15 @@ def add_to_cart(product_id):
         return redirect(url_for("product_detail", product_id=product_id))
     # Save delivery choice from Product Details - PER PRODUCT
     _addr_type = (request.form.get("addr_type") or "").strip()
+    if _addr_type not in ("pickup", "owner"):
+        _addr_type = "pickup"
     _addr_text = (request.form.get("delivery_address") or "").strip()
     if _addr_type:
         session["delivery_addr_type"] = _addr_type
         if _addr_text:
             session["delivery_address_choice"] = _addr_text
         _ca = session.get("cart_address", {}) or {}
-        _label = "My Pickup" if _addr_type == "pickup" else ("My Address" if _addr_type == "owner" else ("New Address" if _addr_type == "new" else "My Pickup"))
+        _label = "My Pickup" if _addr_type == "pickup" else "My Address"
         _ca[str(product_id)] = {"type": _addr_type, "label": _label, "address": _addr_text}
         session["cart_address"] = _ca
         session.modified = True
@@ -745,7 +749,9 @@ def save_delivery():
     # Top 3 boxes in Cart: apply this address to ALL products in cart
     if j.get("apply_to_all"):
         _ca = {}
-        _label = "My Pickup" if _t == "pickup" else ("My Address" if _t == "owner" else "New Address")
+        if _t not in ("pickup", "owner"):
+            _t = "pickup"
+        _label = "My Pickup" if _t == "pickup" else "My Address"
         for _pid in list((session.get("cart", {}) or {}).keys()):
             _ca[str(_pid)] = {"type": _t, "label": _label, "address": _addr}
         session["cart_address"] = _ca
@@ -1143,9 +1149,11 @@ def admin_add_page(page):
             stock = int(stock_text) if stock_text else 1
         except:
             stock = 1
-    sizes = request.form.getlist('sizes')
-    manual = request.form.get('size', '').strip()    sizes = request.form.getlist('sizes')
-    manual = request.form.get('size', '').strip()
+        _sizes = [s.strip() for s in request.form.getlist('sizes') if s and s.strip()]
+        _manual = request.form.get('size', '').strip()
+        if _manual and _manual not in _sizes:
+            _sizes.append(_manual)
+        size = ",".join(_sizes)
         image = request.files.get("image")
         if not name or not price_text:
             flash("Product name and price are required.")
@@ -1414,7 +1422,9 @@ def product_detail(product_id):
         _cart_qty = int(session.get("cart", {}).get(str(product_id), 0))
     except:
         _cart_qty = 0
-    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=current_user(), cart_qty=_cart_qty, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", ""))
+    _u = current_user()
+    _owner_addr = (getattr(_u, "address", "") or "").strip() if _u else ""
+    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=_u, cart_qty=_cart_qty, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", ""), owner_address=_owner_addr)
 
 @app.route("/product/<int:product_id>/review", methods=["POST"])
 def add_review(product_id):

@@ -15,15 +15,11 @@ body{background:#f1f1f2;padding-bottom:155px}
 .search input{flex:1;border:none;outline:none;background:transparent;font-size:12px}
 .search button{border:none;background:none;font-size:15px;cursor:pointer}
 .container{max-width:900px;margin:12px auto;padding:0 10px}
-/* TOP 3 ADDRESS BOXES */
 .addr-top{display:flex;gap:8px;margin-bottom:12px}
 .addr-box{flex:1;background:#fff;border:2px solid #eee;border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;font-size:11px;line-height:1.4}
 .addr-box b{display:block;font-size:12px;margin-bottom:2px}
 .addr-box.active{border-color:#f68b1e;background:#fef3e9}
 .addr-box small{color:#777}
-.new-addr-box{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;display:none}
-.new-addr-box select,.new-addr-box input{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;margin-top:6px;font-size:13px}
-.new-addr-box button{width:100%;background:#f68b1e;color:#fff;border:none;padding:10px;border-radius:20px;font-weight:800;margin-top:8px;cursor:pointer}
 .summary-top{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:12px}
 .summary-top h2{font-size:22px;margin-bottom:2px}
 .summary-top p{font-size:12px;color:#777}
@@ -63,12 +59,10 @@ body{background:#f1f1f2;padding-bottom:155px}
 .color-badge{display:inline-block;background:#f1f1f2;color:#333;font-size:11px;font-weight:700;padding:4px 10px;border-radius:15px;margin:3px 0}
 .price-row{font-weight:800;font-size:16px;margin:5px 0}
 .old-price{font-size:12px;color:#999;text-decoration:line-through;font-weight:400}
-/* BOXED REMOVE / - / + */
 .qty-row{display:flex;align-items:center;gap:8px;margin-top:8px}
 .qty-box{width:32px;height:32px;border:1.5px solid #ddd;background:#fff;border-radius:8px;cursor:pointer;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
 .qty-num{width:40px;height:32px;border:1.5px solid #ddd;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:#fff}
 .remove-box{border:1.5px solid #ff3b30;color:#ff3b30;background:#fff;border-radius:8px;padding:0 12px;height:32px;font-size:12px;font-weight:800;cursor:pointer}
-/* RIGHT SIDE */
 .right-col{width:105px;flex-shrink:0;text-align:right;border-left:1px solid #f0f0f0;padding-left:10px}
 .right-col small{font-size:11px;color:#555;line-height:1.6;display:block}
 .right-col .free{color:#0a8a3a;font-weight:800}
@@ -110,19 +104,11 @@ body{background:#f1f1f2;padding-bottom:155px}
 </header>
 <div class="container">
 {% if products or wishlist_items or recent_items or matched_items %}
-<!-- 3 ADDRESS BOXES IN ONE LINE -->
+<!-- 2 ADDRESS BOXES IN ONE LINE -->
 <div class="addr-top">
 <div class="addr-box" id="box-pickup" onclick="selectTopAddress('pickup')"><b>📍 My Pickup</b><small>Zoo Road, Amana Plaza<br>FREE</small></div>
 <div class="addr-box" id="box-owner" onclick="selectTopAddress('owner')"><b>🏠 My Address</b><small>{{ (delivery_address_choice or 'From your account')[:28] }}</small></div>
-<div class="addr-box" id="box-new" onclick="selectTopAddress('new')"><b>➕ New Address</b><small>Add optional<br>address</small></div>
 </div>
-<div class="new-addr-box" id="newAddrBox">
-<select id="stateSel"><option value="Kano">Kano</option><option value="Kaduna">Kaduna</option><option value="Abuja">Abuja</option><option value="Lagos">Lagos</option><option value="Katsina">Katsina</option><option value="Jigawa">Jigawa</option><option value="Bauchi">Bauchi</option><option value="Plateau">Plateau</option><option value="Borno">Borno</option><option value="Sokoto">Sokoto</option></select>
-<input id="lgaInp" placeholder="LGA">
-<input id="addrInp" placeholder="Full address">
-<button type="button" onclick="applyNewAddress()">Use This Address For All</button>
-</div>
-
 <div class="summary-top">
 <h2>Cart</h2>
 <p><span id="countLabel">{{ products|sum(attribute='quantity') }} products</span> • Ready for checkout</p>
@@ -132,7 +118,6 @@ body{background:#f1f1f2;padding-bottom:155px}
 <div class="summary-row"><span>Delivery Time</span><span id="sumTime">—</span></div>
 <div class="summary-row total"><span>Subtotal (Product + Shipping, Delivery)</span><span id="sumGrand">₦{{ grand_total|int }}</span></div>
 </div>
-
 <div class="cart-card">
 <div class="cart-header">Cart Items <span>{{ products|length }} items</span></div>
 {% for item in products %}
@@ -183,9 +168,8 @@ body{background:#f1f1f2;padding-bottom:155px}
 </div>
 {% endfor %}
 </div>
-
 {% endif %}
-<!-- WISHLIST ROW -->
+<!-- WISHLIST ROW - SHOWS EVEN WHEN CART EMPTY -->
 {% if wishlist_items %}
 <div class="row-sec"><div class="row-head"><h3>Your Wishlist</h3><a href="/wishlist">See All →</a></div>
 <div class="h-row">
@@ -195,7 +179,6 @@ body{background:#f1f1f2;padding-bottom:155px}
 {% endfor %}
 </div></div>
 {% endif %}
-
 <!-- RECENTLY VIEWED ROW -->
 {% if recent_items %}
 <div class="row-sec"><div class="row-head"><h3>Recently Viewed</h3><a href="/shop">See All →</a></div>
@@ -206,7 +189,6 @@ body{background:#f1f1f2;padding-bottom:155px}
 {% endfor %}
 </div></div>
 {% endif %}
-
 <!-- MATCHED ROW -->
 {% if matched_items %}
 <div class="row-sec"><div class="row-head"><h3>Matched Products</h3><a href="/shop">See All →</a></div>
@@ -217,14 +199,7 @@ body{background:#f1f1f2;padding-bottom:155px}
 {% endfor %}
 </div></div>
 {% endif %}
-
-<!-- MATCHED ROW -->
-<!-- ROWS ALSO SHOW WHEN CART EMPTY - SEE BELOW -->
-{% if wishlist_items or recent_items or matched_items %}
-<!-- (rows are below, after container) -->
-{% endif %}
 {% if not products %}
-<!-- ROWS ARE ABOVE, EMPTY MESSAGE BELOW -->
 <div class="empty">
 <h2>Your cart is empty!</h2>
 <p style="font-size:13px;color:#777;margin:8px 0">You haven't added any products to your cart yet.</p>
@@ -251,8 +226,8 @@ function addFromRow(id, btn){
   var fd = new FormData(); fd.append('quantity','1');
   var _cur = document.querySelector('.addr-box.active');
   var _t = _cur ? _cur.id.replace('box-','') : 'pickup';
-fd.append('addr_type', _t);
-  if(_t==='new'){var _a=document.getElementById('addrInp');var _l=document.getElementById('lgaInp');var _s=document.getElementById('stateSel');if(_a&&_a.value){fd.append('delivery_address',_a.value+', '+(_l?_l.value:'')+', '+(_s?_s.value:''));}}
+  if(_t!=='pickup' && _t!=='owner'){_t='pickup';}
+  fd.append('addr_type', _t);
   fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){
     if(j.success){ btn.textContent='Added ✓'; btn.disabled=true; setTimeout(function(){location.reload();},600); }
     else if(j.need_size || j.need_color){ openVariantCart(id, btn); }
@@ -263,21 +238,20 @@ function toggleDesc(btn){var f=btn.nextElementSibling;if(!f)return;var o=f.style
 function recalc(){
   if(!document.getElementById('sumCount')) return;
   var productsTotal=0, maxTimeDays=0, maxTimeText='—';
-  var groups={}; // addr -> highest fee
+  var groups={};
   var seenGroups={};
   var count=0;
   document.querySelectorAll('.cart-item').forEach(function(el){
     var p=Number(el.dataset.price||0), f=Number(el.dataset.fee||0), q=Number(el.dataset.qty||0);
     var addr=(el.dataset.addr||'pickup');
+    if(addr!=='pickup' && addr!=='owner'){addr='pickup';el.dataset.addr='pickup';}
     var td=Number(el.dataset.timeDays||0);
     productsTotal += p*q; count++;
-    // highest fee per address group, once
     if(addr==='pickup'){ groups[addr]=0; }
     else if(!(addr in groups) || f>groups[addr]){ groups[addr]=f; }
     if(td>maxTimeDays){ maxTimeDays=td; maxTimeText=el.dataset.timeText||'—'; }
     var lt=document.getElementById('lineTotal-'+el.id.replace('cart-',''));
     if(lt) lt.textContent=fmt(p*q);
-    // right fee: grouped - only FIRST product in same address group shows fee, others show Grouped
     var rf=el.querySelector('.r-fee');
     if(rf){
       if(addr==='pickup'){ rf.innerHTML='<span class="free">Free</span>'; }
@@ -299,10 +273,13 @@ function recalc(){
 }
 function removeCart(id){fetch('/remove-from-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var el=document.getElementById('cart-'+id);if(el)el.remove();if(!document.querySelector('.cart-item')){location.reload();return;}recalc();});}
 function changeQty(id,d){var qEl=document.getElementById('qty-'+id);var el=document.getElementById('cart-'+id);var oldQ=Number(qEl.textContent);var q=oldQ+d;if(q<=0){removeCart(id);return;}qEl.textContent=q;el.dataset.qty=q;recalc();if(d>0){var fd=new FormData();fd.append('quantity','1');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){qEl.textContent=oldQ;el.dataset.qty=oldQ;recalc();alert(j.message||'Could not add');}});}else{fetch('/decrease-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}});}}
-function markTopActive(kind){['pickup','owner','new'].forEach(function(k){var b=document.getElementById('box-'+k);if(b)b.classList.toggle('active',k===kind);});}
+function markTopActive(kind){['pickup','owner'].forEach(function(k){var b=document.getElementById('box-'+k);if(b)b.classList.toggle('active',k===kind);});}
 function selectTopAddress(kind){
-  if(kind==='new'){ document.getElementById('newAddrBox').style.display='block'; markTopActive('new'); return; }
-  document.getElementById('newAddrBox').style.display='none';
+  if(kind!=='pickup' && kind!=='owner'){kind='pickup';}
+  if(kind==='owner'){
+    var _txt=document.querySelector('#box-owner small') ? document.querySelector('#box-owner small').textContent.trim() : '';
+    if(!_txt || _txt==='From your account' || _txt==='From your account'.slice(0,28)){ alert('No address saved. Add your address in Account first.'); window.location.href='/profile'; return; }
+  }
   markTopActive(kind);
   document.querySelectorAll('.cart-item').forEach(function(el){
     el.dataset.addr=kind;
@@ -311,21 +288,10 @@ function selectTopAddress(kind){
   fetch('/save-delivery',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({addr_type:kind,apply_to_all:1})});
   recalc();
 }
-function applyNewAddress(){
-  var addr=document.getElementById('addrInp').value+', '+document.getElementById('lgaInp').value+', '+document.getElementById('stateSel').value;
-  if(!document.getElementById('addrInp').value){ alert('Enter full address'); return; }
-  document.querySelectorAll('.cart-item').forEach(function(el){
-    el.dataset.addr='custom:'+addr;
-    var la=el.querySelector('.r-addr'); if(la) la.textContent='New Address';
-  });
-  fetch('/save-delivery',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({addr_type:'new',delivery_address:addr,apply_to_all:1})});
-  recalc();
-}
-// On load: mark top box if all items share one address, else show Mixed
 (function(){
   var addrs={}; document.querySelectorAll('.cart-item').forEach(function(el){addrs[el.dataset.addr||'pickup']=1;});
   var keys=Object.keys(addrs);
-  if(keys.length===1){ markTopActive(keys[0]==='pickup'?'pickup':(keys[0].indexOf('custom')===0?'new':'owner')); }
+  if(keys.length===1){ markTopActive(keys[0]==='pickup'?'pickup':'owner'); }
   recalc();
 })();
 </script>
@@ -366,8 +332,7 @@ function confirmVariant(){
   if(document.getElementById('vSizeWrap').style.display==='block'&&!_vSize){document.getElementById('vSizeErr').style.display='block';return;}
   if(document.getElementById('vColorWrap').style.display==='block'&&!_vColor){document.getElementById('vColorErr').style.display='block';return;}
   var fd=new FormData();fd.append('quantity','1');fd.append('size',_vSize);fd.append('color',_vColor);fd.append('shipment_fee',_vFee);fd.append('shipping_time',_vTime);
-  var _cur=document.querySelector('.addr-box.active');var _t=_cur?_cur.id.replace('box-',''):'pickup';fd.append('addr_type',_t);
-  if(_t==='new'){var _a=document.getElementById('addrInp');var _l=document.getElementById('lgaInp');var _s=document.getElementById('stateSel');if(_a&&_a.value){fd.append('delivery_address',_a.value+', '+(_l?_l.value:'')+', '+(_s?_s.value:''));}}
+  var _cur=document.querySelector('.addr-box.active');var _t=_cur?_cur.id.replace('box-',''):'pickup';if(_t!=='pickup'&&_t!=='owner'){_t='pickup';}fd.append('addr_type',_t);
   fetch('/add-to-cart/'+_vId,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){
     if(!j.success){alert(j.message||'Could not add');return;}
     closeVariant();location.reload();

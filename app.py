@@ -632,7 +632,8 @@ def add_to_cart(product_id):
     # --- SIZE CHECK ---
     chosen_size = request.form.get("size", "").strip()
     _already_in_cart = str(product_id) in (session.get("cart", {}) or {})
-    if product.size and not chosen_size and not _already_in_cart:
+    _has_size = bool((product.size or "").strip())
+    if _has_size and not chosen_size and not _already_in_cart:
         if is_fetch():
             return jsonify({"success": False, "need_size": True, "message": "Please select a size first!"}), 400
         flash("Please select a size first!")
@@ -645,7 +646,8 @@ def add_to_cart(product_id):
     # --- END SIZE ---
     # --- COLOUR CHECK - same as size ---
     chosen_color = (request.form.get("color", "") or "").strip()
-    if product.color and not chosen_color and not _already_in_cart:
+    _has_color = bool((product.color or "").strip())
+    if _has_color and not chosen_color and not _already_in_cart:
         if is_fetch():
             return jsonify({"success": False, "need_color": True, "message": "Please select a color first!"}), 400
         flash("Please select a color first!")
@@ -1141,8 +1143,9 @@ def admin_add_page(page):
             stock = int(stock_text) if stock_text else 1
         except:
             stock = 1
-        sizes = request.form.getlist("sizes")
-        size = ",".join(sizes) if sizes else request.form.get("size", "").strip()
+    sizes = request.form.getlist('sizes')
+    manual = request.form.get('size', '').strip()    sizes = request.form.getlist('sizes')
+    manual = request.form.get('size', '').strip()
         image = request.files.get("image")
         if not name or not price_text:
             flash("Product name and price are required.")
@@ -1629,7 +1632,7 @@ def admin_edit_save(pid):
         except Exception: pass
     if hasattr(p, 'shipping_time'): p.shipping_time = request.form.get('shipping_time', '')
     # sizes - ticked boxes + manual
-    sizes = request.form.getlist('sizes')
+    sizes = [s.strip() for s in request.form.getlist('sizes') if s and s.strip()]
     manual = request.form.get('size', '').strip()
     if manual and manual not in sizes:
         sizes.append(manual)

@@ -90,7 +90,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 {% set cart_qty = cart_qty|int if cart_qty else 0 %}
 {% set is_out = item.product.stock is not none and item.product.stock != '' and item.product.stock|int <= 0 %}
 {% set r = ratings[item.product.id] if ratings is defined and item.product.id in ratings else 0 %}
-<div class="wishlist-item" id="wish-{{ item.product.id }}">
+<div class="wishlist-item" id="wish-{{ item.product.id }}" data-name="{{ item.product.name|e }}" data-desc="{{ (item.product.description or '')|e|truncate(120) }}" data-img="{{ item.product.image or '' }}" data-price="{{ item.product.price }}" data-old="{{ item.product.old_price or 0 }}" data-size="{{ item.product.size or '' }}" data-color="{{ item.product.color or '' }}" data-stock="{{ item.product.stock if item.product.stock is not none else '' }}" data-fee="{{ item.product.shipment_fee or 0 }}" data-time="{{ item.product.shipping_time or item.product.delivery_time or '' }}">
 <div class="left-col">
 <div class="img-wrap">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
@@ -137,7 +137,7 @@ Fee: <b>{% if item.product.shipment_fee and item.product.shipment_fee > 0 %}₦{
 <button type="button" data-stock="{{ item.product.stock if item.product.stock is not none else '' }}" onclick="changeQty({{ item.product.id }}, 1, this)">+</button>
 </div>
 {% elif item.product.size or item.product.color %}
-<button type="button" class="add-cart-btn" onclick="openVariant({{ item.product.id }}, '{{ item.product.name|replace("'", "") }}', '{{ (item.product.description or '')|replace("'", "")|truncate(120) }}', '{{ item.product.image or '' }}', {{ item.product.price }}, {{ item.product.old_price or 0 }}, '{{ item.product.size or '' }}', '{{ item.product.color or '' }}', '{{ item.product.stock if item.product.stock is not none else '' }}', '{{ item.product.shipment_fee or 0 }}', '{{ item.product.shipping_time or item.product.delivery_time or '' }}')">Add to Cart</button>
+<button type="button" class="add-cart-btn" onclick="openWishVariant({{ item.product.id }}, this)">Add to Cart</button>
 {% else %}
 <button type="button" class="add-cart-btn" id="add-{{ item.product.id }}" data-stock="{{ item.product.stock if item.product.stock is not none else '' }}" onclick="addWishCart({{ item.product.id }}, this, '{{ item.product.shipment_fee or 0 }}', '{{ item.product.shipping_time or item.product.delivery_time or '' }}')">Add to Cart</button>
 {% endif %}
@@ -168,7 +168,12 @@ function removeWish(id, btn){fetch('/remove-from-wishlist/'+id,{method:'POST',he
 function addWishCart(id, btn, fee, time){var fd=new FormData();fd.append('quantity','1');fd.append('shipment_fee',fee);fd.append('shipping_time',time);fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.need_size||j.need_color){openVariantFromWish(id);return;}alert(j.message||'Could not add');return;}var box=document.createElement('div');box.className='qty-box';box.id='qtybox-'+id;var st=btn.dataset?btn.dataset.stock||'':'';box.innerHTML='<button type="button" onclick="changeQty('+id+',-1,this)">−</button><span class="qty-num" id="qty-'+id+'">1</span><button type="button" data-stock="'+st+'" onclick="changeQty('+id+',1,this)">+</button>';btn.replaceWith(box);updateWishTotal(id,1);});}
 function changeQty(id, d, btn){var el=document.getElementById('qty-'+id);if(!el)return;var oldQ=Number(el.textContent)||0;var q=oldQ+d;if(d>0 && btn && btn.dataset && btn.dataset.stock!=='' && btn.dataset.stock!==undefined){if(q>Number(btn.dataset.stock)){alert('Only '+btn.dataset.stock+' left in stock.');return;}}if(q<=0){fetch('/remove-from-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var box=document.getElementById('qtybox-'+id);if(box){var st=box.querySelector('button[data-stock]');var s=st?st.dataset.stock:'';var addBtn=document.createElement('button');addBtn.type='button';addBtn.className='add-cart-btn';addBtn.id='add-'+id;addBtn.dataset.stock=s;addBtn.textContent='Add to Cart';addBtn.onclick=function(){addWishCart(id,addBtn,'0','');};box.replaceWith(addBtn);}updateWishTotal(id,0);});return;}el.textContent=q;updateWishTotal(id,q);var fd=new FormData();fd.append('quantity','1');var url=d>0?'/add-to-cart/'+id:'/decrease-cart/'+id;fetch(url,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json().catch(function(){return {};});}).then(function(j){if(d>0 && j && j.success===false){el.textContent=oldQ;updateWishTotal(id,oldQ);if(j.need_size||j.need_color){openVariantFromWish(id);}else{alert(j.message||'Could not add');}}});}
 function updateWishTotal(id,q){var item=document.getElementById('wish-'+id);if(!item)return;var priceTxt=item.querySelector('.cur-price');if(!priceTxt)return;var price=Number(priceTxt.textContent.replace(/[^0-9]/g,''))||0;var tot=item.querySelector('.item-total-left');if(tot)tot.textContent='Total: ₦'+(price*q).toLocaleString();}
-function openVariantFromWish(id){window.location.href='/product/'+id;}
+function openWishVariant(id, btn){
+  var item = document.getElementById('wish-'+id);
+  if(!item) return;
+  openVariant(id, item.dataset.name||'', item.dataset.desc||'', item.dataset.img||'', Number(item.dataset.price||0), Number(item.dataset.old||0), item.dataset.size||'', item.dataset.color||'', item.dataset.stock||'', item.dataset.fee||'0', item.dataset.time||'');
+}
+function openVariantFromWish(id){ openWishVariant(id, null); }
 function toggleDesc(btn){
 var full = btn.nextElementSibling;
 if(!full) return;
@@ -199,7 +204,8 @@ function openVariant(id,name,desc,img,price,oldP,size,color,stock,fee,time){
   if(oldP&&oldP>price){o.textContent=money2(oldP);d.textContent='-'+Math.round((oldP-price)/oldP*100)+'%';}else{o.textContent='';d.textContent='';}
   document.getElementById('vStock').textContent=(stock!==''&&stock!==null)?'Units Left: '+stock:'';
   var sw=document.getElementById('vSizeWrap'),sb=document.getElementById('vSizeBox');sb.innerHTML='';
-  if(size){sw.style.display='block';size.split(',').forEach(function(s){s=s.trim();if(!s)return;var b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=function(){_vSize=s;sb.querySelectorAll('button').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');document.getElementById('vSizeErr').style.display='none';};sb.appendChild(b);});}else{sw.style.display='none';}
+  var _colorList = (color||'').split(',').map(function(c){return c.trim();}).filter(function(c){return c;});
+  if(_colorList.length){cw.style.display='block';_colorList.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=function(){_vSize=s;sb.querySelectorAll('button').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');document.getElementById('vSizeErr').style.display='none';};sb.appendChild(b);});}else{sw.style.display='none';}
   var cw=document.getElementById('vColorWrap'),cb=document.getElementById('vColorBox');cb.innerHTML='';
   if(color){cw.style.display='block';color.split(',').forEach(function(c){c=c.trim();if(!c)return;var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){_vColor=c;cb.querySelectorAll('button').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');document.getElementById('vColorErr').style.display='none';};cb.appendChild(b);});}else{cw.style.display='none';}
   document.getElementById('variantBg').classList.add('open');document.getElementById('variantSheet').classList.add('open');

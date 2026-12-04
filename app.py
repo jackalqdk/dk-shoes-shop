@@ -1045,6 +1045,7 @@ def logout():
     saved_cart_addr = session.get("cart_address", {})
     saved_addr_type = session.get("delivery_addr_type", "pickup")
     saved_addr_choice = session.get("delivery_address_choice", "")
+    saved_recent = session.get("recently_viewed", []) or []
     session.clear()
     session["cart"] = saved_cart
     session["cart_sizes"] = saved_sizes
@@ -1053,6 +1054,7 @@ def logout():
     session["cart_address"] = saved_cart_addr
     session["delivery_addr_type"] = saved_addr_type
     session["delivery_address_choice"] = saved_addr_choice
+    session["recently_viewed"] = saved_recent
     flash("You have logged out.")
     return redirect(url_for("home"))
 
@@ -1345,6 +1347,7 @@ def google_callback():
         saved_cart_addr = session.get("cart_address", {})
         saved_addr_type = session.get("delivery_addr_type", "pickup")
         saved_addr_choice = session.get("delivery_address_choice", "")
+        saved_recent = session.get("recently_viewed", []) or []
         session.clear()
         session.permanent = True
         session["user_id"] = user.id
@@ -1355,6 +1358,7 @@ def google_callback():
         session["cart_address"] = saved_cart_addr
         session["delivery_addr_type"] = saved_addr_type
         session["delivery_address_choice"] = saved_addr_choice
+        session["recently_viewed"] = saved_recent
         session.modified = True
         flash("You signed in with Google successfully.")
         return redirect('/privacy?popup=1')

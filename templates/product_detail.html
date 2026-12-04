@@ -17,6 +17,10 @@ body{background:#fff;padding-bottom:135px}
 .container{max-width:900px;margin:8px auto;padding:0 8px}
 .main-wrap{width:100%;height:280px;border-radius:10px;overflow:hidden;background:#f9f9f9;position:relative;cursor:pointer}
 .main-wrap img{width:100%;height:100%;object-fit:cover}
+.oos-badge{position:absolute;inset:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;z-index:5}
+.soldout-btn{flex:1;background:#ccc;color:#fff;padding:12px 6px;border:none;border-radius:25px;font-weight:800;font-size:13px;cursor:not-allowed}
+.car-card{position:relative}
+.car-card .oos-badge{font-size:11px;border-radius:8px}
 .badge{position:absolute;top:8px;left:8px;background:#f68b1e;color:#fff;padding:4px 8px;border-radius:15px;font-size:10px;font-weight:700}
 .dots{position:absolute;bottom:8px;left:0;right:0;text-align:center}
 .dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.7);margin:0 2px}
@@ -95,6 +99,7 @@ body{background:#fff;padding-bottom:135px}
 <div class="main-wrap" onclick="openFull()">
 <img id="mainImage" src="{% if product.image and product.image.startswith('http') %}{{ product.image }}{% elif product.image %}{{ url_for('static', filename='images/' + product.image) }}{% else %}https://via.placeholder.com/500{% endif %}" alt="{{ product.name }}">
 <span class="badge">DAN KABO MART</span>
+{% if product.stock is not none and product.stock != '' and product.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}
 <div class="dots" id="dots"></div>
 </div>
 <div class="thumbs" id="thumbs">
@@ -108,12 +113,11 @@ body{background:#fff;padding-bottom:135px}
 
 <h1 class="prod-name">{{ product.name }}</h1>
 <p class="desc">{{ product.description or "Quality product from Dan Kabo Mart. Durable and stylish. Perfect for everyday use." }}</p>
-{% if product.brand or product.condition or product.stock is not none or product.color or product.fits_model or product.flash_end or product.material %}
+{% if product.brand or product.condition or product.color or product.fits_model or product.flash_end or product.material %}
 <button class="showmore" onclick="toggleMore(this)">Show More ↓</button>
 <div class="more-box" id="moreBox">
 {% if product.brand %}<div><b>Brand:</b> {{ product.brand }}</div>{% endif %}
 {% if product.condition %}<div><b>Condition:</b> {{ product.condition }}</div>{% endif %}
-{% if product.stock is not none %}<div><b>Stock:</b> {{ product.stock }} available</div>{% endif %}
 {% if product.color %}<div><b>Color:</b> {{ product.color }}</div>{% endif %}
 {% if product.fits_model %}<div><b>Fits / Model:</b> {{ product.fits_model }}</div>{% endif %}
 {% if product.flash_end %}<div><b>Flash Ends:</b> {{ product.flash_end }}</div>{% endif %}
@@ -121,6 +125,9 @@ body{background:#fff;padding-bottom:135px}
 {% if product.shipping_time or product.delivery_time %}<div><b>Shipment Time:</b> {{ product.shipping_time or product.delivery_time }}</div>{% endif %}
 {% if product.shipment_fee %}<div><b>Shipment Fee:</b> ₦{{ "{:,.0f}".format(product.shipment_fee|float) }}</div>{% endif %}
 </div>
+{% endif %}
+{% if product.stock is not none and product.stock != '' %}
+<div style="font-size:12px;color:#333;margin:8px 0 0">Units Left: <b>{{ product.stock }}</b></div>
 {% endif %}
 
 <div class="price-row">
@@ -180,7 +187,7 @@ body{background:#fff;padding-bottom:135px}
 <!-- SHIPMENT & SERVICE -->
 <div class="box">
 <b>Shipment & Service</b><br>
-Shipment time: {% if product.shipping_time %}{{ product.shipping_time }}{% elif product.delivery_time %}{{ product.delivery_time }}{% endif %}<br>
+Shipment time: {% if product.shipping_time %}{{ product.shipping_time }}{% elif product.delivery_time %}{{ product.delivery_time }}{% else %}—{% endif %}<br>
 Shipment fee: {% if product.shipment_fee and product.shipment_fee|float > 0 %}₦{{ "{:,.0f}".format(product.shipment_fee|float) }}{% else %}Free{% endif %}<br>
 <b>Returns:</b> Free returns within 7 days
 </div>
@@ -194,6 +201,10 @@ Shipment fee: {% if product.shipment_fee and product.shipment_fee|float > 0 %}�
 <div class="addr-opt" id="optOwner" onclick="pickAddr('owner')">
 <input type="radio" name="addr_type"> <b>Owner Address</b><br>
 <span style="margin-left:20px;font-size:11px;color:#777">{% if user and user.address %}{{ user.name }} • {{ user.phone or '' }} • {{ user.address }}{% else %}Use address from your Account{% endif %}</span>
+</div>
+<div class="addr-opt" id="optNew" onclick="pickAddr('new')">
+<input type="radio" name="addr_type"> <b>Add New Address</b><br>
+<span style="margin-left:20px;font-size:11px;color:#777">Enter a different delivery address</span>
 <div id="newAddr" style="display:none;margin-top:8px" onclick="event.stopPropagation()">
 <input type="text" id="f_name" placeholder="Name" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;margin-bottom:6px;font-size:12px" value="{{ user.name if user else '' }}">
 <input type="text" id="f_phone" placeholder="Phone No" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;margin-bottom:6px;font-size:12px" value="{{ user.phone if user and user.phone else '' }}">
@@ -213,7 +224,7 @@ Shipment fee: {% if product.shipment_fee and product.shipment_fee|float > 0 %}�
 {% if related %}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Matched Products</h3><a href="/shop?category={{ product.category }}" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
 <div class="car-row" id="matchedRow">
-{% for p in related %}<a href="/product/{{ p.id }}" class="car-card"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}{{ url_for('static', filename='images/' + p.image) }}{% else %}https://via.placeholder.com/140{% endif %}"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
+{% for p in related %}<a href="/product/{{ p.id }}" class="car-card">{% if p.stock is not none and p.stock != '' and p.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}<img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}{{ url_for('static', filename='images/' + p.image) }}{% else %}https://via.placeholder.com/140{% endif %}"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
 </div>
 {% endif %}
 
@@ -246,8 +257,12 @@ Shipment fee: {% if product.shipment_fee and product.shipment_fee|float > 0 %}�
 <input type="hidden" name="delivery_address" id="delivery_addr_input" value="Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838">
 <input type="hidden" name="shipment_fee" id="shipment_fee_input" value="{{ product.shipment_fee or 0 }}">
 <input type="hidden" name="shipping_time" id="shipping_time_input" value="{{ product.shipping_time or product.delivery_time or '' }}">
+{% if product.stock is not none and product.stock != '' and product.stock|int <= 0 %}
+<div style="flex:1"><button type="button" class="soldout-btn" style="width:100%" disabled>SOLD OUT</button></div>
+{% else %}
 <div id="addBtnWrap" style="flex:1"><button type="submit" class="add-cart" style="width:100%">🛒 Add to Cart</button></div>
 <div id="qtyWrap" class="qty-mini" style="display:none;flex:1;justify-content:center"><button type="button" onclick="changeQty(-1)">-</button><span id="qtyLabel">1</span><button type="button" onclick="changeQty(1)">+</button></div>
+{% endif %}
 </form>
 </div>
 <nav class="bottom-nav">
@@ -277,7 +292,7 @@ var sx=0;document.getElementById('fullscreen').addEventListener('touchstart',fun
 document.getElementById('fullscreen').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(dx<-50)fullNext();if(dx>50)fullPrev();},{passive:true});
 var selSize='',selColor='',qty={{ cart_qty or 1 }},addrType='{{ delivery_addr_type or "pickup" }}';
 var _cartQty={{ cart_qty or 0 }};
-if(_cartQty>0){document.addEventListener('DOMContentLoaded',function(){document.getElementById('addBtnWrap').style.display='none';document.getElementById('qtyWrap').style.display='flex';document.getElementById('qtyLabel').textContent=_cartQty;});}
+if(_cartQty>0){document.addEventListener('DOMContentLoaded',function(){var a=document.getElementById('addBtnWrap');var q=document.getElementById('qtyWrap');if(a)a.style.display='none';if(q){q.style.display='flex';document.getElementById('qtyLabel').textContent=_cartQty;}});}
 function pickSize(b,s){selSize=s;document.getElementById('sizeError').style.display='none';document.querySelectorAll('.size-btn').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');syncHidden();}
 function pickColor(b,c){selColor=c;document.querySelectorAll('.color-btn').forEach(function(x){x.classList.remove('color-picked')});b.classList.add('color-picked');syncHidden();}
 function syncHidden(){document.getElementById('selected_size_input').value=selSize;document.getElementById('selected_color_input').value=selColor;document.getElementById('qty_input').value=qty;document.getElementById('addr_input').value=addrType;}
@@ -287,15 +302,15 @@ document.getElementById('cartForm').addEventListener('submit',function(e){e.prev
 function toggleMore(b){var m=document.getElementById('moreBox');var o=m.classList.toggle('open');b.textContent=o?'Show Less ↑':'Show More ↓';}
 function toggleReviews(b){var box=document.getElementById('hiddenReviews');var o=box.classList.toggle('open');b.textContent=o?'Hide reviews':'Show reviews';}
 function money(n){return '₦'+Number(n).toLocaleString();}
-function pickAddr(t){addrType=t;document.getElementById('optPickup').classList.toggle('sel',t==='pickup');document.getElementById('optOwner').classList.toggle('sel',t==='owner');document.querySelectorAll('input[name="addr_type"]').forEach(function(r){r.checked=(r.parentElement.id==='opt'+(t==='pickup'?'Pickup':'Owner'))});document.getElementById('newAddr').style.display=(t==='owner')?'block':'none';updateDelivery();}
-function updateDelivery(){var d=document.getElementById('deliveryDetails');var fee=SHIP_FEE;var feeTxt=fee>0?money(fee):'Free';var timeTxt=SHIP_TIME||'';var total=(PRICE+fee)*Math.max(1,qty);if(addrType==='pickup'){d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';}else{var txt=(document.getElementById('f_name').value||'')+' • '+(document.getElementById('f_phone').value||'')+' • '+(document.getElementById('f_house').value||'')+' • '+(document.getElementById('f_state').value||'')+' • '+(document.getElementById('f_lga').value||'');d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Owner Address — '+txt+'<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value=txt;}syncHidden();}
+function pickAddr(t){addrType=t;document.getElementById('optPickup').classList.toggle('sel',t==='pickup');document.getElementById('optOwner').classList.toggle('sel',t==='owner');document.getElementById('optNew').classList.toggle('sel',t==='new');document.querySelectorAll('input[name="addr_type"]').forEach(function(r,i){r.checked=(['pickup','owner','new'][i]===t)});document.getElementById('newAddr').style.display=(t==='new')?'block':'none';updateDelivery();}
+function updateDelivery(){var d=document.getElementById('deliveryDetails');var fee=SHIP_FEE;var feeTxt=fee>0?money(fee):'Free';var timeTxt=SHIP_TIME||'';var total=(PRICE*Math.max(1,qty))+fee;if(addrType==='pickup'){d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838<br><b>Total fee: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';}else if(addrType==='owner'){var txt="{{ user.name if user else '' }} • {{ user.phone if user and user.phone else '' }} • {{ user.address if user and user.address else '' }}";d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Owner Address — '+txt+'<br><b>Total: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value=txt;}else{var txt=(document.getElementById('f_name').value||'')+' • '+(document.getElementById('f_phone').value||'')+' • '+(document.getElementById('f_house').value||'')+' • '+(document.getElementById('f_state').value||'')+' • '+(document.getElementById('f_lga').value||'');d.innerHTML='<b>Delivery Details:</b><br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: New Address — '+txt+'<br><b>Total: '+money(total)+'</b>';document.getElementById('delivery_addr_input').value=txt;}syncHidden();}
 function saveAddr(){updateDelivery();alert('Address saved for this order. It will be used in Checkout + Cart.');}
 var STATES=["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara","FCT - Abuja"];
 var LGAS={"Kano":["Dala","Fagge","Gwale","Kano Municipal","Kumbotso","Nasarawa","Tarauni","Ungogo","Wudil","Rano","Bichi","Gwarzo","Karaye","Dawakin Tofa","Minjibir","Gezawa","Gabasawa","Tofa","Rimin Gado","Bagwai","Shanono","Kunchi","Tsanyawa","Bebeji","Kiru","Kura","Madobi","Garun Mallam","Bunkure","Kibiya","Takai","Sumaila","Garko","Albasu","Ajingi","Gaya","Dambatta","Makoda"],"Lagos":["Ikeja","Lekki","Surulere","Yaba","Ikorodu","Epe","Badagry","Ibeju-Lekki"],"Abuja":["AMAC","Gwagwalada","Kuje","Bwari","Kwali","Abaji"]};
 var st=document.getElementById('f_state');STATES.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;st.appendChild(o);});
 function loadLGA(){var s=document.getElementById('f_state').value;var lg=document.getElementById('f_lga');lg.innerHTML='<option value="">Select Local Govt</option>';(LGAS[s]||["Central","North","South","East","West"]).forEach(function(l){var o=document.createElement('option');o.value=l;o.textContent=l;lg.appendChild(o);});}
-document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';});});
-var _rf=document.getElementById('reviewForm');if(_rf){_rf.addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(this);var rating=fd.get('rating');var comment=fd.get('comment');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(){var box=document.getElementById('hiddenReviews');var d=document.createElement('div');d.className='review';var stars='';for(var i=0;i<rating;i++)stars+='★';for(var i=rating;i<5;i++)stars+='☆';d.innerHTML='<b style="color:#f68b1e">'+stars+'</b> - '+comment;box.insertBefore(d,box.firstChild);_rf.reset();});});}
+document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';});});
+var _rf=document.getElementById('reviewForm');if(_rf){_rf.addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(this);var rating=fd.get('rating');var comment=fd.get('comment');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var box=document.getElementById('hiddenReviews');var d=document.createElement('div');d.className='review';var stars='';for(var i=0;i<rating;i++)stars+='★';for(var i=rating;i<5;i++)stars+='☆';d.innerHTML='<b style="color:#f68b1e">'+stars+'</b> - '+comment;box.insertBefore(d,box.firstChild);_rf.reset();});});}
 function shareProduct(){var u=window.location.href;if(navigator.share){navigator.share({title:"{{ product.name }} - Dan Kabo Mart",url:u});}else{navigator.clipboard.writeText(u);alert("Link copied!");}}
 if(addrType==='owner'){pickAddr('owner');}else{updateDelivery();}
 </script>

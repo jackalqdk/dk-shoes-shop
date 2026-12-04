@@ -559,13 +559,14 @@ def cart():
         db.session.rollback()
         products, total, shipment_total, grand_total = [], 0, 0, 0
     # Wishlist row
+    _cart_ids_set = {it["product"].id for it in products}
     wishlist_items = []
     try:
         _u = current_user()
         if _u:
             _w = Wishlist.query.filter_by(user_id=_u.id).order_by(Wishlist.id.desc()).limit(10).all()
             wishlist_items = [db.session.get(Product, w.product_id) for w in _w]
-            wishlist_items = [p for p in wishlist_items if p]
+            wishlist_items = [p for p in wishlist_items if p and p.id not in _cart_ids_set]
     except Exception:
         wishlist_items = []
     # Recently Viewed - saved in product_detail
@@ -574,7 +575,7 @@ def cart():
         _ids = session.get("recently_viewed", []) or []
         for _pid in _ids:
             _p = db.session.get(Product, int(_pid))
-            if _p: recent_items.append(_p)
+            if _p and _p.id not in _cart_ids_set: recent_items.append(_p)
     except Exception:
         recent_items = []
     # Matched - random, not in cart
@@ -609,6 +610,25 @@ def add_to_cart(product_id):
             return jsonify({"success": False, "message": "Product not found."}), 404
         flash("Product not found.")
         return redirect(url_for("shop"))
+    # --- STOCK CHECK - BLOCK OUT OF STOCK + OVER-STOCK ---
+    try:
+        _stock = product.stock
+    except Exception:
+        _stock = None
+    if _stock is not None and str(_stock) != '' and int(_stock) <= 0:
+        if is_ajax:
+            return jsonify({"success": False, "sold_out": True, "message": "This product is out of stock."}), 400
+        flash("This product is out of stock.")
+        return redirect(url_for("product_detail", product_id=product_id))
+    try:
+        _in_cart = int((session.get("cart", {}) or {}).get(str(product_id), 0))
+    except Exception:
+        _in_cart = 0
+    if _stock is not None and str(_stock) != '' and (_in_cart + _qty) > int(_stock):
+        if is_ajax:
+            return jsonify({"success": False, "message": f"Only {int(_stock)} left in stock."}), 400
+        flash(f"Only {int(_stock)} left in stock.")
+        return redirect(url_for("product_detail", product_id=product_id))
     # --- SIZE CHECK ---
     chosen_size = request.form.get("size", "").strip()
     _already_in_cart = str(product_id) in (session.get("cart", {}) or {})
@@ -739,6 +759,16 @@ def checkout():
         if not name or not phone or not address:
             flash("Please complete all delivery details.")
             return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", ""))
+        # Block checkout if any product is now Out of Stock / over stock
+        for _it in products:
+            _p = _it["product"]; _q = _it["quantity"]
+            _s = getattr(_p, "stock", None)
+            if _s is not None and str(_s) != '' and int(_s) <= 0:
+                flash(f"{_p.name} is now out of stock. Remove it to checkout.")
+                return redirect(url_for("cart"))
+            if _s is not None and str(_s) != '' and _q > int(_s):
+                flash(f"Only {int(_s)} left of {_p.name}. Reduce qty to checkout.")
+                return redirect(url_for("cart"))
         session['delivery_name'] = name
         session['delivery_phone'] = phone
         session['delivery_email'] = email
@@ -759,6 +789,15 @@ def checkout():
                 total=grand_total
             )
             db.session.add(order)
+            db.session.commit()
+            # Reduce stock
+            for _it in products:
+                _p = _it["product"]
+                try:
+                    if _p.stock is not None and str(_p.stock) != '':
+                        _p.stock = max(0, int(_p.stock) - int(_it["quantity"]))
+                except Exception:
+                    pass
             db.session.commit()
             session['cart'] = {}
             session.pop('cart_sizes', None)
@@ -813,6 +852,14 @@ def paystack_callback():
                 total=grand_total
             )
             db.session.add(order)
+            db.session.commit()
+            for _it in products:
+                _p = _it["product"]
+                try:
+                    if _p.stock is not None and str(_p.stock) != '':
+                        _p.stock = max(0, int(_p.stock) - int(_it["quantity"]))
+                except Exception:
+                    pass
             db.session.commit()
             session['cart'] = {}
             session.pop('cart_sizes', None)
@@ -879,6 +926,8 @@ def login():
             saved_cart_addr = session.get("cart_address", {})
             saved_addr_type = session.get("delivery_addr_type", "pickup")
             saved_addr_choice = session.get("delivery_address_choice", "")
+            saved_recent = session.get("recently_viewed", []) or []
+            saved_recent = session.get("recently_viewed", []) or []
             session.clear()
             session.permanent = True
             session["user_id"] = user.id
@@ -889,6 +938,7 @@ def login():
             session["cart_address"] = saved_cart_addr
             session["delivery_addr_type"] = saved_addr_type
             session["delivery_address_choice"] = saved_addr_choice
+            session["recently_viewed"] = saved_recent"]
             session.modified = True
             flash("Login successful.")
             return redirect('/privacy?popup=1')

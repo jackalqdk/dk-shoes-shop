@@ -107,8 +107,8 @@ body{background:#f1f1f2;padding-bottom:155px}
 
 <div class="summary-top">
 <h2>Cart</h2>
-<p><span id="countLabel">{{ products|length }} products</span> • Ready for checkout</p>
-<div class="summary-row"><span>Total cart products</span><span id="sumCount">{{ products|length }} products</span></div>
+<p><span id="countLabel">{{ products|sum(attribute='quantity') }} products</span> • Ready for checkout</p>
+<div class="summary-row"><span>Total cart products</span><span id="sumCount">{{ products|sum(attribute='quantity') }} products</span></div>
 <div class="summary-row"><span>Total products price</span><span id="sumProducts">₦{{ total|int }}</span></div>
 <div class="summary-row"><span>Delivery / Shipment</span><span id="sumShip">{% if shipment_total and shipment_total > 0 %}₦{{ shipment_total|int }}{% else %}<span class="free">Free</span>{% endif %}</span></div>
 <div class="summary-row"><span>Delivery Time</span><span id="sumTime">—</span></div>
@@ -139,7 +139,7 @@ body{background:#f1f1f2;padding-bottom:155px}
 <button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More ▾</button>
 <p class="full-desc">{{ item.product.description }}</p>
 {% endif %}
-{% if item.product.stock %}<p class="stock">Only {{ item.product.stock|int }} left</p>{% endif %}
+{% if item.product.stock is not none and item.product.stock != '' and item.product.stock|int <= 5 and item.product.stock|int > 0 %}<p class="stock">Only {{ item.product.stock|int }} left</p>{% endif %}
 {% if item.size %}<span class="size-badge">Size: {{ item.size }}</span>{% endif %}
 {% if item.color %}<span class="color-badge">Color: {{ item.color }}</span>{% endif %}
 <div class="price-row">₦{{ item.product.price|int }} {% if item.product.old_price and item.product.old_price > item.product.price %}<span class="old-price">₦{{ item.product.old_price|int }}</span>{% endif %}</div>
@@ -199,7 +199,12 @@ body{background:#f1f1f2;padding-bottom:155px}
 </div></div>
 {% endif %}
 
-{% else %}
+{% endif %}
+<!-- ROWS ALSO SHOW WHEN CART EMPTY - SEE BELOW -->
+{% if wishlist_items or recent_items or matched_items %}
+<!-- (rows are below, after container) -->
+{% endif %}
+{% if not products %}
 <div class="empty">
 <h2>Your cart is empty!</h2>
 <p style="font-size:13px;color:#777;margin:8px 0">You haven't added any products to your cart yet.</p>
@@ -224,6 +229,9 @@ body{background:#f1f1f2;padding-bottom:155px}
 function fmt(n){return '₦'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function addFromRow(id, btn){
   var fd = new FormData(); fd.append('quantity','1');
+  var _cur = document.querySelector('.addr-box.active');
+  var _t = _cur ? _cur.id.replace('box-','') : 'pickup';
+  fd.append('addr_type', _t);
   fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){
     if(j.success){ btn.textContent='Added ✓'; btn.disabled=true; setTimeout(function(){location.reload();},600); }
     else if(j.need_size){ window.location.href='/product/'+id; }
@@ -257,8 +265,9 @@ function recalc(){
   });
   var deliveryTotal=0; for(var k in groups){ deliveryTotal+=groups[k]; }
   var grand=productsTotal+deliveryTotal;
-  document.getElementById('sumCount').textContent=count+' products';
-  document.getElementById('countLabel').textContent=count+' products';
+  var _totalQty=0; document.querySelectorAll('.cart-item').forEach(function(el){_totalQty+=Number(el.dataset.qty||0);});
+  document.getElementById('sumCount').textContent=_totalQty+' products';
+  document.getElementById('countLabel').textContent=_totalQty+' products';
   document.getElementById('sumProducts').textContent=fmt(productsTotal);
   document.getElementById('sumShip').innerHTML=deliveryTotal>0?fmt(deliveryTotal):'<span class="free">Free</span>';
   document.getElementById('sumTime').textContent=maxTimeText;

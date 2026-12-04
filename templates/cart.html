@@ -109,7 +109,7 @@ body{background:#f1f1f2;padding-bottom:155px}
 <form action="/shop" method="GET" class="search"><input type="text" name="q" placeholder="Search products..."><button type="submit">🔍</button></form>
 </header>
 <div class="container">
-{% if products %}
+{% if products or wishlist_items or recent_items or matched_items %}
 <!-- 3 ADDRESS BOXES IN ONE LINE -->
 <div class="addr-top">
 <div class="addr-box" id="box-pickup" onclick="selectTopAddress('pickup')"><b>📍 My Pickup</b><small>Zoo Road, Amana Plaza<br>FREE</small></div>
@@ -184,6 +184,7 @@ body{background:#f1f1f2;padding-bottom:155px}
 {% endfor %}
 </div>
 
+{% endif %}
 <!-- WISHLIST ROW -->
 {% if wishlist_items %}
 <div class="row-sec"><div class="row-head"><h3>Your Wishlist</h3><a href="/wishlist">See All →</a></div>
@@ -201,7 +202,7 @@ body{background:#f1f1f2;padding-bottom:155px}
 <div class="h-row">
 {% for p in recent_items %}
 {% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
-<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}
 </div></div>
 {% endif %}
@@ -212,17 +213,18 @@ body{background:#f1f1f2;padding-bottom:155px}
 <div class="h-row">
 {% for p in matched_items %}
 {% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
-<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}
 </div></div>
 {% endif %}
 
-{% endif %}
+<!-- MATCHED ROW -->
 <!-- ROWS ALSO SHOW WHEN CART EMPTY - SEE BELOW -->
 {% if wishlist_items or recent_items or matched_items %}
 <!-- (rows are below, after container) -->
 {% endif %}
 {% if not products %}
+<!-- ROWS ARE ABOVE, EMPTY MESSAGE BELOW -->
 <div class="empty">
 <h2>Your cart is empty!</h2>
 <p style="font-size:13px;color:#777;margin:8px 0">You haven't added any products to your cart yet.</p>
@@ -249,11 +251,11 @@ function addFromRow(id, btn){
   var fd = new FormData(); fd.append('quantity','1');
   var _cur = document.querySelector('.addr-box.active');
   var _t = _cur ? _cur.id.replace('box-','') : 'pickup';
-  if(_t==='new'){ _t='owner'; } // new address must be typed in box first, don't send empty 'new'
 fd.append('addr_type', _t);
+  if(_t==='new'){var _a=document.getElementById('addrInp');var _l=document.getElementById('lgaInp');var _s=document.getElementById('stateSel');if(_a&&_a.value){fd.append('delivery_address',_a.value+', '+(_l?_l.value:'')+', '+(_s?_s.value:''));}}
   fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){
     if(j.success){ btn.textContent='Added ✓'; btn.disabled=true; setTimeout(function(){location.reload();},600); }
-    else if(j.need_size){ window.location.href='/product/'+id; }
+    else if(j.need_size || j.need_color){ openVariantCart(id, btn); }
     else { alert(j.message||'Could not add'); }
   });
 }
@@ -296,7 +298,7 @@ function recalc(){
   return grand;
 }
 function removeCart(id){fetch('/remove-from-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var el=document.getElementById('cart-'+id);if(el)el.remove();if(!document.querySelector('.cart-item')){location.reload();return;}recalc();});}
-function changeQty(id,d){var qEl=document.getElementById('qty-'+id);var el=document.getElementById('cart-'+id);var q=Number(qEl.textContent)+d;if(q<=0){removeCart(id);return;}qEl.textContent=q;el.dataset.qty=q;if(d>0){var fd=new FormData();fd.append('quantity','1');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd});}else{fetch('/decrease-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}});}recalc();}
+function changeQty(id,d){var qEl=document.getElementById('qty-'+id);var el=document.getElementById('cart-'+id);var oldQ=Number(qEl.textContent);var q=oldQ+d;if(q<=0){removeCart(id);return;}qEl.textContent=q;el.dataset.qty=q;recalc();if(d>0){var fd=new FormData();fd.append('quantity','1');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){qEl.textContent=oldQ;el.dataset.qty=oldQ;recalc();alert(j.message||'Could not add');}});}else{fetch('/decrease-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}});}}
 function markTopActive(kind){['pickup','owner','new'].forEach(function(k){var b=document.getElementById('box-'+k);if(b)b.classList.toggle('active',k===kind);});}
 function selectTopAddress(kind){
   if(kind==='new'){ document.getElementById('newAddrBox').style.display='block'; markTopActive('new'); return; }
@@ -364,7 +366,8 @@ function confirmVariant(){
   if(document.getElementById('vSizeWrap').style.display==='block'&&!_vSize){document.getElementById('vSizeErr').style.display='block';return;}
   if(document.getElementById('vColorWrap').style.display==='block'&&!_vColor){document.getElementById('vColorErr').style.display='block';return;}
   var fd=new FormData();fd.append('quantity','1');fd.append('size',_vSize);fd.append('color',_vColor);fd.append('shipment_fee',_vFee);fd.append('shipping_time',_vTime);
-  var _cur=document.querySelector('.addr-box.active');var _t=_cur?_cur.id.replace('box-',''):'pickup';if(_t==='new'){_t='owner';}fd.append('addr_type',_t);
+  var _cur=document.querySelector('.addr-box.active');var _t=_cur?_cur.id.replace('box-',''):'pickup';fd.append('addr_type',_t);
+  if(_t==='new'){var _a=document.getElementById('addrInp');var _l=document.getElementById('lgaInp');var _s=document.getElementById('stateSel');if(_a&&_a.value){fd.append('delivery_address',_a.value+', '+(_l?_l.value:'')+', '+(_s?_s.value:''));}}
   fetch('/add-to-cart/'+_vId,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){
     if(!j.success){alert(j.message||'Could not add');return;}
     closeVariant();location.reload();

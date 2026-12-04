@@ -35,6 +35,22 @@ body{background:#f1f1f2;padding-bottom:155px}
 .cart-header span{font-size:11px;background:#f1f1f2;padding:4px 8px;border-radius:10px;color:#666;font-weight:400}
 .cart-item{display:flex;gap:12px;padding:12px 15px;border-bottom:1px solid #f0f0f0}
 .cart-item:last-child{border-bottom:none}
+.img-wrap{position:relative;width:80px;height:80px;flex-shrink:0;float:left;margin-right:10px}
+.img-wrap img{width:100%;height:100%;object-fit:cover;border-radius:8px;background:#f9f9f9}
+.oos-badge{position:absolute;inset:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;border-radius:8px;text-align:center;padding:4px}
+.qty-box:disabled{opacity:.4;cursor:not-allowed}
+.row-sec{margin:14px 0 4px}
+.row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.row-head h3{font-size:14px}
+.row-head a{color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none}
+.h-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.h-card{min-width:135px;max-width:135px;background:#fff;border-radius:10px;padding:6px;position:relative;flex-shrink:0}
+.h-card .img-wrap{width:100%;height:110px;float:none;margin:0}
+.h-card .img-wrap img{height:110px}
+.h-card p{font-size:11px;line-height:1.3;margin:5px 0 3px;height:26px;overflow:hidden}
+.h-card b{font-size:12px}
+.h-add{width:100%;background:#f68b1e;color:#fff;border:none;padding:8px;border-radius:20px;font-weight:800;font-size:11px;cursor:pointer;margin-top:5px}
+.h-add:disabled{background:#ccc;cursor:not-allowed}
 .left-col{flex:1;min-width:0}
 .left-col img{width:80px;height:80px;object-fit:cover;background:#f9f9f9;border-radius:8px;float:left;margin-right:10px}
 .item-name{font-size:13px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2}
@@ -104,6 +120,8 @@ body{background:#f1f1f2;padding-bottom:155px}
 {% for item in products %}
 <div class="cart-item" id="cart-{{ item.product.id }}" data-price="{{ item.product.price|int }}" data-fee="{{ item.shipment_fee|int }}" data-qty="{{ item.quantity }}" data-addr="{{ item.delivery_addr or 'pickup' }}" data-time-days="{{ item.shipping_days or 0 }}" data-time-text="{{ item.shipping_time }}">
 <div class="left-col">
+{% set _oos = item.product.stock is not none and item.product.stock != '' and item.product.stock|int <= 0 %}
+<div class="img-wrap">
 <a href="/product/{{ item.product.id }}">
 {% if item.product.image and item.product.image.startswith('http') %}
 <img src="{{ item.product.image }}" alt="">
@@ -113,6 +131,8 @@ body{background:#f1f1f2;padding-bottom:155px}
 <img src="https://via.placeholder.com/80" alt="">
 {% endif %}
 </a>
+{% if _oos %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}
+</div>
 <a href="/product/{{ item.product.id }}"><p class="item-name">{{ item.product.name }}</p></a>
 <p class="item-desc">{{ (item.product.description or item.product.name)[:80] }}{% if item.product.description and item.product.description|length > 80 %}...{% endif %}</p>
 {% if item.product.description and item.product.description|length > 80 %}
@@ -124,9 +144,13 @@ body{background:#f1f1f2;padding-bottom:155px}
 {% if item.color %}<span class="color-badge">Color: {{ item.color }}</span>{% endif %}
 <div class="price-row">₦{{ item.product.price|int }} {% if item.product.old_price and item.product.old_price > item.product.price %}<span class="old-price">₦{{ item.product.old_price|int }}</span>{% endif %}</div>
 <div class="qty-row">
+{% if _oos %}
+<button type="button" class="qty-box" disabled style="width:100%;font-size:11px">SOLD OUT</button>
+{% else %}
 <button type="button" class="qty-box" onclick="changeQty({{ item.product.id }}, -1)">-</button>
 <span class="qty-num" id="qty-{{ item.product.id }}">{{ item.quantity }}</span>
 <button type="button" class="qty-box" onclick="changeQty({{ item.product.id }}, 1)">+</button>
+{% endif %}
 <button type="button" class="remove-box" onclick="removeCart({{ item.product.id }})">Remove</button>
 </div>
 </div>
@@ -141,6 +165,40 @@ body{background:#f1f1f2;padding-bottom:155px}
 </div>
 {% endfor %}
 </div>
+
+<!-- WISHLIST ROW -->
+{% if wishlist_items %}
+<div class="row-sec"><div class="row-head"><h3>Your Wishlist</h3><a href="/wishlist">See All →</a></div>
+<div class="h-row">
+{% for p in wishlist_items %}
+{% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
+<div class="h-card"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+{% endfor %}
+</div></div>
+{% endif %}
+
+<!-- RECENTLY VIEWED ROW -->
+{% if recent_items %}
+<div class="row-sec"><div class="row-head"><h3>Recently Viewed</h3><a href="/shop">See All →</a></div>
+<div class="h-row">
+{% for p in recent_items %}
+{% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
+<div class="h-card"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+{% endfor %}
+</div></div>
+{% endif %}
+
+<!-- MATCHED ROW -->
+{% if matched_items %}
+<div class="row-sec"><div class="row-head"><h3>Matched Products</h3><a href="/shop">See All →</a></div>
+<div class="h-row">
+{% for p in matched_items %}
+{% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
+<div class="h-card"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+{% endfor %}
+</div></div>
+{% endif %}
+
 {% else %}
 <div class="empty">
 <h2>Your cart is empty!</h2>
@@ -164,10 +222,19 @@ body{background:#f1f1f2;padding-bottom:155px}
 </nav>
 <script>
 function fmt(n){return '₦'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function addFromRow(id, btn){
+  var fd = new FormData(); fd.append('quantity','1');
+  fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){
+    if(j.success){ btn.textContent='Added ✓'; btn.disabled=true; setTimeout(function(){location.reload();},600); }
+    else if(j.need_size){ window.location.href='/product/'+id; }
+    else { alert(j.message||'Could not add'); }
+  });
+}
 function toggleDesc(btn){var f=btn.nextElementSibling;if(!f)return;var o=f.style.display==='block';f.style.display=o?'none':'block';btn.textContent=o?'Show More ▾':'Show Less ▴';}
 function recalc(){
   var productsTotal=0, maxTimeDays=0, maxTimeText='—';
   var groups={}; // addr -> highest fee
+  var seenGroups={};
   var count=0;
   document.querySelectorAll('.cart-item').forEach(function(el){
     var p=Number(el.dataset.price||0), f=Number(el.dataset.fee||0), q=Number(el.dataset.qty||0);
@@ -180,9 +247,13 @@ function recalc(){
     if(td>maxTimeDays){ maxTimeDays=td; maxTimeText=el.dataset.timeText||'—'; }
     var lt=document.getElementById('lineTotal-'+el.id.replace('cart-',''));
     if(lt) lt.textContent=fmt(p*q);
-    // right fee shows FREE for pickup group
+    // right fee: grouped - only FIRST product in same address group shows fee, others show Grouped
     var rf=el.querySelector('.r-fee');
-    if(rf) rf.innerHTML = (addr==='pickup') ? '<span class="free">Free</span>' : (f>0 ? fmt(f) : '<span class="free">Free</span>');
+    if(rf){
+      if(addr==='pickup'){ rf.innerHTML='<span class="free">Free</span>'; }
+      else if(seenGroups[addr]){ rf.innerHTML='<span style="color:#777;font-size:11px">Grouped</span>'; }
+      else { seenGroups[addr]=1; rf.innerHTML = f>0 ? fmt(f) : '<span class="free">Free</span>'; }
+    }
   });
   var deliveryTotal=0; for(var k in groups){ deliveryTotal+=groups[k]; }
   var grand=productsTotal+deliveryTotal;

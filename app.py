@@ -558,7 +558,33 @@ def cart():
         print("CART ERROR:", e)
         db.session.rollback()
         products, total, shipment_total, grand_total = [], 0, 0, 0
-    return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", "Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838"))
+    # Wishlist row
+    wishlist_items = []
+    try:
+        _u = current_user()
+        if _u:
+            _w = Wishlist.query.filter_by(user_id=_u.id).order_by(Wishlist.id.desc()).limit(10).all()
+            wishlist_items = [db.session.get(Product, w.product_id) for w in _w]
+            wishlist_items = [p for p in wishlist_items if p]
+    except Exception:
+        wishlist_items = []
+    # Recently Viewed - saved in product_detail
+    recent_items = []
+    try:
+        _ids = session.get("recently_viewed", []) or []
+        for _pid in _ids:
+            _p = db.session.get(Product, int(_pid))
+            if _p: recent_items.append(_p)
+    except Exception:
+        recent_items = []
+    # Matched - random, not in cart
+    matched_items = []
+    try:
+        _cart_ids = [it["product"].id for it in products]
+        matched_items = Product.query.filter(~Product.id.in_(_cart_ids)).order_by(db.func.random()).limit(8).all() if _cart_ids else Product.query.order_by(db.func.random()).limit(8).all()
+    except Exception:
+        matched_items = []
+    return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", "Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838"), wishlist_items=wishlist_items, recent_items=recent_items, matched_items=matched_items)
 
 @app.route("/add-to-cart/<int:product_id>", methods=["POST", "GET"])
 def add_to_cart(product_id):
@@ -1311,6 +1337,15 @@ def product_detail(product_id):
     except Exception:
         total_orders = 0
     seller_stats = {"positive": "", "orders": f"{total_orders}+"}
+    # Recently Viewed - newest first, max 10, no duplicates
+    try:
+        _rv = session.get("recently_viewed", []) or []
+        _rv = [x for x in _rv if int(x) != int(product_id)]
+        _rv.insert(0, int(product_id))
+        session["recently_viewed"] = _rv[:10]
+        session.modified = True
+    except Exception:
+        pass
     _cart_qty = 0
     try:
         _cart_qty = int(session.get("cart", {}).get(str(product_id), 0))

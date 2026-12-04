@@ -78,6 +78,24 @@ body{background:#f1f1f2;padding-bottom:155px}
 .continue-btn{flex:1;background:#fff;color:#333;border:1px solid #ddd;padding:13px 4px;border-radius:25px;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}
 .checkout-btn{flex:3;background:#f68b1e;color:#fff;border:none;padding:13px 4px;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
 .empty{background:#fff;text-align:center;padding:35px;border-radius:12px}
+.variant-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900;display:none}
+.variant-bg.open{display:block}
+.variant-sheet{position:fixed;left:0;right:0;bottom:0;z-index:901;background:#fff;border-radius:16px 16px 0 0;padding:12px 12px 16px;max-height:55vh;overflow-y:auto;display:none;box-shadow:0 -4px 20px rgba(0,0,0,.2);position:relative}
+.variant-sheet.open{display:block}
+.v-top{display:flex;gap:10px}
+.v-top img{width:80px;height:80px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.v-name{font-size:13px;font-weight:700;line-height:1.3}
+.v-desc{font-size:11px;color:#888;line-height:1.4;margin-top:3px}
+.v-price{font-weight:800;font-size:16px;margin-top:5px}
+.v-old{font-size:12px;color:#999;text-decoration:line-through;margin-left:5px}
+.v-disc{background:#f68b1e;color:#fff;font-size:11px;font-weight:800;padding:2px 6px;border-radius:4px;margin-left:5px}
+.v-stock{font-size:11px;color:#333;margin-top:3px}
+.v-sec{font-size:12px;font-weight:800;margin:10px 0 6px}
+.v-opt{display:flex;flex-wrap:wrap;gap:6px}
+.v-opt button{padding:8px 12px;border:1.5px solid #ddd;border-radius:8px;background:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.v-opt button.picked{background:#111;color:#fff;border-color:#111}
+.v-add{width:100%;background:#f68b1e;color:#fff;border:none;padding:12px;border-radius:25px;font-weight:800;font-size:13px;cursor:pointer;margin-top:12px}
+.v-close{position:absolute;top:8px;right:10px;border:none;background:#eee;width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:5px 0 7px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:10px;flex:1;padding:3px 0;border-radius:12px}
 .bottom-nav a.active{color:#f68b1e;font-weight:800;background:#fef3e9}
@@ -172,7 +190,7 @@ body{background:#f1f1f2;padding-bottom:155px}
 <div class="h-row">
 {% for p in wishlist_items %}
 {% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
-<div class="h-card"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}
 </div></div>
 {% endif %}
@@ -183,7 +201,7 @@ body{background:#f1f1f2;padding-bottom:155px}
 <div class="h-row">
 {% for p in recent_items %}
 {% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
-<div class="h-card"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}
 </div></div>
 {% endif %}
@@ -194,7 +212,7 @@ body{background:#f1f1f2;padding-bottom:155px}
 <div class="h-row">
 {% for p in matched_items %}
 {% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
-<div class="h-card"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="addFromRow({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}
 </div></div>
 {% endif %}
@@ -231,7 +249,8 @@ function addFromRow(id, btn){
   var fd = new FormData(); fd.append('quantity','1');
   var _cur = document.querySelector('.addr-box.active');
   var _t = _cur ? _cur.id.replace('box-','') : 'pickup';
-  fd.append('addr_type', _t);
+  if(_t==='new'){ _t='owner'; } // new address must be typed in box first, don't send empty 'new'
+fd.append('addr_type', _t);
   fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){
     if(j.success){ btn.textContent='Added ✓'; btn.disabled=true; setTimeout(function(){location.reload();},600); }
     else if(j.need_size){ window.location.href='/product/'+id; }
@@ -240,6 +259,7 @@ function addFromRow(id, btn){
 }
 function toggleDesc(btn){var f=btn.nextElementSibling;if(!f)return;var o=f.style.display==='block';f.style.display=o?'none':'block';btn.textContent=o?'Show More ▾':'Show Less ▴';}
 function recalc(){
+  if(!document.getElementById('sumCount')) return;
   var productsTotal=0, maxTimeDays=0, maxTimeText='—';
   var groups={}; // addr -> highest fee
   var seenGroups={};
@@ -272,7 +292,7 @@ function recalc(){
   document.getElementById('sumShip').innerHTML=deliveryTotal>0?fmt(deliveryTotal):'<span class="free">Free</span>';
   document.getElementById('sumTime').textContent=maxTimeText;
   document.getElementById('sumGrand').textContent=fmt(grand);
-  document.getElementById('checkoutTotal').textContent=fmt(grand);
+  var _ct=document.getElementById('checkoutTotal'); if(_ct) _ct.textContent=fmt(grand);
   return grand;
 }
 function removeCart(id){fetch('/remove-from-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var el=document.getElementById('cart-'+id);if(el)el.remove();if(!document.querySelector('.cart-item')){location.reload();return;}recalc();});}
@@ -306,6 +326,50 @@ function applyNewAddress(){
   if(keys.length===1){ markTopActive(keys[0]==='pickup'?'pickup':(keys[0].indexOf('custom')===0?'new':'owner')); }
   recalc();
 })();
+</script>
+<div class="variant-bg" id="variantBg" onclick="closeVariant()"></div>
+<div class="variant-sheet" id="variantSheet">
+<button class="v-close" onclick="closeVariant()">✕</button>
+<div class="v-top"><img id="vImg" src=""><div><div class="v-name" id="vName"></div><div class="v-desc" id="vDesc"></div><div><span class="v-price" id="vPrice"></span><span class="v-old" id="vOld"></span><span class="v-disc" id="vDisc"></span></div><div class="v-stock" id="vStock"></div></div></div>
+<div id="vSizeWrap" style="display:none"><div class="v-sec">Select Size:</div><div class="v-opt" id="vSizeBox"></div><p id="vSizeErr" style="color:red;font-size:11px;display:none;margin-top:4px">Please select a size first!</p></div>
+<div id="vColorWrap" style="display:none"><div class="v-sec">Select Color:</div><div class="v-opt" id="vColorBox"></div><p id="vColorErr" style="color:red;font-size:11px;display:none;margin-top:4px">Please select a color first!</p></div>
+<button class="v-add" onclick="confirmVariant()">Add to Cart</button>
+</div>
+<script>
+var _vId=0,_vSize='',_vColor='',_vFee='0',_vTime='';
+function money2(n){return '₦'+Number(n).toLocaleString();}
+function openVariant(id,name,desc,img,price,oldP,size,color,stock,fee,time){
+  _vId=id;_vSize='';_vColor='';_vFee=fee;_vTime=time;
+  document.getElementById('vName').textContent=name;
+  document.getElementById('vDesc').textContent=desc||'';
+  document.getElementById('vImg').src=(img&&img.indexOf('http')===0)?img:(img?'/static/images/'+img:'https://via.placeholder.com/80');
+  document.getElementById('vPrice').textContent=money2(price);
+  var o=document.getElementById('vOld'),d=document.getElementById('vDisc');
+  if(oldP&&oldP>price){o.textContent=money2(oldP);d.textContent='-'+Math.round((oldP-price)/oldP*100)+'%';}else{o.textContent='';d.textContent='';}
+  document.getElementById('vStock').textContent=(stock!==''&&stock!==null)?'Units Left: '+stock:'';
+  var sw=document.getElementById('vSizeWrap'),sb=document.getElementById('vSizeBox');sb.innerHTML='';
+  if(size){sw.style.display='block';size.split(',').forEach(function(s){s=s.trim();if(!s)return;var b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=function(){_vSize=s;sb.querySelectorAll('button').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');document.getElementById('vSizeErr').style.display='none';};sb.appendChild(b);});}else{sw.style.display='none';}
+  var cw=document.getElementById('vColorWrap'),cb=document.getElementById('vColorBox');cb.innerHTML='';
+  if(color){cw.style.display='block';color.split(',').forEach(function(c){c=c.trim();if(!c)return;var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){_vColor=c;cb.querySelectorAll('button').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');document.getElementById('vColorErr').style.display='none';};cb.appendChild(b);});}else{cw.style.display='none';}
+  document.getElementById('variantBg').classList.add('open');document.getElementById('variantSheet').classList.add('open');
+}
+function closeVariant(){document.getElementById('variantBg').classList.remove('open');document.getElementById('variantSheet').classList.remove('open');}
+function openVariantCart(id, btn){
+  var card = btn.closest('.h-card');
+  var size = card.dataset.size || '', color = card.dataset.color || '';
+  if(!size && !color){ addFromRow(id, btn); return; }
+  openVariant(id, card.dataset.name, card.dataset.desc, card.dataset.img, Number(card.dataset.price||0), Number(card.dataset.old||0), size, color, card.dataset.stock, card.dataset.fee, card.dataset.time);
+}
+function confirmVariant(){
+  if(document.getElementById('vSizeWrap').style.display==='block'&&!_vSize){document.getElementById('vSizeErr').style.display='block';return;}
+  if(document.getElementById('vColorWrap').style.display==='block'&&!_vColor){document.getElementById('vColorErr').style.display='block';return;}
+  var fd=new FormData();fd.append('quantity','1');fd.append('size',_vSize);fd.append('color',_vColor);fd.append('shipment_fee',_vFee);fd.append('shipping_time',_vTime);
+  var _cur=document.querySelector('.addr-box.active');var _t=_cur?_cur.id.replace('box-',''):'pickup';if(_t==='new'){_t='owner';}fd.append('addr_type',_t);
+  fetch('/add-to-cart/'+_vId,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){
+    if(!j.success){alert(j.message||'Could not add');return;}
+    closeVariant();location.reload();
+  });
+}
 </script>
 </body>
 </html>

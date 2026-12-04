@@ -643,6 +643,13 @@ def add_to_cart(product_id):
         session["cart_sizes"] = sizes
         session.modified = True
     # --- END SIZE ---
+    # --- COLOUR CHECK - same as size ---
+    chosen_color = (request.form.get("color", "") or "").strip()
+    if product.color and not chosen_color and not _already_in_cart:
+        if is_fetch():
+            return jsonify({"success": False, "need_color": True, "message": "Please select a color first!"}), 400
+        flash("Please select a color first!")
+        return redirect(url_for("product_detail", product_id=product_id))
     # Save delivery choice from Product Details - PER PRODUCT
     _addr_type = (request.form.get("addr_type") or "").strip()
     _addr_text = (request.form.get("delivery_address") or "").strip()
@@ -927,7 +934,6 @@ def login():
             saved_addr_type = session.get("delivery_addr_type", "pickup")
             saved_addr_choice = session.get("delivery_address_choice", "")
             saved_recent = session.get("recently_viewed", []) or []
-            saved_recent = session.get("recently_viewed", []) or []
             session.clear()
             session.permanent = True
             session["user_id"] = user.id
@@ -938,7 +944,7 @@ def login():
             session["cart_address"] = saved_cart_addr
             session["delivery_addr_type"] = saved_addr_type
             session["delivery_address_choice"] = saved_addr_choice
-            session["recently_viewed"] = saved_recent"]
+            session["recently_viewed"] = saved_recent
             session.modified = True
             flash("Login successful.")
             return redirect('/privacy?popup=1')

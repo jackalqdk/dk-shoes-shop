@@ -606,6 +606,14 @@ def remove_from_cart(product_id):
     flash("Item removed from cart.")
     return redirect(url_for("cart"))
 
+@app.route("/save-delivery", methods=["POST"])
+def save_delivery():
+    j = request.get_json() or {}
+    session["delivery_addr_type"] = j.get("addr_type", "pickup")
+    session["delivery_address_choice"] = j.get("delivery_address", "")
+    session.modified = True
+    return jsonify({"success": True})
+
 @app.route("/checkout", methods=["GET", "POST"])
 def checkout():
     products, total, shipment_total, grand_total = get_cart_products()

@@ -764,6 +764,11 @@ def checkout():
     if not products:
         flash("Your cart is empty.")
         return redirect(url_for("shop"))
+    _u = current_user()
+    _owner_addr = (getattr(_u, "address", "") or "").strip() if _u else ""
+    delivery_type = session.get("delivery_addr_type", "pickup")
+    if delivery_type not in ("pickup", "owner"):
+        delivery_type = "pickup"
     if request.method == "POST":
         name = request.form.get("customer_name", request.form.get("name", "")).strip()
         phone = request.form.get("phone", "").strip()
@@ -771,9 +776,21 @@ def checkout():
         city = request.form.get("city", "Kano").strip()
         email = request.form.get("email", session.get("delivery_email", "")).strip()
         payment_method = request.form.get("payment_method", "pay_on_delivery")
+        delivery_type = request.form.get("delivery_type", "pickup").strip()
+        if delivery_type not in ("pickup", "owner"):
+            delivery_type = "pickup"
+        # Owner needs a real saved address - no typing, no fake address
+        if delivery_type == "owner":
+            if not _owner_addr:
+                flash("Please add your address in Account first.")
+                return redirect(url_for("profile"))
+            address = _owner_addr
+        else:
+            address = "Zoo Road, Amana Plaza, Opp Sufi Mart, Kano"
+            delivery_type = "pickup"
         if not name or not phone or not address:
             flash("Please complete all delivery details.")
-            return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", ""))
+            return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=delivery_type, delivery_address_choice=address, user=_u, owner_address=_owner_addr)
         # Block checkout if any product is now Out of Stock / over stock
         for _it in products:
             _p = _it["product"]; _q = _it["quantity"]
@@ -788,7 +805,9 @@ def checkout():
         session['delivery_phone'] = phone
         session['delivery_email'] = email
         session['delivery_address'] = address + ", " + city
-        session['delivery_type'] = request.form.get("delivery_type", "door")
+        session['delivery_type'] = delivery_type
+        session['delivery_addr_type'] = delivery_type
+        session['delivery_address_choice'] = address
         session['payment_method'] = payment_method
         session['cart_total'] = grand_total
         session['shipment_total'] = shipment_total
@@ -823,16 +842,17 @@ def checkout():
             flash("Order placed! Pay on delivery. Thank you!")
             return redirect(url_for("orders"))
         return redirect(url_for("payment_page"))
-    return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", ""))
+    return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=delivery_type, delivery_address_choice=session.get("delivery_address_choice", ""), user=_u, owner_address=_owner_addr)
 
 @app.route("/payment", methods=["GET", "POST"])
 def payment_page():
     if request.method == "POST":
-        session['delivery_name'] = request.form.get('customer_name', '')
-        session['delivery_phone'] = request.form.get('phone', '')
-        session['delivery_email'] = request.form.get('email', '')
-        session['delivery_address'] = request.form.get('address', '')
-        session['delivery_type'] = request.form.get('delivery_type', 'door')
+        if request.form.get('customer_name'):
+            session['delivery_name'] = request.form.get('customer_name', '')
+        if request.form.get('phone'):
+            session['delivery_phone'] = request.form.get('phone', '')
+        if request.form.get('email'):
+            session['delivery_email'] = request.form.get('email', '')
     products, total, shipment_total, grand_total = get_cart_products()
     if not products:
         flash("Your cart is empty.")

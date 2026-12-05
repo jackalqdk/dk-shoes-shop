@@ -775,7 +775,13 @@ def checkout():
         address = request.form.get("address", "").strip()
         city = request.form.get("city", "Kano").strip()
         email = request.form.get("email", session.get("delivery_email", "")).strip()
-        payment_method = request.form.get("payment_method", "pay_on_delivery")
+        payment_method = request.form.get("payment_method", "paystack")
+        if payment_method == "pay_on_delivery":
+            payment_method = "paystack"
+        if payment_method == "bank_transfer":
+            payment_method = "bank"
+        if payment_method not in ("paystack", "card", "bank", "whatsapp"):
+            payment_method = "paystack"
         delivery_type = request.form.get("delivery_type", "pickup").strip()
         if delivery_type not in ("pickup", "owner"):
             delivery_type = "pickup"
@@ -811,36 +817,6 @@ def checkout():
         session['payment_method'] = payment_method
         session['cart_total'] = grand_total
         session['shipment_total'] = shipment_total
-        if payment_method == "pay_on_delivery":
-            user = current_user()
-            order = Order(
-                user_id=user.id if user else None,
-                customer_name=name,
-                phone=phone,
-                address=address + ", " + city,
-                payment_method='Pay on Delivery',
-                items=str({k: {"qty": v, "size": session.get("cart_sizes", {}).get(str(k), ""), "color": session.get("cart_colors", {}).get(str(k), ""), "shipment_fee": session.get("cart_shipment", {}).get(str(k), {}).get("fee", 0), "shipping_time": session.get("cart_shipment", {}).get(str(k), {}).get("time", "")} for k, v in session.get('cart', {}).items()}),
-                total=grand_total
-            )
-            db.session.add(order)
-            db.session.commit()
-            # Reduce stock
-            for _it in products:
-                _p = _it["product"]
-                try:
-                    if _p.stock is not None and str(_p.stock) != '':
-                        _p.stock = max(0, int(_p.stock) - int(_it["quantity"]))
-                except Exception:
-                    pass
-            db.session.commit()
-            session['cart'] = {}
-            session.pop('cart_sizes', None)
-            session.pop('cart_colors', None)
-            session.pop('cart_shipment', None)
-            session.pop('cart_address', None)
-            session.modified = True
-            flash("Order placed! Pay on delivery. Thank you!")
-            return redirect(url_for("orders"))
         return redirect(url_for("payment_page"))
     return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=delivery_type, delivery_address_choice=session.get("delivery_address_choice", ""), user=_u, owner_address=_owner_addr)
 
@@ -859,7 +835,10 @@ def payment_page():
         return redirect(url_for("shop"))
     session['cart_total'] = grand_total
     session['shipment_total'] = shipment_total
-    return render_template("payment.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total)
+    pm = session.get('payment_method', 'paystack')
+    if pm not in ('paystack', 'card', 'bank', 'whatsapp'):
+        pm = 'paystack'
+    return render_template("payment.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, payment_method=pm)
 
 @app.route('/paystack/callback')
 def paystack_callback():

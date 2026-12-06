@@ -832,12 +832,23 @@ def checkout():
 def payment_page():
     return redirect(url_for("checkout"))
 
+@app.route("/order-success")
+def order_success():
+    _oid = session.get("last_order_id")
+    if not _oid:
+        return redirect(url_for("orders"))
+    order = db.session.get(Order, _oid)
+    if not order:
+        return redirect(url_for("orders"))
+    recommended = Product.query.order_by(db.func.random()).limit(4).all()
+    return render_template("success.html", order=order, pay_ref=session.get("last_pay_ref", ""), delivery_type=session.get("delivery_type", "pickup"), address=session.get("delivery_address", ""), shipping_time="", recommended=recommended)
+
 @app.route('/paystack/callback')
 def paystack_callback():
     reference = request.args.get('reference')
     if not reference:
         flash('Payment reference not found!', 'danger')
-        return redirect(url_for('payment_page'))
+        return redirect(url_for('checkout'))
     headers = {'Authorization': f'Bearer {PAYSTACK_SECRET_KEY}'}
     try:
         r = requests.get(f'https://api.paystack.co/transaction/verify/{reference}', headers=headers, timeout=10)
@@ -874,14 +885,15 @@ def paystack_callback():
             session.pop('cart_address', None)
             session.pop('cart_total', None)
             session.modified = True
-            flash(f"Payment successful! Ref: {reference}", 'success')
-            return redirect(url_for("orders"))
+            session['last_order_id'] = order.id
+            session['last_pay_ref'] = reference
+            return redirect(url_for("order_success"))
         else:
             flash('Payment verification failed!', 'danger')
             return redirect(url_for("checkout"))
     except Exception as e:
         flash(f'Error: {str(e)}', 'danger')
-        return redirect(url_for("payment_page"))
+        return redirect(url_for("checkout"))
 
 @app.route('/paystack/webhook', methods=['POST'])
 def paystack_webhook():

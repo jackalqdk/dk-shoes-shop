@@ -127,6 +127,25 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 <a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
 <script>
+window.addEventListener('load', function(){
+  var openId = "{{ open_id or '' }}";
+  if(openId){
+    var el = document.getElementById('details-' + openId);
+    if(el){ el.classList.add('open'); var card = el.closest('.order-card'); var btn = card.querySelector('.view-btn'); if(btn) btn.textContent = 'Hide Details ▲'; }
+  }
+});
+window.addEventListener('load', function(){
+  var openId = "{{ open_id or '' }}";
+  if(openId){
+    var el = document.getElementById('details-' + openId);
+    if(el){
+      el.classList.add('open');
+      var card = el.closest('.order-card');
+      var btn = card.querySelector('.view-btn');
+      if(btn) btn.textContent = 'Hide Details ▲';
+    }
+  }
+});
 function toggleDetails(id, card){
   var el = document.getElementById(id);
   var btn = card.querySelector('.view-btn');

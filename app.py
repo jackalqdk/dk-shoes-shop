@@ -832,17 +832,6 @@ def checkout():
 def payment_page():
     return redirect(url_for("checkout"))
 
-@app.route("/order-success")
-def order_success():
-    _oid = session.get("last_order_id")
-    if not _oid:
-        return redirect(url_for("orders"))
-    order = db.session.get(Order, _oid)
-    if not order:
-        return redirect(url_for("orders"))
-    recommended = Product.query.order_by(db.func.random()).limit(4).all()
-    return render_template("success.html", order=order, pay_ref=session.get("last_pay_ref", ""), delivery_type=session.get("delivery_type", "pickup"), address=session.get("delivery_address", ""), shipping_time="", recommended=recommended)
-
 @app.route('/paystack/callback')
 def paystack_callback():
     reference = request.args.get('reference')
@@ -885,9 +874,8 @@ def paystack_callback():
             session.pop('cart_address', None)
             session.pop('cart_total', None)
             session.modified = True
-            session['last_order_id'] = order.id
-            session['last_pay_ref'] = reference
-            return redirect(url_for("order_success"))
+            flash(f"Payment successful! Ref: {reference}", 'success')
+            return redirect(url_for("orders", open=order.id))
         else:
             flash('Payment verification failed!', 'danger')
             return redirect(url_for("checkout"))
@@ -1109,7 +1097,7 @@ def orders():
         except:
             pass
         order_products[o.id] = plist
-    return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products)
+    return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products, open_id=request.args.get("open", ""))
 
 @app.route("/admin/add", methods=["GET", "POST"])
 def admin_add_old():

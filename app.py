@@ -770,22 +770,14 @@ def checkout():
     if delivery_type not in ("pickup", "owner"):
         delivery_type = "pickup"
     if request.method == "POST":
-        name = request.form.get("customer_name", request.form.get("name", "")).strip()
-        phone = request.form.get("phone", "").strip()
-        address = request.form.get("address", "").strip()
-        city = request.form.get("city", "Kano").strip()
-        email = request.form.get("email", session.get("delivery_email", "")).strip()
-        payment_method = request.form.get("payment_method", "paystack")
-        if payment_method == "pay_on_delivery":
-            payment_method = "paystack"
-        if payment_method == "bank_transfer":
-            payment_method = "bank"
-        if payment_method not in ("paystack", "card", "bank", "whatsapp"):
-            payment_method = "paystack"
-        delivery_type = request.form.get("delivery_type", "pickup").strip()
+        # NO FILL-IN - name/phone/email come from account, address comes from Cart
+        name = (_u.name if _u and _u.name else "").strip()
+        phone = (getattr(_u, "phone", "") or "").strip() if _u else ""
+        email = (_u.email if _u and _u.email else "").strip()
+        payment_method = "paystack"
+        delivery_type = request.form.get("delivery_type", session.get("delivery_addr_type", "pickup")).strip()
         if delivery_type not in ("pickup", "owner"):
             delivery_type = "pickup"
-        # Owner needs a real saved address - no typing, no fake address
         if delivery_type == "owner":
             if not _owner_addr:
                 flash("Please add your address in Account first.")
@@ -794,9 +786,9 @@ def checkout():
         else:
             address = "Zoo Road, Amana Plaza, Opp Sufi Mart, Kano"
             delivery_type = "pickup"
-        if not name or not phone or not address:
-            flash("Please complete all delivery details.")
-            return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=delivery_type, delivery_address_choice=address, user=_u, owner_address=_owner_addr)
+        if not email:
+            flash("Please log in with an email to pay with Paystack.")
+            return redirect(url_for("login"))
         # Block checkout if any product is now Out of Stock / over stock
         for _it in products:
             _p = _it["product"]; _q = _it["quantity"]
@@ -810,35 +802,35 @@ def checkout():
         session['delivery_name'] = name
         session['delivery_phone'] = phone
         session['delivery_email'] = email
-        session['delivery_address'] = address + ", " + city
+        session['delivery_address'] = address + ", Kano"
         session['delivery_type'] = delivery_type
         session['delivery_addr_type'] = delivery_type
         session['delivery_address_choice'] = address
-        session['payment_method'] = payment_method
+        session['payment_method'] = "paystack"
         session['cart_total'] = grand_total
         session['shipment_total'] = shipment_total
-        return redirect(url_for("payment_page"))
+        # DIRECT TO PAYSTACK - NO payment.html
+        try:
+            _ref = "DKM-" + uuid.uuid4().hex[:12].upper()
+            _headers = {"Authorization": f"Bearer {PAYSTACK_SECRET_KEY}", "Content-Type": "application/json"}
+            _data = {"email": email, "amount": int(grand_total * 100), "reference": _ref, "callback_url": url_for("paystack_callback", _external=True)}
+            _r = requests.post("https://api.paystack.co/transaction/initialize", json=_data, headers=_headers, timeout=15)
+            _j = _r.json()
+            if _j.get("status") and _j.get("data", {}).get("authorization_url"):
+                session["paystack_ref"] = _ref
+                session.modified = True
+                return redirect(_j["data"]["authorization_url"])
+            flash("Could not start Paystack. Try again.")
+            return redirect(url_for("checkout"))
+        except Exception as e:
+            print("PAYSTACK INIT ERROR:", e)
+            flash("Could not start Paystack. Try again.")
+            return redirect(url_for("checkout"))
     return render_template("checkout.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=delivery_type, delivery_address_choice=session.get("delivery_address_choice", ""), user=_u, owner_address=_owner_addr)
 
-@app.route("/payment", methods=["GET", "POST"])
+@app.route("/payment")
 def payment_page():
-    if request.method == "POST":
-        if request.form.get('customer_name'):
-            session['delivery_name'] = request.form.get('customer_name', '')
-        if request.form.get('phone'):
-            session['delivery_phone'] = request.form.get('phone', '')
-        if request.form.get('email'):
-            session['delivery_email'] = request.form.get('email', '')
-    products, total, shipment_total, grand_total = get_cart_products()
-    if not products:
-        flash("Your cart is empty.")
-        return redirect(url_for("shop"))
-    session['cart_total'] = grand_total
-    session['shipment_total'] = shipment_total
-    pm = session.get('payment_method', 'paystack')
-    if pm not in ('paystack', 'card', 'bank', 'whatsapp'):
-        pm = 'paystack'
-    return render_template("payment.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, payment_method=pm)
+    return redirect(url_for("checkout"))
 
 @app.route('/paystack/callback')
 def paystack_callback():
@@ -886,7 +878,7 @@ def paystack_callback():
             return redirect(url_for("orders"))
         else:
             flash('Payment verification failed!', 'danger')
-            return redirect(url_for("payment_page"))
+            return redirect(url_for("checkout"))
     except Exception as e:
         flash(f'Error: {str(e)}', 'danger')
         return redirect(url_for("payment_page"))

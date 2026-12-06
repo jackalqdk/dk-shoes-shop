@@ -22,9 +22,6 @@ body{background:#f1f1f2;padding-bottom:150px}
 .summary-row{display:flex;justify-content:space-between;font-size:13px;margin:7px 0}
 .summary-row.total{border-top:1px dashed #ddd;padding-top:9px;font-weight:800;font-size:16px}
 .free{color:#008000;font-weight:700}
-.card label{display:block;font-size:12px;color:#666;margin:10px 0 4px}
-.card input{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;outline:none;font-size:13px;background:white}
-.card input:focus{border-color:#f68b1e}
 .addr-show{font-size:13px;line-height:1.6;color:#333}
 .addr-show b{font-size:14px}
 .addr-show .fee{color:#008000;font-weight:800}
@@ -40,13 +37,10 @@ body{background:#f1f1f2;padding-bottom:150px}
 .prod-right{flex-shrink:0;text-align:right;font-size:12px;line-height:1.6}
 .prod-right b{font-size:13px;color:#000}
 .prod-right .num{background:#111;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:15px;display:inline-block}
-.showmore-btn{width:100%;background:white;border:1px solid #ddd;padding:11px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
-.pay-option{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid #eee;border-radius:10px;margin-bottom:8px;cursor:pointer}
-.pay-option.selected{border-color:#f68b1e;background:#fef3e9}
-.pay-option input{width:18px;height:18px;accent-color:#f68b1e;margin-left:auto}
-.pay-icon{width:36px;height:36px;background:#f9f9f9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.pay-option b{font-size:14px}
-.pay-option small{display:block;font-size:11px;color:#888}
+.pay-option{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid #f68b1e;background:#fef3e9;border-radius:10px}
+.pay-logo{width:90px;height:36px;object-fit:contain;background:white;border-radius:6px;padding:4px;flex-shrink:0}
+.pay-option b{font-size:15px}
+.pay-option small{display:block;font-size:11px;color:#666;line-height:1.5}
 .fixed-bar{position:fixed;left:0;right:0;bottom:52px;background:white;display:flex;align-items:center;gap:10px;padding:10px 12px;box-shadow:0 -2px 10px rgba(0,0,0,.12);z-index:250}
 .fixed-bar .tot{flex:1}
 .fixed-bar .tot b{font-size:16px}
@@ -67,8 +61,12 @@ body{background:#f1f1f2;padding-bottom:150px}
 
 <div class="container">
 <form method="POST" action="/checkout" id="checkoutForm">
+<input type="hidden" name="payment_method" value="paystack">
+<input type="hidden" name="delivery_type" value="{{ delivery_addr_type or 'pickup' }}">
+<input type="hidden" name="address" value="{% if delivery_addr_type == 'owner' %}{{ owner_address }}{% else %}Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% endif %}">
+<input type="hidden" name="city" value="Kano">
 
-<!-- 1. ADDRESS SELECTED FROM CART - TOP ONLY, NO BOXES, NO ADD NEW -->
+<!-- 1. ADDRESS SELECTED FROM CART ONLY - NO FILL-IN -->
 <div class="card">
 <div class="card-head"><h3>Delivery Address</h3><a href="/cart" class="modify-btn">Modify Cart</a></div>
 <div class="addr-show">
@@ -82,18 +80,26 @@ Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838<br>
 <span class="fee">FREE</span>
 {% endif %}
 </div>
-<label>Full Name</label>
-<input type="text" name="customer_name" placeholder="Enter your full name" value="{{ user.name if user else '' }}" required>
-<label>Phone Number</label>
-<input type="tel" name="phone" placeholder="080 1234 5678" value="{{ user.phone if user and user.phone else '' }}" required>
-<label>Email</label>
-<input type="email" name="email" placeholder="Your email" value="{{ user.email if user else '' }}">
-<input type="hidden" name="delivery_type" value="{{ delivery_addr_type or 'pickup' }}">
-<input type="hidden" name="address" value="{% if delivery_addr_type == 'owner' %}{{ owner_address }}{% else %}Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% endif %}">
-<input type="hidden" name="city" value="Kano">
 </div>
 
-<!-- 2. PRODUCTS - LEFT image/name/description, RIGHT price/qty/number -->
+<!-- 2. ORDER SUMMARY -->
+<div class="card">
+<h3>Order Summary</h3>
+<div class="summary-row"><span>Products ({{ products|length if products else 0 }})</span><span>₦{{ "{:,.0f}".format(total) if total else "0" }}</span></div>
+<div class="summary-row"><span>Shipment / Delivery</span><span>{% if shipment_total and shipment_total > 0 %}₦{{ "{:,.0f}".format(shipment_total) }}{% else %}<span class="free">FREE</span>{% endif %}</span></div>
+<div class="summary-row total"><span>Subtotal</span><span>₦{{ "{:,.0f}".format(grand_total) if grand_total else "0" }}</span></div>
+</div>
+
+<!-- 3. PAYMENT METHOD - PAYSTACK ONLY -->
+<div class="card">
+<h3>Payment Method</h3>
+<div class="pay-option">
+<img class="pay-logo" src="https://assets.paystack.com/assets/img/logo/paystack-logo.svg" alt="Paystack">
+<div><b>Paystack</b><small>Pay with Card, Bank Transfer, USSD, Bank Account — all inside Paystack. Fast &amp; secure.</small></div>
+</div>
+</div>
+
+<!-- 4. SELECTED PRODUCTS -->
 <div class="card">
 <h3>Products ({{ products|length if products else 0 }})</h3>
 {% if products %}
@@ -128,46 +134,10 @@ Qty: {{ item.quantity }}
 {% endif %}
 </div>
 
-<!-- 3. ORDER SUMMARY -->
-<div class="card">
-<h3>Order Summary</h3>
-<div class="summary-row"><span>Products ({{ products|length if products else 0 }})</span><span>₦{{ "{:,.0f}".format(total) if total else "0" }}</span></div>
-<div class="summary-row"><span>Shipment / Delivery</span><span>{% if shipment_total and shipment_total > 0 %}₦{{ "{:,.0f}".format(shipment_total) }}{% else %}<span class="free">FREE</span>{% endif %}</span></div>
-<div class="summary-row total"><span>Subtotal</span><span>₦{{ "{:,.0f}".format(grand_total) if grand_total else "0" }}</span></div>
-</div>
-
-<!-- 4. PAYMENT METHODS - PAYSTACK - SHOW MORE -->
-<div class="card">
-<h3>Payment Method</h3>
-<button type="button" class="showmore-btn" id="payMoreBtn" onclick="togglePay()">Show More ▾</button>
-<div id="payBox" style="display:none;margin-top:10px">
-<label class="pay-option selected" onclick="selectPay(this)">
-<span class="pay-icon">💚</span>
-<div><b>Paystack</b><small>Fast & secure payment</small></div>
-<input type="radio" name="payment_method" value="paystack" checked>
-</label>
-<label class="pay-option" onclick="selectPay(this)">
-<span class="pay-icon">💳</span>
-<div><b>Card</b><small>Debit / Credit - fill card on payment page</small></div>
-<input type="radio" name="payment_method" value="card">
-</label>
-<label class="pay-option" onclick="selectPay(this)">
-<span class="pay-icon">🏦</span>
-<div><b>Bank Transfer</b><small>Transfer to Dan Kabo Mart - see bank on payment page</small></div>
-<input type="radio" name="payment_method" value="bank">
-</label>
-<label class="pay-option" onclick="selectPay(this)">
-<span class="pay-icon">💬</span>
-<div><b>WhatsApp</b><small>Pay via WhatsApp</small></div>
-<input type="radio" name="payment_method" value="whatsapp">
-</label>
-</div>
-</div>
-
 </form>
 </div>
 
-<!-- CONSTANT PLACE ORDER - NOT AT BOTTOM OF PAGE -->
+<!-- CONSTANT CONFIRM - GOES DIRECT TO PAYSTACK -->
 <div class="fixed-bar">
 <div class="tot"><span>Total to pay</span><b>₦{{ "{:,.0f}".format(grand_total) if grand_total else "0" }}</b></div>
 <button type="submit" form="checkoutForm" class="place-btn">Confirm • ₦{{ "{:,.0f}".format(grand_total) if grand_total else "0" }}</button>
@@ -181,19 +151,5 @@ Qty: {{ item.quantity }}
 <a href="/wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21z"/></svg>Wishlist</a>
 <a href="/account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
 </nav>
-<script>
-function togglePay(){
-  var b=document.getElementById('payBox');
-  var btn=document.getElementById('payMoreBtn');
-  var open=b.style.display!=='none';
-  b.style.display=open?'none':'block';
-  btn.textContent=open?'Show More ▾':'Show Less ▴';
-}
-function selectPay(el){
-  document.querySelectorAll('.pay-option').forEach(o=>o.classList.remove('selected'));
-  el.classList.add('selected');
-  el.querySelector('input').checked=true;
-}
-</script>
 </body>
 </html>

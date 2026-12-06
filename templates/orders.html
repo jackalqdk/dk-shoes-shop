@@ -15,21 +15,19 @@
 <style>
 *{box-sizing:border-box}
 body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80px}
-.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .kabo{color:white}
-.topbar .shop{color:#0a1a3a}
-.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.logo{text-decoration:none;color:#111;font-weight:900;font-size:19px}
-.logo .o{color:#f68b1e}
-.logo .m{color:#0a1a3a}
+.header{background:white;padding:10px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.header .back{font-size:22px;text-decoration:none;color:#333}
+.search-box{flex:1;display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:7px 12px;gap:6px}
+.search-box input{border:none;background:transparent;outline:none;width:100%;font-size:13px}
 .orders-container{max-width:1000px;margin:12px auto;padding:0 10px}
+.count{font-size:12px;color:#666;margin:2px 2px 10px}
 .filter-tabs{background:white;border-radius:10px;padding:10px;display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .filter-tabs::-webkit-scrollbar{display:none}
 .filter-tabs a{padding:8px 14px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;color:#333;background:#f1f1f2;white-space:nowrap}
 .filter-tabs a.active{background:#f68b1e;color:white}
 .order-card{background:white;padding:14px;margin-bottom:12px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
 .order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.order-top h3{color:#111;font-size:15px;margin:0}
+.order-top h3{color:#111;font-size:15px;margin:0;font-weight:800}
 .order-top p{font-size:11px;color:#888;margin:3px 0 0 0}
 .badge{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}
 .badge.Pending,.badge.Processing{background:#fff3cd;color:#e68a00}
@@ -49,17 +47,21 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
-.bottom-nav span{font-size:22px;display:block;line-height:1}
+.bottom-nav svg{width:22px;height:22px;display:block;margin:0 auto 2px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav a.active svg{stroke:#f68b1e}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="header">
-<a href="javascript:history.back()" style="font-size:22px;text-decoration:none;color:#333;">←</a>
-<a href="{{ url_for('home') }}" class="logo">DAN <span class="o">KABO</span> <span class="m">MART</span></a>
-<span style="font-weight:700;font-size:15px;">My Orders</span>
+<a href="javascript:history.back()" class="back">←</a>
+<div class="search-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+<input type="text" id="orderSearch" placeholder="Search order # or product name..." oninput="filterOrders()">
+</div>
 </header>
+
 <main class="orders-container">
+<div class="count">{{ orders|length }} order(s)</div>
 <div class="filter-tabs">
 <a href="/orders?status=All" class="{% if selected_status=='All' %}active{% endif %}">All</a>
 <a href="/orders?status=Pending" class="{% if selected_status=='Pending' %}active{% endif %}">Pending</a>
@@ -68,15 +70,16 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 <a href="/orders?status=Delivered" class="{% if selected_status=='Delivered' %}active{% endif %}">Delivered</a>
 <a href="/orders?status=Cancelled" class="{% if selected_status=='Cancelled' %}active{% endif %}">Cancelled</a>
 </div>
+
 {% if orders %}
 {% for order in orders %}
-<div class="order-card" onclick="toggleDetails('details-{{ order.id }}', this)">
+<div class="order-card" data-search="order {{ order.id }} {% for item in order_products[order.id] %}{{ item.product.name }} {% endfor %}" onclick="toggleDetails('details-{{ order.id }}', this)">
 <div class="order-top">
 <div><h3>Order #{{ order.id }}</h3><p>Tap to view details ↓</p></div>
 <span class="badge {{ order.status or 'Pending' }}">{{ order.status or 'Pending' }}</span>
 </div>
 <div class="order-summary">
-<span>Items • {{ order.customer_name }}</span>
+<span>{{ order_products[order.id]|length }} item(s)</span>
 <span class="total">₦{{ "{:,.0f}".format(order.total) }}</span>
 </div>
 <div class="order-details" id="details-{{ order.id }}" onclick="event.stopPropagation()">
@@ -96,17 +99,18 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 {% endif %}
 <div style="flex:1;">
 <div style="font-size:13px;font-weight:700;color:#111;">{{ item.product.name }}</div>
-<div style="font-size:11px;color:#888;margin:3px 0;">{{ item.product.description or 'Quality product from Dan Kabo Mart.' }}</div>
-<div style="font-size:12px;color:#333;">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b style="color:#000;">₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}</div>
+<div style="font-size:11px;color:#888;margin:3px 0;">{{ item.product.description or '' }}</div>
+<div style="font-size:12px;color:#333;">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b style="color:#000;">₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}{% if item.color %} <span class="size-badge">Color: {{ item.color }}</span>{% endif %}</div>
+{% if item.shipment_fee %}<div style="font-size:11px;color:#888;margin-top:3px;">Shipment: ₦{{ "{:,.0f}".format(item.shipment_fee) }}{% if item.shipping_time %} • {{ item.shipping_time }}{% endif %}</div>{% endif %}
 </div>
 </div>
 {% endfor %}
 {% if not order_products[order.id] %}
-<p style="font-size:12px;color:#888;">Old order - Product details not saved. Contact us on WhatsApp for details.</p>
+<p style="font-size:12px;color:#888;">No product details saved for this order.</p>
 {% endif %}
-<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20want%20to%20ask%20about%20Order%20%23{{ order.id }}" target="_blank" style="display:inline-block;background:#25D366;color:white;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:700;font-size:12px;margin-top:8px;">💬 Ask About This Order</a>
+<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20want%20to%20ask%20about%20Order%20%23{{ order.id }}" target="_blank" style="display:inline-block;background:#25D366;color:white;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:700;font-size:12px;margin-top:8px;">Ask About This Order</a>
 </div>
-<div style="text-align:center;margin-top:8px;"><span class="view-btn" id="btn-{{ order.id }}">View Details ▼</span></div>
+<div style="text-align:center;margin-top:8px;"><span class="view-btn">View Details ▼</span></div>
 </div>
 {% endfor %}
 {% else %}
@@ -118,22 +122,23 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 </div>
 {% endif %}
 </main>
-<div style="text-align:center;padding:12px;font-size:12px;color:#888;"><a href="/about" style="color:#888;text-decoration:none;">About</a> | <a href="/contact" style="color:#888;text-decoration:none;">Contact</a> | <a href="/terms" style="color:#888;text-decoration:none;">Delivery</a> | <a href="/privacy" style="color:#888;text-decoration:none;">Privacy</a><br>© 2026 Dan Kabo Mart</div>
+
 <nav class="bottom-nav">
-<a href="/"><span>🏠</span>Home</a>
-<a href="/categories"><span>📂</span>Categories</a>
-<a href="/shop"><span>🛍</span>Shop</a>
-<a href="/cart"><span>🛒</span>Cart</a>
-<a href="/account" class="active"><span>👤</span>Account</a>
+<a href="/"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
+<a href="/categories"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Categories</a>
+<a href="/shop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13L4 7z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>Shop</a>
+<a href="/cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3h2l2.5 12h11L21 7H6"/></svg>Cart</a>
+<a href="/account" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>Account</a>
 </nav>
+
 <script>
-window.addEventListener('load', function(){
-  var openId = "{{ open_id or '' }}";
-  if(openId){
-    var el = document.getElementById('details-' + openId);
-    if(el){ el.classList.add('open'); var card = el.closest('.order-card'); var btn = card.querySelector('.view-btn'); if(btn) btn.textContent = 'Hide Details ▲'; }
-  }
-});
+function filterOrders(){
+  var q = document.getElementById('orderSearch').value.toLowerCase().trim();
+  document.querySelectorAll('.order-card').forEach(function(card){
+    var txt = (card.getAttribute('data-search') || '').toLowerCase();
+    card.style.display = (!q || txt.indexOf(q) !== -1) ? '' : 'none';
+  });
+}
 window.addEventListener('load', function(){
   var openId = "{{ open_id or '' }}";
   if(openId){

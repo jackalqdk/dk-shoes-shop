@@ -1097,19 +1097,7 @@ def orders():
         except:
             pass
         order_products[o.id] = plist
-    customer_order_no = {}
-    _mine = Order.query.filter_by(user_id=user.id).order_by(Order.id.asc()).all() if not is_admin() else []
-    if _mine:
-        for _i, _o in enumerate(_mine, start=1):
-            customer_order_no[_o.id] = _i
-    else:
-        for _o in all_orders:
-            _list = Order.query.filter_by(user_id=_o.user_id).order_by(Order.id.asc()).all()
-            for _i, _x in enumerate(_list, start=1):
-                if _x.id == _o.id:
-                    customer_order_no[_o.id] = _i
-                    break
-    return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products, open_id=request.args.get("open", ""), customer_order_no=customer_order_no)
+    return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products, open_id=request.args.get("open", ""))
 
 @app.route("/admin/add", methods=["GET", "POST"])
 def admin_add_old():
@@ -1510,23 +1498,6 @@ with app.app_context():
     except Exception as e:
         print("Migration:", e)
         db.session.rollback()
-
-# ===== MIGRATION - ADD created_at TO order TABLE =====
-with app.app_context():
-    try:
-        from sqlalchemy import text as _text3
-        try:
-            db.session.execute(_text3('SELECT "created_at" FROM "order" LIMIT 1'))
-            db.session.commit()
-        except Exception:
-            db.session.rollback()
-            try:
-                db.session.execute(_text3('ALTER TABLE "order" ADD COLUMN "created_at" TIMESTAMP'))
-                db.session.commit()
-            except Exception:
-                db.session.rollback()
-    except Exception:
-        pass
 
 # ===== MIGRATION - ADD phone/address/created_at TO user TABLE =====
 with app.app_context():

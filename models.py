@@ -49,7 +49,6 @@ class Order(db.Model):
     items = db.Column(db.Text, nullable=False, default="{}")
     total = db.Column(db.Float, nullable=False)
     status = db.Column(db.String(30), default="Pending")
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class Wishlist(db.Model):
     __tablename__ = 'wishlist'

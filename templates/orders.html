@@ -34,11 +34,6 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 .badge.Shipped{background:#dbeafe;color:#0056b3}
 .badge.Delivered{background:#d4edda;color:#155724}
 .badge.Cancelled{background:#f8d7da;color:#721c24}
-.step{flex:1;text-align:center;font-size:10px;font-weight:800;padding:6px 2px;border-radius:15px}
-.step.done{background:#d4edda;color:#155724}
-.step.now{background:#dbeafe;color:#0056b3}
-.step.todo{background:#f8d7da;color:#721c24}
-.step.cancel{background:#f8d7da;color:#721c24}
 .order-summary{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0f0}
 .order-summary span{font-size:12px;color:#888}
 .total{font-size:15px;font-weight:800;color:#000}
@@ -80,46 +75,20 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 {% for order in orders %}
 <div class="order-card" data-search="order {{ order.id }} {% for item in order_products[order.id] %}{{ item.product.name }} {% endfor %}" onclick="toggleDetails('details-{{ order.id }}', this)">
 <div class="order-top">
-<div>
-<h3>Order #{{ order.id }}</h3>
-<p>{% if customer_order_no is defined and customer_order_no.get(order.id) %}Your Order {{ customer_order_no.get(order.id) }} • {% endif %}Tap to view details ↓</p>
-</div>
+<div><h3>Order #{{ order.id }}</h3><p>Tap to view details ↓</p></div>
 <span class="badge {{ order.status or 'Pending' }}">{{ order.status or 'Pending' }}</span>
 </div>
-{% if order.created_at is defined and order.created_at %}<p style="font-size:11px;color:#888;margin:6px 0 0 0;">{{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>{% endif %}
-
-{% set _steps = ['Pending','Processing','Shipped','Delivered'] %}
-{% set _cur = order.status or 'Pending' %}
-{% set _idx = _steps.index(_cur) if _cur in _steps else 0 %}
-<div style="display:flex;gap:5px;margin-top:10px;">
-{% for _s in _steps %}
-  {% if order.status == 'Cancelled' %}
-  <span class="step cancel">{{ _s }}</span>
-  {% elif loop.index0 < _idx %}
-  <span class="step done">{{ _s }} ✓</span>
-  {% elif loop.index0 == _idx %}
-  <span class="step now">{{ _s }}</span>
-  {% else %}
-  <span class="step todo">{{ _s }}</span>
-  {% endif %}
-{% endfor %}
-</div>
-{% if order.status == 'Shipped' %}
-  {% if 'Zoo Road' in (order.address or '') or 'Amana' in (order.address or '') or 'Pickup' in (order.address or '') %}
-  <p style="font-size:12px;font-weight:800;color:#0056b3;margin:8px 0 0 0;">Ready to Pickup</p>
-  {% else %}
-  <p style="font-size:12px;font-weight:800;color:#0056b3;margin:8px 0 0 0;">In Delivery</p>
-  {% endif %}
-{% endif %}
-
 <div class="order-summary">
 <span>{{ order_products[order.id]|length }} item(s)</span>
 <span class="total">₦{{ "{:,.0f}".format(order.total) }}</span>
 </div>
 <div class="order-details" id="details-{{ order.id }}" onclick="event.stopPropagation()">
+<p><b>Customer:</b> {{ order.customer_name }}</p>
+<p><b>Phone:</b> {{ order.phone }}</p>
 <p><b>Address:</b> {{ order.address }}</p>
 <p><b>Payment:</b> {{ order.payment_method }}</p>
 <p><b>Total:</b> <b style="color:#000;">₦{{ "{:,.0f}".format(order.total) }}</b></p>
+<p><b>Status:</b> {{ order.status or 'Pending' }}</p>
 <p><b>Order Products:</b></p>
 {% for item in order_products[order.id] %}
 <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:center;">

@@ -97,7 +97,7 @@ body{background:#fff;padding-bottom:135px}
 </header>
 <div class="container">
 <div class="main-wrap" onclick="openFull()">
-<img id="mainImage" src="{% if product.image and product.image.startswith('http') %}{{ product.image }}{% elif product.image %}{{ url_for('static', filename='images/' + product.image) }}{% else %}https://via.placeholder.com/500{% endif %}" alt="{{ product.name }}">
+<img id="mainImage" src="{% if product.image and product.image.startswith('http') %}{{ product.image }}{% elif product.image and product.image.startswith('/static/') %}{{ product.image }}{% elif product.image %}{{ url_for('static', filename='images/' + product.image) }}{% else %}https://via.placeholder.com/500{% endif %}" alt="{{ product.name }}">
 <span class="badge">DAN KABO MART</span>
 {% if product.stock is not none and product.stock != '' and product.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}
 <div class="dots" id="dots"></div>
@@ -107,7 +107,7 @@ body{background:#fff;padding-bottom:135px}
 {% if product.image %}{% set _ = _all.append(product.image) %}{% endif %}
 {% if product.extra_images %}{% for im in product.extra_images %}{% if im.image_url %}{% set _ = _all.append(im.image_url) %}{% endif %}{% endfor %}{% endif %}
 {% for u in _all %}
-<img src="{% if u.startswith('http') %}{{ u }}{% else %}{{ url_for('static', filename='images/' + u) }}{% endif %}" class="thumb {% if loop.first %}active{% endif %}" onclick="goSlide({{ loop.index0 }}, event)">
+<img src="{% if u.startswith('http') %}{{ u }}{% elif u.startswith('/static/') %}{{ u }}{% else %}{{ url_for('static', filename='images/' + u) }}{% endif %}" class="thumb {% if loop.first %}active{% endif %}" onclick="goSlide({{ loop.index0 }}, event)">
 {% endfor %}
 </div>
 <h1 class="prod-name">{{ product.name }}</h1>
@@ -199,13 +199,13 @@ Shipment fee: {% if product.shipment_fee and product.shipment_fee|float > 0 %}�
 {% if related %}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Matched Products</h3><a href="/shop?category={{ product.category }}" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
 <div class="car-row" id="matchedRow">
-{% for p in related %}<a href="/product/{{ p.id }}" class="car-card">{% if p.stock is not none and p.stock != '' and p.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}<img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}{{ url_for('static', filename='images/' + p.image) }}{% else %}https://via.placeholder.com/140{% endif %}"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
+{% for p in related %}<a href="/product/{{ p.id }}" class="car-card">{% if p.stock is not none and p.stock != '' and p.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}<img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image and p.image.startswith('/static/') %}{{ p.image }}{% elif p.image %}{{ url_for('static', filename='images/' + p.image) }}{% else %}https://via.placeholder.com/140{% endif %}"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
 </div>
 {% endif %}
 {% if reviewed_products %}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Customers Review Products</h3><a href="/shop" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
 <div class="car-row" id="reviewRow">
-{% for p in reviewed_products %}<a href="/product/{{ p.id }}" class="car-card"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}{{ url_for('static', filename='images/' + p.image) }}{% else %}https://via.placeholder.com/140{% endif %}"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
+{% for p in reviewed_products %}<a href="/product/{{ p.id }}" class="car-card"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image and p.image.startswith('/static/') %}{{ p.image }}{% elif p.image %}{{ url_for('static', filename='images/' + p.image) }}{% else %}https://via.placeholder.com/140{% endif %}"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
 </div>
 {% endif %}
 </div>

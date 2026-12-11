@@ -177,14 +177,13 @@ def save_image(image):
     if extension not in ALLOWED_EXTENSIONS:
         return None
     try:
-        result = cloudinary.uploader.upload(image, folder="dk-shoes")
-        return result['secure_url']
-    except Exception as e:
-        print(f"Cloudinary failed: {e}")
-        os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
-        filename = secure_filename(f"{uuid.uuid4().hex}.{extension}")
-        image.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
-        return filename
+        image.stream.seek(0)
+    except Exception:
+        pass
+    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+    filename = secure_filename(f"{uuid.uuid4().hex}.{extension}")
+    image.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
+    return "/static/images/" + filename
 
 def is_fetch():
     return request.headers.get("X-Requested-With") == "XMLHttpRequest" or "application/json" in (request.headers.get("Accept") or "")

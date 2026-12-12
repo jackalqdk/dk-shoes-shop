@@ -156,7 +156,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 <a href="/shop?category={{ slug }}" class="cat-box">
 <div class="cat-box-img">
 {% if products and loop.index0 < products|length and products[loop.index0].image %}
-{% if products[loop.index0].image.startswith('http') %}<img src="{{ products[loop.index0].image }}" alt="{{ name }}">{% elif products[loop.index0].image.startswith('/static/') %}<img src="{{ products[loop.index0].image }}"{% else %}<img src="{{ url_for('static', filename='images/' + products[loop.index0].image) }}" alt="{{ name }}">{% endif %}
+{% if products[loop.index0].image.startswith('http') %}<img src="{{ products[loop.index0].image }}" alt="{{ name }}">{% elif products[loop.index0].image.startswith('/static/') %}<img src="{{ products[loop.index0].image }}" alt="{{ name }}">{% else %}<img src="{{ url_for('static', filename='images/' + products[loop.index0].image) }}" alt="{{ name }}">{% endif %}
 {% else %}<img src="https://via.placeholder.com/120?text={{ name }}" alt="{{ name }}">{% endif %}
 </div><p>{{ name }}</p></a>
 {% endfor %}
@@ -168,7 +168,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 {% for p in products[:8] %}
 <div class="card">
 <a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
-<div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image and p.image.startswith('/static/') %}<img src="{{ p.image }}"{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% else %}<img src="https://via.placeholder.com/160" alt="{{ p.name }}">{% endif %}</div>
+<div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image and p.image.startswith('/static/') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% else %}<img src="https://via.placeholder.com/160" alt="{{ p.name }}">{% endif %}</div>
 <div class="card-name">{{ p.name }}</div>
 <div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
@@ -188,7 +188,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 {% for p in products[:8] %}
 <div class="card">
 <a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
-<div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
+<div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image and p.image.startswith('/static/') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
 <div class="card-name">{{ p.name }}</div>
 <div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
@@ -205,7 +205,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 {% for p in products[2:10] %}
 <div class="card">
 <a href="{{ url_for('product_detail', product_id=p.id) }}" style="text-decoration:none;color:#333;display:block">
-<div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
+<div class="card-img-wrap">{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image and p.image.startswith('/static/') %}<img src="{{ p.image }}" alt="{{ p.name }}">{% elif p.image %}<img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">{% endif %}</div>
 <div class="card-name">{{ p.name }}</div>
 <div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>

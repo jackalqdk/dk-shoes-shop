@@ -101,6 +101,7 @@ label{font-size:13px;font-weight:700}
 <div class="saved-row"><span>Name</span><b>{{ user.name }}</b></div>
 <div class="saved-row"><span>Phone Number</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
 <div class="saved-row"><span>Location</span><b id="savedLocationText">{{ user.address if user.address else 'No address saved yet. Tap Edit Address to add.' }}</b><br><button type="button" class="copy-btn" style="position:static;margin-top:6px" onclick="copySavedAddress()">Copy</button></div>
+<div id="savedDeliveryFeeBox" style="background:#fff7ef;border:1px solid #f68b1e;border-radius:10px;padding:10px;margin-top:8px;font-size:14px;display:none">Delivery fee to your current address = <b id="savedDeliveryFeeAmount"></b></div>
 </div>
 
 <!-- EDIT PROFILE - PIC ONLY HERE -->
@@ -170,16 +171,9 @@ label{font-size:13px;font-weight:700}
 <button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
 </div>
 <p class="small">or fill in the following as u wish</p>
-const DELIVERY_FEES={"Kano":1000,"Katsina":2000,"Kaduna":3500,"Jigawa":2000,"Bauchi":3500,"Sokoto":4500,"Zamfara":3500,"Kebbi":4500,"Yobe":3500,"Borno":4500,"Gombe":3500,"Taraba":4500,"Adamawa":5500,"Plateau":3500,"Nasarawa":3500,"FCT - Abuja":4500,"Niger":4500,"Kwara":4500,"Kogi":4500,"Benue":4500,"Oyo":5500,"Osun":5500,"Ogun":6500,"Lagos":6500,"Ondo":6500,"Ekiti":5500,"Edo":5500,"Delta":6500,"Anambra":5500,"Imo":6500,"Enugu":5500,"Abia":6500,"Ebonyi":5500,"Rivers":6500,"Bayelsa":6500,"Cross River":6500,"Akwa Ibom":6500};
-function updateDeliveryFee(){
-  let st=document.getElementById('stateSelect').value;
-  let box=document.getElementById('deliveryFeeBox');
-  if(!st || !DELIVERY_FEES[st]){box.style.display='none';return;}
-  document.getElementById('deliveryCityName').innerText=st;
-  document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[st].toLocaleString();
-  box.style.display='block';
-}
-function loadLGAs(){
+<label>State / City</label>
+<select name="state" id="stateSelect" class="select" onchange="loadLGAs();updateDeliveryFee();"><option value="">Select State</option></select>
+<div id="deliveryFeeBox" style="background:#fff7ef;border:1px solid #f68b1e;border-radius:10px;padding:10px;margin:6px 0;font-size:14px;display:none">Delivery fee to <b id="deliveryCityName"></b> = <b id="deliveryFeeAmount"></b></div>
 <label>Local Government</label>
 <select name="lga" id="lgaSelect" class="select"><option value="">Select LGA first - select State</option></select>
 <label>Area</label>
@@ -243,6 +237,15 @@ const NIGERIA = {
 };
 const stateSel=document.getElementById('stateSelect');
 Object.keys(NIGERIA).forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;stateSel.appendChild(o);});
+const DELIVERY_FEES={"Kano":1000,"Katsina":2000,"Kaduna":3500,"Jigawa":2000,"Bauchi":3500,"Sokoto":4500,"Zamfara":3500,"Kebbi":4500,"Yobe":3500,"Borno":4500,"Gombe":3500,"Taraba":4500,"Adamawa":5500,"Plateau":3500,"Nasarawa":3500,"FCT - Abuja":4500,"Niger":4500,"Kwara":4500,"Kogi":4500,"Benue":4500,"Oyo":5500,"Osun":5500,"Ogun":6500,"Lagos":6500,"Ondo":6500,"Ekiti":5500,"Edo":5500,"Delta":6500,"Anambra":5500,"Imo":6500,"Enugu":5500,"Abia":6500,"Ebonyi":5500,"Rivers":6500,"Bayelsa":6500,"Cross River":6500,"Akwa Ibom":6500};
+function updateDeliveryFee(){
+  let st=document.getElementById('stateSelect').value;
+  let box=document.getElementById('deliveryFeeBox');
+  if(!st || !DELIVERY_FEES[st]){box.style.display='none';return;}
+  document.getElementById('deliveryCityName').innerText=st;
+  document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[st].toLocaleString();
+  box.style.display='block';
+}
 function loadLGAs(){
   let st=stateSel.value, lga=document.getElementById('lgaSelect');
   lga.innerHTML='<option value="">Select LGA</option>';
@@ -261,6 +264,11 @@ function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.se
 function copySavedAddress(){let t=document.getElementById('savedLocationText').innerText;navigator.clipboard.writeText(t);alert('Copied');}
 function checkGoogleAddr(){
   let g=document.getElementById('googleAddress').value;
+  if(!g.trim()){
+    let st=document.getElementById('stateSelect').value;
+    if(st && DELIVERY_FEES[st]){updateDeliveryFee();}
+    else{document.getElementById('deliveryFeeBox').style.display='none';}
+  }
   for(let city in DELIVERY_FEES){
     let shortCity=city.replace('FCT - ','');
     if(g.toLowerCase().includes(shortCity.toLowerCase())){
@@ -299,6 +307,19 @@ function buildAddress(){
   document.getElementById('addrPhoneHidden').value=ph;
   return true;
 }
+function showSavedDeliveryFee(){
+  let addr=document.getElementById('savedLocationText').innerText||'';
+  if(addr.includes('Amana Plaza')||addr.includes('Pickup Station')){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';document.getElementById('savedDeliveryFeeBox').style.display='block';return;}
+  for(let city in DELIVERY_FEES){
+    let shortCity=city.replace('FCT - ','');
+    if(addr.toLowerCase().includes(shortCity.toLowerCase())){
+      document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();
+      document.getElementById('savedDeliveryFeeBox').style.display='block';
+      return;
+    }
+  }
+}
+showSavedDeliveryFee();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>
 </body>

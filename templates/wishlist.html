@@ -96,6 +96,8 @@ body{background:#f1f1f2;padding-bottom:80px}
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
 {% if item.product.image and item.product.image.startswith('http') %}
 <img src="{{ item.product.image }}" alt="{{ item.product.name }}">
+{% elif item.product.image and item.product.image.startswith('/static/') %}
+<img src="{{ item.product.image }}" alt="{{ item.product.name }}">
 {% elif item.product.image %}
 <img src="{{ url_for('static', filename='images/' + item.product.image) }}" alt="{{ item.product.name }}">
 {% else %}
@@ -198,7 +200,7 @@ function openVariant(id,name,desc,img,price,oldP,size,color,stock,fee,time){
   _vId=id;_vSize='';_vColor='';_vFee=fee;_vTime=time;
   document.getElementById('vName').textContent=name;
   document.getElementById('vDesc').textContent=desc||'';
-  document.getElementById('vImg').src=(img&&img.indexOf('http')===0)?img:(img?'/static/images/'+img:'https://via.placeholder.com/80');
+  document.getElementById('vImg').src=(img&&img.indexOf('http')===0)?img:(img&&img.indexOf('/static/')===0)?img:(img?'/static/images/'+img:'https://via.placeholder.com/80');
   document.getElementById('vPrice').textContent=money2(price);
   var o=document.getElementById('vOld'),d=document.getElementById('vDisc');
   if(oldP&&oldP>price){o.textContent=money2(oldP);d.textContent='-'+Math.round((oldP-price)/oldP*100)+'%';}else{o.textContent='';d.textContent='';}

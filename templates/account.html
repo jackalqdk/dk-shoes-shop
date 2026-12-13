@@ -1,142 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dan Kabo Mart - My Account</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dan Kabo Mart - My Account</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f1f1f2;padding-bottom:80px}
-.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.logo{color:#f68b1e;font-size:22px;font-weight:900;text-decoration:none;line-height:.9;white-space:nowrap}
-.logo span{display:block}
-.header-title{font-weight:700;font-size:14px}
+a{text-decoration:none;color:inherit}
+/* TOP HEADER - SAME AS HOME */
+.top-head{background:#fff;padding:10px 12px 0;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back{font-size:22px;padding:4px 8px;color:#111}
+.logo{font-size:20px;font-weight:900;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#111}.logo i{color:#f68b1e;font-style:normal}.logo em{color:#1d4ed8;font-style:normal}
+.bell{font-size:22px;padding:4px 8px;position:relative}
+.bell-dot{position:absolute;top:4px;right:6px;width:8px;height:8px;background:#f68b1e;border-radius:50%}
+.search-box{padding:10px 0 12px}
+.search-box form{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:9px 12px;gap:8px}
+.search-box input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
 .container{max-width:900px;margin:12px auto;padding:0 10px}
-/* ORANGE PROFILE HEADER - LIKE PIC */
-.profile-head{background:#f68b1e;border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;color:white;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.avatar{width:58px;height:58px;background:white;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-.profile-head h2{font-size:18px}
-.profile-head p{font-size:12px;opacity:.9;margin-top:2px;word-break:break-all}
-.card{background:white;border-radius:12px;padding:14px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card h3{font-size:16px;margin-bottom:12px}
-.card h3 a{float:right;color:#f68b1e;font-size:13px;text-decoration:none;font-weight:700}
-.orders-row{display:flex;justify-content:space-around;text-align:center}
-.orders-row a{text-decoration:none;color:#333;font-size:12px}
-.orders-row span{width:48px;height:48px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 5px}
-.menu-list a{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #f0f0f0;text-decoration:none;color:#333;font-size:14px}
-.menu-list a:last-child{border-bottom:none}
-.menu-list a span:first-child{font-size:19px;width:28px;text-align:center}
-.menu-list a i{margin-left:auto;color:#aaa;font-style:normal}
-.menu-list small{display:block;font-size:11px;color:#888}
-.logout-btn{display:block;text-align:center;background:#e63946;color:white;padding:13px;border-radius:25px;font-weight:800;text-decoration:none;margin-top:14px;font-size:14px}
-.admin-link{margin-top:12px;padding:16px;background:#f4eee7;border:1px solid #654321;border-radius:8px}
-.admin-button{display:inline-block;margin-top:10px;padding:10px 18px;background:#654321;color:white;text-decoration:none;border-radius:5px;margin-right:8px;font-size:13px}
-.account-box{background:white;padding:20px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.account-options{display:grid;gap:12px;margin-top:15px}
-.account-option-button{display:block;padding:15px;background:#fff;border:1px solid #eee;border-radius:8px;text-decoration:none;color:#333}
-.shop-btn{display:inline-block;margin-top:15px;padding:10px 20px;background:#f68b1e;color:white;text-decoration:none;border-radius:20px;font-weight:700}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
+/* ORANGE PROFILE BUTTON */
+.profile-head{background:#f68b1e;border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.avatar-wrap{position:relative;width:60px;height:60px;flex-shrink:0}
+.avatar{width:60px;height:60px;background:#fff;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.cam{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer;color:#111}
+.profile-head h2{font-size:18px;font-weight:700}
+.profile-head p{font-size:12px;opacity:.95;margin-top:3px}
+.profile-head .go{margin-left:auto;font-size:22px}
+/* CARDS */
+.card{background:#fff;border-radius:12px;padding:14px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.card-top h3{font-size:15px}
+.card-top a{color:#f68b1e;font-size:13px;font-weight:700}
+.orders-row{display:flex;justify-content:space-between;text-align:center;gap:4px;overflow-x:auto}
+.orders-row a{flex:1;min-width:52px;color:#333;font-size:11px}
+.orders-row span{width:44px;height:44px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 5px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #f0f0f0;color:#333;font-size:14px}
+.row:last-child{border-bottom:none}
+.row .ic{font-size:19px;width:28px;text-align:center}
+.row small{display:block;font-size:11px;color:#888}
+.row i{margin-left:auto;color:#aaa;font-style:normal}
+.help-box{display:none;margin-top:10px;background:#f9f9f9;border-radius:10px;padding:8px}
+.help-box a{display:flex;justify-content:space-between;padding:12px 8px;border-bottom:1px solid #eee;color:#333;font-size:13px}
+.help-box a:last-child{border-bottom:none}
+/* CONTACT + SHARE */
+.two-btn{display:flex;gap:10px;margin-top:12px}
+.two-btn a,.two-btn button{flex:1;background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06);font-size:14px;color:#333;border:none;cursor:pointer}
+/* LOGOUT - NORMAL BUTTON LIKE OTHERS */
+.logout-row{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:12px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);color:#e63946;font-size:14px;font-weight:700}
+.logout-row i{margin-left:auto;color:#aaa;font-style:normal}
+/* ADMIN - ONE BUTTON ONLY */
+.admin-btn{display:block;text-align:center;background:#f68b1e;color:#fff;padding:14px;border-radius:12px;font-weight:800;margin-top:12px;font-size:14px}
+/* NOT LOGGED IN */
+.account-box{background:#fff;padding:20px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.account-box h2{font-size:18px}
+.account-box p{font-size:13px;color:#666;margin:6px 0 14px}
+.big-btn{display:block;padding:14px;background:#fff;border:1px solid #eee;border-radius:10px;color:#333;margin-top:10px;font-size:14px}
+.big-btn b{display:block}
+.big-btn span{font-size:12px;color:#888}
+.google-btn{display:block;text-align:center;padding:13px;background:#fff;border:1px solid #ddd;border-radius:25px;font-weight:700;margin-top:12px;font-size:14px;color:#333}
+.links-row{display:flex;gap:10px;justify-content:center;margin-top:14px;font-size:12px}
+.links-row a{color:#f68b1e;font-weight:700}
+/* BOTTOM NAV - SAME AS OTHERS */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
 .bottom-nav span{font-size:22px;display:block;line-height:1}
 </style>
 </head>
 <body>
 
-<header class="header">
-<a href="{{ url_for('home') }}" class="logo">DK <span>SHOES</span></a>
-<span class="header-title">Account</span>
+<!-- TOP HEADER: BACK + NAME + BELL, SEARCH BELOW -->
+<header class="top-head">
+<div class="top-row">
+<a class="back" href="javascript:history.back()">‹</a>
+<a class="logo" href="{{ url_for('home') }}"><b>DAN</b> <i>KABO</i> <em>MART</em></a>
+<a class="bell" href="{{ url_for('orders') }}">🔔<span class="bell-dot"></span></a>
+</div>
+<div class="search-box">
+<form action="{{ url_for('shop') }}" method="get">
+<span>🔍</span><input type="search" name="q" placeholder="Search products on Dan Kabo Mart...">
+</form>
+</div>
 </header>
 
 <div class="container">
 {% if user %}
 
-<!-- ORANGE PROFILE HEADER -->
-<div class="profile-head">
-<div class="avatar">👤</div>
+<!-- ORANGE PROFILE BUTTON - CLICK GOES TO PROFILE -->
+<a href="{{ url_for('profile') }}" class="profile-head">
+<div class="avatar-wrap">
+<div class="avatar" id="avatarBox">
+{% if user.profile_pic %}
+<img id="avatarImg" src="{% if user.profile_pic.startswith('http') %}{{ user.profile_pic }}{% elif user.profile_pic.startswith('/static/') %}{{ user.profile_pic }}{% else %}{{ url_for('static', filename='images/' + user.profile_pic) }}{% endif %}" alt="profile">
+{% else %}
+<span id="avatarIcon">👤</span><img id="avatarImg" src="" style="display:none" alt="">
+{% endif %}
+</div>
+<label class="cam" for="picInput" onclick="event.preventDefault();event.stopPropagation();document.getElementById('picInput').click()">📷</label>
+</div>
 <div>
-<h2>Hello, {{ user.name }} 👋</h2>
+<h2>{{ user.name }}</h2>
 <p>{{ user.email }}</p>
-<p>You are logged in to Dan Kabo Mart.</p>
+<p>{% if user.phone %}{{ user.phone }}{% else %}Add your phone number ›{% endif %}</p>
 </div>
-</div>
+<span class="go">›</span>
+</a>
+<!-- FORM MUST BE OUTSIDE THE <a> - NOT INSIDE -->
+<form id="picForm" action="{{ url_for('profile') }}" method="POST" enctype="multipart/form-data" style="display:none">
+  <input type="file" id="picInput" name="profile_pic" accept="image/*">
+  <input type="hidden" name="name" value="{{ user.name if user else '' }}">
+  <input type="hidden" name="email" value="{{ user.email if user else '' }}">
+  <input type="hidden" name="phone" value="{{ user.phone if user and user.phone else '' }}">
+  <input type="hidden" name="address" value="{{ user.address if user and user.address else '' }}">
+</form>
 
-<!-- MY ORDERS -->
+<!-- MY ORDERS - NUMBER + STEPS -->
 <div class="card">
-<h3>My Orders <a href="{{ url_for('orders') }}">See all ›</a></h3>
+<div class="card-top">
+<h3>My Orders</h3>
+<a href="{{ url_for('orders') }}">{{ orders|length if orders is defined else 0 }} Orders ›</a>
+</div>
 <div class="orders-row">
 <a href="{{ url_for('orders') }}"><span>🕒</span>Pending</a>
+<a href="{{ url_for('orders') }}"><span>⚙️</span>Processing</a>
 <a href="{{ url_for('orders') }}"><span>🚚</span>Shipped</a>
 <a href="{{ url_for('orders') }}"><span>✅</span>Delivered</a>
+<a href="{{ url_for('orders') }}"><span>🛍️</span>Ready to<br>Pickup</a>
+<a href="{{ url_for('orders') }}"><span>❌</span>Cancelled</a>
 </div>
 </div>
 
-<!-- MY ACCOUNT LIST -->
+<!-- WISHLIST + HELP & INFO + SETTINGS -->
 <div class="card">
-<h3>My Account</h3>
-<div class="menu-list">
-<a href="/settings" style="display:block;background:white;padding:14px;border-radius:10px;text-decoration:none;color:#111;font-weight:700;margin:8px 0;">⚙️ App Settings →</a>
-<a href="/profile"><span>👤</span><div>My Profile<small>Manage your profile</small></div><i>›</i></a>
-<a href="/wishlist"><span>❤️</span><div>My Wishlist<small>Saved items</small></div><i>›</i></a>
-<a href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20need%20help" target="_blank"><span>❓</span><div>Help & Support<small>0907 248 8838 - WhatsApp us</small></div><i>›</i></a>
+<a href="/wishlist" class="row"><span class="ic">❤️</span><div>My Wishlist<small>Saved items</small></div><i>›</i></a>
+<a href="javascript:void(0)" onclick="toggleHelp()" class="row"><span class="ic">❓</span><div>Help & Info<small>About, Contact, Delivery, Privacy</small></div><i>›</i></a>
+<div class="help-box" id="helpBox">
+<a href="/about">About Us <span>›</span></a>
+<a href="/contact">Contact Us <span>›</span></a>
+<a href="/terms">Delivery & Returns <span>›</span></a>
+<a href="/privacy">Privacy Policy <span>›</span></a>
 </div>
-<!-- DAN KABO MART INFO LINKS -->
-<div style="background:white;border-radius:12px;padding:14px;margin:12px 10px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
-  <h3 style="font-size:15px;margin-bottom:10px;">Help & Info ℹ️</h3>
-  <a href="/about" style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #f0f0f0;text-decoration:none;color:#333;font-size:13px;">About Us <span>›</span></a>
-  <a href="/contact" style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #f0f0f0;text-decoration:none;color:#333;font-size:13px;">Contact Us 📞 <span>›</span></a>
-  <a href="/terms" style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #f0f0f0;text-decoration:none;color:#333;font-size:13px;">Delivery & Returns 📦 <span>›</span></a>
-  <a href="/privacy" style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px;text-decoration:none;color:#333;font-size:13px;">Privacy Policy 🔒 <span>›</span></a>
-</div>
-<!-- END INFO LINKS -->
-<a href="{{ url_for('logout') }}" class="logout-btn">🚪 Logout</a>
+<a href="/settings" class="row"><span class="ic">⚙️</span><div>App Settings<small>Notifications, theme, account</small></div><i>›</i></a>
 </div>
 
+<!-- CONTACT + SHARE - JUST BEFORE LOGOUT -->
+<div class="two-btn">
+<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20need%20help" target="_blank">📞<br>Contact</a>
+<button type="button" onclick="shareShop()">🔗<br>Share</button>
+</div>
+
+<!-- LOGOUT - NORMAL BUTTON LIKE OTHERS -->
+<a href="{{ url_for('logout') }}" class="logout-row">🚪 Logout <i>›</i></a>
+
+<!-- ADMIN - ONE BUTTON ONLY, ONLY FOR YOUR EMAIL -->
 {% if is_admin %}
-<div class="admin-link">
-<h3>🔐 Store Management</h3>
-<p>Welcome to your private Dan Kabo Mart management area.</p>
-<a href="{{ url_for('admin') }}" class="admin-button">Open Admin Dashboard</a>
-<a href="{{ url_for('admin_orders') }}" class="admin-button">Manage Orders</a>
-<a href="/admin/edit-products" class="admin-button">Edit Products</a>
-</div>
+<a href="{{ url_for('admin') }}" class="admin-btn">📊 Admin Dashboard</a>
 {% endif %}
-
-<a href="{{ url_for('shop') }}" class="shop-btn">Start Shopping</a>
 
 {% else %}
-<!-- NOT LOGGED IN - SAME AS YOUR OLD CODE -->
+<!-- NOT LOGGED IN -->
 <div class="account-box">
 <h2>Welcome to Dan Kabo Mart</h2>
-<p style="font-size:13px;color:#666;margin:6px 0">Login or create an account to continue.</p>
-<div class="account-options">
-<a href="{{ url_for('login') }}" class="account-option-button">🔐 <strong>Login</strong><br><span style="font-size:12px;">Sign in</span></a>
-<a href="{{ url_for('register') }}" class="account-option-button">👤 <strong>Create Account</strong><br><span style="font-size:12px;">Create new account</span></a>
-</div>
+<p>Login or create an account to continue.</p>
+<a href="{{ url_for('login') }}" class="big-btn"><b>🔐 Login</b><span>Sign in</span></a>
+<a href="{{ url_for('register') }}" class="big-btn"><b>👤 Create Account</b><span>Create new account</span></a>
+<a href="{{ url_for('login') }}" class="google-btn">G &nbsp; Continue with Google</a>
+<div class="links-row"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838" target="_blank">Help</a></div>
 </div>
 {% endif %}
 </div>
 
+<!-- BOTTOM NAV - SAME AS OTHERS -->
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories"><span>📂</span>Categories</a>
-<a href="/shop"><span>🛍</span>Shop</a>
+<a href="/shop"><span>🛍️</span>Shop</a>
 <a href="/cart"><span>🛒</span>Cart</a>
 <a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
 
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/static/sw.js');
+function toggleHelp(){
+  var b=document.getElementById('helpBox');
+  b.style.display = (b.style.display==='block') ? 'none' : 'block';
 }
+function shareShop(){
+  var link = window.location.origin + '/shop';
+  if(navigator.share){ navigator.share({title:'Dan Kabo Mart', text:'Shop on Dan Kabo Mart', url:link}); }
+  else{
+    navigator.clipboard.writeText(link);
+    alert('Shop link copied: ' + link);
+  }
+}
+// Profile pic - check size, then submit form to /profile to save
+var _picInput = document.getElementById('picInput');
+if(_picInput){
+  _picInput.addEventListener('change', function(){
+    var f=this.files[0]; if(!f) return;
+    if(f.size > 300*1024){ alert('Image is too big. Use image under 300KB.'); this.value=''; return; }
+    document.getElementById('picForm').submit();
+  });
+}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/static/sw.js'); }
 </script>
 </body>
 </html>

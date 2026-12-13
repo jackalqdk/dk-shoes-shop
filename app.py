@@ -995,9 +995,9 @@ def reset_password(token):
 @app.route("/account")
 def account():
     user = current_user()
-    if not user:
-        return redirect(url_for("login"))
-    customer_orders = Order.query.filter_by(user_id=user.id).order_by(Order.id.desc()).all()
+    customer_orders = []
+    if user:
+        customer_orders = Order.query.filter_by(user_id=user.id).order_by(Order.id.desc()).all()
     return render_template("account.html", user=user, orders=customer_orders)
 
 @app.route("/profile", methods=["GET", "POST"])
@@ -1012,6 +1012,11 @@ def profile():
         address = request.form.get("address", "").strip()
         new_password = request.form.get("new_password", "").strip()
         confirm_password = request.form.get("confirm_password", "").strip()
+        # Profile pic - from Account camera button / Profile page
+        if 'profile_pic' in request.files and request.files['profile_pic'].filename != '':
+            _pic = save_image(request.files['profile_pic'])
+            if _pic and hasattr(user, 'profile_pic'):
+                user.profile_pic = _pic
         if not name:
             flash("Name cannot be empty.")
         elif new_password and new_password != confirm_password:
@@ -1502,7 +1507,7 @@ with app.app_context():
 with app.app_context():
     try:
         from sqlalchemy import text as _text2
-        for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP")]:
+        for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP"), ("profile_pic", "VARCHAR(300)")]:
             try:
                 db.session.execute(_text2(f'SELECT "{_col}" FROM "user" LIMIT 1'))
                 db.session.commit()
@@ -1537,6 +1542,7 @@ def admin_customers():
             'phone': getattr(u, 'phone', '') or '',
             'address': getattr(u, 'address', '') or '',
             'created_at': getattr(u, 'created_at', None),
+            'profile_pic': getattr(u, 'profile_pic', None),
             'orders_count': len(orders),
             'total_spent': spent,
         })

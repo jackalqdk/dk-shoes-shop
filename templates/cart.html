@@ -128,6 +128,8 @@ body{background:#f1f1f2;padding-bottom:155px}
 <a href="/product/{{ item.product.id }}">
 {% if item.product.image and item.product.image.startswith('http') %}
 <img src="{{ item.product.image }}" alt="">
+{% elif item.product.image and item.product.image.startswith('/static/') %}
+<img src="{{ item.product.image }}" alt="">
 {% elif item.product.image %}
 <img src="/static/images/{{ item.product.image }}" alt="">
 {% else %}
@@ -175,7 +177,7 @@ body{background:#f1f1f2;padding-bottom:155px}
 <div class="h-row">
 {% for p in wishlist_items %}
 {% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
-<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image and p.image.startswith('/static/') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ p.price|int }}</b><button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}
 </div></div>
 {% endif %}
@@ -310,7 +312,7 @@ function openVariant(id,name,desc,img,price,oldP,size,color,stock,fee,time){
   _vId=id;_vSize='';_vColor='';_vFee=fee;_vTime=time;
   document.getElementById('vName').textContent=name;
   document.getElementById('vDesc').textContent=desc||'';
-  document.getElementById('vImg').src=(img&&img.indexOf('http')===0)?img:(img?'/static/images/'+img:'https://via.placeholder.com/80');
+  document.getElementById('vImg').src=(img&&img.indexOf('http')===0)?img:(img&&img.indexOf('/static/')===0)?img:(img?'/static/images/'+img:'https://via.placeholder.com/80');
   document.getElementById('vPrice').textContent=money2(price);
   var o=document.getElementById('vOld'),d=document.getElementById('vDisc');
   if(oldP&&oldP>price){o.textContent=money2(oldP);d.textContent='-'+Math.round((oldP-price)/oldP*100)+'%';}else{o.textContent='';d.textContent='';}

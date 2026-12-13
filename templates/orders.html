@@ -38,6 +38,21 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 .order-summary span{font-size:12px;color:#888}
 .total{font-size:15px;font-weight:800;color:#000}
 .view-btn{font-size:12px;color:#f68b1e;font-weight:700}
+.timeline{display:flex;align-items:center;gap:0;margin-top:10px}
+.t-step{flex:1;text-align:center;font-size:10px;font-weight:700;line-height:1.2}
+.t-step span{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px;border:2px solid #ddd;background:#f1f1f2;color:#aaa}
+.t-line{flex:1;height:2px;background:#ddd;margin-bottom:18px}
+.t-green span{background:#e8f5e9 !important;color:#2e7d32;border-color:#2e7d32}
+.t-green{color:#2e7d32}
+.t-blue span{background:#e3f2fd !important;color:#1565c0;border-color:#1565c0}
+.t-blue{color:#1565c0}
+.t-grey span{background:#f1f1f2 !important;color:#aaa;border-color:#ddd}
+.t-grey{color:#aaa}
+.t-red span{background:#fdecea !important;color:#c62828;border-color:#c62828}
+.t-red{color:#c62828}
+.t-green + .t-line,.t-blue + .t-line{background:#2e7d32}
+.delivery-caption{font-size:11px;font-weight:700;margin-top:6px;color:#1565c0}
+.delivery-caption.pickup{color:#2e7d32}
 .order-details{display:none;margin-top:12px;padding-top:12px;border-top:1px solid #eee}
 .order-details.open{display:block}
 .order-details p{font-size:13px;margin:6px 0;color:#333}
@@ -68,31 +83,58 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 <a href="/orders?status=Processing" class="{% if selected_status=='Processing' %}active{% endif %}">Processing</a>
 <a href="/orders?status=Shipped" class="{% if selected_status=='Shipped' %}active{% endif %}">Shipped</a>
 <a href="/orders?status=Delivered" class="{% if selected_status=='Delivered' %}active{% endif %}">Delivered</a>
+<a href="/orders?status=Ready to Pickup" class="{% if selected_status=='Ready to Pickup' %}active{% endif %}">Ready to Pickup</a>
 <a href="/orders?status=Cancelled" class="{% if selected_status=='Cancelled' %}active{% endif %}">Cancelled</a>
 </div>
 
 {% if orders %}
 {% for order in orders %}
 <div class="order-card" data-search="order {{ order.id }} {% for item in order_products[order.id] %}{{ item.product.name }} {% endfor %}" onclick="toggleDetails('details-{{ order.id }}', this)">
+{% set st = (order.status or 'pending')|lower %}
+{% set addr_low = (order.address or '')|lower %}
+{% set is_pickup = 'amana' in addr_low or 'pickup' in addr_low or 'zoo road' in addr_low %}
+{% set is_cancelled = st == 'cancelled' or st == 'canceled' %}
+{% if st == 'pending' %}{% set cur = 0 %}
+{% elif st == 'processing' %}{% set cur = 1 %}
+{% elif st == 'shipped' or st == 'ready' or st == 'ready to pickup' or st == 'ready_to_pickup' %}{% set cur = 2 %}
+{% elif st == 'delivered' or st == 'picked up' or st == 'pickedup' %}{% set cur = 3 %}
+{% else %}{% set cur = 0 %}{% endif %}
 <div class="order-top">
-<div><h3>Order #{{ order.id }}</h3><p>Tap to view details ↓</p></div>
+<div><h3>Order #{{ order.id }}</h3><p>Your Order {{ loop.revindex }} • {% if order.created_at %}{{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}{% endif %}</p><p>Tap to view details ↓</p></div>
 <span class="badge {{ order.status or 'Pending' }}">{{ order.status or 'Pending' }}</span>
 </div>
+<div class="timeline">
+<div class="t-step {% if is_cancelled %}t-red{% elif cur > 0 %}t-green{% elif cur == 0 %}t-blue{% else %}t-grey{% endif %}"><span>✓</span>Pending</div><div class="t-line"></div>
+<div class="t-step {% if is_cancelled %}t-red{% elif cur > 1 %}t-green{% elif cur == 1 %}t-blue{% else %}t-grey{% endif %}"><span>✓</span>Processing</div><div class="t-line"></div>
+{% if is_pickup %}
+<div class="t-step {% if is_cancelled %}t-red{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% else %}t-grey{% endif %}"><span>🛍</span>Ready to Pickup</div>
+{% else %}
+<div class="t-step {% if is_cancelled %}t-red{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% else %}t-grey{% endif %}"><span>🚚</span>Shipped</div><div class="t-line"></div>
+<div class="t-step {% if is_cancelled %}t-red{% elif cur > 3 %}t-green{% elif cur == 3 %}t-blue{% else %}t-grey{% endif %}"><span>✓</span>Delivered</div>
+{% endif %}
+</div>
+{% if is_cancelled %}
+<p class="delivery-caption" style="color:#c62828">❌ Cancelled</p>
+{% elif is_pickup %}
+<p class="delivery-caption pickup">🛍 Ready to Pickup - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - FREE</p>
+{% else %}
+<p class="delivery-caption">🚚 Out for Delivery</p>
+{% endif %}
 <div class="order-summary">
 <span>{{ order_products[order.id]|length }} item(s)</span>
 <span class="total">₦{{ "{:,.0f}".format(order.total) }}</span>
 </div>
 <div class="order-details" id="details-{{ order.id }}" onclick="event.stopPropagation()">
-<p><b>Customer:</b> {{ order.customer_name }}</p>
-<p><b>Phone:</b> {{ order.phone }}</p>
 <p><b>Address:</b> {{ order.address }}</p>
-<p><b>Payment:</b> {{ order.payment_method }}</p>
+<p><b>Payment:</b> {{ order.payment_method or 'Paystack' }}</p>
+<p><b>Delivery Fee:</b> {% if is_pickup %}FREE{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% elif order.shipment_fee %}₦{{ "{:,.0f}".format(order.shipment_fee) }}{% else %}—{% endif %}</p>
 <p><b>Total:</b> <b style="color:#000;">₦{{ "{:,.0f}".format(order.total) }}</b></p>
-<p><b>Status:</b> {{ order.status or 'Pending' }}</p>
 <p><b>Order Products:</b></p>
 {% for item in order_products[order.id] %}
 <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:center;">
 {% if item.product.image and item.product.image.startswith('http') %}
+<img src="{{ item.product.image }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
+{% elif item.product.image and item.product.image.startswith('/static/') %}
 <img src="{{ item.product.image }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
 {% elif item.product.image %}
 <img src="{{ url_for('static', filename='images/' + item.product.image) }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">

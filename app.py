@@ -1008,10 +1008,10 @@ def profile():
     if not user:
         return redirect(url_for("login"))
     if request.method == "POST":
-        name = request.form.get("name", "").strip()
+        name = request.form.get("name", "").strip() or request.form.get("full_name", "").strip()
         email = request.form.get("email", "").strip()
-        phone = request.form.get("phone", "").strip()
-        address = request.form.get("address", "").strip()
+        phone = request.form.get("phone", "").strip() or request.form.get("addr_phone", "").strip()
+        address = request.form.get("address", "").strip() or request.form.get("google_address", "").strip()
         current_password = request.form.get("current_password", "").strip()
         new_password = request.form.get("new_password", "").strip()
         confirm_password = request.form.get("confirm_password", "").strip()

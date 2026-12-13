@@ -11,17 +11,21 @@
 <style>
 *{box-sizing:border-box}
 body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;color:#333;padding-bottom:80px}
-.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .kabo{color:white}
-.topbar .shop{color:#0a1a3a}
-.header{background:white;padding:10px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
-.header a{text-decoration:none;color:#f68b1e;font-weight:900;font-size:20px}
+.header{background:white;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between}
+.header-top a{text-decoration:none;color:#333;font-size:22px;font-weight:900}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo .dan{color:#0a1a3a}.logo .kabo{color:#f68b1e}.logo .mart{color:#0a1a3a}
+.bell{font-size:22px;position:relative;text-decoration:none}
+.bell i{position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:red;border-radius:50%;display:block}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
+.search a{color:#333;text-decoration:none;font-size:13px;font-weight:700}
 .profile-head{background:#f68b1e;color:white;padding:18px 16px 20px;text-align:center}
-.avatar{width:90px;height:90px;background:white;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;border:3px solid rgba(255,255,255,.6);margin:0 auto;position:relative}
-.cam{position:absolute;right:0;bottom:0;width:30px;height:30px;background:#0a1a3a;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid white}
+.avatar{width:90px;height:90px;background:white;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;border:3px solid rgba(255,255,255,.6);margin:0 auto;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
 .profile-head h2{margin:10px 0 2px;font-size:19px}
 .profile-head p{margin:2px 0;font-size:13px;opacity:.95}
-.profile-head a.change-photo{color:white;font-size:12px;font-weight:700}
 .head-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
 .head-btns button{flex:1;max-width:180px;padding:11px;border-radius:25px;font-weight:800;font-size:13px;cursor:pointer;border:none}
 .btn-edit{background:white;color:#f68b1e}
@@ -33,113 +37,236 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;color:#333;padding
 .row:last-child{border-bottom:none}
 .row span{color:#888;font-size:13px}
 .row b{text-align:right}
-.input{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0;font-size:14px;outline:none}
-.input:focus{border-color:#f68b1e}
+.input,.select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0;font-size:14px;outline:none;background:white}
+.input:focus,.select:focus{border-color:#f68b1e}
 .btn{background:#f68b1e;color:white;border:none;padding:12px;border-radius:25px;font-weight:800;font-size:13px;cursor:pointer;width:100%;margin-top:10px}
 .btn-outline{background:white;color:#f68b1e;border:1px solid #f68b1e;padding:11px;border-radius:25px;font-weight:700;font-size:13px;cursor:pointer;width:100%;margin-top:8px}
 .hidden{display:none}
 .flash{padding:10px;border-radius:6px;margin-bottom:12px;font-size:13px;background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9}
-.map-btn{display:block;text-align:center;background:#4285F4;color:white;padding:12px;border-radius:25px;text-decoration:none;font-weight:800;font-size:13px;margin:10px 0}
+.map-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:white;color:#333;padding:12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;margin:10px 0;border:1px solid #ddd}
+.map-btn img{width:20px;height:20px}
+.google-box{position:relative;border:1px solid #ddd;border-radius:10px;padding:10px;margin:6px 0}
+.google-box textarea{width:100%;border:none;outline:none;font-size:14px;font-family:Arial,sans-serif;resize:none;padding-right:60px}
+.copy-btn{position:absolute;top:10px;right:10px;background:#f1f1f2;border:1px solid #ddd;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.mini-thumb{width:80px;height:80px;border-radius:10px;object-fit:cover;border:1px solid #ddd;display:none}
+.mini-box{display:flex;gap:8px;align-items:center;margin:8px 0}
+.mini-box button{padding:7px 10px;border-radius:20px;border:1px solid #ddd;background:white;font-size:12px;font-weight:700;cursor:pointer}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
 .bottom-nav a.active{color:#f68b1e;font-weight:700}
 .bottom-nav span{font-size:22px;display:block;line-height:1}
+label{font-size:13px;font-weight:700}
+.small{font-size:12px;color:#888}
+.saved-row{padding:10px 0;border-bottom:1px solid #f1f1f1}
+.saved-row:last-child{border-bottom:none}
+.saved-row span{color:#888;font-size:13px;display:block}
+.saved-row b{font-size:14px}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
-<header class="header"><a href="/">DAN KABO MART</a><a href="/shop" style="color:#333;font-size:13px;font-weight:700">Shop</a></header>
+<header class="header">
+<div class="header-top">
+<a href="/account">←</a>
+<div class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
+<a href="/account" class="bell">🔔<i></i></a>
+</div>
+<form class="search" action="/shop" method="GET"><span>🔍</span><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><a href="/shop">Search</a></form>
+</header>
+
 <div class="profile-head">
-<div class="avatar">{{ user.name[0] if user.name else 'D' }}<span class="cam">📷</span></div>
+<div class="avatar">
+{% if user.profile_pic %}<img src="{{ user.profile_pic }}" alt="photo">{% else %}{{ user.name[0] if user.name else 'D' }}{% endif %}
+</div>
 <h2>{{ user.name }}</h2>
 <p>{{ user.email }}</p>
-<p>📞 {{ user.phone if user.phone is defined and user.phone else 'No phone yet' }}</p>
-<a href="#" onclick="openEdit();return false;" class="change-photo">Change Photo</a>
+<p>{{ user.phone if user.phone else 'No phone yet' }}</p>
 <div class="head-btns">
-<button class="btn-edit" onclick="openEdit()">✏️ Edit Profile</button>
-<button class="btn-addr" onclick="openAddress()">📍 Edit Address</button>
+<button class="btn-edit" onclick="openEdit()">Edit Profile</button>
+<button class="btn-addr" onclick="openAddress()">Edit Address</button>
 </div>
 </div>
+
 <div class="wrap">
 {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
-<!-- SHOW SAVED CUSTOMER DETAILS -->
+
 <div class="card">
-<h2>👤 My Details - Saved ✅</h2>
+<h2>My Details</h2>
 <div class="row"><span>Full Name</span><b>{{ user.name }}</b></div>
 <div class="row"><span>Email</span><b>{{ user.email }}</b></div>
-<div class="row"><span>Phone</span><b>{{ user.phone if user.phone is defined and user.phone else 'Not added' }}</b></div>
+<div class="row"><span>Phone</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
 </div>
-<!-- SHOW SAVED ADDRESS -->
+
 <div class="card">
-<h2>📍 My Saved Address</h2>
-<p style="font-size:14px;line-height:1.6">{{ user.address if user.address is defined and user.address else 'No address saved yet. Tap Edit Address to add from Google Map.' }}</p>
-{% if user.address is defined and user.address %}
-<a href="https://www.google.com/maps/search/?api=1&query={{ user.address }}" target="_blank" class="map-btn">📍 Open in Google Map</a>
-{% endif %}
-<button class="btn-outline" onclick="openAddress()">📍 Edit Address</button>
+<h2>My Saved Address</h2>
+<div class="saved-row"><span>Name</span><b>{{ user.name }}</b></div>
+<div class="saved-row"><span>Phone Number</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
+<div class="saved-row"><span>Location</span><b>{{ user.address if user.address else 'No address saved yet. Tap Edit Address to add.' }}</b></div>
+{% if user.address %}<a href="https://www.google.com/maps/search/?api=1&query={{ user.address }}" target="_blank" class="map-btn"><img src="https://maps.google.com/favicon.ico" alt="Google Maps"> Open in Google Maps</a>{% endif %}
+<button class="btn-outline" onclick="openAddress()">{% if user.address %}Edit Address{% else %}Add Address{% endif %}</button>
 </div>
-<!-- EDIT PROFILE - HIDDEN -->
+
+<!-- EDIT PROFILE - PIC ONLY HERE -->
 <div class="card hidden" id="editProfileCard">
-<h2>✏️ Edit Profile</h2>
-<form method="POST" action="/profile">
-<label style="font-size:13px;font-weight:700">Full Name</label>
+<h2>Edit Profile</h2>
+<form method="POST" action="/profile" enctype="multipart/form-data">
+<label>Profile Photo</label>
+<div class="mini-box">
+<img id="miniThumb" class="mini-thumb" src="{{ user.profile_pic if user.profile_pic else '' }}">
+<div>
+<input type="file" id="picInput" name="profile_pic" accept="image/*" class="hidden" onchange="previewPic(this)">
+<button type="button" onclick="document.getElementById('picInput').click()">Change</button>
+<button type="button" onclick="removePic()">Remove</button>
+</div>
+</div>
+<input type="hidden" name="remove_pic" id="removePicFlag" value="0">
+<label>Full Name</label>
 <input type="text" name="name" value="{{ user.name }}" class="input" required>
-<label style="font-size:13px;font-weight:700">Email Address</label>
-<input type="email" name="email" value="{{ user.email }}" class="input">
-<label style="font-size:13px;font-weight:700">Phone Number</label>
-<input type="tel" name="phone" value="{{ user.phone if user.phone is defined else '' }}" placeholder="e.g 09072488838" class="input">
-<h3 style="font-size:14px;margin:14px 0 4px">🔑 Change Password</h3>
-<label style="font-size:12px;color:#888">New Password (leave empty if you don't want to change)</label>
+<label>Email Address</label>
+<input type="email" name="email" value="{{ user.email }}" class="input" required>
+<label>Phone Number</label>
+<input type="tel" name="phone" value="{{ user.phone if user.phone else '' }}" placeholder="e.g 09072488838" class="input">
+<div id="morePhones"></div>
+<button type="button" class="btn-outline" onclick="addPhone()">+ Add Another Number</button>
+<h3 style="font-size:14px;margin:16px 0 4px">Change Password</h3>
+<label>Current Password</label>
+<input type="password" name="current_password" placeholder="Current password" class="input">
+<label>New Password</label>
 <input type="password" name="new_password" placeholder="New password - min 8 chars" class="input">
-<label style="font-size:12px;color:#888">Confirm New Password</label>
+<label>Confirm New Password</label>
 <input type="password" name="confirm_password" placeholder="Confirm new password" class="input">
-<button type="submit" class="btn">💾 Save Changes</button>
+<p class="small"><a href="/forgot-password">Forgot Password?</a></p>
+<button type="submit" class="btn">Save Changes</button>
 <button type="button" class="btn-outline" onclick="closeAll()">Cancel</button>
 </form>
 </div>
-<!-- EDIT ADDRESS - HIDDEN - GOOGLE MAP -->
+
+<!-- EDIT ADDRESS - NEW ORDER -->
 <div class="card hidden" id="editAddressCard">
-<h2>📍 Edit Address - From Google Map</h2>
-<p style="font-size:13px;color:#555;line-height:1.6">Tap below to open Google Map, find your house, copy the address and paste it here. It will be saved as your address.</p>
-<a href="https://www.google.com/maps" target="_blank" class="map-btn">🗺️ Open Google Map - Pick My Address</a>
-<form method="POST" action="/profile">
-<input type="hidden" name="name" value="{{ user.name }}">
+<h2>{% if user.address %}Edit Address{% else %}Add Address{% endif %}</h2>
+<div style="border:1px solid #f68b1e;border-radius:10px;padding:12px;margin-bottom:12px;background:#fff7ef">
+<label><input type="radio" name="addr_choice" value="pickup" checked onclick="showAddr('pickup')"> <b>My Pickup Station - FREE</b></label>
+<p class="small">Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - 0907 248 8838</p>
+<label><input type="radio" name="addr_choice" value="owner" onclick="showAddr('owner')"> <b>My Address - Home / Shop</b></label>
+</div>
+
+<form method="POST" action="/profile" id="addrForm" onsubmit="return buildAddress()">
+<input type="hidden" name="name" id="addrNameHidden" value="{{ user.name }}">
 <input type="hidden" name="email" value="{{ user.email }}">
-<input type="hidden" name="phone" value="{{ user.phone if user.phone is defined else '' }}">
-<label style="font-size:13px;font-weight:700">Your Address (from Google Map)</label>
-<input type="text" name="address" value="{{ user.address if user.address is defined else '' }}" placeholder="Paste address from Google Map - e.g Zoo Road, Amana Plaza, Kano" class="input" required>
-<label style="font-size:13px;font-weight:700">City</label>
-<input type="text" name="city" placeholder="Kano" class="input">
-<button type="submit" class="btn">💾 Save Address</button>
+<input type="hidden" name="phone" id="addrPhoneHidden" value="{{ user.phone if user.phone else '' }}">
+<input type="hidden" name="address" id="finalAddress" value="">
+<input type="hidden" name="delivery_addr_type" id="deliveryAddrType" value="pickup">
+
+<div id="ownerBox" class="hidden">
+<label>Full Name</label>
+<input type="text" id="fullNameInput" name="full_name" value="{{ user.name }}" class="input">
+<label>Phone Number</label>
+<input type="tel" id="addrPhoneInput" name="addr_phone" value="{{ user.phone if user.phone else '' }}" class="input">
+<div id="moreAddrPhones"></div>
+<button type="button" class="btn-outline" onclick="addAddrPhone()">+ Add Another Number</button>
+<label>Google Maps</label>
+<a href="https://www.google.com/maps" target="_blank" class="map-btn"><img src="https://maps.google.com/favicon.ico" alt="Google Maps"> Google Maps</a>
+<p class="small">Tap Google Maps, find your house, copy the address, then paste it in the box below.</p>
+<label>Paste address copied from Google Maps</label>
+<div class="google-box">
+<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste address copied from Google Maps here...">{{ user.address if user.address else '' }}</textarea>
+<button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
+</div>
+<label>State / City</label>
+<select name="state" id="stateSelect" class="select" onchange="loadLGAs()"><option value="">Select State</option></select>
+<label>Local Government</label>
+<select name="lga" id="lgaSelect" class="select"><option value="">Select LGA first - select State</option></select>
+<label>Area</label>
+<input type="text" id="areaInput" name="area_name" placeholder="e.g Sabon Gari, Wuse 2, Ikeja" class="input">
+</div>
+<button type="submit" class="btn">Save Address</button>
 <button type="button" class="btn-outline" onclick="closeAll()">Cancel</button>
 </form>
-<p style="font-size:12px;color:#888;margin-top:8px">You can edit this address later anytime by tapping Edit Address again.</p>
 </div>
+
 <div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd.</div>
 </div>
+
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
 <a href="/categories"><span>📂</span>Categories</a>
 <a href="/shop"><span>🛍</span>Shop</a>
-<a href="/wishlist"><span>❤️</span>Wishlist</a>
+<a href="/wishlist"><span>❤</span>Wishlist</a>
 <a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
+
 <script>
-function openEdit(){
-  document.getElementById('editProfileCard').classList.remove('hidden');
-  document.getElementById('editAddressCard').classList.add('hidden');
-  document.getElementById('editProfileCard').scrollIntoView({behavior:'smooth'});
+const NIGERIA = {
+"Abia":["Aba North","Aba South","Arochukwu","Bende","Ikwuano","Isiala Ngwa North","Isiala Ngwa South","Isuikwuato","Obi Ngwa","Ohafia","Osisioma","Ugwunagbo","Ukwa East","Ukwa West","Umuahia North","Umuahia South","Umu Nneochi"],
+"Adamawa":["Demsa","Fufore","Ganye","Girei","Gombi","Guyuk","Hong","Jada","Lamurde","Madagali","Maiha","Mayo Belwa","Michika","Mubi North","Mubi South","Numan","Shelleng","Song","Toungo","Yola North","Yola South"],
+"Akwa Ibom":["Abak","Eastern Obolo","Eket","Esit Eket","Essien Udim","Etim Ekpo","Etinan","Ibeno","Ibesikpo Asutan","Ibiono Ibom","Ika","Ikono","Ikot Abasi","Ikot Ekpene","Ini","Itu","Mbo","Mkpat Enin","Nsit Atai","Nsit Ibom","Nsit Ubium","Obot Akara","Okobo","Onna","Oron","Oruk Anam","Ukanafun","Uruan","Uyo"],
+"Anambra":["Aguata","Anambra East","Anambra West","Anaocha","Awka North","Awka South","Ayamelum","Dunukofia","Ekwusigo","Idemili North","Idemili South","Ihiala","Njikoka","Nnewi North","Nnewi South","Ogbaru","Onitsha North","Onitsha South","Orumba North","Orumba South","Oyi"],
+"Bauchi":["Alkaleri","Bauchi","Bogoro","Damban","Darazo","Dass","Gamawa","Ganjuwa","Giade","Itas Gadau","Jamaare","Katagum","Kirfi","Misau","Ningi","Shira","Tafawa Balewa","Toro","Warji","Zaki"],
+"Bayelsa":["Brass","Ekeremor","Kolokuma Opokuma","Nembe","Ogbia","Sagbama","Southern Ijaw","Yenagoa"],
+"Benue":["Ado","Agatu","Apa","Buruku","Gboko","Gwer East","Gwer West","Katsina-Ala","Konshisha","Kwande","Logo","Makurdi","Obi","Ogbadibo","Ohimini","Oju","Okpokwu","Oturkpo","Tarka","Ukum","Ushongo","Vandeikya"],
+"Borno":["Abadam","Askira Uba","Bama","Bayo","Biu","Chibok","Damboa","Dikwa","Gubio","Guzamala","Gwoza","Hawul","Jere","Kaga","Kala Balge","Konduga","Kukawa","Kwaya Kusar","Mafa","Magumeri","Maiduguri","Marte","Mobbar","Monguno","Ngala","Nganzai","Shani"],
+"Cross River":["Abi","Akamkpa","Akpabuyo","Bakassi","Bekwarra","Biase","Boki","Calabar Municipal","Calabar South","Etung","Ikom","Obanliku","Obubra","Obudu","Odukpani","Ogoja","Yakurr","Yala"],
+"Delta":["Aniocha North","Aniocha South","Bomadi","Burutu","Ethiope East","Ethiope West","Ika North East","Ika South","Isoko North","Isoko South","Ndokwa East","Ndokwa West","Okpe","Oshimili North","Oshimili South","Patani","Sapele","Udu","Ughelli North","Ughelli South","Ukwuani","Uvwie","Warri North","Warri South","Warri South West"],
+"Ebonyi":["Abakaliki","Afikpo North","Afikpo South","Ebonyi","Ezza North","Ezza South","Ikwo","Ishielu","Ivo","Izzi","Ohaozara","Ohaukwu","Onicha"],
+"Edo":["Akoko Edo","Egor","Esan Central","Esan North East","Esan South East","Esan West","Etsako Central","Etsako East","Etsako West","Igueben","Ikpoba Okha","Oredo","Orhionmwon","Ovia North East","Ovia South West","Owan East","Owan West","Uhunmwonde"],
+"Ekiti":["Ado Ekiti","Efon","Ekiti East","Ekiti South West","Ekiti West","Emure","Gbonyin","Ido Osi","Ijero","Ikere","Ikole","Ilejemeje","Irepodun Ifelodun","Ise Orun","Moba","Oye"],
+"Enugu":["Aninri","Awgu","Enugu East","Enugu North","Enugu South","Ezeagu","Igbo Etiti","Igbo Eze North","Igbo Eze South","Isi Uzo","Nkanu East","Nkanu West","Nsukka","Oji River","Udenu","Udi","Uzo Uwani"],
+"FCT - Abuja":["Abaji","Bwari","Gwagwalada","Kuje","Kwali","Municipal Area Council"],
+"Gombe":["Akko","Balanga","Billiri","Dukku","Funakaye","Gombe","Kaltungo","Kwami","Nafada","Shongom","Yamaltu Deba"],
+"Imo":["Aboh Mbaise","Ahiazu Mbaise","Ehime Mbano","Ezinihitte","Ideato North","Ideato South","Ihitte Uboma","Ikeduru","Isiala Mbano","Isu","Mbaitoli","Ngor Okpala","Njaba","Nkwerre","Nwangele","Obowo","Oguta","Ohaji Egbema","Okigwe","Onuimo","Orlu","Orsu","Oru East","Oru West","Owerri Municipal","Owerri North","Owerri West"],
+"Jigawa":["Auyo","Babura","Biriniwa","Birnin Kudu","Buji","Dutse","Gagarawa","Garki","Gumel","Guri","Gwaram","Gwiwa","Hadejia","Jahun","Kafin Hausa","Kazaure","Kiri Kasama","Kiyawa","Kaugama","Maigatari","Malam Madori","Miga","Ringim","Roni","Sule Tankarkar","Taura","Yankwashi"],
+"Kaduna":["Birnin Gwari","Chikun","Giwa","Igabi","Ikara","Jaba","Jema'a","Kachia","Kaduna North","Kaduna South","Kagarko","Kajuru","Kaura","Kauru","Kubau","Kudan","Lere","Makarfi","Sabon Gari","Sanga","Soba","Zangon Kataf","Zaria"],
+"Kano":["Ajingi","Albasu","Bagwai","Bebeji","Bichi","Bunkure","Dala","Dambatta","Dawakin Kudu","Dawakin Tofa","Doguwa","Fagge","Gabasawa","Garko","Garun Mallam","Gaya","Gezawa","Gwale","Gwarzo","Kabo","Kano Municipal","Karaye","Kibiya","Kiru","Kumbotso","Kunchi","Kura","Madobi","Makoda","Minjibir","Nasarawa","Rano","Rimin Gado","Rogo","Shanono","Sumaila","Takai","Tarauni","Tofa","Tsanyawa","Tudun Wada","Ungogo","Warawa","Wudil"],
+"Katsina":["Bakori","Batagarawa","Batsari","Baure","Bindawa","Charanchi","Dandume","Danja","Dan Musa","Daura","Dutsi","Dutsin Ma","Faskari","Funtua","Ingawa","Jibia","Kafur","Kaita","Kankara","Kankia","Katsina","Kurfi","Kusada","Mai'Adua","Malumfashi","Mani","Mashi","Matazu","Musawa","Rimi","Sabuwa","Safana","Sandamu","Zango"],
+"Kebbi":["Aleiro","Arewa Dandi","Argungu","Augie","Bagudo","Birnin Kebbi","Bunza","Dandi","Fakai","Gwandu","Jega","Kalgo","Koko Besse","Maiyama","Ngaski","Sakaba","Shanga","Suru","Wasagu Danko","Yauri","Zuru"],
+"Kogi":["Adavi","Ajaokuta","Ankpa","Bassa","Dekina","Ibaji","Idah","Igalamela Odolu","Ijumu","Kabba Bunu","Kogi","Lokoja","Mopa Muro","Ofu","Ogori Magongo","Okehi","Okene","Olamaboro","Omala","Yagba East","Yagba West"],
+"Kwara":["Asa","Baruten","Edu","Ekiti","Ifelodun","Ilorin East","Ilorin South","Ilorin West","Irepodun","Isin","Kaiama","Moro","Offa","Oke Ero","Oyun","Pategi"],
+"Lagos":["Agege","Ajeromi-Ifelodun","Alimosho","Amuwo-Odofin","Apapa","Badagry","Epe","Eti Osa","Ibeju-Lekki","Ifako-Ijaiye","Ikeja","Ikorodu","Kosofe","Lagos Island","Lagos Mainland","Mushin","Ojo","Oshodi-Isolo","Shomolu","Surulere"],
+"Nasarawa":["Akwanga","Awe","Doma","Karu","Keana","Keffi","Kokona","Lafia","Nasarawa","Nasarawa Eggon","Obi","Toto","Wamba"],
+"Niger":["Agaie","Agwara","Bida","Borgu","Bosso","Chanchaga","Edati","Gbako","Gurara","Katcha","Kontagora","Lapai","Lavun","Magama","Mariga","Mashegu","Mokwa","Munya","Paikoro","Rafi","Rijau","Shiroro","Suleja","Tafa","Wushishi"],
+"Ogun":["Abeokuta North","Abeokuta South","Ado Odo Ota","Ewekoro","Ifo","Ijebu East","Ijebu North","Ijebu North East","Ijebu Ode","Ikenne","Imeko Afon","Ipokia","Obafemi Owode","Odeda","Odogbolu","Ogun Waterside","Remo North","Sagamu","Yewa North","Yewa South"],
+"Ondo":["Akoko North East","Akoko North West","Akoko South East","Akoko South West","Akure North","Akure South","Ese Odo","Idanre","Ifedore","Ilaje","Ile Oluji Okeigbo","Irele","Odigbo","Okitipupa","Ondo East","Ondo West","Ose","Owo"],
+"Osun":["Atakunmosa East","Atakunmosa West","Aiyedaade","Aiyedire","Boluwaduro","Boripe","Ede North","Ede South","Egbedore","Ejigbo","Ife Central","Ife East","Ife North","Ife South","Ifedayo","Ifelodun","Ila","Ilesa East","Ilesa West","Irepodun","Irewole","Isokan","Iwo","Obokun","Odo Otin","Ola Oluwa","Olorunda","Oriade","Orolu","Osogbo"],
+"Oyo":["Afijio","Akinyele","Atiba","Atisbo","Egbeda","Ibadan North","Ibadan North East","Ibadan North West","Ibadan South East","Ibadan South West","Ibarapa Central","Ibarapa East","Ibarapa North","Ido","Irepo","Iseyin","Itesiwaju","Iwajowa","Kajola","Lagelu","Ogbomosho North","Ogbomosho South","Ogo Oluwa","Olorunsogo","Ona Ara","Ondo East","Oorelope","Ori Ire","Oyo","Oyo East","Saki East","Saki West","Surulere"],
+"Plateau":["Barkin Ladi","Bassa","Bokkos","Jos East","Jos North","Jos South","Kanam","Kanke","Langtang North","Langtang South","Mangu","Mikang","Pankshin","Qua'an Pan","Riyom","Shendam","Wase"],
+"Rivers":["Abua Odual","Ahoada East","Ahoada West","Akuku-Toru","Andoni","Asari-Toru","Bonny","Degema","Eleme","Emuoha","Etche","Gokana","Ikwerre","Khana","Obio Akpor","Ogba Egbema Ndoni","Ogu Bolo","Okrika","Omuma","Opobo Nkoro","Oyigbo","Port Harcourt","Tai"],
+"Sokoto":["Binji","Bodinga","Dange Shuni","Gada","Goronyo","Gudu","Gwadabawa","Illela","Isa","Kebbe","Kware","Rabah","Sabon Birni","Shagari","Silame","Sokoto North","Sokoto South","Tambuwal","Tangaza","Tureta","Wamako","Wurno","Yabo"],
+"Taraba":["Ardo Kola","Bali","Donga","Gashaka","Gassol","Ibi","Jalingo","Karim Lamido","Kumi","Lau","Sardauna","Takum","Ussa","Wukari","Yorro","Zing"],
+"Yobe":["Bade","Bursari","Damaturu","Fika","Fune","Geidam","Gujba","Gulani","Jakusko","Karasuwa","Machina","Nangere","Nguru","Potiskum","Tarmuwa","Yunusari","Yusufari"],
+"Zamfara":["Anka","Bakura","Birnin Magaji","Bukkuyum","Bungudu","Gumi","Gusau","Kaura Namoda","Maradun","Maru","Shinkafi","Talata Mafara","Tsafe","Zurmi"]
+};
+const stateSel=document.getElementById('stateSelect');
+Object.keys(NIGERIA).forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;stateSel.appendChild(o);});
+function loadLGAs(){
+  let st=stateSel.value, lga=document.getElementById('lgaSelect');
+  lga.innerHTML='<option value="">Select LGA</option>';
+  if(!st) return;
+  NIGERIA[st].forEach(l=>{let o=document.createElement('option');o.value=l;o.textContent=l;lga.appendChild(o);});
 }
-function openAddress(){
-  document.getElementById('editAddressCard').classList.remove('hidden');
-  document.getElementById('editProfileCard').classList.add('hidden');
-  document.getElementById('editAddressCard').scrollIntoView({behavior:'smooth'});
+function openEdit(){document.getElementById('editProfileCard').classList.remove('hidden');document.getElementById('editAddressCard').classList.add('hidden');document.getElementById('editProfileCard').scrollIntoView({behavior:'smooth'});}
+function openAddress(){document.getElementById('editAddressCard').classList.remove('hidden');document.getElementById('editProfileCard').classList.add('hidden');document.getElementById('editAddressCard').scrollIntoView({behavior:'smooth'});}
+function closeAll(){document.getElementById('editProfileCard').classList.add('hidden');document.getElementById('editAddressCard').classList.add('hidden');}
+function showAddr(t){document.getElementById('deliveryAddrType').value=t;document.getElementById('ownerBox').classList.toggle('hidden',t!=='owner');}
+function addPhone(){let d=document.createElement('input');d.type='tel';d.name='phone2';d.placeholder='Another number';d.className='input';document.getElementById('morePhones').appendChild(d);}
+function addAddrPhone(){let d=document.createElement('input');d.type='tel';d.name='addr_phone2';d.placeholder='Another number';d.className='input';document.getElementById('moreAddrPhones').appendChild(d);}
+function previewPic(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{let im=document.getElementById('miniThumb');im.src=e.target.result;im.style.display='block';};r.readAsDataURL(inp.files[0]);}}
+function removePic(){document.getElementById('removePicFlag').value='1';document.getElementById('miniThumb').src='';document.getElementById('miniThumb').style.display='none';document.getElementById('picInput').value='';}
+function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.select();document.execCommand('copy');alert('Copied');}
+function buildAddress(){
+  let type=document.getElementById('deliveryAddrType').value;
+  if(type==='pickup'){document.getElementById('finalAddress').value='Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}
+  let fn=document.getElementById('fullNameInput').value.trim();
+  let ph=document.getElementById('addrPhoneInput').value.trim();
+  let g=document.getElementById('googleAddress').value.trim();
+  let area=document.getElementById('areaInput').value.trim();
+  let lga=document.getElementById('lgaSelect').value;
+  let st=stateSel.value;
+  let parts=[g,area,lga,st].filter(Boolean);
+  document.getElementById('finalAddress').value=parts.join(', ');
+  document.getElementById('addrNameHidden').value=fn;
+  document.getElementById('addrPhoneHidden').value=ph;
+  return true;
 }
-function closeAll(){
-  document.getElementById('editProfileCard').classList.add('hidden');
-  document.getElementById('editAddressCard').classList.add('hidden');
-}
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/static/sw.js'); }
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>
 </body>
 </html>

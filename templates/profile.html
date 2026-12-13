@@ -101,8 +101,6 @@ label{font-size:13px;font-weight:700}
 <div class="saved-row"><span>Name</span><b>{{ user.name }}</b></div>
 <div class="saved-row"><span>Phone Number</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
 <div class="saved-row"><span>Location</span><b>{{ user.address if user.address else 'No address saved yet. Tap Edit Address to add.' }}</b></div>
-{% if user.address %}<a href="https://www.google.com/maps/search/?api=1&query={{ user.address }}" target="_blank" class="map-btn"><img src="https://maps.google.com/favicon.ico" alt="Google Maps"> Open in Google Maps</a>{% endif %}
-<button class="btn-outline" onclick="openAddress()">{% if user.address %}Edit Address{% else %}Add Address{% endif %}</button>
 </div>
 
 <!-- EDIT PROFILE - PIC ONLY HERE -->
@@ -166,11 +164,12 @@ label{font-size:13px;font-weight:700}
 <label>Google Maps</label>
 <a href="https://www.google.com/maps" target="_blank" class="map-btn"><img src="https://maps.google.com/favicon.ico" alt="Google Maps"> Google Maps</a>
 <p class="small">Tap Google Maps, find your house, copy the address, then paste it in the box below.</p>
-<label>Paste address copied from Google Maps</label>
+<label>Paste address copied from Google Maps - Optional</label>
 <div class="google-box">
-<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste address copied from Google Maps here...">{{ user.address if user.address else '' }}</textarea>
+<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste address copied from Google Maps here..."></textarea>
 <button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
 </div>
+<p class="small">or fill in the following as u wish</p>
 <label>State / City</label>
 <select name="state" id="stateSelect" class="select" onchange="loadLGAs()"><option value="">Select State</option></select>
 <label>Local Government</label>
@@ -257,10 +256,16 @@ function buildAddress(){
   let fn=document.getElementById('fullNameInput').value.trim();
   let ph=document.getElementById('addrPhoneInput').value.trim();
   let g=document.getElementById('googleAddress').value.trim();
+  if(g){
+    document.getElementById('finalAddress').value=g;
+    document.getElementById('addrNameHidden').value=fn;
+    document.getElementById('addrPhoneHidden').value=ph;
+    return true;
+  }
   let area=document.getElementById('areaInput').value.trim();
   let lga=document.getElementById('lgaSelect').value;
   let st=stateSel.value;
-  let parts=[g,area,lga,st].filter(Boolean);
+  let parts=[area,lga,st].filter(Boolean);
   document.getElementById('finalAddress').value=parts.join(', ');
   document.getElementById('addrNameHidden').value=fn;
   document.getElementById('addrPhoneHidden').value=ph;

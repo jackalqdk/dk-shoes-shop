@@ -27,6 +27,11 @@ from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 from models import db, Product, User, Order, Wishlist, Review, ProductImage
 
 app = Flask(__name__)
+DELIVERY_FEES={"Kano":1000,"Katsina":2000,"Kaduna":3500,"Jigawa":2000,"Bauchi":3500,"Sokoto":4500,"Zamfara":3500,"Kebbi":4500,"Yobe":3500,"Borno":4500,"Gombe":3500,"Taraba":4500,"Adamawa":5500,"Plateau":3500,"Nasarawa":3500,"FCT - Abuja":4500,"Niger":4500,"Kwara":4500,"Kogi":4500,"Benue":4500,"Oyo":5500,"Osun":5500,"Ogun":6500,"Lagos":6500,"Ondo":6500,"Ekiti":5500,"Edo":5500,"Delta":6500,"Anambra":5500,"Imo":6500,"Enugu":5500,"Abia":6500,"Ebonyi":5500,"Rivers":6500,"Bayelsa":6500,"Cross River":6500,"Akwa Ibom":6500}
+def get_delivery_fee(state_name, addr_type):
+    if addr_type=="pickup":
+        return 0
+    return DELIVERY_FEES.get(state_name, 6500)
 import os
 app.secret_key = os.environ.get("SECRET_KEY", "change-this-to-a-long-random-secret-12345")
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dk-shoes-secret-key-2024")

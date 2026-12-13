@@ -170,8 +170,16 @@ label{font-size:13px;font-weight:700}
 <button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
 </div>
 <p class="small">or fill in the following as u wish</p>
-<label>State / City</label>
-<select name="state" id="stateSelect" class="select" onchange="loadLGAs()"><option value="">Select State</option></select>
+const DELIVERY_FEES={"Kano":1000,"Katsina":2000,"Kaduna":3500,"Jigawa":2000,"Bauchi":3500,"Sokoto":4500,"Zamfara":3500,"Kebbi":4500,"Yobe":3500,"Borno":4500,"Gombe":3500,"Taraba":4500,"Adamawa":5500,"Plateau":3500,"Nasarawa":3500,"FCT - Abuja":4500,"Niger":4500,"Kwara":4500,"Kogi":4500,"Benue":4500,"Oyo":5500,"Osun":5500,"Ogun":6500,"Lagos":6500,"Ondo":6500,"Ekiti":5500,"Edo":5500,"Delta":6500,"Anambra":5500,"Imo":6500,"Enugu":5500,"Abia":6500,"Ebonyi":5500,"Rivers":6500,"Bayelsa":6500,"Cross River":6500,"Akwa Ibom":6500};
+function updateDeliveryFee(){
+  let st=document.getElementById('stateSelect').value;
+  let box=document.getElementById('deliveryFeeBox');
+  if(!st || !DELIVERY_FEES[st]){box.style.display='none';return;}
+  document.getElementById('deliveryCityName').innerText=st;
+  document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[st].toLocaleString();
+  box.style.display='block';
+}
+function loadLGAs(){
 <label>Local Government</label>
 <select name="lga" id="lgaSelect" class="select"><option value="">Select LGA first - select State</option></select>
 <label>Area</label>
@@ -252,6 +260,16 @@ function removePic(){document.getElementById('removePicFlag').value='1';document
 function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.select();document.execCommand('copy');alert('Copied');}
 function copySavedAddress(){let t=document.getElementById('savedLocationText').innerText;navigator.clipboard.writeText(t);alert('Copied');}
 function checkGoogleAddr(){
+  let g=document.getElementById('googleAddress').value;
+  for(let city in DELIVERY_FEES){
+    let shortCity=city.replace('FCT - ','');
+    if(g.toLowerCase().includes(shortCity.toLowerCase())){
+      document.getElementById('deliveryCityName').innerText=city;
+      document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();
+      document.getElementById('deliveryFeeBox').style.display='block';
+      break;
+    }
+  }
   let hasGoogle=document.getElementById('googleAddress').value.trim()!=='';
   document.getElementById('stateSelect').disabled=hasGoogle;
   document.getElementById('lgaSelect').disabled=hasGoogle;

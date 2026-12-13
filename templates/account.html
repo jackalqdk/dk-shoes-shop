@@ -43,6 +43,16 @@ a{text-decoration:none;color:inherit}
 .orders-row{display:flex;justify-content:space-between;text-align:center;gap:4px;overflow-x:auto}
 .orders-row a{flex:1;min-width:52px;color:#333;font-size:11px}
 .orders-row span{width:44px;height:44px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 5px}
+.orders-row a{opacity:1}
+.orders-row a b{display:block;font-size:11px;font-weight:700}
+.step-green span{background:#e8f5e9 !important;color:#2e7d32;border:2px solid #2e7d32}
+.step-green b{color:#2e7d32}
+.step-blue span{background:#e3f2fd !important;color:#1565c0;border:2px solid #1565c0}
+.step-blue b{color:#1565c0}
+.step-grey span{background:#f1f1f2 !important;color:#aaa;border:2px solid #ddd}
+.step-grey b{color:#aaa}
+.step-red span{background:#fdecea !important;color:#c62828;border:2px solid #c62828}
+.step-red b{color:#c62828}
 .row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #f0f0f0;color:#333;font-size:14px}
 .row:last-child{border-bottom:none}
 .row .ic{font-size:19px;width:28px;text-align:center}
@@ -105,7 +115,7 @@ a{text-decoration:none;color:inherit}
 <span id="avatarIcon">👤</span><img id="avatarImg" src="" style="display:none" alt="">
 {% endif %}
 </div>
-<label class="cam" for="picInput" onclick="event.preventDefault();event.stopPropagation();document.getElementById('picInput').click()">📷</label>
+
 </div>
 <div>
 <h2>{{ user.name }}</h2>
@@ -114,29 +124,47 @@ a{text-decoration:none;color:inherit}
 </div>
 <span class="go">›</span>
 </a>
-<!-- FORM MUST BE OUTSIDE THE <a> - NOT INSIDE -->
-<form id="picForm" action="{{ url_for('profile') }}" method="POST" enctype="multipart/form-data" style="display:none">
-  <input type="file" id="picInput" name="profile_pic" accept="image/*">
-  <input type="hidden" name="name" value="{{ user.name if user else '' }}">
-  <input type="hidden" name="email" value="{{ user.email if user else '' }}">
-  <input type="hidden" name="phone" value="{{ user.phone if user and user.phone else '' }}">
-  <input type="hidden" name="address" value="{{ user.address if user and user.address else '' }}">
-</form>
 
-<!-- MY ORDERS - NUMBER + STEPS -->
+<!-- MY ORDERS - NUMBER + REAL STEPS FROM LATEST ORDER -->
 <div class="card">
 <div class="card-top">
 <h3>My Orders</h3>
 <a href="{{ url_for('orders') }}">{{ orders|length if orders is defined else 0 }} Orders ›</a>
 </div>
+{% if orders is defined and orders|length > 0 %}
+{% set latest = orders[0] %}
+{% set st = (latest.status or 'pending')|lower %}
+{% set addr = (latest.address or latest.delivery_address or user.address or '')|lower %}
+{% set is_pickup = 'amana' in addr or 'pickup' in addr or 'zoo road' in addr %}
+{% set is_cancelled = st == 'cancelled' or st == 'canceled' %}
+{% if st == 'pending' %}{% set cur = 0 %}
+{% elif st == 'processing' %}{% set cur = 1 %}
+{% elif st == 'shipped' or st == 'ready' or st == 'ready to pickup' or st == 'ready_to_pickup' %}{% set cur = 2 %}
+{% elif st == 'delivered' or st == 'picked up' or st == 'pickedup' %}{% set cur = 3 %}
+{% else %}{% set cur = 0 %}{% endif %}
+<p style="font-size:12px;color:#888;margin:-6px 0 10px">Latest order: <b style="color:#333">{{ st|title }}</b>{% if is_pickup %} • Pickup Station{% endif %}</p>
 <div class="orders-row">
-<a href="{{ url_for('orders') }}"><span>🕒</span>Pending</a>
-<a href="{{ url_for('orders') }}"><span>⚙️</span>Processing</a>
-<a href="{{ url_for('orders') }}"><span>🚚</span>Shipped</a>
-<a href="{{ url_for('orders') }}"><span>✅</span>Delivered</a>
-<a href="{{ url_for('orders') }}"><span>🛍️</span>Ready to<br>Pickup</a>
-<a href="{{ url_for('orders') }}"><span>❌</span>Cancelled</a>
+<a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 0 %}step-green{% elif cur == 0 %}step-blue{% else %}step-grey{% endif %}"><span>🕒</span><b>Pending</b></a>
+<a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 1 %}step-green{% elif cur == 1 %}step-blue{% else %}step-grey{% endif %}"><span>⚙</span><b>Processing</b></a>
+{% if is_pickup %}
+<a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 2 %}step-green{% elif cur == 2 %}step-blue{% else %}step-grey{% endif %}"><span>🛍</span><b>Ready to Pickup</b></a>
+{% else %}
+<a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 2 %}step-green{% elif cur == 2 %}step-blue{% else %}step-grey{% endif %}"><span>🚚</span><b>Shipped</b></a>
+<a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 3 %}step-green{% elif cur == 3 %}step-blue{% else %}step-grey{% endif %}"><span>✅</span><b>Delivered</b></a>
+{% endif %}
+{% if is_cancelled %}
+<a href="{{ url_for('orders') }}" class="step-red"><span>❌</span><b>Cancelled</b></a>
+{% endif %}
 </div>
+{% else %}
+<div class="orders-row">
+<a href="{{ url_for('orders') }}" class="step-grey"><span>🕒</span><b>Pending</b></a>
+<a href="{{ url_for('orders') }}" class="step-grey"><span>⚙</span><b>Processing</b></a>
+<a href="{{ url_for('orders') }}" class="step-grey"><span>🚚</span><b>Shipped</b></a>
+<a href="{{ url_for('orders') }}" class="step-grey"><span>✅</span><b>Delivered</b></a>
+</div>
+<p style="font-size:12px;color:#888;text-align:center;margin-top:8px">No order yet</p>
+{% endif %}
 </div>
 
 <!-- WISHLIST + HELP & INFO + SETTINGS -->
@@ -200,15 +228,6 @@ function shareShop(){
     navigator.clipboard.writeText(link);
     alert('Shop link copied: ' + link);
   }
-}
-// Profile pic - check size, then submit form to /profile to save
-var _picInput = document.getElementById('picInput');
-if(_picInput){
-  _picInput.addEventListener('change', function(){
-    var f=this.files[0]; if(!f) return;
-    if(f.size > 300*1024){ alert('Image is too big. Use image under 300KB.'); this.value=''; return; }
-    document.getElementById('picForm').submit();
-  });
 }
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/static/sw.js'); }
 </script>

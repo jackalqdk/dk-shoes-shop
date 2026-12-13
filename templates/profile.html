@@ -100,7 +100,7 @@ label{font-size:13px;font-weight:700}
 <h2>My Saved Address</h2>
 <div class="saved-row"><span>Name</span><b>{{ user.name }}</b></div>
 <div class="saved-row"><span>Phone Number</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
-<div class="saved-row"><span>Location</span><b>{{ user.address if user.address else 'No address saved yet. Tap Edit Address to add.' }}</b></div>
+<div class="saved-row"><span>Location</span><b id="savedLocationText">{{ user.address if user.address else 'No address saved yet. Tap Edit Address to add.' }}</b><br><button type="button" class="copy-btn" style="position:static;margin-top:6px" onclick="copySavedAddress()">Copy</button></div>
 </div>
 
 <!-- EDIT PROFILE - PIC ONLY HERE -->
@@ -166,7 +166,7 @@ label{font-size:13px;font-weight:700}
 <p class="small">Tap Google Maps, find your house, copy the address, then paste it in the box below.</p>
 <label>Paste address copied from Google Maps - Optional</label>
 <div class="google-box">
-<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste address copied from Google Maps here..."></textarea>
+<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste address copied from Google Maps here..." oninput="checkGoogleAddr()"></textarea>
 <button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
 </div>
 <p class="small">or fill in the following as u wish</p>
@@ -250,6 +250,16 @@ function addAddrPhone(){let d=document.createElement('input');d.type='tel';d.nam
 function previewPic(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{let im=document.getElementById('miniThumb');im.src=e.target.result;im.style.display='block';};r.readAsDataURL(inp.files[0]);}}
 function removePic(){document.getElementById('removePicFlag').value='1';document.getElementById('miniThumb').src='';document.getElementById('miniThumb').style.display='none';document.getElementById('picInput').value='';}
 function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.select();document.execCommand('copy');alert('Copied');}
+function copySavedAddress(){let t=document.getElementById('savedLocationText').innerText;navigator.clipboard.writeText(t);alert('Copied');}
+function checkGoogleAddr(){
+  let hasGoogle=document.getElementById('googleAddress').value.trim()!=='';
+  document.getElementById('stateSelect').disabled=hasGoogle;
+  document.getElementById('lgaSelect').disabled=hasGoogle;
+  document.getElementById('areaInput').disabled=hasGoogle;
+  document.getElementById('areaInput').style.background=hasGoogle?'#f1f1f2':'white';
+  document.getElementById('stateSelect').style.background=hasGoogle?'#f1f1f2':'white';
+  document.getElementById('lgaSelect').style.background=hasGoogle?'#f1f1f2':'white';
+}
 function buildAddress(){
   let type=document.getElementById('deliveryAddrType').value;
   if(type==='pickup'){document.getElementById('finalAddress').value='Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}

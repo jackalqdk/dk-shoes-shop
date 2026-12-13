@@ -27,6 +27,8 @@ from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 from models import db, Product, User, Order, Wishlist, Review, ProductImage
 
 app = Flask(__name__)
+import os
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-to-a-long-random-secret-12345")
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dk-shoes-secret-key-2024")
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 app.config["SESSION_PERMANENT"] = True

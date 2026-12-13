@@ -162,17 +162,22 @@ label{font-size:13px;font-weight:700}
 <input type="tel" id="addrPhoneInput" name="addr_phone" value="{{ user.phone if user.phone else '' }}" class="input">
 <div id="moreAddrPhones"></div>
 <button type="button" class="btn-outline" onclick="addAddrPhone()">+ Add Another Number</button>
-<p class="small">Fill in the following as u wish</p>
+<label>Google Maps</label>
+<a href="https://www.google.com/maps" target="_blank" class="map-btn"><img src="https://maps.google.com/favicon.ico" alt="Google Maps"> Google Maps</a>
+<p class="small">Tap Google Maps, find your house, copy the address, then paste it in the box below.</p>
+<label>Paste address copied from Google Maps - Optional</label>
+<div class="google-box">
+<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste address copied from Google Maps here..." oninput="checkGoogleAddr()"></textarea>
+<button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
+</div>
+<p class="small">or fill in the following as u wish</p>
 <label>State / City</label>
 <select name="state" id="stateSelect" class="select" onchange="loadLGAs();updateDeliveryFee();"><option value="">Select State</option></select>
 <div id="deliveryFeeBox" style="background:#fff7ef;border:1px solid #f68b1e;border-radius:10px;padding:10px;margin:6px 0;font-size:14px;display:none">Delivery fee to <b id="deliveryCityName"></b> = <b id="deliveryFeeAmount"></b></div>
 <label>Local Government</label>
-<select name="lga" id="lgaSelect" class="select" onchange="loadMotorParksByLGA()"><option value="">Select LGA first - select State</option></select>
+<select name="lga" id="lgaSelect" class="select"><option value="">Select LGA first - select State</option></select>
 <label>Area</label>
 <input type="text" id="areaInput" name="area_name" placeholder="e.g Sabon Gari, Wuse 2, Ikeja" class="input">
-<label>Nearest Motor Park / Bus Stop in your LGA</label>
-<select name="motor_park" id="motorParkSelect" class="select" onchange="checkOtherPark()"><option value="">Select LGA first</option></select>
-<input type="text" id="otherParkInput" name="motor_park_other" placeholder="Type your motor park in this LGA" class="input hidden">
 <label>House Number / Landmark</label>
 <input type="text" id="houseInput" name="house_landmark" placeholder="e.g No 12, opposite Central Mosque, near UBA" class="input">
 </div>
@@ -232,92 +237,20 @@ const NIGERIA = {
 "Yobe":["Bade","Bursari","Damaturu","Fika","Fune","Geidam","Gujba","Gulani","Jakusko","Karasuwa","Machina","Nangere","Nguru","Potiskum","Tarmuwa","Yunusari","Yusufari"],
 "Zamfara":["Anka","Bakura","Birnin Magaji","Bukkuyum","Bungudu","Gumi","Gusau","Kaura Namoda","Maradun","Maru","Shinkafi","Talata Mafara","Tsafe","Zurmi"]
 };
-const PARKS_BY_LGA={
-"Dala":["Kofar Ruwa Motor Park","Kofar Ruwa Market Park","Dala Central Park","Malam Kato Motor Park"],
-"Fagge":["New Road Park Sabon Gari","Kano Line Motor Park","Fagge Central Park","Sabon Gari Main Park"],
-"Kano Municipal":["Kano Line Motor Park","Kofar Nasarawa Park","Kano Central Park","Kofar Nassarawa Motor Park"],
-"Tarauni":["Naibawa Motor Park","Tarauni Central Park","Hotoro Park","Naibawa Main Park"],
-"Ungogo":["Unguwa Uku Motor Park","Rijiyar Zaki Park","Ungogo Central Park"],
-"Gwale":["Kofar Ruwa Motor Park","Gwale Central Park","Malam Kato Motor Park"],
-"Nasarawa":["Rijiyar Lemo Motor Park","Nasarawa Central Park","Rijiyar Lemo Main Park"],
-"Kumbotso":["Kumbotso Central Park","Naibawa Motor Park","Kumbotso Main Park"],
-"Kura":["Kura Central Park","Kura Main Park"],
-"Kaduna North":["Kawo Motor Park","Makarfi Central Motor Park","Kawo Central Park","Kawo Main Park"],
-"Kaduna South":["Mando Motor Park","Television Garage","Sabon Tasha Park","Mando Lagos Garage"],
-"Igabi":["Mando Motor Park","Rigasa Park","Igabi Central Park"],
-"Chikun":["Sabon Tasha Park","Command Junction Park","Chikun Central Park"],
-"Zaria":["Zaria Park","Samaru Park","Zaria Central Park","Zaria Main Park"],
-"Sabon Gari":["Sabon Gari Zaria Park","Sabon Gari Central Park","Zaria Park"],
-"Oshodi-Isolo":["Oshodi Transport Interchange","Oshodi Bolade Park","Oshodi Under Bridge Park","Oshodi Terminal 3"],
-"Surulere":["Surulere Park","Ojuelegba Park","Yaba Jibowu Park"],
-"Ikeja":["Ikeja Bus Park","Ikeja Under Bridge Park","Allen Avenue Park"],
-"Eti Osa":["Ajah Park","Lekki Park","Eti Osa Central Park"],
-"Ikorodu":["Ikorodu Park","Ikorodu Garage","Ikorodu Central Park"],
-"Alimosho":["Iyana Ipaja Terminal","Egbeda Park","Alimosho Central Park"],
-"Apapa":["Mile 2 Bus Park","Apapa Park","Mile 2 Central Park"],
-"Kosofe":["Ojota Motor Park","Ketu Park","Ojota Central Park"],
-"Agege":["Agege Park","Pen Cinema Park","Agege Central Park"],
-"Lagos Mainland":["Jibowu Bus Park Yaba","Yaba Park","Jibowu Central Park"],
-"Municipal Area Council":["Jabi Motor Park","Utako Motor Park","Area 1 Motor Park","Garki Park"],
-"Bwari":["Bwari Park","Kubwa Park","Bwari Central Park"],
-"Gwagwalada":["Gwagwalada Park","Zuba Motor Park","Gwagwalada Central Park"],
-"Kuje":["Kuje Park","Kuje Central Park"],
-"Ibadan North":["Iwo Road Motor Park","Bodija Park","Iwo Road Central Park"],
-"Ibadan South East":["Challenge Park","Molete Park","Ibadan South Park"],
-"Ogbomosho North":["Ogbomosho Park","Ogbomosho Central Park"],
-"Port Harcourt":["Olu Obasanjo Ezenwata Park","Slaughter Motor Park","Mile 1 Park","Mile 3 Park"],
-"Obio Akpor":["Choba Park","Rumuokoro Park","Obio Akpor Central Park"],
-"Enugu North":["Old Park Enugu","Ogbete Motor Park","Holy Ghost Park"],
-"Enugu East":["Garki Motor Park","Abakpa Park"],
-"Nsukka":["Nsukka Park","Nsukka Central Park"],
-"Onitsha North":["Umugo Park Port Harcourt Road","Onitsha Upper Iweka Park","Onitsha Central Park"],
-"Awka South":["Awka Park","Awka Central Park"],
-"Owerri Municipal":["Owerri Park","Owerri Central Park","Douglas Road Park"],
-"Jos North":["Jos Terminus Park","Gadabiu Luxury Park","Jos North Central Park"],
-"Jos South":["Bukuru Park","Jos South Park"],
-"Maiduguri":["Maiduguri Post Office Park","Maiduguri Central Park","Monday Market Park"],
-"Makurdi":["Makurdi Park","Makurdi Central Park","Wurukum Park"],
-"Lokoja":["Lokoja Park","Lokoja Central Park","Felele Park"]
-};
 const stateSel=document.getElementById('stateSelect');
 Object.keys(NIGERIA).forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;stateSel.appendChild(o);});
-const DELIVERY_FEES={"Kano":1000,"Katsina":2000,"Kaduna":3500,"Jigawa":2000,"Bauchi":3500,"Sokoto":4500,"Zamfara":3500,"Kebbi":4500,"Yobe":3500,"Borno":4500,"Gombe":3500,"Taraba":4500,"Adamawa":5500,"Plateau":3500,"Nasarawa":3500,"FCT - Abuja":4500,"Niger":4500,"Kwara":4500,"Kogi":4500,"Benue":4500,"Oyo":5500,"Osun":5500,"Ogun":6500,"Lagos":6500,"Ondo":6500,"Ekiti":5500,"Edo":5500,"Delta":6500,"Anambra":5500,"Imo":6500,"Enugu":5500,"Abia":6500,"Ebonyi":5500,"Rivers":6500,"Bayelsa":6500,"Cross River":6500,"Akwa Ibom":6500};
+const DELIVERY_FEES={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"FCT - Abuja":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000};
 function updateDeliveryFee(){
   let st=document.getElementById('stateSelect').value;
   let box=document.getElementById('deliveryFeeBox');
   if(!st || !DELIVERY_FEES[st]){box.style.display='none';return;}
-  let total=DELIVERY_FEES[st]+500;
   document.getElementById('deliveryCityName').innerText=st;
-  document.getElementById('deliveryFeeAmount').innerText='₦'+total.toLocaleString()+' (State ₦'+DELIVERY_FEES[st].toLocaleString()+' + Area ₦500)';
+  document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[st].toLocaleString();
   box.style.display='block';
-}
-function loadMotorParksByLGA(){
-  let lga=document.getElementById('lgaSelect').value;
-  let mp=document.getElementById('motorParkSelect');
-  let other=document.getElementById('otherParkInput');
-  mp.innerHTML='<option value="">Select Motor Park</option>';
-  if(!lga) return;
-  let list=PARKS_BY_LGA[lga];
-  if(list){
-    list.forEach(p=>{let o=document.createElement('option');o.value=p;o.textContent=p;mp.appendChild(o);});
-    let o2=document.createElement('option');o2.value='OTHER';o2.textContent='Other - Type my park';mp.appendChild(o2);
-  } else {
-    let o=document.createElement('option');o.value='OTHER';o.textContent='Type your park in '+lga;mp.appendChild(o);
-    mp.value='OTHER'; checkOtherPark();
-  }
-  other.classList.add('hidden');
-}
-function checkOtherPark(){
-  let mp=document.getElementById('motorParkSelect').value;
-  let other=document.getElementById('otherParkInput');
-  if(mp==='OTHER'){other.classList.remove('hidden');}
-  else{other.classList.add('hidden');other.value='';}
 }
 function loadLGAs(){
   let st=stateSel.value, lga=document.getElementById('lgaSelect');
   lga.innerHTML='<option value="">Select LGA</option>';
-  let mp=document.getElementById('motorParkSelect');
-  mp.innerHTML='<option value="">Select LGA first</option>';
   if(!st) return;
   NIGERIA[st].forEach(l=>{let o=document.createElement('option');o.value=l;o.textContent=l;lga.appendChild(o);});
 }
@@ -360,13 +293,18 @@ function buildAddress(){
   if(type==='pickup'){document.getElementById('finalAddress').value='Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}
   let fn=document.getElementById('fullNameInput').value.trim();
   let ph=document.getElementById('addrPhoneInput').value.trim();
+  let g=document.getElementById('googleAddress').value.trim();
+  if(g){
+    document.getElementById('finalAddress').value=g;
+    document.getElementById('addrNameHidden').value=fn;
+    document.getElementById('addrPhoneHidden').value=ph;
+    return true;
+  }
   let area=document.getElementById('areaInput').value.trim();
   let lga=document.getElementById('lgaSelect').value;
   let st=stateSel.value;
-  let mp=document.getElementById('motorParkSelect').value;
-  if(mp==='OTHER'){mp=document.getElementById('otherParkInput').value.trim();}
   let house=document.getElementById('houseInput').value.trim();
-  let parts=[house,area,mp,lga,st].filter(Boolean);
+  let parts=[house,area,lga,st].filter(Boolean);
   document.getElementById('finalAddress').value=parts.join(', ');
   document.getElementById('addrNameHidden').value=fn;
   document.getElementById('addrPhoneHidden').value=ph;
@@ -378,8 +316,7 @@ function showSavedDeliveryFee(){
   for(let city in DELIVERY_FEES){
     let shortCity=city.replace('FCT - ','');
     if(addr.toLowerCase().includes(shortCity.toLowerCase())){
-      let total=DELIVERY_FEES[city]+500;
-      document.getElementById('savedDeliveryFeeAmount').innerText='₦'+total.toLocaleString()+' (State ₦'+DELIVERY_FEES[city].toLocaleString()+' + Area ₦500)';
+      document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();
       document.getElementById('savedDeliveryFeeBox').style.display='block';
       return;
     }

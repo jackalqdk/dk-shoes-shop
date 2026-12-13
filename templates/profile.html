@@ -162,15 +162,7 @@ label{font-size:13px;font-weight:700}
 <input type="tel" id="addrPhoneInput" name="addr_phone" value="{{ user.phone if user.phone else '' }}" class="input">
 <div id="moreAddrPhones"></div>
 <button type="button" class="btn-outline" onclick="addAddrPhone()">+ Add Another Number</button>
-<label>Google Maps</label>
-<a href="https://www.google.com/maps" target="_blank" class="map-btn"><img src="https://maps.google.com/favicon.ico" alt="Google Maps"> Google Maps</a>
-<p class="small">Tap Google Maps, find your house, copy the address, then paste it in the box below.</p>
-<label>Paste address copied from Google Maps - Optional</label>
-<div class="google-box">
-<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste address copied from Google Maps here..." oninput="checkGoogleAddr()"></textarea>
-<button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
-</div>
-<p class="small">or fill in the following as u wish</p>
+<p class="small">Fill in the following as u wish</p>
 <label>State / City</label>
 <select name="state" id="stateSelect" class="select" onchange="loadLGAs();updateDeliveryFee();"><option value="">Select State</option></select>
 <div id="deliveryFeeBox" style="background:#fff7ef;border:1px solid #f68b1e;border-radius:10px;padding:10px;margin:6px 0;font-size:14px;display:none">Delivery fee to <b id="deliveryCityName"></b> = <b id="deliveryFeeAmount"></b></div>
@@ -178,6 +170,10 @@ label{font-size:13px;font-weight:700}
 <select name="lga" id="lgaSelect" class="select"><option value="">Select LGA first - select State</option></select>
 <label>Area</label>
 <input type="text" id="areaInput" name="area_name" placeholder="e.g Sabon Gari, Wuse 2, Ikeja" class="input">
+<label>Nearest Motor Park / Bus Stop</label>
+<select name="motor_park" id="motorParkSelect" class="select"><option value="">Select Motor Park first - select State</option></select>
+<label>House Number / Landmark</label>
+<input type="text" id="houseInput" name="house_landmark" placeholder="e.g No 12, opposite Central Mosque, near UBA" class="input">
 </div>
 <button type="submit" class="btn">Save Address</button>
 <button type="button" class="btn-outline" onclick="closeAll()">Cancel</button>
@@ -235,6 +231,7 @@ const NIGERIA = {
 "Yobe":["Bade","Bursari","Damaturu","Fika","Fune","Geidam","Gujba","Gulani","Jakusko","Karasuwa","Machina","Nangere","Nguru","Potiskum","Tarmuwa","Yunusari","Yusufari"],
 "Zamfara":["Anka","Bakura","Birnin Magaji","Bukkuyum","Bungudu","Gumi","Gusau","Kaura Namoda","Maradun","Maru","Shinkafi","Talata Mafara","Tsafe","Zurmi"]
 };
+const MOTOR_PARKS={"Kano":["Sabon Gari Park","Kofar Ruwa Park","Yankaba Park","Naibawa Park","Kwanar Dangora"],"Katsina":["Katsina Central Park","Kofar Kaura Park","Daura Park","Funtua Park"],"Kaduna":["Kawo Park","Mando Park","Sabon Tasha Park","Zaria Park","Kakuri Park"],"Jigawa":["Dutse Park","Hadejia Park","Gumel Park","Kazaure Park"],"Bauchi":["Bauchi Central Park","Azare Park","Misau Park"],"Sokoto":["Sokoto Central Park","Illela Park","Tambuwal Park"],"Zamfara":["Gusau Park","Kaura Namoda Park","Talata Mafara Park"],"Kebbi":["Birnin Kebbi Park","Argungu Park","Yauri Park"],"Yobe":["Damaturu Park","Potiskum Park","Nguru Park"],"Borno":["Maiduguri Post Office Park","Bama Park","Biu Park"],"Gombe":["Gombe Central Park","Billiri Park"],"Taraba":["Jalingo Park","Wukari Park","Bali Park"],"Adamawa":["Yola Park","Mubi Park","Numan Park"],"Plateau":["Jos Terminus Park","Bukuru Park","Pankshin Park"],"Nasarawa":["Lafia Park","Keffi Park","Karu Park","Akwanga Park"],"FCT - Abuja":["Jabi Park","Utako Park","Nyanya Park","Gwagwalada Park","Kubwa Park"],"Niger":["Minna Park","Suleja Park","Bida Park","Kontagora Park"],"Kwara":["Ilorin Post Office Park","Offa Park","Omu-Aran Park"],"Kogi":["Lokoja Park","Okene Park","Idah Park"],"Benue":["Makurdi Park","Gboko Park","Otukpo Park"],"Oyo":["Ibadan Iwo Road Park","Ojoo Park","Ogbomosho Park","Challenge Park"],"Osun":["Osogbo Park","Ile-Ife Park","Ilesa Park","Ede Park"],"Ogun":["Abeokuta Kuto Park","Sango Ota Park","Ijebu Ode Park","Sagamu Park"],"Lagos":["Oshodi Park","Mile 2 Park","Ojota Park","Iyana Ipaja Park","Berger Park","Ikorodu Park"],"Ondo":["Akure Park","Ondo Park","Owo Park","Ore Park"],"Ekiti":["Ado Ekiti Park","Ikere Park","Ijero Park"],"Edo":["Benin New Benin Park","Auchi Park","Ekpoma Park"],"Delta":["Asaba Park","Warri Park","Ughelli Park","Sapele Park"],"Anambra":["Onitsha Upper Iweka Park","Awka Park","Nnewi Park"],"Imo":["Owerri Park","Orlu Park","Okigwe Park"],"Enugu":["Enugu Holy Ghost Park","Nsukka Park","Oji River Park"],"Abia":["Umuahia Park","Aba Park","Ohafia Park"],"Ebonyi":["Abakaliki Park","Afikpo Park"],"Rivers":["Port Harcourt Mile 1 Park","Port Harcourt Mile 3 Park","Choba Park","Oyigbo Park"],"Bayelsa":["Yenagoa Park","Ogbia Park"],"Cross River":["Calabar Watt Park","Ikom Park","Ogoja Park"],"Akwa Ibom":["Uyo Park","Eket Park","Ikot Ekpene Park"]};
 const stateSel=document.getElementById('stateSelect');
 Object.keys(NIGERIA).forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;stateSel.appendChild(o);});
 const DELIVERY_FEES={"Kano":1000,"Katsina":2000,"Kaduna":3500,"Jigawa":2000,"Bauchi":3500,"Sokoto":4500,"Zamfara":3500,"Kebbi":4500,"Yobe":3500,"Borno":4500,"Gombe":3500,"Taraba":4500,"Adamawa":5500,"Plateau":3500,"Nasarawa":3500,"FCT - Abuja":4500,"Niger":4500,"Kwara":4500,"Kogi":4500,"Benue":4500,"Oyo":5500,"Osun":5500,"Ogun":6500,"Lagos":6500,"Ondo":6500,"Ekiti":5500,"Edo":5500,"Delta":6500,"Anambra":5500,"Imo":6500,"Enugu":5500,"Abia":6500,"Ebonyi":5500,"Rivers":6500,"Bayelsa":6500,"Cross River":6500,"Akwa Ibom":6500};
@@ -242,15 +239,19 @@ function updateDeliveryFee(){
   let st=document.getElementById('stateSelect').value;
   let box=document.getElementById('deliveryFeeBox');
   if(!st || !DELIVERY_FEES[st]){box.style.display='none';return;}
+  let total=DELIVERY_FEES[st]+500;
   document.getElementById('deliveryCityName').innerText=st;
-  document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[st].toLocaleString();
+  document.getElementById('deliveryFeeAmount').innerText='₦'+total.toLocaleString()+' (State ₦'+DELIVERY_FEES[st].toLocaleString()+' + Area ₦500)';
   box.style.display='block';
 }
 function loadLGAs(){
   let st=stateSel.value, lga=document.getElementById('lgaSelect');
   lga.innerHTML='<option value="">Select LGA</option>';
+  let mp=document.getElementById('motorParkSelect');
+  mp.innerHTML='<option value="">Select Motor Park</option>';
   if(!st) return;
   NIGERIA[st].forEach(l=>{let o=document.createElement('option');o.value=l;o.textContent=l;lga.appendChild(o);});
+  (MOTOR_PARKS[st]||[]).forEach(p=>{let o=document.createElement('option');o.value=p;o.textContent=p;mp.appendChild(o);});
 }
 function openEdit(){document.getElementById('editProfileCard').classList.remove('hidden');document.getElementById('editAddressCard').classList.add('hidden');document.getElementById('editProfileCard').scrollIntoView({behavior:'smooth'});}
 function openAddress(){document.getElementById('editAddressCard').classList.remove('hidden');document.getElementById('editProfileCard').classList.add('hidden');document.getElementById('editAddressCard').scrollIntoView({behavior:'smooth'});}
@@ -291,17 +292,12 @@ function buildAddress(){
   if(type==='pickup'){document.getElementById('finalAddress').value='Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}
   let fn=document.getElementById('fullNameInput').value.trim();
   let ph=document.getElementById('addrPhoneInput').value.trim();
-  let g=document.getElementById('googleAddress').value.trim();
-  if(g){
-    document.getElementById('finalAddress').value=g;
-    document.getElementById('addrNameHidden').value=fn;
-    document.getElementById('addrPhoneHidden').value=ph;
-    return true;
-  }
   let area=document.getElementById('areaInput').value.trim();
   let lga=document.getElementById('lgaSelect').value;
   let st=stateSel.value;
-  let parts=[area,lga,st].filter(Boolean);
+  let mp=document.getElementById('motorParkSelect').value;
+  let house=document.getElementById('houseInput').value.trim();
+  let parts=[house,area,mp,lga,st].filter(Boolean);
   document.getElementById('finalAddress').value=parts.join(', ');
   document.getElementById('addrNameHidden').value=fn;
   document.getElementById('addrPhoneHidden').value=ph;
@@ -313,7 +309,8 @@ function showSavedDeliveryFee(){
   for(let city in DELIVERY_FEES){
     let shortCity=city.replace('FCT - ','');
     if(addr.toLowerCase().includes(shortCity.toLowerCase())){
-      document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();
+      let total=DELIVERY_FEES[city]+500;
+      document.getElementById('savedDeliveryFeeAmount').innerText='₦'+total.toLocaleString()+' (State ₦'+DELIVERY_FEES[city].toLocaleString()+' + Area ₦500)';
       document.getElementById('savedDeliveryFeeBox').style.display='block';
       return;
     }

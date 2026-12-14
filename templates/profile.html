@@ -119,6 +119,8 @@ label{font-size:13px;font-weight:700}
 {% else %}<img id="miniThumb" class="mini-thumb" src="">{% endif %}
 <div>
 <input type="file" id="picInput" name="profile_pic" accept="image/*" class="hidden" onchange="previewPic(this)">
+<button type="button" onclick="document.getElementById('picInput').click()" style="background:#f68b1e;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:800">+ Add Photo</button>
+<button type="button" onclick="document.getElementById('picInput').click()">Edit</button>
 <button type="button" onclick="document.getElementById('picInput').click()">Change</button>
 <button type="button" onclick="removePic()">Remove</button>
 </div>

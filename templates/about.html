@@ -8,42 +8,99 @@
 <meta name="theme-color" content="#f68b1e">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f1f2;padding-bottom:80px}
+body{background:#f1f1f2;padding-bottom:80px;color:#333}
 .topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .kabo{color:white}
-.topbar .shop{color:#0a1a3a}
+.topbar .dan{color:#0a1a3a}.topbar .kabo{color:white}.topbar .mart{color:#0a1a3a}
 .header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.back{font-size:22px;text-decoration:none;color:#333}
-.logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none}
-.logo span{color:#000}
+.back{font-size:26px;text-decoration:none;color:#333;line-height:1}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px;text-decoration:none}
+.logo .dan{color:#0a1a3a}.logo .kabo{color:#f68b1e}.logo .mart{color:#0a1a3a}
+.share{margin-left:auto;text-decoration:none;font-size:22px;color:#333}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin:10px 12px 0}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
+.search a{color:#333;text-decoration:none;font-size:13px;font-weight:700}
 .container{max-width:900px;margin:12px auto;padding:0 10px}
-.hero{text-align:center;padding:14px 0 6px}
-.hero .shoe{font-size:40px}
-.hero h1{font-size:28px;letter-spacing:1px}
-.hero p{font-size:11px;color:#888;letter-spacing:2px}
+.hero{background:#0a1a3a;color:white;border-radius:12px;padding:22px 16px;text-align:center}
+.hero h1{font-size:26px;letter-spacing:1px}
+.hero h1 .kabo{color:#f68b1e}
+.hero p{font-size:12px;color:#ccc;margin-top:6px;letter-spacing:1px}
+.hero .btn{display:inline-block;margin-top:14px;background:#f68b1e;color:white;text-decoration:none;padding:11px 22px;border-radius:25px;font-weight:800;font-size:13px}
 .card{background:white;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card h2{font-size:15px;margin-bottom:8px}
+.card h2{font-size:15px;margin-bottom:8px;color:#0a1a3a}
 .card p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}
+.card ul{list-style:none;margin:6px 0}
+.card ul li{font-size:13px;color:#555;line-height:1.7;padding:6px 0;border-bottom:1px solid #f1f1f1}
+.card ul li:last-child{border-bottom:none}
+.card ul li b{color:#333}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cat-grid a{background:#f8f8f8;border:1px solid #eee;border-radius:10px;padding:12px;text-decoration:none;color:#333;font-size:13px;font-weight:700;line-height:1.4}
+.cat-grid a span{display:block;font-size:12px;font-weight:400;color:#888;margin-top:3px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.why div{background:#fff7ef;border:1px solid #fde3c2;border-radius:10px;padding:12px}
+.why b{display:block;font-size:13px;margin-bottom:4px}
+.why span{font-size:12px;color:#666;line-height:1.5;display:block}
+.contact-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f1f1;font-size:13px}
+.contact-row:last-child{border-bottom:none}
+.contact-row span{color:#888}
+.contact-row b{text-align:right}
 .ceo{display:flex;gap:12px;align-items:center}
 .ceo .avatar{width:52px;height:52px;background:#0a1a3a;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0}
 .ceo b{font-size:15px}
 .ceo span{font-size:12px;color:#777}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
-.bottom-nav a.active{color:#f68b1e;font-weight:700}
-.bottom-nav span{font-size:22px;display:block;line-height:1}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 12px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
-<header class="header"><a href="javascript:history.back()" class="back">←</a><a href="/" class="logo">DK <span>SHOES</span></a><a href="#" onclick="navigator.share ? navigator.share({title:'Dan Kabo Mart',url:location.href}) : alert('Link copied!'); return false;" style="margin-left:auto;text-decoration:none;font-size:20px">↗️</a></header>
+<div class="topbar"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
+<header class="header"><a href="javascript:history.back()" class="back">&larr;</a><a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a><a href="#" onclick="navigator.share ? navigator.share({title:'Dan Kabo Mart',url:location.href}) : alert('Link copied!'); return false;" class="share">&nearr;</a></header>
+<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><a href="/shop">Search</a></form>
+
 <div class="container">
-<div class="hero"><div class="shoe">👟</div><h1>DAN KABO MART</h1><p>EST. 2019 • QUALITY FASHION</p></div>
-<div class="card"><h2>ABOUT OUR STORY</h2><p><b>DAN KABO SHOES Nig. Ltd.</b> - Quality fashion for every occasion.</p><p>Founded in 2019, DAN KABO MART began with a simple goal - to provide high-quality, stylish, and affordable fashion for everyone in Kano and beyond. What started as a small family-run store has now grown into one of Kano's trusted names in fashion.</p><p>We don't sell only shoes now - We sell <b>Shoes, Wears, Bags, Caps, Watches, Textiles, Clothing, Baby Products, Perfumes, Skin Care & Jewelry!</b></p></div>
-<div class="card"><h2>OUR MISSION</h2><p>To deliver premium fashion that blends style, comfort, and accessibility, empowering our community to walk confidently while supporting local growth and craftsmanship across Nigeria.</p><p>✅ Quality products - Checked before delivery<br>✅ Secure Payment - Paystack Card, Bank Transfer, WhatsApp<br>✅ Fast Delivery - Kano Same Day, Outside Kano 2-3 Days<br>✅ Easy Returns - Free returns within 7 days<br>✅ Real Support - Call / WhatsApp us anytime!</p></div>
-<div class="card"><h2>CONTACT US</h2><p>📍 Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838 / 0803 446 6999<br>📧 abdulqadirmuhammadumar420@gmail.com</p></div>
-<div class="card"><h2>OUR CEO</h2><div class="ceo"><div class="avatar">AMU</div><div><b>Abdulqadir Muhammad Umar</b><br><span>Founder & Chief Executive Officer</span></div></div></div>
+<div class="hero"><h1>DAN <span class="kabo">KABO</span> MART</h1><p>EST. 2019 - QUALITY FOR EVERY HOME IN NIGERIA</p><a href="/shop" class="btn">Shop Now</a></div>
+
+<div class="card"><h2>ABOUT OUR STORY</h2><p><b>DAN KABO MART - DAN KABO SHOES Nig. Ltd.</b></p><p>Founded in 2019, DAN KABO MART began with a simple goal - to provide high-quality, stylish, and affordable products for everyone in Kano and beyond. What started as a small family-run store has now grown into one of Kano's trusted online shopping names.</p><p>We started with shoes. Today we are a full online mart - like Jumia and 【entity-Temu¦canonical_name=Temu】 - delivering across Nigeria.</p></div>
+
+<div class="card"><h2>WHAT WE SELL - OUR 10 CATEGORIES</h2><p>Shop everything in one place. Tap a category to see all products inside it.</p>
+<div class="cat-grid">
+<a href="/categories">Flash Sales<span>Hot deals - Limited time</span></a>
+<a href="/categories">Fashion &amp; Beauty<span>Shoes, Wears, Bags, Caps, Watches, Clothing, Textiles</span></a>
+<a href="/categories">Mobiles &amp; Computers<span>Phones, Laptops, Accessories</span></a>
+<a href="/categories">Gaming &amp; Sports<span>Consoles, Games, Sport wears</span></a>
+<a href="/categories">Electronics &amp; Appliances<span>TV, Home electronics</span></a>
+<a href="/categories">Health &amp; Skin Care<span>Perfumes, Skin Care, Baby Products, Jewelry</span></a>
+<a href="/categories">Office &amp; School<span>Stationery, School items</span></a>
+<a href="/categories">Home &amp; Kitchen<span>Home, Kitchen items</span></a>
+<a href="/categories">Vehicles &amp; Automobiles<span>Car items, Accessories</span></a>
+<a href="/categories">Machines &amp; Engines<span>Machines, Engines, Tools</span></a>
 </div>
-<nav class="bottom-nav"><a href="/"><span>🏠</span>Home</a><a href="/categories"><span>📂</span>Categories</a><a href="/shop"><span>🛍</span>Shop</a><a href="/wishlist"><span>❤️</span>Wishlist</a><a href="/account"><span>👤</span>Account</a></nav>
+</div>
+
+<div class="card"><h2>WHY SHOP WITH US</h2>
+<div class="why">
+<div><b>Quality Products</b><span>Checked before delivery</span></div>
+<div><b>Secure Payment</b><span>Paystack Card, Bank Transfer</span></div>
+<div><b>Fast Delivery</b><span>Kano Same Day, Outside Kano 2-3 Days</span></div>
+<div><b>Easy Returns</b><span>Free returns within 7 days</span></div>
+</div>
+<ul>
+<li><b>Delivery:</b> My Pickup Station at Zoo Road, Amana Plaza - FREE. My Address - fee by State.</li>
+<li><b>Support:</b> Call / WhatsApp us anytime. Real person, not robot.</li>
+</ul>
+</div>
+
+<div class="card"><h2>OUR MISSION</h2><p>To deliver premium products that blend style, comfort, and accessibility, empowering our community to shop confidently while supporting local growth and craftsmanship across Nigeria.</p></div>
+
+<div class="card"><h2>CONTACT US</h2>
+<div class="contact-row"><span>Address</span><b>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</b></div>
+<div class="contact-row"><span>Phone</span><b>0907 248 8838 / 0803 446 6999</b></div>
+<div class="contact-row"><span>Email</span><b>abdulqadirmuhammadumar420@gmail.com</b></div>
+</div>
+
+<div class="card"><h2>OUR CEO</h2><div class="ceo"><div class="avatar">AMU</div><div><b>Abdulqadir Muhammad Umar</b><br><span>Founder &amp; Chief Executive Officer</span></div></div></div>
+</div>
+
+<nav class="bottom-nav"><a href="/">Home</a><a href="/categories">Categories</a><a href="/shop">Shop</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
 </body>
 </html>

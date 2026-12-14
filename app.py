@@ -1025,7 +1025,7 @@ def profile():
             user.profile_pic = ""
         elif 'profile_pic' in request.files and request.files['profile_pic'].filename != '':
             _pic = save_image(request.files['profile_pic'])
-            if _pic and hasattr(user, 'profile_pic'):
+            if _pic:
                 user.profile_pic = _pic
         if not name:
             flash("Name cannot be empty.")

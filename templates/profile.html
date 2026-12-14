@@ -266,7 +266,7 @@ function closeAll(){document.getElementById('editProfileCard').classList.add('hi
 function showAddr(t){document.getElementById('deliveryAddrType').value=t;document.getElementById('ownerBox').classList.toggle('hidden',t!=='owner');}
 function addPhone(){let d=document.createElement('input');d.type='tel';d.name='phone2';d.placeholder='Another number';d.className='input';document.getElementById('morePhones').appendChild(d);}
 function addAddrPhone(){let d=document.createElement('input');d.type='tel';d.name='addr_phone2';d.placeholder='Another number';d.className='input';document.getElementById('moreAddrPhones').appendChild(d);}
-function previewPic(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{let im=document.getElementById('miniThumb');im.src=e.target.result;im.style.display='block';};r.readAsDataURL(inp.files[0]);}}
+function previewPic(inp){if(inp.files&&inp.files[0]){document.getElementById('removePicFlag').value='0';let r=new FileReader();r.onload=e=>{let im=document.getElementById('miniThumb');im.src=e.target.result;im.style.display='block';};r.readAsDataURL(inp.files[0]);}}
 function removePic(){document.getElementById('removePicFlag').value='1';document.getElementById('miniThumb').src='';document.getElementById('miniThumb').style.display='none';document.getElementById('picInput').value='';}
 function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.select();document.execCommand('copy');alert('Copied');}
 function copySavedAddress(){let t=document.getElementById('savedLocationText').innerText;navigator.clipboard.writeText(t);alert('Copied');}

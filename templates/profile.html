@@ -126,6 +126,7 @@ label{font-size:13px;font-weight:700}
 </div>
 </div>
 <input type="hidden" name="remove_pic" id="removePicFlag" value="0">
+<input type="hidden" name="address" value="{{ user.address if user.address else '' }}">
 <label>Full Name</label>
 <input type="text" name="name" value="{{ user.name }}" class="input" required>
 <label>Email Address</label>

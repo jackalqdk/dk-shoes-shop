@@ -27,7 +27,7 @@ from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 from models import db, Product, User, Order, Wishlist, Review, ProductImage
 
 app = Flask(__name__)
-DELIVERY_FEES={"Kano":1000,"Katsina":2000,"Kaduna":3500,"Jigawa":2000,"Bauchi":3500,"Sokoto":4500,"Zamfara":3500,"Kebbi":4500,"Yobe":3500,"Borno":4500,"Gombe":3500,"Taraba":4500,"Adamawa":5500,"Plateau":3500,"Nasarawa":3500,"FCT - Abuja":4500,"Niger":4500,"Kwara":4500,"Kogi":4500,"Benue":4500,"Oyo":5500,"Osun":5500,"Ogun":6500,"Lagos":6500,"Ondo":6500,"Ekiti":5500,"Edo":5500,"Delta":6500,"Anambra":5500,"Imo":6500,"Enugu":5500,"Abia":6500,"Ebonyi":5500,"Rivers":6500,"Bayelsa":6500,"Cross River":6500,"Akwa Ibom":6500}
+DELIVERY_FEES={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"FCT - Abuja":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000}
 def get_delivery_fee(state_name, addr_type):
     if addr_type=="pickup":
         return 0
@@ -1325,7 +1325,7 @@ def update_order_status(order_id):
         flash("Order not found.")
         return redirect(url_for("admin_orders"))
     new_status = request.form.get("status", "").strip()
-    allowed_statuses = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"]
+    allowed_statuses = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled", "Ready to Pickup"]
     if new_status not in allowed_statuses:
         flash("Invalid order status.")
         return redirect(url_for("admin_orders"))

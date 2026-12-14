@@ -39,7 +39,7 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 .total{font-size:15px;font-weight:800;color:#000}
 .view-btn{font-size:12px;color:#f68b1e;font-weight:700}
 .timeline{display:flex;align-items:center;gap:0;margin-top:10px}
-.t-step{flex:1;text-align:center;font-size:10px;font-weight:700;line-height:1.2}
+.t-step{flex:1;text-align:center;font-size:10px;font-weight:700;line-height:1.2;text-decoration:none;color:inherit}
 .t-step span{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px;border:2px solid #ddd;background:#f1f1f2;color:#aaa}
 .t-line{flex:1;height:2px;background:#ddd;margin-bottom:18px}
 .t-green span{background:#e8f5e9 !important;color:#2e7d32;border-color:#2e7d32}
@@ -100,23 +100,33 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 {% elif st == 'delivered' or st == 'picked up' or st == 'pickedup' %}{% set cur = 3 %}
 {% else %}{% set cur = 0 %}{% endif %}
 <div class="order-top">
-<div><h3>Order #{{ order.id }}</h3><p>Your Order {{ loop.revindex }} • {% if order.created_at %}{{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}{% endif %}</p><p>Tap to view details ↓</p></div>
+<div><h3>Order #{{ order.id }}</h3><p>Your Order {{ loop.revindex }}</p><p>📅 {% if order.created_at %}{{ order.created_at.strftime('%d %b %Y') }} • 🕒 {{ order.created_at.strftime('%I:%M %p') }}{% else %}Date not saved{% endif %}</p><p>Tap to view details ↓</p></div>
 <span class="badge {{ order.status or 'Pending' }}">{{ order.status or 'Pending' }}</span>
 </div>
 <div class="timeline">
-<div class="t-step {% if is_cancelled %}t-red{% elif cur > 0 %}t-green{% elif cur == 0 %}t-blue{% else %}t-grey{% endif %}"><span>✓</span>Pending</div><div class="t-line"></div>
-<div class="t-step {% if is_cancelled %}t-red{% elif cur > 1 %}t-green{% elif cur == 1 %}t-blue{% else %}t-grey{% endif %}"><span>✓</span>Processing</div><div class="t-line"></div>
+<a href="/orders?status=Pending" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 0 %}t-green{% elif cur == 0 %}t-blue{% else %}t-grey{% endif %}"><span>🕒</span>Pending</a><div class="t-line"></div>
+<a href="/orders?status=Processing" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 1 %}t-green{% elif cur == 1 %}t-blue{% else %}t-grey{% endif %}"><span>⚙</span>Processing</a><div class="t-line"></div>
 {% if is_pickup %}
-<div class="t-step {% if is_cancelled %}t-red{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% else %}t-grey{% endif %}"><span>🛍</span>Ready to Pickup</div>
+<a href="/orders?status=Ready to Pickup" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% else %}t-grey{% endif %}"><span>🛍</span>Ready to Pickup</a>
 {% else %}
-<div class="t-step {% if is_cancelled %}t-red{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% else %}t-grey{% endif %}"><span>🚚</span>Shipped</div><div class="t-line"></div>
-<div class="t-step {% if is_cancelled %}t-red{% elif cur > 3 %}t-green{% elif cur == 3 %}t-blue{% else %}t-grey{% endif %}"><span>✓</span>Delivered</div>
+<a href="/orders?status=Shipped" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% else %}t-grey{% endif %}"><span>🚚</span>Shipping</a><div class="t-line"></div>
+<a href="/orders?status=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 3 %}t-green{% elif cur == 3 %}t-blue{% else %}t-grey{% endif %}"><span>✅</span>Delivered</a>
 {% endif %}
+<div class="t-line"></div>
+<a href="/orders?status=Cancelled" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-red{% else %}t-grey{% endif %}"><span>❌</span>Cancelled</a>
 </div>
 {% if is_cancelled %}
-<p class="delivery-caption" style="color:#c62828">❌ Cancelled</p>
+<p class="delivery-caption" style="color:#c62828">❌ Cancelled - Refund will be sent to your Paystack payment</p>
+<p style="font-size:12px;margin:6px 0"><a href="/shop" style="color:#f68b1e;font-weight:700;text-decoration:none">↻ Re-order Again ›</a></p>
+{% elif cur == 3 %}
+{% if is_pickup %}
+<p class="delivery-caption pickup">✅ Picked Up - Thank you! Pickup Code: Order #{{ order.id }} - Show this at counter</p>
+{% else %}
+<p class="delivery-caption pickup">✅ Delivered - Thank you!</p>
+{% endif %}
+<p style="font-size:12px;margin:6px 0"><a href="/shop" style="color:#f68b1e;font-weight:700;text-decoration:none">↻ Buy Again ›</a></p>
 {% elif is_pickup %}
-<p class="delivery-caption pickup">🛍 Ready to Pickup - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - FREE</p>
+<p class="delivery-caption pickup">🛍 Ready to Pickup - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - FREE - Code: Order #{{ order.id }}</p>
 {% else %}
 <p class="delivery-caption">🚚 Out for Delivery</p>
 {% endif %}
@@ -132,6 +142,7 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 <p><b>Order Products:</b></p>
 {% for item in order_products[order.id] %}
 <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:center;">
+<a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none">
 {% if item.product.image and item.product.image.startswith('http') %}
 <img src="{{ item.product.image }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
 {% elif item.product.image and item.product.image.startswith('/static/') %}
@@ -139,8 +150,9 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 {% elif item.product.image %}
 <img src="{{ url_for('static', filename='images/' + item.product.image) }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
 {% endif %}
+</a>
 <div style="flex:1;">
-<div style="font-size:13px;font-weight:700;color:#111;">{{ item.product.name }}</div>
+<a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none"><div style="font-size:13px;font-weight:700;color:#111;">{{ item.product.name }} ›</div></a>
 <div style="font-size:11px;color:#888;margin:3px 0;">{{ item.product.description or '' }}</div>
 <div style="font-size:12px;color:#333;">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b style="color:#000;">₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}{% if item.color %} <span class="size-badge">Color: {{ item.color }}</span>{% endif %}</div>
 {% if item.shipment_fee %}<div style="font-size:11px;color:#888;margin-top:3px;">Shipment: ₦{{ "{:,.0f}".format(item.shipment_fee) }}{% if item.shipping_time %} • {{ item.shipping_time }}{% endif %}</div>{% endif %}

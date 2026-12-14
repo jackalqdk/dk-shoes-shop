@@ -36,6 +36,7 @@ class User(db.Model):
     password = db.Column(db.String(200), nullable=False)
     phone = db.Column(db.String(50))
     address = db.Column(db.String(300))
+    profile_pic = db.Column(db.String(300), default='')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class Order(db.Model):

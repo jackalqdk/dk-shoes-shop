@@ -3,55 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Terms & Delivery | Dan Kabo Mart</title>
+<title>Terms and Delivery | Dan Kabo Mart</title>
+<meta name="description" content="Terms, Delivery and Returns - Dan Kabo Mart, Kano, Nigeria.">
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f1f2;padding-bottom:80px}
+body{background:#f1f1f2;padding-bottom:80px;color:#333}
 .topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .kabo{color:white}
-.topbar .shop{color:#0a1a3a}
+.topbar .dan{color:#0a1a3a}.topbar .kabo{color:white}.topbar .mart{color:#0a1a3a}
 .header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.back{font-size:22px;text-decoration:none;color:#333}
-.logo{font-size:22px;font-weight:900;color:#f68b1e;text-decoration:none}
-.logo span{color:#000}
+.back{font-size:26px;text-decoration:none;color:#333;line-height:1}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px;text-decoration:none}
+.logo .dan{color:#0a1a3a}.logo .kabo{color:#f68b1e}.logo .mart{color:#0a1a3a}
+.help{margin-left:auto;text-decoration:none;font-size:18px;font-weight:900;color:#333;border:1px solid #ddd;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .container{max-width:900px;margin:12px auto;padding:0 10px}
 .hero{text-align:center;padding:10px 0}
-.hero h1{font-size:22px}
-.hero p{font-size:12px;color:#888}
+.hero h1{font-size:22px;color:#0a1a3a}
+.hero p{font-size:12px;color:#888;margin-top:6px}
 .card{background:white;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card h1{font-size:20px;margin-bottom:10px}
-.card h2{font-size:16px;margin-bottom:8px}
-.card h3{font-size:15px;margin:14px 0 6px}
+.card h2{font-size:16px;margin-bottom:8px;color:#0a1a3a}
 .card p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}
 .card ul{margin-left:18px;font-size:13px;color:#555;line-height:1.7}
 .badge{display:inline-block;padding:4px 10px;border-radius:10px;font-size:11px;font-weight:800}
 .badge.green{background:#d4edda;color:#008000}
 .badge.blue{background:#dbeafe;color:#2b5cff}
-.pay-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px}
-.pay-box{border:1px solid #eee;border-radius:10px;padding:10px 4px;text-align:center;background:#f9f9f9}
-.pay-box span{font-size:20px;display:block}
-.pay-box b{font-size:11px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
-.bottom-nav a.active{color:#f68b1e;font-weight:700}
-.bottom-nav span{font-size:22px;display:block;line-height:1}
-@media(max-width:480px){.pay-grid{grid-template-columns:1fr 1fr}}
+.pickup{background:#fef3e9;border:1px solid #f68b1e;border-radius:10px;padding:12px;font-size:13px;line-height:1.6;margin-top:10px}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pay-box{border:1px solid #eee;border-radius:10px;padding:12px 4px;text-align:center;background:#f9f9f9}
+.pay-box b{font-size:12px}
+.pay-box small{font-size:11px;color:#888;display:block;margin-top:4px}
+.footer-links{display:flex;justify-content:center;gap:16px;padding:12px;font-size:12px}
+.footer-links a{color:#555;text-decoration:none;font-weight:700}
+.copy{text-align:center;padding:0 12px 12px;font-size:12px;color:#888}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 12px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{font-size:20px;display:block;line-height:1;margin-bottom:2px}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
-<header class="header"><a href="javascript:history.back()" class="back">←</a><a href="/" class="logo">DK <span>SHOES</span></a><a href="#" style="margin-left:auto;text-decoration:none;font-size:20px">❔</a></header>
+<div class="topbar"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
+<header class="header"><a href="javascript:history.back()" class="back">&larr;</a><a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a><a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%2C%20I%20need%20help" target="_blank" class="help">?</a></header>
+
 <div class="container">
-<div class="hero"><div style="font-size:36px">👟</div><h1>Terms, Delivery & Returns</h1><p>DAN KABO MART • E-commerce • Fashion & Apparel • Last updated: November 2026</p></div>
-<div class="card"><h2>📄 Terms of Service</h2><p>By using DAN KABO MART - DAN KABO SHOES Nig. Ltd., you agree to our terms. Please read carefully before placing an order.</p><ul><li>All orders are subject to stock availability and confirmation.</li><li>Prices are listed in NGN (₦) and include VAT where applicable.</li><li>We sell Fashion - Shoes, Wears, Bags, Caps, Watches, Textiles, Clothing, Baby Products, Perfumes, Skin Care & Jewelry - Not only shoes!</li><li>DAN KABO MART reserves the right to update terms at any time.</li><li>By ordering, you agree to provide correct address and phone. If we cannot reach you after 2 tries, order may be cancelled.</li></ul></div>
-<div class="card"><h2>🚚 Delivery Information</h2><p>📍 <b>Kano</b> <span class="badge green">Same day</span><br>Orders placed before 12pm delivered same day within Kano city. Delivery Fee: <b>₦1,000</b></p><p>📍 <b>Outside Kano</b> <span class="badge blue">2-3 days</span><br>Nationwide delivery to other states typically takes 2-3 business days. Delivery Fee: <b>₦2,500</b></p><p>📍 <b>FREE Delivery</b> on orders above <b>₦50,000</b></p><p>🏪 <b>Pickup Station - FREE</b><br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano. Come & Collect. Open Mon - Sat, 8am - 8pm.</p></div>
-<div class="card"><h2>↩️ Returns</h2><p>✅ <b>Returns within 7 days</b></p><p>Items can be returned within 7 days of delivery if unused and in original packaging. Free return pickup available in Kano; shipping fee applies outside Kano.</p><ul><li>Free returns if product is wrong or damaged.</li><li>Product must be unused, in original box.</li><li>WhatsApp us: <b>0907 248 8838</b> to start return.</li><li>Refund after we check product - 2-3 days.</li></ul></div>
-<div class="card"><h2>💳 Payment Methods</h2><p>We do NOT do Pay on Delivery. Pay securely before delivery:</p><div class="pay-grid"><div class="pay-box"><span>💚</span><b>Paystack</b></div><div class="pay-box"><span>💳</span><b>Card</b></div><div class="pay-box"><span>🏦</span><b>Bank Transfer</b></div><div class="pay-box"><span>💬</span><b>WhatsApp</b></div></div><p style="margin-top:10px">• <b>Paystack • Card:</b> Debit / Credit card - Secure by Paystack<br>• <b>Bank Transfer:</b> 【entity-OPay¦canonical_name=OPay】 - DAN KABO SHOES Nig Ltd - 09072488838 - Send proof to 【entity-WhatsApp¦canonical_name=WhatsApp】<br>• <b>【entity-WhatsApp¦canonical_name=WhatsApp】 Order:</b> Confirm & pay via 【entity-WhatsApp¦canonical_name=WhatsApp】 chat - 0907 248 8838</p></div>
-<div class="card"><h2>📦 Orders</h2><p>By ordering, you agree to provide correct address and phone. Please check your size / colour before ordering. If product is out of stock, we will call you to choose another or refund you.</p></div>
-<div class="card"><h2>📞 Contact Us</h2><p>📍 Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838 / 0803 446 6999<br>📧 abdulqadirmuhammadumar420@gmail.com<br>CEO: Abdulqadir Muhammad Umar</p></div>
+<div class="hero"><h1>Terms, Delivery and Returns</h1><p>DAN KABO MART - E-commerce - Fashion and Apparel - Last updated: December 2026</p></div>
+
+<div class="card"><h2>Terms of Service</h2><p>By using DAN KABO MART - DAN KABO SHOES Nig. Ltd., you agree to our terms. Please read carefully before placing an order.</p><ul><li>All orders are subject to stock availability and confirmation.</li><li>Prices are listed in NGN (Naira).</li><li>We sell Fashion - Shoes, Wears, Bags, Caps, Watches, Textiles, Clothing, Baby Products, Perfumes, Skin Care and Jewelry - Not only shoes.</li><li>DAN KABO MART reserves the right to update terms at any time.</li><li>By ordering, you agree to provide correct address and phone. If we cannot reach you after 2 tries, order may be cancelled.</li></ul></div>
+
+<div class="card"><h2>Delivery Information</h2>
+<p><b>Kano</b> <span class="badge green">Same day</span><br>Orders placed before 12pm delivered same day within Kano city. Delivery Fee: <b>NGN 1,500</b></p>
+<p><b>Outside Kano</b> <span class="badge blue">2 - 3 days</span><br>Nationwide delivery to other States typically takes 2 - 3 business days. Delivery Fee: <b>Shown at checkout</b> - based on State you select. Kano 1,500, Katsina 2,500, Kaduna 4,000, Lagos 7,000, Abuja 5,000 and others 2,500 - 7,000. Total fee only, no extra charge added.</p>
+<p><b>Pickup Station - FREE</b><br>Choose My Pickup Station at checkout for FREE pickup. No delivery fee.</p>
+<div class="pickup"><b>My Pickup Station - FREE Pickup</b><br>DAN KABO SHOES Nig. Ltd.<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>Phone: 0907 248 8838 - Come and Collect - Mon - Sat, 8am - 8pm</div>
 </div>
-<nav class="bottom-nav"><a href="/"><span>🏠</span>Home</a><a href="/categories"><span>📂</span>Categories</a><a href="/shop"><span>🛍</span>Shop</a><a href="/wishlist"><span>❤️</span>Wishlist</a><a href="/account"><span>👤</span>Account</a></nav>
+
+<div class="card"><h2>Returns</h2><p><b>Returns within 7 days</b></p><p>Items can be returned within 7 days of delivery if unused and in original packaging.</p><ul><li>Free returns if product is wrong or damaged.</li><li>Product must be unused, in original box.</li><li>WhatsApp us: <b>0907 248 8838</b> to start return.</li><li>Refund after we check product - 2 - 3 days, via Paystack.</li></ul></div>
+
+<div class="card"><h2>Payment Methods</h2><p>We do NOT do Pay on Delivery. Pay securely before delivery, via Paystack only:</p>
+<div class="pay-grid"><div class="pay-box"><b>Paystack - Card</b><small>Debit / Credit card - Secure by Paystack</small></div><div class="pay-box"><b>Paystack - Transfer</b><small>Bank Transfer - Secure by Paystack</small></div></div>
+<p style="margin-top:10px">For help with payment, WhatsApp us on 0907 248 8838. Do not send money to any other account - only pay through the checkout on this website.</p></div>
+
+<div class="card"><h2>Orders</h2><p>By ordering, you agree to provide correct address and phone. Please check your size / colour before ordering. If product is out of stock, we will call you to choose another or refund you via Paystack.</p></div>
+
+<div class="card"><h2>Contact Us</h2><p>Address: Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>Phone: 0907 248 8838 / 0803 446 6999<br>Email: abdulqadirmuhammadumar420@gmail.com<br>CEO: Abdulqadir Muhammad Umar - DAN KABO SHOES Nig. Ltd.</p></div>
+
+<div class="footer-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
+<div class="copy">2027 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
+</div>
+
+<nav class="bottom-nav"><a href="/"><span>&#8962;</span>Home</a><a href="/categories"><span>&#9776;</span>Categories</a><a href="/shop"><span>&#9638;</span>Shop</a><a href="/wishlist"><span>&#9825;</span>Wishlist</a><a href="/account"><span>&#9675;</span>Account</a></nav>
 </body>
 </html>

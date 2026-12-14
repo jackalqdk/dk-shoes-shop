@@ -16,8 +16,8 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;color:#333;padding
 .header-top a{text-decoration:none;color:#333;font-size:22px;font-weight:900}
 .logo{font-size:17px;font-weight:900;letter-spacing:.5px}
 .logo .dan{color:#0a1a3a}.logo .kabo{color:#f68b1e}.logo .mart{color:#0a1a3a}
-.bell{font-size:22px;position:relative;text-decoration:none}
-.bell i{position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:red;border-radius:50%;display:block}
+.bell{font-size:14px;font-weight:700;position:relative;text-decoration:none;color:#333}
+.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%;display:block}
 .search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
 .search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
 .search a{color:#333;text-decoration:none;font-size:13px;font-weight:700}
@@ -51,10 +51,9 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;color:#333;padding
 .mini-thumb{width:80px;height:80px;border-radius:10px;object-fit:cover;border:1px solid #ddd;display:none}
 .mini-box{display:flex;gap:8px;align-items:center;margin:8px 0}
 .mini-box button{padding:7px 10px;border-radius:20px;border:1px solid #ddd;background:white;font-size:12px;font-weight:700;cursor:pointer}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
-.bottom-nav a.active{color:#f68b1e;font-weight:700}
-.bottom-nav span{font-size:22px;display:block;line-height:1}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 12px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
 label{font-size:13px;font-weight:700}
 .small{font-size:12px;color:#888}
 .saved-row{padding:10px 0;border-bottom:1px solid #f1f1f1}
@@ -66,13 +65,12 @@ label{font-size:13px;font-weight:700}
 <body>
 <header class="header">
 <div class="header-top">
-<a href="/account">←</a>
+<a href="/account">Back</a>
 <div class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
-<a href="/account" class="bell">🔔<i></i></a>
+<a href="/account" class="bell">Bell<i></i></a>
 </div>
-<form class="search" action="/shop" method="GET"><span>🔍</span><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><a href="/shop">Search</a></form>
+<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><a href="/shop">Search</a></form>
 </header>
-
 <div class="profile-head">
 <div class="avatar">
 {% if user.profile_pic and user.profile_pic.startswith('http') %}<img src="{{ user.profile_pic }}" alt="photo">
@@ -88,17 +86,14 @@ label{font-size:13px;font-weight:700}
 <button class="btn-addr" onclick="openAddress()">Edit Address</button>
 </div>
 </div>
-
 <div class="wrap">
 {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
-
 <div class="card">
 <h2>My Details</h2>
 <div class="row"><span>Full Name</span><b>{{ user.name }}</b></div>
 <div class="row"><span>Email</span><b>{{ user.email }}</b></div>
 <div class="row"><span>Phone</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
 </div>
-
 <div class="card">
 <h2>My Saved Address</h2>
 <div class="saved-row"><span>Name</span><b>{{ user.name }}</b></div>
@@ -106,8 +101,6 @@ label{font-size:13px;font-weight:700}
 <div class="saved-row"><span>Location</span><b id="savedLocationText">{{ user.address if user.address else 'No address saved yet. Tap Edit Address to add.' }}</b><br><button type="button" class="copy-btn" style="position:static;margin-top:6px" onclick="copySavedAddress()">Copy</button></div>
 <div id="savedDeliveryFeeBox" style="background:#fff7ef;border:1px solid #f68b1e;border-radius:10px;padding:10px;margin-top:8px;font-size:14px;display:none">Delivery fee to your current address = <b id="savedDeliveryFeeAmount"></b></div>
 </div>
-
-<!-- EDIT PROFILE - PIC ONLY HERE -->
 <div class="card hidden" id="editProfileCard">
 <h2>Edit Profile</h2>
 <form method="POST" action="/profile" enctype="multipart/form-data">
@@ -147,23 +140,19 @@ label{font-size:13px;font-weight:700}
 <button type="button" class="btn-outline" onclick="closeAll()">Cancel</button>
 </form>
 </div>
-
-<!-- EDIT ADDRESS - NEW ORDER -->
 <div class="card hidden" id="editAddressCard">
 <h2>{% if user.address %}Edit Address{% else %}Add Address{% endif %}</h2>
+<form method="POST" action="/profile" id="addrForm" onsubmit="return buildAddress()">
 <div style="border:1px solid #f68b1e;border-radius:10px;padding:12px;margin-bottom:12px;background:#fff7ef">
 <label><input type="radio" name="addr_choice" value="pickup" checked onclick="showAddr('pickup')"> <b>My Pickup Station - FREE</b></label>
 <p class="small">Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - 0907 248 8838</p>
 <label><input type="radio" name="addr_choice" value="owner" onclick="showAddr('owner')"> <b>My Address - Home / Shop</b></label>
 </div>
-
-<form method="POST" action="/profile" id="addrForm" onsubmit="return buildAddress()">
 <input type="hidden" name="name" id="addrNameHidden" value="{{ user.name }}">
 <input type="hidden" name="email" value="{{ user.email }}">
 <input type="hidden" name="phone" id="addrPhoneHidden" value="{{ user.phone if user.phone else '' }}">
 <input type="hidden" name="address" id="finalAddress" value="">
 <input type="hidden" name="delivery_addr_type" id="deliveryAddrType" value="pickup">
-
 <div id="ownerBox" class="hidden">
 <label>Full Name</label>
 <input type="text" id="fullNameInput" name="full_name" value="{{ user.name }}" class="input">
@@ -194,18 +183,15 @@ label{font-size:13px;font-weight:700}
 <button type="button" class="btn-outline" onclick="closeAll()">Cancel</button>
 </form>
 </div>
-
-<div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd.</div>
+<div style="text-align:center;padding:12px;font-size:12px;color:#888">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd.</div>
 </div>
-
 <nav class="bottom-nav">
-<a href="/"><span>🏠</span>Home</a>
-<a href="/categories"><span>📂</span>Categories</a>
-<a href="/shop"><span>🛍</span>Shop</a>
-<a href="/wishlist"><span>❤</span>Wishlist</a>
-<a href="/account" class="active"><span>👤</span>Account</a>
+<a href="/">Home</a>
+<a href="/categories">Categories</a>
+<a href="/shop">Shop</a>
+<a href="/wishlist">Wishlist</a>
+<a href="/account" class="active">Account</a>
 </nav>
-
 <script>
 const NIGERIA = {
 "Abia":["Aba North","Aba South","Arochukwu","Bende","Ikwuano","Isiala Ngwa North","Isiala Ngwa South","Isuikwuato","Obi Ngwa","Ohafia","Osisioma","Ugwunagbo","Ukwa East","Ukwa West","Umuahia North","Umuahia South","Umu Nneochi"],
@@ -249,20 +235,8 @@ const NIGERIA = {
 const stateSel=document.getElementById('stateSelect');
 Object.keys(NIGERIA).forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;stateSel.appendChild(o);});
 const DELIVERY_FEES={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"FCT - Abuja":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000};
-function updateDeliveryFee(){
-  let st=document.getElementById('stateSelect').value;
-  let box=document.getElementById('deliveryFeeBox');
-  if(!st || !DELIVERY_FEES[st]){box.style.display='none';return;}
-  document.getElementById('deliveryCityName').innerText=st;
-  document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[st].toLocaleString();
-  box.style.display='block';
-}
-function loadLGAs(){
-  let st=stateSel.value, lga=document.getElementById('lgaSelect');
-  lga.innerHTML='<option value="">Select LGA</option>';
-  if(!st) return;
-  NIGERIA[st].forEach(l=>{let o=document.createElement('option');o.value=l;o.textContent=l;lga.appendChild(o);});
-}
+function updateDeliveryFee(){let st=document.getElementById('stateSelect').value;let box=document.getElementById('deliveryFeeBox');if(!st||!DELIVERY_FEES[st]){box.style.display='none';return;}document.getElementById('deliveryCityName').innerText=st;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[st].toLocaleString();box.style.display='block';}
+function loadLGAs(){let st=stateSel.value,lga=document.getElementById('lgaSelect');lga.innerHTML='<option value="">Select LGA</option>';if(!st)return;NIGERIA[st].forEach(l=>{let o=document.createElement('option');o.value=l;o.textContent=l;lga.appendChild(o);});}
 function openEdit(){document.getElementById('editProfileCard').classList.remove('hidden');document.getElementById('editAddressCard').classList.add('hidden');document.getElementById('editProfileCard').scrollIntoView({behavior:'smooth'});}
 function openAddress(){document.getElementById('editAddressCard').classList.remove('hidden');document.getElementById('editProfileCard').classList.add('hidden');document.getElementById('editAddressCard').scrollIntoView({behavior:'smooth'});}
 function closeAll(){document.getElementById('editProfileCard').classList.add('hidden');document.getElementById('editAddressCard').classList.add('hidden');}
@@ -273,64 +247,9 @@ function previewPic(inp){if(inp.files&&inp.files[0]){document.getElementById('re
 function removePic(){document.getElementById('removePicFlag').value='1';document.getElementById('miniThumb').src='';document.getElementById('miniThumb').style.display='none';document.getElementById('picInput').value='';}
 function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.select();document.execCommand('copy');alert('Copied');}
 function copySavedAddress(){let t=document.getElementById('savedLocationText').innerText;navigator.clipboard.writeText(t);alert('Copied');}
-function checkGoogleAddr(){
-  let g=document.getElementById('googleAddress').value;
-  if(!g.trim()){
-    let st=document.getElementById('stateSelect').value;
-    if(st && DELIVERY_FEES[st]){updateDeliveryFee();}
-    else{document.getElementById('deliveryFeeBox').style.display='none';}
-  }
-  for(let city in DELIVERY_FEES){
-    let shortCity=city.replace('FCT - ','');
-    if(g.toLowerCase().includes(shortCity.toLowerCase())){
-      document.getElementById('deliveryCityName').innerText=city;
-      document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();
-      document.getElementById('deliveryFeeBox').style.display='block';
-      break;
-    }
-  }
-  let hasGoogle=document.getElementById('googleAddress').value.trim()!=='';
-  document.getElementById('stateSelect').disabled=hasGoogle;
-  document.getElementById('lgaSelect').disabled=hasGoogle;
-  document.getElementById('areaInput').disabled=hasGoogle;
-  document.getElementById('areaInput').style.background=hasGoogle?'#f1f1f2':'white';
-  document.getElementById('stateSelect').style.background=hasGoogle?'#f1f1f2':'white';
-  document.getElementById('lgaSelect').style.background=hasGoogle?'#f1f1f2':'white';
-}
-function buildAddress(){
-  let type=document.getElementById('deliveryAddrType').value;
-  if(type==='pickup'){document.getElementById('finalAddress').value='Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}
-  let fn=document.getElementById('fullNameInput').value.trim();
-  let ph=document.getElementById('addrPhoneInput').value.trim();
-  let g=document.getElementById('googleAddress').value.trim();
-  if(g){
-    document.getElementById('finalAddress').value=g;
-    document.getElementById('addrNameHidden').value=fn;
-    document.getElementById('addrPhoneHidden').value=ph;
-    return true;
-  }
-  let area=document.getElementById('areaInput').value.trim();
-  let lga=document.getElementById('lgaSelect').value;
-  let st=stateSel.value;
-  let house=document.getElementById('houseInput').value.trim();
-  let parts=[house,area,lga,st].filter(Boolean);
-  document.getElementById('finalAddress').value=parts.join(', ');
-  document.getElementById('addrNameHidden').value=fn;
-  document.getElementById('addrPhoneHidden').value=ph;
-  return true;
-}
-function showSavedDeliveryFee(){
-  let addr=document.getElementById('savedLocationText').innerText||'';
-  if(addr.includes('Amana Plaza')||addr.includes('Pickup Station')){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';document.getElementById('savedDeliveryFeeBox').style.display='block';return;}
-  for(let city in DELIVERY_FEES){
-    let shortCity=city.replace('FCT - ','');
-    if(addr.toLowerCase().includes(shortCity.toLowerCase())){
-      document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();
-      document.getElementById('savedDeliveryFeeBox').style.display='block';
-      return;
-    }
-  }
-}
+function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;if(!g.trim()){let st=document.getElementById('stateSelect').value;if(st&&DELIVERY_FEES[st]){updateDeliveryFee();}else{document.getElementById('deliveryFeeBox').style.display='none';}}for(let city in DELIVERY_FEES){let shortCity=city.replace('FCT - ','');if(g.toLowerCase().includes(shortCity.toLowerCase())){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';break;}}let hasGoogle=document.getElementById('googleAddress').value.trim()!=='';document.getElementById('stateSelect').disabled=hasGoogle;document.getElementById('lgaSelect').disabled=hasGoogle;document.getElementById('areaInput').disabled=hasGoogle;document.getElementById('areaInput').style.background=hasGoogle?'#f1f1f2':'white';document.getElementById('stateSelect').style.background=hasGoogle?'#f1f1f2':'white';document.getElementById('lgaSelect').style.background=hasGoogle?'#f1f1f2':'white';}
+function buildAddress(){let type=document.getElementById('deliveryAddrType').value;if(type==='pickup'){document.getElementById('finalAddress').value='Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn=document.getElementById('fullNameInput').value.trim();let ph=document.getElementById('addrPhoneInput').value.trim();let g=document.getElementById('googleAddress').value.trim();if(g){document.getElementById('finalAddress').value=g;document.getElementById('addrNameHidden').value=fn;document.getElementById('addrPhoneHidden').value=ph;return true;}let area=document.getElementById('areaInput').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;let house=document.getElementById('houseInput').value.trim();let parts=[house,area,lga,st].filter(Boolean);document.getElementById('finalAddress').value=parts.join(', ');document.getElementById('addrNameHidden').value=fn;document.getElementById('addrPhoneHidden').value=ph;return true;}
+function showSavedDeliveryFee(){let addr=document.getElementById('savedLocationText').innerText||'';if(addr.includes('Amana Plaza')||addr.includes('Pickup Station')){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';document.getElementById('savedDeliveryFeeBox').style.display='block';return;}for(let city in DELIVERY_FEES){let shortCity=city.replace('FCT - ','');if(addr.toLowerCase().includes(shortCity.toLowerCase())){document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('savedDeliveryFeeBox').style.display='block';return;}}}
 showSavedDeliveryFee();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>

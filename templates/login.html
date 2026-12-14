@@ -26,7 +26,6 @@ body{background:#f1f1f2;color:#333;padding-bottom:80px}
 .brand{text-align:center}
 .brand .logo-big{font-size:28px;font-weight:900;letter-spacing:.5px}
 .brand .logo-big .dan{color:#0a1a3a}.brand .logo-big .kabo{color:#f68b1e}.brand .logo-big .mart{color:#0a1a3a}
-.launch{display:inline-block;background:#f68b1e;color:white;font-size:11px;font-weight:900;letter-spacing:1px;padding:6px 12px;border-radius:20px;margin:10px 0 4px}
 h1{text-align:center;font-size:21px;margin:8px 0 5px;color:#0a1a3a}
 .subtitle{text-align:center;color:#777;font-size:13px;margin-bottom:16px}
 .login-box label{display:block;margin:14px 0 6px;font-weight:700;font-size:13px}
@@ -61,6 +60,7 @@ a:hover{text-decoration:underline}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 12px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;font-weight:700;flex:1}
 .bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{font-size:20px;display:block;line-height:1;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -68,7 +68,7 @@ a:hover{text-decoration:underline}
 <header class="header"><a href="javascript:history.back()" class="back">&larr;</a><a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a><a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%2C%20I%20need%20help" target="_blank" class="help">?</a></header>
 
 <main class="login-box">
-<div class="brand"><div class="logo-big"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div><span class="launch">ONLINE LAUNCHING 2027</span></div>
+<div class="brand"><div class="logo-big"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div></div>
 <h1>Welcome Back</h1>
 <p class="subtitle">Sign in to continue shopping</p>
 {% with messages = get_flashed_messages() %}
@@ -107,7 +107,7 @@ a:hover{text-decoration:underline}
 </main>
 <div class="copy">2027 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
 
-<nav class="bottom-nav"><a href="/">Home</a><a href="/categories">Categories</a><a href="/shop">Shop</a><a href="/wishlist">Wishlist</a><a href="/account" class="active">Account</a></nav>
+<nav class="bottom-nav"><a href="/"><span>&#8962;</span>Home</a><a href="/categories"><span>&#9776;</span>Categories</a><a href="/shop"><span>&#9638;</span>Shop</a><a href="/wishlist"><span>&#9825;</span>Wishlist</a><a href="/account" class="active"><span>&#9675;</span>Account</a></nav>
 
 <script>
 var passwordInput = document.getElementById("password");

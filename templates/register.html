@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dan Kabo Mart - Create Account</title>
+<meta name="description" content="Create Account - Dan Kabo Mart, Kano, Nigeria.">
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8,58 +12,64 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dan Kabo Mart - Create Account</title>
 <style>
-* { box-sizing:border-box; }
-body { margin:0; background:#f1f1f2; font-family:Arial,sans-serif; color:#333; padding-bottom:80px; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f1f2;color:#333;padding-bottom:80px}
 .topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .kabo{color:white}
-.topbar .shop{color:#0a1a3a}
-.reg-box { width:calc(100% - 30px); max-width:450px; margin:20px auto; padding:25px; background:white; border-radius:12px; box-shadow:0 5px 22px rgba(0,0,0,0.08); }
-.brand { text-align:center; font-size:32px; font-weight:900; color:#f68b1e; }
-.brand span { color:#1a3c6e; }
-h1 { text-align:center; font-size:20px; margin:10px 0 5px 0; }
-.subtitle { text-align:center; color:#777; margin-bottom:20px; font-size:13px; }
-.reg-box label { display:block; margin:12px 0 6px; font-weight:700; font-size:13px; }
+.topbar .dan{color:#0a1a3a}.topbar .kabo{color:white}.topbar .mart{color:#0a1a3a}
+.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.back{font-size:26px;text-decoration:none;color:#333;line-height:1}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px;text-decoration:none}
+.logo .dan{color:#0a1a3a}.logo .kabo{color:#f68b1e}.logo .mart{color:#0a1a3a}
+.help{margin-left:auto;text-decoration:none;font-size:18px;font-weight:900;color:#333;border:1px solid #ddd;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.reg-box{width:calc(100% - 24px);max-width:450px;margin:14px auto;padding:22px;background:white;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.brand{text-align:center}
+.brand .logo-big{font-size:28px;font-weight:900;letter-spacing:.5px}
+.brand .logo-big .dan{color:#0a1a3a}.brand .logo-big .kabo{color:#f68b1e}.brand .logo-big .mart{color:#0a1a3a}
+h1{text-align:center;font-size:21px;margin:10px 0 5px;color:#0a1a3a}
+.subtitle{text-align:center;color:#777;margin-bottom:16px;font-size:13px}
+.reg-box label{display:block;margin:14px 0 6px;font-weight:700;font-size:13px}
 .input-wrap{position:relative;display:flex;align-items:center}
-.input-wrap .icon{position:absolute;left:12px;font-size:16px;z-index:1}
-.input-wrap input{width:100%;padding:12px 12px 12px 38px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none}
+.input-wrap input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none}
 .input-wrap input:focus{border-color:#f68b1e}
-.password-wrap { position:relative; }
-.password-wrap input { padding-right:45px !important; }
-.show-password { position:absolute; right:10px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:#f68b1e; font-weight:700; cursor:pointer; font-size:16px; }
-.reg-button { width:100%; padding:13px; margin-top:18px; background:#f68b1e; color:white; border:none; border-radius:25px; font-size:15px; font-weight:800; cursor:pointer; }
-.reg-button:hover { background:#e07a15; }
-.divider { display:flex; align-items:center; gap:12px; margin:22px 0 16px; color:#777; font-size:11px; }
-.divider::before, .divider::after { content:""; height:1px; flex:1; background:#ddd; }
-.social-button { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:44px; padding:10px; border:1px solid #ddd; border-radius:25px; background:white; color:#333; font-size:13px; font-weight:700; text-decoration:none; }
-.social-button:hover { background:#f9f9f9; text-decoration:none; }
-.social-icon { font-size:18px; font-weight:900; }
-.google-icon { color:#4285F4; }
-.messages { margin:12px 0; }
-.message { padding:10px; margin-bottom:8px; border-radius:6px; background:#fff0f0; color:#a12626; font-size:13px; border:1px solid #fcc; }
+.password-wrap input{padding-right:58px}
+.show-password{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:#f68b1e;font-weight:800;cursor:pointer;font-size:12px}
+.agree{margin:14px 0;font-size:12px}
+.agree label{display:flex;gap:6px;align-items:flex-start;font-weight:400;margin:0}
+.agree input{width:auto;margin-top:2px}
+.agree a{color:#f68b1e;font-weight:700;text-decoration:none}
+.reg-button{width:100%;padding:13px;margin-top:18px;background:#f68b1e;color:white;border:none;border-radius:25px;font-size:15px;font-weight:800;cursor:pointer}
+.reg-button:hover{background:#e07a15}
+.trust{text-align:center;font-size:12px;color:#888;margin-top:10px}
+.divider{display:flex;align-items:center;gap:12px;margin:22px 0 16px;color:#777;font-size:11px}
+.divider::before,.divider::after{content:"";height:1px;flex:1;background:#ddd}
+.social-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;padding:10px;border:1px solid #ddd;border-radius:25px;background:white;color:#333;font-size:13px;font-weight:700;text-decoration:none}
+.social-button:hover{background:#f9f9f9;text-decoration:none}
+.social-icon{font-size:18px;font-weight:900}
+.google-icon{color:#4285F4}
+.messages{margin:12px 0}
+.message{padding:10px;margin-bottom:8px;border-radius:6px;background:#fff0f0;color:#a12626;font-size:13px;border:1px solid #fcc}
+.login-link{text-align:center;margin-top:18px;font-size:13px}
+.login-link a{color:#f68b1e;text-decoration:none;font-weight:700}
 .help-box{display:flex;gap:8px;margin-top:18px}
 .help-box a{flex:1;text-align:center;padding:11px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:800}
 .help-wa{background:#25D366;color:white !important}
 .help-call{background:#007bff;color:white !important}
 .terms-box{display:flex;justify-content:center;gap:12px;margin-top:14px;font-size:11px}
-.terms-box a{color:#888 !important;font-weight:400 !important}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
-.bottom-nav a.active{color:#f68b1e;font-weight:700}
-.bottom-nav span{font-size:22px;display:block;line-height:1}
+.terms-box a{color:#888 !important;font-weight:400 !important;text-decoration:none}
+.copy{text-align:center;padding:12px;font-size:12px;color:#888}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 12px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{font-size:20px;display:block;line-height:1;margin-bottom:2px}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
-<header style="background:white; padding:10px 5%; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 4px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100;">
-<a href="/" style="text-decoration:none; color:#f68b1e; font-weight:900; font-size:20px;">DAN KABO MART</a>
-<a href="/shop" style="text-decoration:none; color:#333; font-size:13px; font-weight:700;">Shop</a>
-</header>
+<div class="topbar"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
+<header class="header"><a href="javascript:history.back()" class="back">&larr;</a><a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a><a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%2C%20I%20need%20help" target="_blank" class="help">?</a></header>
+
 <main class="reg-box">
-<div class="brand">DK <span>SHOES</span></div>
+<div class="brand"><div class="logo-big"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div></div>
 <h1>Create Your Account</h1>
 <p class="subtitle">Join Dan Kabo Mart family</p>
 {% with messages = get_flashed_messages() %}
@@ -73,50 +83,50 @@ h1 { text-align:center; font-size:20px; margin:10px 0 5px 0; }
 {% endwith %}
 <form action="{{ url_for('register') }}" method="POST">
 <label>Full Name</label>
-<div class="input-wrap"><span class="icon">👤</span><input type="text" name="name" placeholder="Enter your full name" required></div>
+<div class="input-wrap"><input type="text" name="name" placeholder="Enter your full name" required></div>
 <label>Email Address</label>
-<div class="input-wrap"><span class="icon">✉️</span><input type="email" name="email" placeholder="Enter your email" required></div>
+<div class="input-wrap"><input type="email" name="email" placeholder="Enter your email" required></div>
 <label>Phone Number</label>
-<div class="input-wrap"><span class="icon">📞</span><input type="tel" name="phone" placeholder="e.g 09072488838"></div>
+<div class="input-wrap"><input type="tel" name="phone" placeholder="e.g 09072488838" required></div>
 <label>Password</label>
-<div class="password-wrap input-wrap"><span class="icon">🔒</span><input type="password" id="password" name="password" placeholder="Create a password (min 6 chars)" required><button type="button" class="show-password" id="togglePassword">👁️</button></div>
+<div class="input-wrap password-wrap"><input type="password" id="password" name="password" placeholder="Create a password (min 6 chars)" required><button type="button" class="show-password" id="togglePassword">Show</button></div>
 <label>Confirm Password</label>
-<div class="input-wrap"><span class="icon">🔒</span><input type="password" name="confirm_password" placeholder="Confirm password" required></div>
-<div style="margin:12px 0; font-size:12px;">
-<label style="display:flex; gap:6px; align-items:flex-start; font-weight:400;"><input type="checkbox" required style="width:auto;"> I agree to <a href="/terms" style="color:#f68b1e;">Terms</a> & <a href="/privacy" style="color:#f68b1e;">Privacy</a></label>
+<div class="input-wrap password-wrap"><input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm password" required><button type="button" class="show-password" id="toggleConfirm">Show</button></div>
+<div class="agree">
+<label><input type="checkbox" required> I agree to <a href="/terms">Terms</a> and <a href="/privacy">Privacy</a></label>
 </div>
 <button type="submit" class="reg-button">Create Account</button>
+<p class="trust">Secure - Your details are safe with Dan Kabo Mart.</p>
 </form>
 <div class="divider">or continue with</div>
 <a href="/login/google" class="social-button"><span class="social-icon google-icon">G</span><span>Continue with Google</span></a>
-<div style="text-align:center; margin-top:18px; font-size:13px;">
-<p>Already have an account? <a href="{{ url_for('login') }}" style="color:#f68b1e; text-decoration:none; font-weight:700;">Login</a></p>
-<p style="font-size:11px;color:#888;margin-top:8px;">By creating an account, you agree to our <a href="/terms" style="color:#f68b1e;">Terms</a> & <a href="/privacy" style="color:#f68b1e;">Privacy</a></p>
+<div class="login-link">
+<p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
 </div>
 <div class="help-box">
-<a href="https://wa.me/2349072488838?text=Hello%20DK%20Shoes%20I%20need%20help%20with%20register" target="_blank" class="help-wa">💬 WhatsApp Help</a>
-<a href="tel:+2349072488838" class="help-call">📞 Call Us</a>
+<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%2C%20I%20need%20help%20with%20register" target="_blank" class="help-wa">WhatsApp Help</a>
+<a href="tel:+2349072488838" class="help-call">Call Us</a>
 </div>
 <div class="terms-box">
-<a href="/terms">Terms & Delivery</a> • <a href="/privacy">Privacy Policy</a> • <a href="/contact">Help</a>
+<a href="/terms">Terms &amp; Delivery</a> | <a href="/privacy">Privacy Policy</a> | <a href="/contact">Help</a>
 </div>
 </main>
-<div style="text-align:center;padding:12px;font-size:12px;color:#888;">© 2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd.</div>
-<nav class="bottom-nav">
-<a href="/"><span>🏠</span>Home</a>
-<a href="/categories"><span>📂</span>Categories</a>
-<a href="/shop"><span>🛍</span>Shop</a>
-<a href="/cart"><span>🛒</span>Cart</a>
-<a href="/account" class="active"><span>👤</span>Account</a>
-</nav>
+<div class="copy">2027 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
+
+<nav class="bottom-nav"><a href="/"><span>&#8962;</span>Home</a><a href="/categories"><span>&#9776;</span>Categories</a><a href="/shop"><span>&#9638;</span>Shop</a><a href="/wishlist"><span>&#9825;</span>Wishlist</a><a href="/account" class="active"><span>&#9675;</span>Account</a></nav>
+
 <script>
-const passwordInput = document.getElementById("password");
-const toggleButton = document.getElementById("togglePassword");
-toggleButton.addEventListener("click", function () {
-const hidden = passwordInput.type === "password";
-passwordInput.type = hidden ? "text" : "password";
-toggleButton.textContent = hidden ? "🙈" : "👁️";
-});
+function bindToggle(btnId, inputId){
+  var btn = document.getElementById(btnId);
+  var input = document.getElementById(inputId);
+  btn.addEventListener("click", function(){
+    var hidden = input.type === "password";
+    input.type = hidden ? "text" : "password";
+    btn.textContent = hidden ? "Hide" : "Show";
+  });
+}
+bindToggle("togglePassword", "password");
+bindToggle("toggleConfirm", "confirmPassword");
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/static/sw.js');
 }

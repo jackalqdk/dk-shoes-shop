@@ -120,15 +120,19 @@ function acceptPrivacy(){
   localStorage.setItem('dk_privacy_accepted','yes');
   document.getElementById('privacyPopup').classList.remove('show');
   document.getElementById('acceptBar').style.display = 'none';
-  if(cameFromPopup){
-    window.location.href = '/';
-  }
+  window.location.href = '/';
 }
 function denyPrivacy(){
   localStorage.removeItem('dk_privacy_accepted');
-  document.getElementById('privacyPopup').classList.remove('show');
+  alert('You must Accept the Privacy Policy to enter Dan Kabo Mart. You cannot continue shopping without accepting.');
   document.getElementById('denyNotice').style.display = 'block';
-  document.getElementById('denyNotice').scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('denyNotice').textContent = 'You denied Privacy Policy. You must Accept to enter Dan Kabo Mart.';
+  if(cameFromPopup){
+    document.getElementById('privacyPopup').classList.add('show');
+  } else {
+    document.getElementById('acceptBar').style.display = 'flex';
+    document.getElementById('acceptBar').scrollIntoView({behavior:'smooth', block:'center'});
+  }
 }
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/static/sw.js'); }
 </script>

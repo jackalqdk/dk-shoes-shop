@@ -73,11 +73,25 @@ body{background:#f1f1f2;padding-bottom:80px}
 .bottom-nav span{display:flex;justify-content:center;line-height:1;margin-bottom:2px}
 .bottom-nav span svg{width:22px;height:22px}
 </style>
+<style>
+body.dark-mode{background:#111 !important;color:#fff !important}
+body.dark-mode .wishlist-main,body.dark-mode .header,body.dark-mode .bottom-nav{background:#1c1c1c !important;color:#fff !important}
+body.dark-mode .item-name,body.dark-mode .cur-price{color:#fff !important}
+body.dark-mode a{color:#ffb266 !important}
+body.dark-mode .variant-sheet,body.dark-mode .qty-box,body.dark-mode .qty-box button{background:#1c1c1c !important;color:#fff !important}
+body.dark-mode .wishlist-item{border-color:#333 !important}
+</style>
+<script>
+if(localStorage.getItem('dkm_dark')==='1'){ document.documentElement.classList.add('dark-mode'); }
+</script>
 </head>
 <body>
+<script>
+if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mode'); }
+</script>
 <header class="header">
 <a href="javascript:history.back()" class="back">←</a>
-<form action="/shop" method="GET" class="search"><input type="text" name="q" placeholder="Search products..."><button type="submit">🔍</button></form>
+<form action="/shop" method="GET" class="search"><input type="text" name="q" placeholder="Search products..."><button type="submit" style="border:none;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer">Search</button></form>
 </header>
 <div class="wrap">
 <div class="wishlist-main">
@@ -106,11 +120,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 </a>
 {% if is_out %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}
 </div>
-<div class="delivery-left">
-Time: <b>{% if item.product.shipping_time or item.product.delivery_time %}{{ item.product.shipping_time or item.product.delivery_time }}{% else %}—{% endif %}</b><br>
-Fee: <b>{% if item.product.shipment_fee and item.product.shipment_fee > 0 %}₦{{ "{:,.0f}".format(item.product.shipment_fee) }}{% else %}<span class="free">Free</span>{% endif %}</b>
-</div>
-<div class="item-total-left">Total: ₦{{ "{:,.0f}".format(item.product.price * (cart_qty if cart_qty and cart_qty > 0 else 1)) }}</div>
+<!-- Time / Fee / Total removed - like other pages, fee is in Cart only -->
 </div>
 <div class="item-info">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}" style="text-decoration:none;color:#333"><p class="item-name">{{ item.product.name }}</p></a>
@@ -156,7 +166,7 @@ Fee: <b>{% if item.product.shipment_fee and item.product.shipment_fee > 0 %}₦{
 {% endif %}
 </div>
 </div>
-<div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 Dan Kabo Mart</div>
+<div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2027 Dan Kabo Mart</div>
 <nav class="bottom-nav">
 <a href="/"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>Home</a>
 <a href="/categories"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span>Categories</a>
@@ -188,7 +198,7 @@ btn.textContent = open ? 'Show More ▾' : 'Show Less ▴';
 <div class="variant-bg" id="variantBg" onclick="closeVariant()"></div>
 <div class="variant-sheet" id="variantSheet">
 <button class="v-close" onclick="closeVariant()">✕</button>
-<div class="v-top"><img id="vImg" src=""><div><div class="v-name" id="vName"></div><div class="v-desc" id="vDesc"></div><div><span class="v-price" id="vPrice"></span><span class="v-old" id="vOld"></span><span class="v-disc" id="vDisc"></span></div><div class="v-stock" id="vStock"></div></div></div>
+<div class="v-top"><img id="vImg" src=""><div><div class="v-name" id="vName"></div><div class="v-desc" id="vDesc"></div><div><span class="v-price" id="vPrice"></span><span class="v-old" id="vOld"></span><span class="v-disc" id="vDisc"></span></div><div class="v-stock" id="vStock"></div><div id="vOut" style="display:none;color:#e53935;font-size:12px;font-weight:800;margin-top:4px">OUT OF STOCK - 0 Units Left</div></div></div>
 <div id="vSizeWrap" style="display:none"><div class="v-sec">Select Size:</div><div class="v-opt" id="vSizeBox"></div><p id="vSizeErr" style="color:red;font-size:11px;display:none;margin-top:4px">Please select a size first!</p></div>
 <div id="vColorWrap" style="display:none"><div class="v-sec">Select Color:</div><div class="v-opt" id="vColorBox"></div><p id="vColorErr" style="color:red;font-size:11px;display:none;margin-top:4px">Please select a color first!</p></div>
 <button class="v-add" onclick="confirmVariant()">Add to Cart</button>
@@ -204,16 +214,23 @@ function openVariant(id,name,desc,img,price,oldP,size,color,stock,fee,time){
   document.getElementById('vPrice').textContent=money2(price);
   var o=document.getElementById('vOld'),d=document.getElementById('vDisc');
   if(oldP&&oldP>price){o.textContent=money2(oldP);d.textContent='-'+Math.round((oldP-price)/oldP*100)+'%';}else{o.textContent='';d.textContent='';}
-  document.getElementById('vStock').textContent=(stock!==''&&stock!==null)?'Units Left: '+stock:'';
+  var _stockNum = (stock!==''&&stock!==null&&!isNaN(stock)) ? parseInt(stock,10) : -1;
+  document.getElementById('vStock').textContent=(_stockNum>=0)?'Units Left: '+_stockNum:'';
+  var _vOut=document.getElementById('vOut'); var _vAdd=document.querySelector('.v-add');
+  if(_stockNum===0){ _vOut.style.display='block'; _vAdd.textContent='SOLD OUT'; _vAdd.disabled=true; _vAdd.style.background='#ccc'; }
+  else{ _vOut.style.display='none'; _vAdd.textContent='Add to Cart'; _vAdd.disabled=false; _vAdd.style.background='#f68b1e'; }
+  document.getElementById('vSizeWrap').style.display='none'; document.getElementById('vColorWrap').style.display='none';
+  if(_stockNum===0){ document.getElementById('variantBg').classList.add('open'); document.getElementById('variantSheet').classList.add('open'); return; }
   var sw=document.getElementById('vSizeWrap'),sb=document.getElementById('vSizeBox');sb.innerHTML='';
-  var _colorList = (color||'').split(',').map(function(c){return c.trim();}).filter(function(c){return c;});
-  if(_colorList.length){cw.style.display='block';_colorList.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=function(){_vSize=s;sb.querySelectorAll('button').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');document.getElementById('vSizeErr').style.display='none';};sb.appendChild(b);});}else{sw.style.display='none';}
+  var _sizeList = (size||'').split(',').map(function(c){return c.trim();}).filter(function(c){return c;});
+  if(_sizeList.length){sw.style.display='block';_sizeList.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=function(){_vSize=s;sb.querySelectorAll('button').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');document.getElementById('vSizeErr').style.display='none';};sb.appendChild(b);});}else{sw.style.display='none';}
   var cw=document.getElementById('vColorWrap'),cb=document.getElementById('vColorBox');cb.innerHTML='';
   if(color){cw.style.display='block';color.split(',').forEach(function(c){c=c.trim();if(!c)return;var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){_vColor=c;cb.querySelectorAll('button').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');document.getElementById('vColorErr').style.display='none';};cb.appendChild(b);});}else{cw.style.display='none';}
   document.getElementById('variantBg').classList.add('open');document.getElementById('variantSheet').classList.add('open');
 }
 function closeVariant(){document.getElementById('variantBg').classList.remove('open');document.getElementById('variantSheet').classList.remove('open');}
 function confirmVariant(){
+  var _sTxt=document.getElementById('vStock').textContent; if(_sTxt.indexOf('Units Left: 0')!==-1){ alert('This product is out of stock.'); return; }
   if(document.getElementById('vSizeWrap').style.display==='block'&&!_vSize){document.getElementById('vSizeErr').style.display='block';return;}
   if(document.getElementById('vColorWrap').style.display==='block'&&!_vColor){document.getElementById('vColorErr').style.display='block';return;}
   var fd=new FormData();fd.append('quantity','1');fd.append('size',_vSize);fd.append('color',_vColor);fd.append('shipment_fee',_vFee);fd.append('shipping_time',_vTime);// Don't send addr_type - keep whatever address customer already chose in Cart

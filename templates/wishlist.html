@@ -163,12 +163,6 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <button type="button" class="remove-link" onclick="removeWish({{ item.product.id }}, this)">Remove</button>
 {% if is_out %}
 <button type="button" class="soldout-btn" disabled>SOLD OUT</button>
-{% elif cart_qty and cart_qty > 0 %}
-<div class="qty-box" id="qtybox-{{ item.product.id }}">
-<button type="button" onclick="changeQty({{ item.product.id }}, -1, this)">−</button>
-<span class="qty-num" id="qty-{{ item.product.id }}">{{ cart_qty }}</span>
-<button type="button" data-stock="{{ item.product.stock if item.product.stock is not none else '' }}" onclick="changeQty({{ item.product.id }}, 1, this)">+</button>
-</div>
 {% elif item.product.size or item.product.color %}
 <button type="button" class="add-cart-btn" onclick="openWishVariant({{ item.product.id }}, this)">Add to Cart</button>
 {% else %}
@@ -226,7 +220,7 @@ btn.textContent = open ? 'Show More ▾' : 'Show Less ▴';
 <div class="v-bottom"><button class="v-view" id="vViewBtn" onclick="confirmVariant(true)">View Cart</button><button class="v-cont" onclick="confirmVariant(false)">Continue Shopping</button></div>
 </div>
 <script>
-var _vId=0,_vFee='0',_vTime='',_vPrice=0,_vOldP=0,_vStockNum=-1,_vSizeCounts={},_vColorCounts={};
+var _vId=0,_vFee='0',_vTime='',_vPrice=0,_vOldP=0,_vStockNum=-1,_vSizeCounts={},_vColorCounts={},_vHasSize=false,_vHasColor=false;
 function money2(n){return '₦'+Number(n).toLocaleString();}
 function _vLeftTxt(){if(_vStockNum<0)return 'In stock';if(_vStockNum===0)return 'Out of stock';if(_vStockNum<=5)return 'Few units left';return 'In stock';}
 function _vLeftCls(){return (_vStockNum>=0&&_vStockNum<=5)?'v-left red':'v-left';}
@@ -248,6 +242,8 @@ function _vMakeRow(label,hex,price,oldP,isColor){
 }
 function openVariant(id,name,desc,img,price,oldP,size,color,stock,fee,time){
   _vId=id;_vFee=fee;_vTime=time;_vPrice=price;_vOldP=oldP;_vSizeCounts={};_vColorCounts={};
+  _vHasSize=((size||'').split(',').map(function(c){return c.trim();}).filter(function(c){return c;}).length>0);
+  _vHasColor=((color||'').split(',').map(function(c){return c.trim();}).filter(function(c){return c;}).length>0);
   document.getElementById('vName').textContent=name;
   document.getElementById('vDesc').textContent=desc||'';
   document.getElementById('vImg').src=(img&&img.indexOf('http')===0)?img:(img&&img.indexOf('/static/')===0)?img:(img?'/static/images/'+img:'https://via.placeholder.com/80');

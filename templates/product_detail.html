@@ -14,6 +14,8 @@ body{background:#fff;padding-bottom:135px}
 .search{flex:1;display:flex;background:#f1f1f2;border-radius:20px;padding:6px 10px;align-items:center}
 .search input{flex:1;border:none;outline:none;background:transparent;font-size:12px}
 .search button{border:none;background:none;cursor:pointer;display:flex;align-items:center}
+.head-wish{width:34px;height:34px;border-radius:50%;border:1.5px solid #f68b1e;background:#fff;color:#f68b1e;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;flex-shrink:0}
+.head-wish.on{background:#f68b1e;color:#fff}
 .container{max-width:900px;margin:8px auto;padding:0 8px}
 .main-wrap{width:100%;height:280px;border-radius:10px;overflow:hidden;background:#f9f9f9;position:relative;cursor:pointer}
 .main-wrap img{width:100%;height:100%;object-fit:cover}
@@ -54,14 +56,24 @@ body{background:#fff;padding-bottom:135px}
 .hidden-reviews{display:none;margin-top:8px}
 .hidden-reviews.open{display:block}
 .review{border-bottom:1px solid #eee;padding:8px 0;font-size:12px}
+.review-name{font-size:11px;color:#777;margin-top:2px}
 .addr-opt{border:1.5px solid #ddd;border-radius:10px;padding:9px;margin-top:7px;cursor:pointer}
 .addr-opt.sel{border-color:#f68b1e;background:#fff8f0}
 .addr-opt input{margin-right:6px}
+.addr-full{font-size:12px;line-height:1.7;margin-left:20px;margin-top:4px}
+.addr-full b{color:#333}
+.copy-btn{background:#fff;border:1.5px solid #f68b1e;color:#f68b1e;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;margin-top:6px}
+.copy-btn.copied{background:#f68b1e;color:#fff}
+.fee-line{font-size:12px;font-weight:800;margin-top:4px}
+.fee-line span{color:#f68b1e}
 .car-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .car-card{min-width:130px;max-width:130px;text-decoration:none;color:#333}
 .car-card img{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#f9f9f9}
 .car-card p{font-size:11px;line-height:1.3;margin-top:4px;height:26px;overflow:hidden}
 .car-card b{font-size:12px}
+.seller-grid{display:flex;gap:8px;margin-top:11px}
+.seller-box{flex:1;background:#fff8f0;border:1px solid #ffe0b8;border-radius:10px;padding:11px;font-size:12px;line-height:1.7}
+.seller-box b{font-size:13px;color:#111}
 .sticky{position:fixed;bottom:58px;left:0;right:0;background:#fff;padding:8px 10px;display:flex;gap:8px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:150;max-width:900px;margin:0 auto;align-items:center}
 .contact-btn{width:25%;background:#fff;border:1.5px solid #ddd;color:#333;padding:12px 4px;border-radius:25px;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none;text-align:center}
 .qty-mini{display:flex;align-items:center;gap:6px}
@@ -70,6 +82,7 @@ body{background:#fff;padding-bottom:135px}
 .add-cart{flex:1;background:#f68b1e;color:#fff;padding:12px 6px;border:none;border-radius:25px;font-weight:800;font-size:13px;cursor:pointer}
 .add-cart:disabled{background:#999;cursor:not-allowed}
 .view-cart-btn{flex:1;background:#111;color:#fff;padding:12px 6px;border:none;border-radius:25px;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;text-align:center;display:none}
+.up-btn{position:fixed;right:12px;bottom:130px;width:40px;height:40px;border-radius:50%;background:#f68b1e;color:#fff;border:none;font-size:20px;font-weight:900;cursor:pointer;z-index:160;display:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:5px 0 7px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:10px;flex:1;padding:3px 0;border-radius:12px}
 .bottom-nav a.active{color:#f68b1e;font-weight:800;background:#fef3e9}
@@ -81,7 +94,6 @@ body{background:#fff;padding-bottom:135px}
 .full-box img{width:100%;max-height:70vh;object-fit:contain;display:block;touch-action:pinch-zoom}
 .close-full{position:absolute;top:8px;right:8px;color:#fff;font-size:20px;background:rgba(255,255,255,.3);width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;z-index:10}
 .full-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.3);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;z-index:10}
-/* VARIANT GRID - SAME AS WISHLIST / CART */
 .v-selected{background:#fef3e9;border:1px solid #f68b1e;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;color:#111;margin-top:10px;display:none}
 .v-selected span{color:#f68b1e}
 .v-list{margin-top:8px}
@@ -106,8 +118,8 @@ body{background:#fff;padding-bottom:135px}
 <style>
 body.dark-mode{background:#111 !important;color:#fff !important}
 body.dark-mode .header,body.dark-mode .reviews,body.dark-mode .sticky,body.dark-mode .bottom-nav{background:#1c1c1c !important;color:#fff !important}
-body.dark-mode .prod-name,body.dark-mode .price,body.dark-mode .v-size-name,body.dark-mode .v-color-head,body.dark-mode .sec-title,body.dark-mode .box b{color:#fff !important}
-body.dark-mode .desc,body.dark-mode .rating-count,body.dark-mode .v-size-price{color:#bbb !important}
+body.dark-mode .prod-name,body.dark-mode .price,body.dark-mode .v-size-name,body.dark-mode .v-color-head,body.dark-mode .sec-title,body.dark-mode .box b,body.dark-mode .seller-box b,body.dark-mode .addr-full b{color:#fff !important}
+body.dark-mode .desc,body.dark-mode .rating-count,body.dark-mode .v-size-price,body.dark-mode .review-name{color:#bbb !important}
 body.dark-mode .old-price,body.dark-mode .search input::placeholder{color:#aaa !important}
 body.dark-mode .more-box{background:#2a2a2a !important;color:#fff !important}
 body.dark-mode .box{background:#1c1c1c !important;color:#fff !important}
@@ -129,6 +141,12 @@ body.dark-mode .v-size-card.picked{border-color:#f68b1e !important;background:#3
 body.dark-mode .v-selected{background:#3a2a1a !important;color:#fff !important}
 body.dark-mode .showmore{color:#ffb266 !important}
 body.dark-mode .show-reviews{color:#ffb266 !important}
+body.dark-mode .seller-box{background:#2a2a2a !important;border-color:#444 !important;color:#eee !important}
+body.dark-mode .copy-btn{background:#1c1c1c !important;color:#ffb266 !important;border-color:#f68b1e !important}
+body.dark-mode .copy-btn.copied{background:#f68b1e !important;color:#fff !important}
+body.dark-mode .head-wish{background:#1c1c1c !important;color:#ffb266 !important}
+body.dark-mode .head-wish.on{background:#f68b1e !important;color:#fff !important}
+body.dark-mode .fee-line span{color:#ffb266 !important}
 </style>
 <script>if(localStorage.getItem('dkm_dark')==='1'){document.documentElement.classList.add('dark-mode');}</script>
 </head>
@@ -140,6 +158,7 @@ body.dark-mode .show-reviews{color:#ffb266 !important}
 <input type="text" name="q" placeholder="Search products...">
 <button type="submit" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
 </form>
+<a href="/wishlist" class="head-wish {% if in_wishlist %}on{% endif %}" title="Wishlist">{% if in_wishlist %}♥{% else %}♡{% endif %}</a>
 </header>
 <div class="container">
 <div class="main-wrap" onclick="openFull()">
@@ -210,35 +229,43 @@ body.dark-mode .show-reviews{color:#ffb266 !important}
 <div class="reviews">
 <button type="button" class="show-reviews" onclick="toggleReviews(this)">Show reviews</button>
 <div class="hidden-reviews" id="hiddenReviews">
-{% if reviews %}{% for r in reviews %}<div class="review"><b style="color:#f68b1e">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</b>{% if r.comment %} - {{ r.comment }}{% endif %}</div>{% endfor %}
-{% else %}<p style="font-size:12px;color:#777">Not yet — no reviews posted. Be the first!</p>{% endif %}
-{% if session.get('user_id') %}
-<form id="reviewForm" method="POST" action="/product/{{ product.id }}/review" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
-<select name="rating" required style="padding:9px;border:1px solid #ddd;border-radius:8px;font-size:12px"><option value="">Rate...</option><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select>
-<input type="text" name="comment" placeholder="Write your review..." style="flex:1;padding:9px;border:1px solid #ddd;border-radius:8px;min-width:150px;font-size:12px" required>
-<button type="submit" style="background:#f68b1e;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:700;cursor:pointer;font-size:12px">Post</button>
-</form>
-{% else %}<p style="font-size:11px;color:#888;margin-top:8px"><a href="/login" style="color:#f68b1e;font-weight:700;">Login</a> to post a review</p>{% endif %}
+{% if reviews %}{% for r in reviews %}<div class="review"><b style="color:#f68b1e">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</b>{% if r.comment %} - {{ r.comment }}{% endif %}{% if r.user_name or r.created_at %}<div class="review-name">{% if r.user_name %}{{ r.user_name }}{% endif %}{% if r.created_at %} • {{ r.created_at }}{% endif %}</div>{% endif %}</div>{% endfor %}
+{% else %}<p style="font-size:12px;color:#777">Not yet — no reviews posted.</p>{% endif %}
+<p style="font-size:11px;color:#888;margin-top:10px">Reviews are posted only after delivery, in the Orders page, by customers who bought this product. You cannot post a review here.</p>
 </div>
 </div>
 <div class="box">
 <b>Shipment &amp; Service</b><br>
-Shipment time: {% if product.shipping_time %}{{ product.shipping_time }}{% elif product.delivery_time %}{{ product.delivery_time }}{% else %}—{% endif %}<br>
-Shipment fee: {% if product.shipment_fee and product.shipment_fee|float > 0 %}₦{{ "{:,.0f}".format(product.shipment_fee|float) }}{% else %}Free{% endif %}<br>
+Shipment / Delivery: <span id="shipRangeText">{% if product.shipping_time %}{{ product.shipping_time }}{% elif product.delivery_time %}{{ product.delivery_time }}{% else %}—{% endif %}</span><br>
+Shipment fee: <span id="shipFeeText">{% if product.shipment_fee and product.shipment_fee|float > 0 %}₦{{ "{:,.0f}".format(product.shipment_fee|float) }}{% else %}Free{% endif %}</span><br>
 </div>
 <div class="box">
 <b>Delivery Fee &amp; Address</b>
 <div class="addr-opt sel" id="optPickup" onclick="pickAddr('pickup')">
-<input type="radio" name="addr_type" checked> <b>Pickup Station — FREE</b><br><span style="margin-left:20px">Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>Phone: 0907 248 8838</span>
+<input type="radio" name="addr_type" checked> <b>Pickup Station — FREE</b>
+<div class="addr-full"><b>Name:</b> Dan Kabo Mart Pickup Station<br><b>Phone:</b> 0907 248 8838<br><b>Address:</b> Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br><b>State:</b> Kano • <b>LGA:</b> Kano Municipal<br><b>Open:</b> 2pm - 11pm • Online: 24/7</div>
+<div class="fee-line">Delivery Fee: <span>Free</span></div>
 </div>
 <div class="addr-opt" id="optOwner" onclick="pickAddr('owner')">
-<input type="radio" name="addr_type"> <b>My Address</b><br>
-<span style="margin-left:20px;font-size:11px;color:#777">{% if user and user.address %}{{ user.name }} • {{ user.phone or '' }} • {{ user.address }}{% else %}No address saved — <a href="/profile" style="color:#f68b1e;font-weight:700">Add in Account</a>{% endif %}</span>
+<input type="radio" name="addr_type"> <b>My Address</b>
+{% if user and user.address %}
+<div class="addr-full" id="ownerFullAddr"><b>Name:</b> {{ user.name or '' }}<br><b>Phone:</b> {{ user.phone or '' }}<br><b>Address:</b> {{ user.address }}{% if user.state %}<br><b>State:</b> {{ user.state }}{% endif %}{% if user.lga %}{% if user.state %} • {% else %}<br><b>State:</b> {% endif %}<b>LGA:</b> {{ user.lga }}{% endif %}{% if user.area %}<br><b>Area:</b> {{ user.area }}{% endif %}{% if user.house_no or user.house %}<br><b>House No:</b> {{ user.house_no or user.house }}{% endif %}{% if user.google_address %}<br><b>Google Address:</b> {{ user.google_address }}{% endif %}</div>
+{% if user.google_address or user.address_source == 'google' %}
+<button type="button" class="copy-btn" id="copyAddrBtn" onclick="copyFullAddress(event)">Copy Address</button>
+{% endif %}
+<div class="fee-line" id="ownerFeeLine">Delivery Fee: <span id="ownerFeeText">—</span></div>
+{% else %}
+<div class="addr-full">No address saved — <a href="/profile" style="color:#f68b1e;font-weight:700">Add in Account</a></div>
+{% endif %}
 </div>
 <div id="deliveryDetails" style="margin-top:8px"></div>
 </div>
-<div class="box" id="orderInfoBox"><b>Order Date &amp; Time</b><br><span id="orderDateTime">—</span><br><b>Pickup / Delivery</b><br><span id="deliveryEstimate">—</span><br><b>Address in use:</b> <span id="addressInUse">Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838</span><br><b>Delivery Fee:</b> <span id="realFeeText">Free</span><br><span style="font-size:11px;color:#777">Open: 2pm - 11pm • Online: 24/7 • Delivery date is confirmed on WhatsApp after you order. No same-day promise.</span></div>
-<div class="box" style="background:#fff8f0;border:1px solid #ffe0b8"><b>Dan Kabo Mart — Seller</b><br>Thank you for shopping with us. We pack your order with care.<br>Zoo Road, Amana Plaza, Kano</div>
+<div class="box" id="orderInfoBox"><b>Order Date &amp; Time</b><br><span id="orderDateTime">—</span><br><b>Pickup / Delivery</b><br><span id="deliveryEstimate">—</span><br><b>Real Delivery Window</b><br><span id="realDeliveryWindow">—</span><br><b>Address in use:</b> <span id="addressInUse">Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838</span><br><b>Products Total:</b> <span id="prodTotalText">—</span><br><b>Delivery Fee:</b> <span id="realFeeText">Free</span><br><b>Grand Total:</b> <span id="grandTotalText">—</span><br><span style="font-size:11px;color:#777">Open: 2pm - 11pm • Online: 24/7 • No same-day promise. Date is calculated from today + shipment days in this product.</span></div>
+<div class="box"><b>Return Policy</b><br>Return within 7 days if the product is not as described.<br>Product must be unused and in original packing.<br>Contact seller on WhatsApp 0907 248 8838 before returning.</div>
+<div class="seller-grid">
+<div class="seller-box"><b>Dan Kabo Mart — Seller</b><br>Thank you for shopping with us.<br>We pack your order with care.<br>Zoo Road, Amana Plaza, Kano.</div>
+<div class="seller-box"><b>Help &amp; Orders</b><br>WhatsApp: 0907 248 8838<br>Open: 2pm - 11pm • Online: 24/7<br>Your order is confirmed on WhatsApp.</div>
+</div>
 {% if related %}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Matched Products</h3><a href="/shop?category={{ product.category }}" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
 <div class="car-row" id="matchedRow">
@@ -252,6 +279,7 @@ Shipment fee: {% if product.shipment_fee and product.shipment_fee|float > 0 %}�
 </div>
 {% endif %}
 </div>
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="full" id="fullscreen" onclick="if(event.target===this)closeFull()">
 <div class="full-box">
 <button class="close-full" onclick="closeFull()">✕</button>
@@ -287,7 +315,11 @@ var STOCK_NUM={% if product.stock is not none and product.stock != '' %}{{ produ
 var FEE_MAP={"kano":1500,"katsina":2500,"kaduna":4000,"lagos":7000,"abuja":5000};
 function stateFee(addr){var a=(addr||"").toLowerCase();for(var k in FEE_MAP){if(a.indexOf(k)!==-1)return FEE_MAP[k];}return SHIP_FEE;}
 function fmtNow(){var d=new Date();var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var hh=d.getHours();var ap=hh>=12?"PM":"AM";hh=hh%12||12;var mm=("0"+d.getMinutes()).slice(-2);return days[d.getDay()]+", "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear()+" • "+hh+":"+mm+" "+ap;}
-function showOrderInfo(fee,addrTxt,isPickup){var el=document.getElementById("orderDateTime");if(el)el.textContent=fmtNow();var est=document.getElementById("deliveryEstimate");if(est){if(isPickup){est.textContent="Pickup at Zoo Road, Amana Plaza, Kano. Open today 2pm - 11pm. Come after your order is confirmed.";}else{est.textContent="Home delivery to your saved address. Fee is by your State. Date/time confirmed on WhatsApp after order.";}}var au=document.getElementById("addressInUse");if(au)au.textContent=addrTxt;var rf=document.getElementById("realFeeText");if(rf)rf.textContent=fee>0?money(fee):"Free";}
+function ord(n){if(n>3&&n<21)return n+"th";switch(n%10){case 1:return n+"st";case 2:return n+"nd";case 3:return n+"rd";default:return n+"th";}}
+function fmtDateAdd(days){var d=new Date();d.setDate(d.getDate()+days);var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return ord(d.getDate())+" "+months[d.getMonth()]+" "+d.getFullYear();}
+function parseShipRange(){var m=(SHIP_TIME||"").match(/(\d+)\s*-\s*(\d+)/);if(m)return [parseInt(m[1],10),parseInt(m[2],10)];var s=(SHIP_TIME||"").match(/(\d+)/);if(s)return [parseInt(s[1],10),parseInt(s[1],10)];return null;}
+function shipRangeText(){var r=parseShipRange();if(!r)return SHIP_TIME||"—";return r[0]+" - "+r[1]+" days ("+fmtDateAdd(r[0])+" - "+fmtDateAdd(r[1])+")";}
+function showOrderInfo(fee,addrTxt,isPickup){var el=document.getElementById("orderDateTime");if(el)el.textContent=fmtNow();var est=document.getElementById("deliveryEstimate");if(est){if(isPickup){est.textContent="Pickup at Zoo Road, Amana Plaza, Kano. Open 2pm - 11pm. Come after your order is confirmed.";}else{est.textContent="Home delivery to your saved address. Fee is by your State.";}}var rw=document.getElementById("realDeliveryWindow");if(rw)rw.textContent=shipRangeText();var au=document.getElementById("addressInUse");if(au)au.textContent=addrTxt;var rf=document.getElementById("realFeeText");if(rf)rf.textContent=fee>0?money(fee):"Free";var pt=document.getElementById("prodTotalText");if(pt)pt.textContent=money(PRICE*Math.max(1,_vTotal()));var gt=document.getElementById("grandTotalText");if(gt)gt.textContent=money(PRICE*Math.max(1,_vTotal())+fee);}
 function buildDots(){var d=document.getElementById('dots');d.innerHTML='';slides.forEach(function(_,i){var s=document.createElement('span');if(i===cur)s.className='on';d.appendChild(s)});}
 function showSlide(i){if(!slides.length)return;cur=(i+slides.length)%slides.length;document.getElementById('mainImage').src=slides[cur];document.querySelectorAll('.thumb').forEach(function(t,ix){t.classList.toggle('active',ix===cur)});buildDots();}
 function goSlide(i,e){if(e)e.stopPropagation();showSlide(i);}
@@ -300,13 +332,14 @@ function fullPrev(e){if(e)e.stopPropagation();showSlide(cur-1);document.getEleme
 var mx=0;var _mw=document.querySelector('.main-wrap');if(_mw){_mw.addEventListener('touchstart',function(e){mx=e.touches[0].clientX},{passive:true});_mw.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-mx;if(dx<-50){_swiped=true;showSlide(cur+1);}if(dx>50){_swiped=true;showSlide(cur-1);}},{passive:true});}
 var sx=0;document.getElementById('fullscreen').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 document.getElementById('fullscreen').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(dx<-50)fullNext();if(dx>50)fullPrev();},{passive:true});
-/* VARIANT GRID */
+window.addEventListener('scroll',function(){var b=document.getElementById('upBtn');if(b)b.style.display=window.scrollY>300?'block':'none';},{passive:true});
+function copyFullAddress(e){if(e)e.stopPropagation();var el=document.getElementById('ownerFullAddr');if(!el)return;var txt=el.innerText||el.textContent||'';var btn=document.getElementById('copyAddrBtn');function done(){if(btn){btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy Address';btn.classList.remove('copied');},1500);}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt.trim()).then(done).catch(function(){alert(txt.trim());});}else{alert(txt.trim());}}
 var _vGrid={},_vSaved={},_vSizeList=[],_vColorList=[],_vHasSize=false,_vHasColor=false,_vSimpleQty=1;
 try{_vSaved=JSON.parse(localStorage.getItem('dkm_variant')||'{}')||{};}catch(e){_vSaved={};}
 function _vGridKey(cl,sz){return (cl||'')+'||'+(sz||'');}
 function _vTotal(){var t=0;Object.keys(_vGrid).forEach(function(k){t+=_vGrid[k];});return t;}
 function _vSetGrid(cl,sz,n){_vGrid[_vGridKey(cl,sz)]=n;_vSaved[PID]=JSON.parse(JSON.stringify(_vGrid));try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}hideErrs();_vRefresh();}
-function _vRefresh(){var t=_vTotal();var btn=document.getElementById('addCartBtn');if(btn)btn.textContent=t>0?('Add Selected ('+t+')'):'Add to Cart';var parts=[];Object.keys(_vGrid).forEach(function(k){if(_vGrid[k]>0){var p=k.split('||');var lab='';if(p[0])lab+=p[0]+' ';if(p[1])lab+=(p[0]?'':'Size ')+p[1];if(!p[0]&&!p[1])lab='Item';parts.push(lab.trim()+' x'+_vGrid[k]);}});var box=document.getElementById('vSelected');if(box){if(parts.length){box.style.display='block';document.getElementById('vSelectedTxt').textContent=parts.join('  •  ');}else{box.style.display='none';}}}
+function _vRefresh(){var t=_vTotal();var btn=document.getElementById('addCartBtn');if(btn)btn.textContent=t>0?('Add Selected ('+t+')'):'Add to Cart';var parts=[];Object.keys(_vGrid).forEach(function(k){if(_vGrid[k]>0){var p=k.split('||');var lab='';if(p[0])lab+=p[0]+' ';if(p[1])lab+=(p[0]?'':'Size ')+p[1];if(!p[0]&&!p[1])lab='Item';parts.push(lab.trim()+' x'+_vGrid[k]);}});var box=document.getElementById('vSelected');if(box){if(parts.length){box.style.display='block';document.getElementById('vSelectedTxt').textContent=parts.join('  •  ');}else{box.style.display='none';}}if(document.getElementById('orderInfoBox'))showOrderInfo(_curFee,_curAddrTxt,addrType==='pickup');}
 function hideErrs(){['sizeError','colorError','vPickErr'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});}
 function _vSimple(d){_vSimpleQty=Math.max(1,_vSimpleQty+d);var el=document.getElementById('vSimpleQty');if(el)el.textContent=_vSimpleQty;_vGrid={};_vGrid[_vGridKey('','')]=_vSimpleQty;_vRefresh();}
 function _vBuildTable(){
@@ -376,16 +409,19 @@ function updateDelivery(){
   var d=document.getElementById('deliveryDetails');if(!d)return;
   var timeTxt=SHIP_TIME||'';var fee=0;var addrTxt='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';var isPickup=true;
   if(addrType==='pickup'){fee=0;}
-  else if(addrType==='owner'){var txt="{{ user.name if user else '' }} • {{ user.phone if user and user.phone else '' }} • {{ user.address if user and user.address else '' }}";var rawAddr="{{ user.address if user and user.address else '' }}";fee=stateFee(rawAddr);addrTxt=txt;isPickup=false;}
+  else if(addrType==='owner'){var txt="{{ user.name if user else '' }} • {{ user.phone if user and user.phone else '' }} • {{ user.address if user and user.address else '' }}";var rawAddr="{{ user.address if user and user.address else '' }}{% if user.google_address %} {{ user.google_address }}{% endif %}";fee=stateFee(rawAddr);addrTxt=txt;isPickup=false;}
   _curFee=fee;_curAddrTxt=addrTxt;
   var feeTxt=fee>0?money(fee):'Free';
-  var total=(PRICE*Math.max(1,_vTotal()))+fee;
-  if(isPickup){d.innerHTML='<b>Delivery Details:</b><br>Date/Time: '+fmtNow()+'<br>Shipment time: '+timeTxt+'<br>Shipment fee: '+feeTxt+'<br>Address: Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838<br><b>Total: '+money(total)+'</b>';}
-  else{d.innerHTML='<b>Delivery Details:</b><br>Date/Time: '+fmtNow()+'<br>Shipment time: '+timeTxt+'<br>Delivery fee by State: '+feeTxt+'<br>Address: My Address — '+addrTxt+'<br><b>Total: '+money(total)+'</b>';}
+  var prodTotal=PRICE*Math.max(1,_vTotal());var total=prodTotal+fee;
+  var ownerFee=document.getElementById('ownerFeeText');if(ownerFee)ownerFee.textContent=addrType==='owner'?feeTxt:(stateFee("{{ user.address if user and user.address else '' }}")>0?money(stateFee("{{ user.address if user and user.address else '' }}")):'Free');
+  if(isPickup){d.innerHTML='<b>Delivery Details:</b><br>Order Date: '+fmtNow()+'<br>Shipment / Delivery: '+shipRangeText()+'<br>Shipment fee: '+feeTxt+'<br>Address: Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838<br>Products Total: '+money(prodTotal)+'<br>Delivery Fee: '+feeTxt+'<br><b>Grand Total: '+money(total)+'</b>';}
+  else{d.innerHTML='<b>Delivery Details:</b><br>Order Date: '+fmtNow()+'<br>Shipment / Delivery: '+shipRangeText()+'<br>Delivery fee by State: '+feeTxt+'<br>Address: My Address — '+addrTxt+'<br>Products Total: '+money(prodTotal)+'<br>Delivery Fee: '+feeTxt+'<br><b>Grand Total: '+money(total)+'</b>';}
+  var srt=document.getElementById('shipRangeText');if(srt)srt.textContent=shipRangeText();
+  var sft=document.getElementById('shipFeeText');if(sft)sft.textContent=feeTxt;
   showOrderInfo(fee,addrTxt,isPickup);
 }
 function _vPostOne(sz,cl,qty){
-  var fd=new FormData();fd.append('quantity',String(qty));fd.append('size',sz||'');fd.append('color',cl||'');fd.append('shipment_fee',_curFee);fd.append('shipping_time',SHIP_TIME);fd.append('addr_type',addrType);fd.append('delivery_address',_curAddrTxt);
+  var fd=new FormData();fd.append('quantity',String(qty));fd.append('size',sz||'');fd.append('color',cl||'');fd.append('shipment_fee',_curFee);fd.append('shipping_time',shipRangeText());fd.append('addr_type',addrType);fd.append('delivery_address',_curAddrTxt);
   return fetch('/add-to-cart/'+PID,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();});
 }
 function addSelected(){
@@ -405,8 +441,7 @@ function addSelected(){
   jobs.forEach(function(j){p=p.then(function(){return _vPostOne(j[0],j[1],j[2]);});});
   p.then(function(){_vGrid={};_vSaved[PID]={};try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}_vBuildTable();_vRefresh();var vb=document.getElementById('viewCartBtn');if(vb)vb.style.display='block';var ab=document.getElementById('addCartBtn');if(ab)ab.textContent='Add More';updateDelivery();}).catch(function(){alert('Could not add, try again');});
 }
-document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';});});
-var _rf=document.getElementById('reviewForm');if(_rf){_rf.addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(this);var rating=fd.get('rating');var comment=fd.get('comment');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var box=document.getElementById('hiddenReviews');var d=document.createElement('div');d.className='review';var stars='';for(var i=0;i<rating;i++)stars+='★';for(var i=rating;i<5;i++)stars+='☆';d.innerHTML='<b style="color:#f68b1e">'+stars+'</b>'+(comment?' - '+comment:'');box.insertBefore(d,box.firstChild);_rf.reset();});});}
+document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';var hw=document.querySelector('.head-wish');if(hw){hw.classList.toggle('on',on);hw.textContent=on?'♥':'♡';}});});
 function shareProduct(){var u=window.location.href;if(navigator.share){navigator.share({title:"{{ product.name }} - Dan Kabo Mart",url:u});}else{navigator.clipboard.writeText(u);alert("Link copied!");}}
 if(addrType==='owner' && "{{ user.address if user and user.address else '' }}".trim()){pickAddr('owner');}else{addrType='pickup';updateDelivery();}
 </script>

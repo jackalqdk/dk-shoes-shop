@@ -281,21 +281,8 @@ body.dark-mode .edit-box input,body.dark-mode .edit-box select{background:#2a2a2
 {% if user.google_address or user.address_source == 'google' %}
 <button type="button" class="copy-btn" id="copyAddrBtn" onclick="copyFullAddress(event)">Copy Address</button>
 {% endif %}
-<button type="button" class="edit-addr-btn" onclick="toggleEditAddr(event)">Edit Address</button>
-<a href="/profile" class="edit-addr-btn" style="background:#fff;color:#111;border:1px solid #ddd;text-decoration:none" onclick="event.stopPropagation()">Open in Profile</a>
+<a href="/profile" class="edit-addr-btn" onclick="event.stopPropagation()">Edit Address</a>
 <div class="fee-line"><b>Delivery Fee:</b> <span id="ownerFeeText">—</span></div>
-<div class="edit-box" id="editAddrBox" onclick="event.stopPropagation()">
-<form method="POST" action="/profile">
-<label>Name</label><input type="text" name="name" value="{{ user.name or '' }}">
-<label>Phone</label><input type="text" name="phone" value="{{ user.phone or '' }}">
-<label>Address</label><input type="text" name="address" value="{{ user.address or '' }}">
-<label>State</label><input type="text" name="state" id="editState" value="{{ user.state or '' }}">
-<label>LGA</label><input type="text" name="lga" value="{{ user.lga or '' }}">
-<label>Area</label><input type="text" name="area" value="{{ user.area or '' }}">
-<label>House No</label><input type="text" name="house_no" value="{{ user.house_no or user.house or '' }}">
-<button type="submit" class="save-addr-btn">Save Address</button>
-</form>
-</div>
 {% else %}
 <div class="addr-full">No address saved</div>
 <a href="/profile" class="edit-addr-btn" onclick="event.stopPropagation()">Add Address</a>

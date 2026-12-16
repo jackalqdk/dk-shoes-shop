@@ -16,7 +16,8 @@ body{background:#f1f1f2;padding-bottom:80px}
 .search button{border:none;background:none;font-size:15px;cursor:pointer}
 .wrap{max-width:900px;margin:12px auto;padding:0 10px}
 .wishlist-main{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.wishlist-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+.wishlist-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee;position:relative}
+.in-cart-badge{position:absolute;top:8px;right:8px;background:#e53935;color:#fff !important;font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px;z-index:2;white-space:nowrap}
 .wishlist-item:last-child{border-bottom:none}
 .wishlist-item img{width:100px;height:100px;object-fit:cover;background:#f9f9f9;border-radius:8px;flex-shrink:0}
 .item-info{flex:1;min-width:0}
@@ -235,9 +236,10 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 {% if is_out %}
 <button type="button" class="soldout-btn" disabled>SOLD OUT</button>
 {% elif item.product.size or item.product.color %}
-{% if cart_qty > 0 %}<span style="font-size:11px;font-weight:800;color:#0a8a3a;background:#e8f5e9;padding:5px 8px;border-radius:20px">In Cart: {{ cart_qty }}</span>{% endif %}
+{% if cart_qty > 0 %}<span class="in-cart-badge">In Cart: {{ cart_qty }}</span>{% endif %}
 <button type="button" class="add-cart-btn" onclick="openWishVariant({{ item.product.id }}, this)">{% if cart_qty > 0 %}Add More{% else %}Add to Cart{% endif %}</button>
 {% else %}
+{% if cart_qty > 0 %}<span class="in-cart-badge">In Cart: {{ cart_qty }}</span>{% endif %}
 <span class="simple-qty{% if cart_qty == 0 %} sq-empty{% endif %}" id="sq-{{ item.product.id }}" data-fee="{{ item.product.shipment_fee or 0 }}" data-time="{{ item.product.shipping_time or item.product.delivery_time or '' }}" data-stock="{{ item.product.stock if item.product.stock is not none else '' }}">
 {% if cart_qty > 0 %}
 <button type="button" class="s-minus on" onclick="simpleMinus({{ item.product.id }},this)">-</button><span>{{ cart_qty }}</span><button type="button" onclick="simplePlus({{ item.product.id }},this)">+</button>

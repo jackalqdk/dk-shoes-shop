@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>{{ product.name }} | Dan Kabo Mart</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
@@ -71,9 +71,14 @@ body{background:#fff;padding-bottom:135px}
 .addr-full b{color:#111}
 .copy-btn{background:#fff;border:1.5px solid #f68b1e;color:#f68b1e;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;margin-top:6px}
 .copy-btn.copied{background:#f68b1e;color:#fff}
-.edit-addr-btn{background:#111;color:#fff;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;margin-top:6px;display:inline-block;text-decoration:none}
+.edit-addr-btn{background:#111;color:#fff;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;margin-top:6px;display:inline-block;text-decoration:none;border:none}
 .fee-line{font-size:12px;font-weight:800;margin-top:4px}
 .fee-line span{color:#f68b1e}
+.edit-box{display:none;margin-top:8px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px}
+.edit-box.open{display:block}
+.edit-box input,.edit-box select{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;margin-top:6px;font-size:13px}
+.edit-box label{font-size:11px;font-weight:800}
+.save-addr-btn{background:#f68b1e;color:#fff;border:none;padding:10px;border-radius:20px;font-weight:800;width:100%;margin-top:8px;cursor:pointer}
 .car-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .car-card{min-width:130px;max-width:130px;text-decoration:none;color:#333}
 .car-card img{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#f9f9f9}
@@ -99,14 +104,11 @@ body{background:#fff;padding-bottom:135px}
 .bottom-nav span svg{width:22px;height:22px}
 .full{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;display:none;align-items:center;justify-content:center}
 .full.open{display:flex}
-.full-box{position:relative;width:94%;max-width:480px;background:#000;border-radius:12px;overflow:hidden}
-.full-img-wrap{overflow:auto;max-height:72vh;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y pinch-zoom}
-.full-box img{width:100%;max-height:72vh;object-fit:contain;display:block;touch-action:pinch-zoom;transform-origin:center center;transition:transform .15s}
+.full-box{position:relative;width:100%;max-width:520px;background:#000;overflow:hidden}
+.full-img-wrap{overflow:auto;max-height:100vh;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom}
+.full-box img{width:100%;max-height:100vh;object-fit:contain;display:block;touch-action:pinch-zoom}
 .close-full{position:absolute;top:8px;right:8px;color:#fff;font-size:20px;background:rgba(255,255,255,.3);width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;z-index:10}
 .full-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.3);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;z-index:10}
-.zoom-bar{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:10}
-.zoom-bar button{background:#fff;color:#111;border:none;width:36px;height:36px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
-.zoom-hint{position:absolute;top:8px;left:10px;color:#fff;font-size:11px;background:rgba(0,0,0,.4);padding:4px 8px;border-radius:12px}
 .v-selected{background:#fef3e9;border:1px solid #f68b1e;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;color:#111;margin-top:10px;display:none}
 .v-selected span{color:#f68b1e}
 .v-list{margin-top:8px}
@@ -162,6 +164,8 @@ body.dark-mode .head-wish.on{background:#f68b1e !important;color:#fff !important
 body.dark-mode .fee-line span{color:#ffb266 !important}
 body.dark-mode .buy-now{background:#333 !important;color:#fff !important}
 body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
+body.dark-mode .edit-box{background:#1c1c1c !important;border-color:#333 !important}
+body.dark-mode .edit-box input,body.dark-mode .edit-box select{background:#2a2a2a !important;color:#fff !important;border-color:#444 !important}
 </style>
 <script>if(localStorage.getItem('dkm_dark')==='1'){document.documentElement.classList.add('dark-mode');}</script>
 </head>
@@ -187,7 +191,7 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 {% if product.image %}{% set _ = _all.append(product.image) %}{% endif %}
 {% if product.extra_images %}{% for im in product.extra_images %}{% if im.image_url %}{% set _ = _all.append(im.image_url) %}{% endif %}{% endfor %}{% endif %}
 {% for u in _all %}
-<img src="{% if u.startswith('http') %}{{ u }}{% elif u.startswith('/static/') %}{{ u }}{% elif u.startswith('/static/') %}{{ u }}{% else %}{{ url_for('static', filename='images/' + u) }}{% endif %}" class="thumb {% if loop.first %}active{% endif %}" onclick="goSlide({{ loop.index0 }}, event)">
+<img src="{% if u.startswith('http') %}{{ u }}{% elif u.startswith('/static/') %}{{ u }}{% else %}{{ url_for('static', filename='images/' + u) }}{% endif %}" class="thumb {% if loop.first %}active{% endif %}" onclick="goSlide({{ loop.index0 }}, event)">
 {% endfor %}
 </div>
 <h1 class="prod-name">{{ product.name }}</h1>
@@ -256,14 +260,12 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 </div>
 {% endfor %}
 {% else %}<p style="font-size:12px;color:#777">Not yet — no reviews posted.</p>{% endif %}
-<p style="font-size:11px;color:#888;margin-top:10px">Reviews are posted only after delivery, in the Orders page, by customers who bought this product. You cannot post a review here.</p>
 </div>
 </div>
 <div class="box">
 <b class="head">Shipment &amp; Service</b><br>
-<b>Shipment / Delivery:</b> <span id="shipRangeText">{% if product.shipping_time %}{{ product.shipping_time }}{% elif product.delivery_time %}{{ product.delivery_time }}{% else %}—{% endif %}</span><br>
-{% if product.shipment_fee and product.shipment_fee|float > 0 %}<b>Shipment Fee (from Admin):</b> <span id="shipFeeText">₦{{ "{:,.0f}".format(product.shipment_fee|float) }}</span><br>{% endif %}
-<span style="font-size:11px;color:#777">Shipment fee is only what admin posted. Delivery fee below is by your selected address.</span>
+<b>Shipment / Delivery:</b> <span id="shipRangeText">{% if product.shipping_time %}{{ product.shipping_time }}{% elif product.delivery_time %}{{ product.delivery_time }}{% else %}—{% endif %}</span>
+{% if product.shipment_fee and product.shipment_fee|float > 0 %}<br><b>Shipment Fee:</b> <span id="shipFeeText">₦{{ "{:,.0f}".format(product.shipment_fee|float) }}</span>{% endif %}
 </div>
 <div class="box">
 <b class="head">Delivery Fee &amp; Address</b>
@@ -279,19 +281,32 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 {% if user.google_address or user.address_source == 'google' %}
 <button type="button" class="copy-btn" id="copyAddrBtn" onclick="copyFullAddress(event)">Copy Address</button>
 {% endif %}
-<a href="/profile" class="edit-addr-btn" onclick="event.stopPropagation()">Edit Address</a>
+<button type="button" class="edit-addr-btn" onclick="toggleEditAddr(event)">Edit Address</button>
+<a href="/profile" class="edit-addr-btn" style="background:#fff;color:#111;border:1px solid #ddd;text-decoration:none" onclick="event.stopPropagation()">Open in Profile</a>
 <div class="fee-line"><b>Delivery Fee:</b> <span id="ownerFeeText">—</span></div>
+<div class="edit-box" id="editAddrBox" onclick="event.stopPropagation()">
+<form method="POST" action="/profile">
+<label>Name</label><input type="text" name="name" value="{{ user.name or '' }}">
+<label>Phone</label><input type="text" name="phone" value="{{ user.phone or '' }}">
+<label>Address</label><input type="text" name="address" value="{{ user.address or '' }}">
+<label>State</label><input type="text" name="state" id="editState" value="{{ user.state or '' }}">
+<label>LGA</label><input type="text" name="lga" value="{{ user.lga or '' }}">
+<label>Area</label><input type="text" name="area" value="{{ user.area or '' }}">
+<label>House No</label><input type="text" name="house_no" value="{{ user.house_no or user.house or '' }}">
+<button type="submit" class="save-addr-btn">Save Address</button>
+</form>
+</div>
 {% else %}
 <div class="addr-full">No address saved</div>
 <a href="/profile" class="edit-addr-btn" onclick="event.stopPropagation()">Add Address</a>
 {% endif %}
 </div>
 </div>
-<div class="box" id="orderInfoBox"><b class="head">Order / Delivery Details</b><br><b>Order Date:</b> <span id="orderDateTime">—</span><br><b>Shipment / Delivery:</b> <span id="shipRangeText2">—</span><br><b>Real Delivery Window:</b> <span id="realDeliveryWindow">—</span><br><b>Address in use:</b> <span id="addressInUse">Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838</span><br><b>Products Total:</b> <span id="prodTotalText">—</span><br><span id="shipFeeLine" style="display:none"><b>Shipment Fee (Admin):</b> <span id="shipFeeText2"></span><br></span><b>Delivery Fee (by Address):</b> <span id="realFeeText">Free</span><br><b>Grand Total:</b> <span id="grandTotalText">—</span><br><span style="font-size:11px;color:#777">Open: 2pm - 11pm • Online: 24/7 • No same-day promise. Date is calculated from today + shipment days in this product.</span></div>
-<div class="box"><b class="head">Return Policy</b><br>Return within 7 days if the product is not as described.<br>Product must be unused and in original packing.<br>Contact seller on 【entity-WhatsApp¦canonical_name=WhatsApp】 0907 248 8838 before returning.</div>
+<div class="box" id="orderInfoBox"><b class="head">Order / Delivery Details</b><br><b>Order Date:</b> <span id="orderDateTime">—</span><br><b>Shipment / Delivery:</b> <span id="shipRangeText2">—</span><br><b>Address in use:</b> <span id="addressInUse">Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838</span><br><b>Products Total:</b> <span id="prodTotalText">—</span><br><span id="shipFeeLine" style="display:none"><b>Shipment Fee:</b> <span id="shipFeeText2"></span><br></span><b>Delivery Fee:</b> <span id="realFeeText">Free</span><br><b>Grand Total:</b> <span id="grandTotalText">—</span><br><span style="font-size:11px;color:#777">Open: 2pm - 11pm • Online: 24/7</span></div>
+<div class="box"><b class="head">Return Policy</b><br>Return within 7 days if the product is not as described.<br>Product must be unused and in original packing.<br>Contact seller on WhatsApp 0907 248 8838 before returning.</div>
 <div class="seller-grid">
 <div class="seller-box"><b>Dan Kabo Mart — Seller</b><br>Thank you for shopping with us.<br>We pack your order with care.<br>Zoo Road, Amana Plaza, Kano.</div>
-<div class="seller-box"><b>Help &amp; Orders</b><br>【entity-WhatsApp¦canonical_name=WhatsApp】: 0907 248 8838<br>Open: 2pm - 11pm • Online: 24/7<br>Your order is confirmed on 【entity-WhatsApp¦canonical_name=WhatsApp】.</div>
+<div class="seller-box"><b>Help &amp; Orders</b><br>WhatsApp: 0907 248 8838<br>Open: 2pm - 11pm • Online: 24/7<br>Your order is confirmed on WhatsApp.</div>
 </div>
 {% if related %}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Matched Products</h3><a href="/shop?category={{ product.category }}" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
@@ -309,12 +324,10 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="full" id="fullscreen" onclick="if(event.target===this)closeFull()">
 <div class="full-box">
-<span class="zoom-hint">Tap image 2x to zoom • Pinch to zoom • + / - below</span>
 <button class="close-full" onclick="closeFull()">✕</button>
 <button class="full-nav" style="left:8px" onclick="fullPrev(event)">‹</button>
-<div class="full-img-wrap"><img id="fullImage" src="" ondblclick="toggleZoom(event)"></div>
+<div class="full-img-wrap"><img id="fullImage" src=""></div>
 <button class="full-nav" style="right:8px" onclick="fullNext(event)">›</button>
-<div class="zoom-bar"><button type="button" onclick="zoomOut(event)">-</button><button type="button" onclick="resetZoom(event)">1x</button><button type="button" onclick="zoomIn(event)">+</button></div>
 </div>
 </div>
 <div class="sticky">
@@ -345,42 +358,49 @@ var PNAME="{{ product.name }}";
 var PBRAND="{{ product.brand or '' }}";
 var PIMG=document.getElementById('mainImage')?document.getElementById('mainImage').src:'';
 var STOCK_NUM={% if product.stock is not none and product.stock != '' %}{{ product.stock|int }}{% else %}-1{% endif %};
+/* Delivery fee comes from the address saved in Profile. This is the saved value, if your Profile saves it under delivery_fee / address_fee / fee */
+var PROFILE_FEE={% if user and (user.delivery_fee is defined and user.delivery_fee) %}{{ user.delivery_fee }}{% elif user and (user.address_fee is defined and user.address_fee) %}{{ user.address_fee }}{% elif user and (user.fee is defined and user.fee) %}{{ user.fee }}{% else %}null{% endif %};
 var FEE_MAP={"kano":1500,"katsina":2500,"kaduna":4000,"lagos":7000,"abuja":5000};
-function deliveryFeeFor(addr){if(!addr)return null;var a=addr.toLowerCase();for(var k in FEE_MAP){if(a.indexOf(k)!==-1)return FEE_MAP[k];}return null;}
+var addrType='{{ delivery_addr_type or "pickup" }}';
+if(addrType!=='pickup' && addrType!=='owner'){addrType='pickup';}
+var _curDeliveryFee=0,_curAddrTxt='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';
+function deliveryFeeFor(addr){
+  if(PROFILE_FEE!==null && PROFILE_FEE!==undefined && PROFILE_FEE!=='') return Number(PROFILE_FEE);
+  if(!addr) return null;
+  var a=String(addr).toLowerCase();
+  for(var k in FEE_MAP){ if(a.indexOf(k)!==-1) return FEE_MAP[k]; }
+  return null;
+}
 function fmtNow(){var d=new Date();var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var hh=d.getHours();var ap=hh>=12?"PM":"AM";hh=hh%12||12;var mm=("0"+d.getMinutes()).slice(-2);return days[d.getDay()]+", "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear()+" • "+hh+":"+mm+" "+ap;}
 function ord(n){if(n>3&&n<21)return n+"th";switch(n%10){case 1:return n+"st";case 2:return n+"nd";case 3:return n+"rd";default:return n+"th";}}
 function fmtDateAdd(days){var d=new Date();d.setDate(d.getDate()+days);var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return ord(d.getDate())+" "+months[d.getMonth()]+" "+d.getFullYear();}
 function parseShipRange(){var m=(SHIP_TIME||"").match(/(\d+)\s*-\s*(\d+)/);if(m)return [parseInt(m[1],10),parseInt(m[2],10)];var s=(SHIP_TIME||"").match(/(\d+)/);if(s)return [parseInt(s[1],10),parseInt(s[1],10)];return null;}
 function shipRangeText(){var r=parseShipRange();if(!r)return SHIP_TIME||"—";return r[0]+" - "+r[1]+" days ("+fmtDateAdd(r[0])+" - "+fmtDateAdd(r[1])+")";}
 function money(n){return '₦'+Number(n||0).toLocaleString();}
-function totals(){var prod=PRICE*Math.max(1,_vTotal());var del=_curDeliveryFee;if(del===null)del=0;var grand=prod+SHIP_FEE+del;return {prod:prod,ship:SHIP_FEE,del:_curDeliveryFee,grand:grand};}
-function showOrderInfo(){var t=totals();var el=document.getElementById("orderDateTime");if(el)el.textContent=fmtNow();var s2=document.getElementById("shipRangeText2");if(s2)s2.textContent=shipRangeText();var rw=document.getElementById("realDeliveryWindow");if(rw)rw.textContent=shipRangeText();var au=document.getElementById("addressInUse");if(au)au.textContent=_curAddrTxt;var pt=document.getElementById("prodTotalText");if(pt)pt.textContent=money(t.prod);var sfLine=document.getElementById("shipFeeLine");var sf2=document.getElementById("shipFeeText2");if(sfLine&&sf2){if(SHIP_FEE>0){sfLine.style.display='inline';sf2.textContent=money(SHIP_FEE);}else{sfLine.style.display='none';}}var rf=document.getElementById("realFeeText");if(rf)rf.textContent=_curDeliveryFee===null?"Confirm on 【entity-WhatsApp¦canonical_name=WhatsApp】":(_curDeliveryFee>0?money(_curDeliveryFee):"Free");var gt=document.getElementById("grandTotalText");if(gt)gt.textContent=_curDeliveryFee===null?money(t.grand)+" + Delivery to confirm":money(t.grand);}
+function feeText(f){ if(f===null||f===undefined) return ""; if(f>0) return money(f); return "Free"; }
+function totals(){var prod=PRICE*Math.max(1,_vTotal());var del=(_curDeliveryFee===null?0:_curDeliveryFee);var grand=prod+SHIP_FEE+del;return {prod:prod,ship:SHIP_FEE,del:_curDeliveryFee,grand:grand};}
+function showOrderInfo(){var t=totals();var el=document.getElementById("orderDateTime");if(el)el.textContent=fmtNow();var s2=document.getElementById("shipRangeText2");if(s2)s2.textContent=shipRangeText();var au=document.getElementById("addressInUse");if(au)au.textContent=_curAddrTxt;var pt=document.getElementById("prodTotalText");if(pt)pt.textContent=money(t.prod);var sfLine=document.getElementById("shipFeeLine");var sf2=document.getElementById("shipFeeText2");if(sfLine&&sf2){if(SHIP_FEE>0){sfLine.style.display='inline';sf2.textContent=money(SHIP_FEE);}else{sfLine.style.display='none';}}var rf=document.getElementById("realFeeText");if(rf)rf.textContent=feeText(_curDeliveryFee);var gt=document.getElementById("grandTotalText");if(gt)gt.textContent=money(t.grand);}
 function buildDots(){var d=document.getElementById('dots');d.innerHTML='';slides.forEach(function(_,i){var s=document.createElement('span');if(i===cur)s.className='on';d.appendChild(s)});}
-function showSlide(i){if(!slides.length)return;cur=(i+slides.length)%slides.length;document.getElementById('mainImage').src=slides[cur];document.querySelectorAll('.thumb').forEach(function(t,ix){t.classList.toggle('active',ix===cur)});buildDots();resetZoom();}
+function showSlide(i){if(!slides.length)return;cur=(i+slides.length)%slides.length;document.getElementById('mainImage').src=slides[cur];document.querySelectorAll('.thumb').forEach(function(t,ix){t.classList.toggle('active',ix===cur)});buildDots();}
 function goSlide(i,e){if(e)e.stopPropagation();showSlide(i);}
 buildDots();
 var _swiped=false;
-var _zoom=1;
-function applyZoom(){var im=document.getElementById('fullImage');if(im)im.style.transform='scale('+_zoom+')';}
-function zoomIn(e){if(e)e.stopPropagation();_zoom=Math.min(4,_zoom+0.5);applyZoom();}
-function zoomOut(e){if(e)e.stopPropagation();_zoom=Math.max(1,_zoom-0.5);applyZoom();}
-function resetZoom(e){if(e)e.stopPropagation();_zoom=1;applyZoom();}
-function toggleZoom(e){if(e)e.stopPropagation();_zoom=(_zoom>1)?1:2;applyZoom();}
-function openFull(){if(_swiped){_swiped=false;return;}document.getElementById('fullImage').src=slides[cur]||document.getElementById('mainImage').src;_zoom=1;applyZoom();document.getElementById('fullscreen').classList.add('open');}
-function closeFull(){document.getElementById('fullscreen').classList.remove('open');resetZoom();}
-function fullNext(e){if(e)e.stopPropagation();showSlide(cur+1);document.getElementById('fullImage').src=slides[cur];_zoom=1;applyZoom();}
-function fullPrev(e){if(e)e.stopPropagation();showSlide(cur-1);document.getElementById('fullImage').src=slides[cur];_zoom=1;applyZoom();}
+function openFull(){if(_swiped){_swiped=false;return;}document.getElementById('fullImage').src=slides[cur]||document.getElementById('mainImage').src;document.getElementById('fullscreen').classList.add('open');}
+function closeFull(){document.getElementById('fullscreen').classList.remove('open');}
+function fullNext(e){if(e)e.stopPropagation();showSlide(cur+1);document.getElementById('fullImage').src=slides[cur];}
+function fullPrev(e){if(e)e.stopPropagation();showSlide(cur-1);document.getElementById('fullImage').src=slides[cur];}
 var mx=0;var _mw=document.querySelector('.main-wrap');if(_mw){_mw.addEventListener('touchstart',function(e){mx=e.touches[0].clientX},{passive:true});_mw.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-mx;if(dx<-50){_swiped=true;showSlide(cur+1);}if(dx>50){_swiped=true;showSlide(cur-1);}},{passive:true});}
 var sx=0;document.getElementById('fullscreen').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 document.getElementById('fullscreen').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(dx<-50)fullNext();if(dx>50)fullPrev();},{passive:true});
 window.addEventListener('scroll',function(){var b=document.getElementById('upBtn');if(b)b.style.display=window.scrollY>300?'block':'none';},{passive:true});
 function copyFullAddress(e){if(e)e.stopPropagation();var el=document.getElementById('ownerFullAddr');if(!el)return;var txt=el.innerText||el.textContent||'';var btn=document.getElementById('copyAddrBtn');function done(){if(btn){btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy Address';btn.classList.remove('copied');},1500);}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt.trim()).then(done).catch(function(){alert(txt.trim());});}else{alert(txt.trim());}}
+function toggleEditAddr(e){if(e)e.stopPropagation();var b=document.getElementById('editAddrBox');if(b)b.classList.toggle('open');}
 var _vGrid={},_vSaved={},_vSizeList=[],_vColorList=[],_vHasSize=false,_vHasColor=false,_vSimpleQty=1;
 try{_vSaved=JSON.parse(localStorage.getItem('dkm_variant')||'{}')||{};}catch(e){_vSaved={};}
 function _vGridKey(cl,sz){return (cl||'')+'||'+(sz||'');}
 function _vTotal(){var t=0;Object.keys(_vGrid).forEach(function(k){t+=_vGrid[k];});return t;}
 function _vSetGrid(cl,sz,n){_vGrid[_vGridKey(cl,sz)]=n;_vSaved[PID]=JSON.parse(JSON.stringify(_vGrid));try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}hideErrs();_vRefresh();}
-function _vRefresh(){var t=_vTotal();var tot=totals();var btn=document.getElementById('addCartBtn');if(btn){if(t>0){btn.textContent='Add Selected ('+t+') - '+money(tot.grand)+(_curDeliveryFee===null?' + Del. to confirm':'');}else{btn.textContent='Add to Cart - '+money(tot.grand);}}var parts=[];Object.keys(_vGrid).forEach(function(k){if(_vGrid[k]>0){var p=k.split('||');var lab='';if(p[0])lab+=p[0]+' ';if(p[1])lab+=(p[0]?'':'Size ')+p[1];if(!p[0]&&!p[1])lab='Item';parts.push(lab.trim()+' x'+_vGrid[k]);}});var box=document.getElementById('vSelected');if(box){if(parts.length){box.style.display='block';document.getElementById('vSelectedTxt').textContent=parts.join('  •  ');}else{box.style.display='none';}}showOrderInfo();}
+function _vRefresh(){var t=_vTotal();var tot=totals();var btn=document.getElementById('addCartBtn');if(btn){if(t>0){btn.textContent='Add Selected ('+t+') - '+money(tot.grand);}else{btn.textContent='Add to Cart - '+money(tot.grand);}}var parts=[];Object.keys(_vGrid).forEach(function(k){if(_vGrid[k]>0){var p=k.split('||');var lab='';if(p[0])lab+=p[0]+' ';if(p[1])lab+=(p[0]?'':'Size ')+p[1];if(!p[0]&&!p[1])lab='Item';parts.push(lab.trim()+' x'+_vGrid[k]);}});var box=document.getElementById('vSelected');if(box){if(parts.length){box.style.display='block';document.getElementById('vSelectedTxt').textContent=parts.join('  •  ');}else{box.style.display='none';}}showOrderInfo();}
 function hideErrs(){['sizeError','colorError','vPickErr'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});}
 function _vSimple(d){_vSimpleQty=Math.max(1,_vSimpleQty+d);var el=document.getElementById('vSimpleQty');if(el)el.textContent=_vSimpleQty;_vGrid={};_vGrid[_vGridKey('','')]=_vSimpleQty;_vRefresh();}
 function _vBuildTable(){
@@ -434,9 +454,6 @@ function initVariant(){
 if(document.getElementById('vTableWrap'))initVariant();
 function toggleMore(b){var m=document.getElementById('moreBox');var o=m.classList.toggle('open');b.textContent=o?'Show Less ↑':'Show More ↓';}
 function toggleReviews(b){var box=document.getElementById('hiddenReviews');var o=box.classList.toggle('open');b.textContent=o?'Hide reviews':'Show reviews';}
-var addrType='{{ delivery_addr_type or "pickup" }}';
-if(addrType!=='pickup' && addrType!=='owner'){addrType='pickup';}
-var _curDeliveryFee=0,_curAddrTxt='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';
 function pickAddr(t){
   if(t==='owner' && !"{{ user.address if user and user.address else '' }}".trim()){ window.location.href='/profile'; return; }
   addrType=t;
@@ -446,11 +463,11 @@ function pickAddr(t){
   updateDelivery();
 }
 function updateDelivery(){
-  var fee=null;var addrTxt='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';var isPickup=true;
+  var fee=null;var addrTxt='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';
   if(addrType==='pickup'){fee=0;}
-  else if(addrType==='owner'){var txt="{{ user.name if user else '' }} • {{ user.phone if user and user.phone else '' }} • {{ user.address if user and user.address else '' }}";var rawAddr="{{ user.address if user and user.address else '' }}{% if user.state %} {{ user.state }}{% endif %}{% if user.google_address %} {{ user.google_address }}{% endif %}";fee=deliveryFeeFor(rawAddr);addrTxt=txt;isPickup=false;}
+  else if(addrType==='owner'){var txt="{{ user.name if user else '' }} • {{ user.phone if user and user.phone else '' }} • {{ user.address if user and user.address else '' }}";var rawAddr="{{ user.address if user and user.address else '' }}{% if user.state %} {{ user.state }}{% endif %}{% if user.google_address %} {{ user.google_address }}{% endif %}";fee=deliveryFeeFor(rawAddr);addrTxt=txt;}
   _curDeliveryFee=fee;_curAddrTxt=addrTxt;
-  var ownerFee=document.getElementById('ownerFeeText');if(ownerFee){var of=deliveryFeeFor("{{ user.address if user and user.address else '' }}{% if user.state %} {{ user.state }}{% endif %}");ownerFee.textContent=of===null?"Confirm on WhatsApp":(of>0?money(of):"Free");}
+  var ownerFee=document.getElementById('ownerFeeText');if(ownerFee){var of=deliveryFeeFor("{{ user.address if user and user.address else '' }}{% if user.state %} {{ user.state }}{% endif %}");ownerFee.textContent=feeText(of);}
   var srt=document.getElementById('shipRangeText');if(srt)srt.textContent=shipRangeText();
   var sft=document.getElementById('shipFeeText');if(sft)sft.textContent=SHIP_FEE>0?money(SHIP_FEE):"";
   showOrderInfo();
@@ -476,9 +493,9 @@ function buyNowWhatsApp(){
   msg+="Selected:\n"+selectedLines().join("\n")+"\n";
   msg+="Unit Price: "+money(PRICE)+"\n";
   msg+="Products Total: "+money(t.prod)+"\n";
-  if(SHIP_FEE>0)msg+="Shipment Fee (Admin): "+money(SHIP_FEE)+"\n";
-  msg+="Delivery Fee (by Address): "+(_curDeliveryFee===null?"Confirm on WhatsApp":(_curDeliveryFee>0?money(_curDeliveryFee):"Free"))+"\n";
-  msg+="Grand Total: "+money(t.grand)+(_curDeliveryFee===null?" + Delivery to confirm":"")+"\n";
+  if(SHIP_FEE>0)msg+="Shipment Fee: "+money(SHIP_FEE)+"\n";
+  var df=feeText(_curDeliveryFee);if(df)msg+="Delivery Fee: "+df+"\n";
+  msg+="Grand Total: "+money(t.grand)+"\n";
   msg+="Order Date: "+fmtNow()+"\n";
   msg+="Shipment / Delivery: "+shipRangeText()+"\n";
   msg+="Address: "+_curAddrTxt+"\n";

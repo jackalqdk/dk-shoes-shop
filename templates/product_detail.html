@@ -338,11 +338,8 @@ body.dark-mode .edit-box input,body.dark-mode .edit-box select{background:#2a2a2
 var slides=[];document.querySelectorAll('.thumb').forEach(function(t){slides.push(t.src)});
 var cur=0;
 var SHIP_FEE={{ product.shipment_fee or 0 }};
-var SHIP_TIME="{{ product.shipping_time or product.delivery_time or '' }}";
-var PRICE={{ product.price or 0 }};
-var PID={{ product.id }};
-var PNAME="{{ product.name }}";
-var PBRAND="{{ product.brand or '' }}";
+var addrType=localStorage.getItem('dkm_addr_type') || '{{ delivery_addr_type or "pickup" }}';
+if(addrType!=='pickup' && addrType!=='owner'){addrType='pickup';}
 var PIMG=document.getElementById('mainImage')?document.getElementById('mainImage').src:'';
 var STOCK_NUM={% if product.stock is not none and product.stock != '' %}{{ product.stock|int }}{% else %}-1{% endif %};
 /* Delivery fee comes from the address saved in Profile. This is the saved value, if your Profile saves it under delivery_fee / address_fee / fee */
@@ -444,6 +441,7 @@ function toggleReviews(b){var box=document.getElementById('hiddenReviews');var o
 function pickAddr(t){
   if(t==='owner' && !"{{ user.address if user and user.address else '' }}".trim()){ window.location.href='/profile'; return; }
   addrType=t;
+  try{localStorage.setItem('dkm_addr_type',t);}catch(e){}
   document.getElementById('optPickup').classList.toggle('sel',t==='pickup');
   document.getElementById('optOwner').classList.toggle('sel',t==='owner');
   document.querySelectorAll('input[name="addr_type"]').forEach(function(r,i){r.checked=(['pickup','owner'][i]===t)});
@@ -513,7 +511,7 @@ function addSelected(){
 }
 document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';var hw=document.querySelector('.head-wish');if(hw){hw.classList.toggle('on',on);hw.textContent=on?'♥':'♡';}});});
 function shareProduct(){var u=window.location.href;if(navigator.share){navigator.share({title:"{{ product.name }} - Dan Kabo Mart",url:u});}else{navigator.clipboard.writeText(u);alert("Link copied!");}}
-if(addrType==='owner' && "{{ user.address if user and user.address else '' }}".trim()){pickAddr('owner');}else{addrType='pickup';updateDelivery();}
+if(addrType==='owner' && "{{ user.address if user and user.address else '' }}".trim()){pickAddr('owner');}else if(addrType==='owner'){addrType='pickup';try{localStorage.setItem('dkm_addr_type','pickup');}catch(e){}updateDelivery();}else{updateDelivery();}
 </script>
 </body>
 </html>

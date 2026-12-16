@@ -56,8 +56,14 @@ body{background:#fff;padding-bottom:135px}
 .show-reviews{color:#f68b1e;font-size:12px;font-weight:700;background:none;border:none;cursor:pointer;text-align:left;padding:0}
 .hidden-reviews{display:none;margin-top:8px}
 .hidden-reviews.open{display:block}
-.review{border-bottom:1px solid #eee;padding:8px 0;font-size:12px}
-.review-name{font-size:11px;color:#777;margin-top:2px}
+.review{display:flex;gap:9px;border-bottom:1px solid #eee;padding:10px 0;font-size:12px}
+.review-pic{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#f1f1f1;flex-shrink:0;border:1px solid #eee}
+.review-initial{width:38px;height:38px;border-radius:50%;background:#f68b1e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0}
+.review-body{flex:1;min-width:0}
+.review-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.review-name{font-size:12px;font-weight:800}
+.review-date{font-size:11px;color:#777}
+.review-comment{margin-top:3px;line-height:1.5}
 .addr-opt{border:1.5px solid #ddd;border-radius:10px;padding:9px;margin-top:7px;cursor:pointer}
 .addr-opt.sel{border-color:#f68b1e;background:#fff8f0}
 .addr-opt input{margin-right:6px}
@@ -65,6 +71,7 @@ body{background:#fff;padding-bottom:135px}
 .addr-full b{color:#111}
 .copy-btn{background:#fff;border:1.5px solid #f68b1e;color:#f68b1e;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;margin-top:6px}
 .copy-btn.copied{background:#f68b1e;color:#fff}
+.edit-addr-btn{background:#111;color:#fff;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;margin-top:6px;display:inline-block;text-decoration:none}
 .fee-line{font-size:12px;font-weight:800;margin-top:4px}
 .fee-line span{color:#f68b1e}
 .car-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
@@ -90,12 +97,16 @@ body{background:#fff;padding-bottom:135px}
 .bottom-nav a.active{color:#f68b1e;font-weight:800;background:#fef3e9}
 .bottom-nav span{display:flex;justify-content:center;line-height:1;margin-bottom:2px}
 .bottom-nav span svg{width:22px;height:22px}
-.full{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;display:none;align-items:center;justify-content:center}
+.full{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;display:none;align-items:center;justify-content:center}
 .full.open{display:flex}
-.full-box{position:relative;width:90%;max-width:420px;background:#000;border-radius:12px;overflow:hidden}
-.full-box img{width:100%;max-height:70vh;object-fit:contain;display:block;touch-action:pinch-zoom}
+.full-box{position:relative;width:94%;max-width:480px;background:#000;border-radius:12px;overflow:hidden}
+.full-img-wrap{overflow:auto;max-height:72vh;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y pinch-zoom}
+.full-box img{width:100%;max-height:72vh;object-fit:contain;display:block;touch-action:pinch-zoom;transform-origin:center center;transition:transform .15s}
 .close-full{position:absolute;top:8px;right:8px;color:#fff;font-size:20px;background:rgba(255,255,255,.3);width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;z-index:10}
 .full-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.3);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;z-index:10}
+.zoom-bar{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:10}
+.zoom-bar button{background:#fff;color:#111;border:none;width:36px;height:36px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
+.zoom-hint{position:absolute;top:8px;left:10px;color:#fff;font-size:11px;background:rgba(0,0,0,.4);padding:4px 8px;border-radius:12px}
 .v-selected{background:#fef3e9;border:1px solid #f68b1e;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;color:#111;margin-top:10px;display:none}
 .v-selected span{color:#f68b1e}
 .v-list{margin-top:8px}
@@ -120,8 +131,8 @@ body{background:#fff;padding-bottom:135px}
 <style>
 body.dark-mode{background:#111 !important;color:#fff !important}
 body.dark-mode .header,body.dark-mode .reviews,body.dark-mode .sticky,body.dark-mode .bottom-nav{background:#1c1c1c !important;color:#fff !important}
-body.dark-mode .prod-name,body.dark-mode .price,body.dark-mode .v-size-name,body.dark-mode .v-color-head,body.dark-mode .sec-title,body.dark-mode .box b,body.dark-mode .box .head,body.dark-mode .seller-box b,body.dark-mode .addr-full b{color:#fff !important}
-body.dark-mode .desc,body.dark-mode .rating-count,body.dark-mode .v-size-price,body.dark-mode .review-name{color:#bbb !important}
+body.dark-mode .prod-name,body.dark-mode .price,body.dark-mode .v-size-name,body.dark-mode .v-color-head,body.dark-mode .sec-title,body.dark-mode .box b,body.dark-mode .box .head,body.dark-mode .seller-box b,body.dark-mode .addr-full b,body.dark-mode .review-name{color:#fff !important}
+body.dark-mode .desc,body.dark-mode .rating-count,body.dark-mode .v-size-price,body.dark-mode .review-date{color:#bbb !important}
 body.dark-mode .old-price,body.dark-mode .search input::placeholder{color:#aaa !important}
 body.dark-mode .more-box{background:#2a2a2a !important;color:#fff !important}
 body.dark-mode .box{background:#1c1c1c !important;color:#fff !important}
@@ -150,6 +161,7 @@ body.dark-mode .head-wish{background:#1c1c1c !important;color:#ffb266 !important
 body.dark-mode .head-wish.on{background:#f68b1e !important;color:#fff !important}
 body.dark-mode .fee-line span{color:#ffb266 !important}
 body.dark-mode .buy-now{background:#333 !important;color:#fff !important}
+body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 </style>
 <script>if(localStorage.getItem('dkm_dark')==='1'){document.documentElement.classList.add('dark-mode');}</script>
 </head>
@@ -232,7 +244,17 @@ body.dark-mode .buy-now{background:#333 !important;color:#fff !important}
 <div class="reviews">
 <button type="button" class="show-reviews" onclick="toggleReviews(this)">Show reviews</button>
 <div class="hidden-reviews" id="hiddenReviews">
-{% if reviews %}{% for r in reviews %}<div class="review"><b style="color:#f68b1e">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</b>{% if r.comment %} - {{ r.comment }}{% endif %}{% if r.user_name or r.created_at %}<div class="review-name">{% if r.user_name %}{{ r.user_name }}{% endif %}{% if r.created_at %} • {{ r.created_at }}{% endif %}</div>{% endif %}</div>{% endfor %}
+{% if reviews %}{% for r in reviews %}
+<div class="review">
+{% set _pic = r.profile_pic or r.user_pic or r.avatar or r.image or r.photo %}
+{% set _name = r.user_name or r.name or r.username or r.customer_name or 'Customer' %}
+{% if _pic %}<img src="{% if _pic.startswith('http') %}{{ _pic }}{% elif _pic.startswith('/static/') %}{{ _pic }}{% else %}{{ url_for('static', filename='images/' + _pic) }}{% endif %}" class="review-pic" alt="{{ _name }}">{% else %}<div class="review-initial">{{ _name[0]|upper }}</div>{% endif %}
+<div class="review-body">
+<div class="review-top"><span class="review-name">{{ _name }}</span><span class="rating-stars" style="font-size:12px">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</span>{% if r.created_at %}<span class="review-date">{{ r.created_at }}</span>{% endif %}</div>
+{% if r.comment %}<div class="review-comment">{{ r.comment }}</div>{% endif %}
+</div>
+</div>
+{% endfor %}
 {% else %}<p style="font-size:12px;color:#777">Not yet — no reviews posted.</p>{% endif %}
 <p style="font-size:11px;color:#888;margin-top:10px">Reviews are posted only after delivery, in the Orders page, by customers who bought this product. You cannot post a review here.</p>
 </div>
@@ -240,15 +262,15 @@ body.dark-mode .buy-now{background:#333 !important;color:#fff !important}
 <div class="box">
 <b class="head">Shipment &amp; Service</b><br>
 <b>Shipment / Delivery:</b> <span id="shipRangeText">{% if product.shipping_time %}{{ product.shipping_time }}{% elif product.delivery_time %}{{ product.delivery_time }}{% else %}—{% endif %}</span><br>
-<b>Shipment Fee (from Admin):</b> <span id="shipFeeText">{% if product.shipment_fee and product.shipment_fee|float > 0 %}₦{{ "{:,.0f}".format(product.shipment_fee|float) }}{% else %}Not posted - Free{% endif %}</span><br>
+{% if product.shipment_fee and product.shipment_fee|float > 0 %}<b>Shipment Fee (from Admin):</b> <span id="shipFeeText">₦{{ "{:,.0f}".format(product.shipment_fee|float) }}</span><br>{% endif %}
 <span style="font-size:11px;color:#777">Shipment fee is only what admin posted. Delivery fee below is by your selected address.</span>
 </div>
 <div class="box">
 <b class="head">Delivery Fee &amp; Address</b>
 <div class="addr-opt sel" id="optPickup" onclick="pickAddr('pickup')">
-<input type="radio" name="addr_type" checked> <b>Pickup Station — FREE Delivery</b>
+<input type="radio" name="addr_type" checked> <b>Pickup Station</b>
 <div class="addr-full"><b>Name:</b> Dan Kabo Mart Pickup Station<br><b>Phone:</b> 0907 248 8838<br><b>Address:</b> Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br><b>State:</b> Kano • <b>LGA:</b> Kano Municipal<br><b>Open:</b> 2pm - 11pm • Online: 24/7</div>
-<div class="fee-line"><b>Delivery Fee:</b> <span>Free</span></div>
+<div class="fee-line"><b>Pickup:</b> <span>Free</span></div>
 </div>
 <div class="addr-opt" id="optOwner" onclick="pickAddr('owner')">
 <input type="radio" name="addr_type"> <b>My Address</b>
@@ -257,18 +279,19 @@ body.dark-mode .buy-now{background:#333 !important;color:#fff !important}
 {% if user.google_address or user.address_source == 'google' %}
 <button type="button" class="copy-btn" id="copyAddrBtn" onclick="copyFullAddress(event)">Copy Address</button>
 {% endif %}
+<a href="/profile" class="edit-addr-btn" onclick="event.stopPropagation()">Edit Address</a>
 <div class="fee-line"><b>Delivery Fee:</b> <span id="ownerFeeText">—</span></div>
 {% else %}
-<div class="addr-full">No address saved — <a href="/profile" style="color:#f68b1e;font-weight:700">Add in Account</a></div>
+<div class="addr-full">No address saved</div>
+<a href="/profile" class="edit-addr-btn" onclick="event.stopPropagation()">Add Address</a>
 {% endif %}
 </div>
-<div id="deliveryDetails" style="margin-top:8px"></div>
 </div>
-<div class="box" id="orderInfoBox"><b class="head">Order Date &amp; Time</b><br><span id="orderDateTime">—</span><br><b class="head">Shipment / Delivery:</b> <span id="shipRangeText2">—</span><br><b class="head">Real Delivery Window:</b> <span id="realDeliveryWindow">—</span><br><b class="head">Address in use:</b> <span id="addressInUse">Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838</span><br><b class="head">Products Total:</b> <span id="prodTotalText">—</span><br><b class="head">Shipment Fee (Admin):</b> <span id="shipFeeText2">—</span><br><b class="head">Delivery Fee (by Address):</b> <span id="realFeeText">Free</span><br><b class="head">Grand Total:</b> <span id="grandTotalText">—</span><br><span style="font-size:11px;color:#777">Open: 2pm - 11pm • Online: 24/7 • No same-day promise. Date is calculated from today + shipment days in this product.</span></div>
-<div class="box"><b class="head">Return Policy</b><br>Return within 7 days if the product is not as described.<br>Product must be unused and in original packing.<br>Contact seller on WhatsApp 0907 248 8838 before returning.</div>
+<div class="box" id="orderInfoBox"><b class="head">Order / Delivery Details</b><br><b>Order Date:</b> <span id="orderDateTime">—</span><br><b>Shipment / Delivery:</b> <span id="shipRangeText2">—</span><br><b>Real Delivery Window:</b> <span id="realDeliveryWindow">—</span><br><b>Address in use:</b> <span id="addressInUse">Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838</span><br><b>Products Total:</b> <span id="prodTotalText">—</span><br><span id="shipFeeLine" style="display:none"><b>Shipment Fee (Admin):</b> <span id="shipFeeText2"></span><br></span><b>Delivery Fee (by Address):</b> <span id="realFeeText">Free</span><br><b>Grand Total:</b> <span id="grandTotalText">—</span><br><span style="font-size:11px;color:#777">Open: 2pm - 11pm • Online: 24/7 • No same-day promise. Date is calculated from today + shipment days in this product.</span></div>
+<div class="box"><b class="head">Return Policy</b><br>Return within 7 days if the product is not as described.<br>Product must be unused and in original packing.<br>Contact seller on 【entity-WhatsApp¦canonical_name=WhatsApp】 0907 248 8838 before returning.</div>
 <div class="seller-grid">
 <div class="seller-box"><b>Dan Kabo Mart — Seller</b><br>Thank you for shopping with us.<br>We pack your order with care.<br>Zoo Road, Amana Plaza, Kano.</div>
-<div class="seller-box"><b>Help &amp; Orders</b><br>WhatsApp: 0907 248 8838<br>Open: 2pm - 11pm • Online: 24/7<br>Your order is confirmed on WhatsApp.</div>
+<div class="seller-box"><b>Help &amp; Orders</b><br>【entity-WhatsApp¦canonical_name=WhatsApp】: 0907 248 8838<br>Open: 2pm - 11pm • Online: 24/7<br>Your order is confirmed on 【entity-WhatsApp¦canonical_name=WhatsApp】.</div>
 </div>
 {% if related %}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Matched Products</h3><a href="/shop?category={{ product.category }}" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
@@ -286,10 +309,12 @@ body.dark-mode .buy-now{background:#333 !important;color:#fff !important}
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="full" id="fullscreen" onclick="if(event.target===this)closeFull()">
 <div class="full-box">
+<span class="zoom-hint">Tap image 2x to zoom • Pinch to zoom • + / - below</span>
 <button class="close-full" onclick="closeFull()">✕</button>
 <button class="full-nav" style="left:8px" onclick="fullPrev(event)">‹</button>
-<img id="fullImage" src="">
+<div class="full-img-wrap"><img id="fullImage" src="" ondblclick="toggleZoom(event)"></div>
 <button class="full-nav" style="right:8px" onclick="fullNext(event)">›</button>
+<div class="zoom-bar"><button type="button" onclick="zoomOut(event)">-</button><button type="button" onclick="resetZoom(event)">1x</button><button type="button" onclick="zoomIn(event)">+</button></div>
 </div>
 </div>
 <div class="sticky">
@@ -329,16 +354,22 @@ function parseShipRange(){var m=(SHIP_TIME||"").match(/(\d+)\s*-\s*(\d+)/);if(m)
 function shipRangeText(){var r=parseShipRange();if(!r)return SHIP_TIME||"—";return r[0]+" - "+r[1]+" days ("+fmtDateAdd(r[0])+" - "+fmtDateAdd(r[1])+")";}
 function money(n){return '₦'+Number(n||0).toLocaleString();}
 function totals(){var prod=PRICE*Math.max(1,_vTotal());var del=_curDeliveryFee;if(del===null)del=0;var grand=prod+SHIP_FEE+del;return {prod:prod,ship:SHIP_FEE,del:_curDeliveryFee,grand:grand};}
-function showOrderInfo(){var t=totals();var el=document.getElementById("orderDateTime");if(el)el.textContent=fmtNow();var s2=document.getElementById("shipRangeText2");if(s2)s2.textContent=shipRangeText();var rw=document.getElementById("realDeliveryWindow");if(rw)rw.textContent=shipRangeText();var au=document.getElementById("addressInUse");if(au)au.textContent=_curAddrTxt;var pt=document.getElementById("prodTotalText");if(pt)pt.textContent=money(t.prod);var sf2=document.getElementById("shipFeeText2");if(sf2)sf2.textContent=t.ship>0?money(t.ship):"Not posted - Free";var rf=document.getElementById("realFeeText");if(rf)rf.textContent=_curDeliveryFee===null?"Confirm on WhatsApp":(_curDeliveryFee>0?money(_curDeliveryFee):"Free");var gt=document.getElementById("grandTotalText");if(gt)gt.textContent=_curDeliveryFee===null?money(t.grand)+" + Delivery to confirm":money(t.grand);}
+function showOrderInfo(){var t=totals();var el=document.getElementById("orderDateTime");if(el)el.textContent=fmtNow();var s2=document.getElementById("shipRangeText2");if(s2)s2.textContent=shipRangeText();var rw=document.getElementById("realDeliveryWindow");if(rw)rw.textContent=shipRangeText();var au=document.getElementById("addressInUse");if(au)au.textContent=_curAddrTxt;var pt=document.getElementById("prodTotalText");if(pt)pt.textContent=money(t.prod);var sfLine=document.getElementById("shipFeeLine");var sf2=document.getElementById("shipFeeText2");if(sfLine&&sf2){if(SHIP_FEE>0){sfLine.style.display='inline';sf2.textContent=money(SHIP_FEE);}else{sfLine.style.display='none';}}var rf=document.getElementById("realFeeText");if(rf)rf.textContent=_curDeliveryFee===null?"Confirm on 【entity-WhatsApp¦canonical_name=WhatsApp】":(_curDeliveryFee>0?money(_curDeliveryFee):"Free");var gt=document.getElementById("grandTotalText");if(gt)gt.textContent=_curDeliveryFee===null?money(t.grand)+" + Delivery to confirm":money(t.grand);}
 function buildDots(){var d=document.getElementById('dots');d.innerHTML='';slides.forEach(function(_,i){var s=document.createElement('span');if(i===cur)s.className='on';d.appendChild(s)});}
-function showSlide(i){if(!slides.length)return;cur=(i+slides.length)%slides.length;document.getElementById('mainImage').src=slides[cur];document.querySelectorAll('.thumb').forEach(function(t,ix){t.classList.toggle('active',ix===cur)});buildDots();}
+function showSlide(i){if(!slides.length)return;cur=(i+slides.length)%slides.length;document.getElementById('mainImage').src=slides[cur];document.querySelectorAll('.thumb').forEach(function(t,ix){t.classList.toggle('active',ix===cur)});buildDots();resetZoom();}
 function goSlide(i,e){if(e)e.stopPropagation();showSlide(i);}
 buildDots();
 var _swiped=false;
-function openFull(){if(_swiped){_swiped=false;return;}document.getElementById('fullImage').src=slides[cur]||document.getElementById('mainImage').src;document.getElementById('fullscreen').classList.add('open');}
-function closeFull(){document.getElementById('fullscreen').classList.remove('open');}
-function fullNext(e){if(e)e.stopPropagation();showSlide(cur+1);document.getElementById('fullImage').src=slides[cur];}
-function fullPrev(e){if(e)e.stopPropagation();showSlide(cur-1);document.getElementById('fullImage').src=slides[cur];}
+var _zoom=1;
+function applyZoom(){var im=document.getElementById('fullImage');if(im)im.style.transform='scale('+_zoom+')';}
+function zoomIn(e){if(e)e.stopPropagation();_zoom=Math.min(4,_zoom+0.5);applyZoom();}
+function zoomOut(e){if(e)e.stopPropagation();_zoom=Math.max(1,_zoom-0.5);applyZoom();}
+function resetZoom(e){if(e)e.stopPropagation();_zoom=1;applyZoom();}
+function toggleZoom(e){if(e)e.stopPropagation();_zoom=(_zoom>1)?1:2;applyZoom();}
+function openFull(){if(_swiped){_swiped=false;return;}document.getElementById('fullImage').src=slides[cur]||document.getElementById('mainImage').src;_zoom=1;applyZoom();document.getElementById('fullscreen').classList.add('open');}
+function closeFull(){document.getElementById('fullscreen').classList.remove('open');resetZoom();}
+function fullNext(e){if(e)e.stopPropagation();showSlide(cur+1);document.getElementById('fullImage').src=slides[cur];_zoom=1;applyZoom();}
+function fullPrev(e){if(e)e.stopPropagation();showSlide(cur-1);document.getElementById('fullImage').src=slides[cur];_zoom=1;applyZoom();}
 var mx=0;var _mw=document.querySelector('.main-wrap');if(_mw){_mw.addEventListener('touchstart',function(e){mx=e.touches[0].clientX},{passive:true});_mw.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-mx;if(dx<-50){_swiped=true;showSlide(cur+1);}if(dx>50){_swiped=true;showSlide(cur-1);}},{passive:true});}
 var sx=0;document.getElementById('fullscreen').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 document.getElementById('fullscreen').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(dx<-50)fullNext();if(dx>50)fullPrev();},{passive:true});
@@ -407,7 +438,7 @@ var addrType='{{ delivery_addr_type or "pickup" }}';
 if(addrType!=='pickup' && addrType!=='owner'){addrType='pickup';}
 var _curDeliveryFee=0,_curAddrTxt='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';
 function pickAddr(t){
-  if(t==='owner' && !"{{ user.address if user and user.address else '' }}".trim()){ alert('No address saved. Add your address in Account first.'); window.location.href='/profile'; return; }
+  if(t==='owner' && !"{{ user.address if user and user.address else '' }}".trim()){ window.location.href='/profile'; return; }
   addrType=t;
   document.getElementById('optPickup').classList.toggle('sel',t==='pickup');
   document.getElementById('optOwner').classList.toggle('sel',t==='owner');
@@ -415,19 +446,13 @@ function pickAddr(t){
   updateDelivery();
 }
 function updateDelivery(){
-  var d=document.getElementById('deliveryDetails');if(!d)return;
   var fee=null;var addrTxt='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';var isPickup=true;
   if(addrType==='pickup'){fee=0;}
   else if(addrType==='owner'){var txt="{{ user.name if user else '' }} • {{ user.phone if user and user.phone else '' }} • {{ user.address if user and user.address else '' }}";var rawAddr="{{ user.address if user and user.address else '' }}{% if user.state %} {{ user.state }}{% endif %}{% if user.google_address %} {{ user.google_address }}{% endif %}";fee=deliveryFeeFor(rawAddr);addrTxt=txt;isPickup=false;}
   _curDeliveryFee=fee;_curAddrTxt=addrTxt;
-  var t=totals();
-  var delTxt=fee===null?"Confirm on WhatsApp":(fee>0?money(fee):"Free");
-  var shipTxt=SHIP_FEE>0?money(SHIP_FEE):"Not posted - Free";
   var ownerFee=document.getElementById('ownerFeeText');if(ownerFee){var of=deliveryFeeFor("{{ user.address if user and user.address else '' }}{% if user.state %} {{ user.state }}{% endif %}");ownerFee.textContent=of===null?"Confirm on WhatsApp":(of>0?money(of):"Free");}
-  if(isPickup){d.innerHTML='<b>Delivery Details:</b><br><b>Order Date:</b> '+fmtNow()+'<br><b>Shipment / Delivery:</b> '+shipRangeText()+'<br><b>Address:</b> Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838<br><b>Products Total:</b> '+money(t.prod)+'<br><b>Shipment Fee (Admin):</b> '+shipTxt+'<br><b>Delivery Fee (by Address):</b> '+delTxt+'<br><b>Grand Total:</b> '+money(t.grand);}
-  else{d.innerHTML='<b>Delivery Details:</b><br><b>Order Date:</b> '+fmtNow()+'<br><b>Shipment / Delivery:</b> '+shipRangeText()+'<br><b>Address:</b> My Address — '+addrTxt+'<br><b>Products Total:</b> '+money(t.prod)+'<br><b>Shipment Fee (Admin):</b> '+shipTxt+'<br><b>Delivery Fee (by Address):</b> '+delTxt+'<br><b>Grand Total:</b> '+(fee===null?money(t.grand)+' + Delivery to confirm':money(t.grand));}
   var srt=document.getElementById('shipRangeText');if(srt)srt.textContent=shipRangeText();
-  var sft=document.getElementById('shipFeeText');if(sft)sft.textContent=shipTxt;
+  var sft=document.getElementById('shipFeeText');if(sft)sft.textContent=SHIP_FEE>0?money(SHIP_FEE):"";
   showOrderInfo();
 }
 function selectedLines(){
@@ -451,7 +476,7 @@ function buyNowWhatsApp(){
   msg+="Selected:\n"+selectedLines().join("\n")+"\n";
   msg+="Unit Price: "+money(PRICE)+"\n";
   msg+="Products Total: "+money(t.prod)+"\n";
-  msg+="Shipment Fee (Admin): "+(SHIP_FEE>0?money(SHIP_FEE):"Not posted - Free")+"\n";
+  if(SHIP_FEE>0)msg+="Shipment Fee (Admin): "+money(SHIP_FEE)+"\n";
   msg+="Delivery Fee (by Address): "+(_curDeliveryFee===null?"Confirm on WhatsApp":(_curDeliveryFee>0?money(_curDeliveryFee):"Free"))+"\n";
   msg+="Grand Total: "+money(t.grand)+(_curDeliveryFee===null?" + Delivery to confirm":"")+"\n";
   msg+="Order Date: "+fmtNow()+"\n";

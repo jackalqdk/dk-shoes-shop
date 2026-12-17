@@ -7,12 +7,15 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f1f1f2;padding-bottom:90px}
-body.dark-mode{background:#111}
+body.dark-mode{background:#111;color:#fff}
 body.dark-mode .card{background:#1c1c1c;color:#fff}
 body.dark-mode .row{border-color:#333}
 body.dark-mode .row small{color:#aaa}
 body.dark-mode .header{background:#1c1c1c}
 body.dark-mode .header a,body.dark-mode .header span{color:#fff}
+body.dark-mode .topbar{background:#111;border-color:#222}
+body.dark-mode .topbar .dan{color:#fff}
+body.dark-mode select{background:#222;color:#fff;border-color:#444}
 .topbar{background:#fff;color:#111;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px;border-bottom:1px solid #eee}
 .topbar .dan{color:#111}
 .topbar .kabo{color:#f68b1e}
@@ -38,11 +41,13 @@ select:disabled{color:#999;background:#f5f5f5}
 .switch.on::after{left:25px}
 .btn{width:100%;padding:13px;border:none;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;margin-top:8px}
 .btn-orange{background:#f68b1e;color:white}
-.btn-white{background:white;color:#333;border:1px solid #ddd}
 .btn-red{background:#fff0f0;color:#ff3b30;border:1px solid #ffcaca}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:5px 0 7px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+body.dark-mode .bottom-nav{background:#1c1c1c;border-color:#222}
+body.dark-mode .bottom-nav a{color:#aaa}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:10px;flex:1;padding:3px 0;border-radius:12px}
 .bottom-nav a.active{color:#f68b1e;font-weight:800;background:#fef3e9}
+body.dark-mode .bottom-nav a.active{background:#2a1a0a}
 .bottom-nav span{display:flex;justify-content:center;line-height:1;margin-bottom:2px}
 .bottom-nav span svg{width:22px;height:22px}
 .note{font-size:11px;color:#888;text-align:center;margin-top:10px;line-height:1.6}
@@ -60,17 +65,8 @@ select:disabled{color:#999;background:#f5f5f5}
 <h3>App Settings</h3>
 <div class="row"><div><b>Language</b><small>English only for now</small></div><select id="lang"><option value="en">English</option><option value="ha" disabled>Hausa - Coming soon</option></select></div>
 <div class="row"><div><b>Notifications</b><small>Order updates, Deals, Flash Sales</small></div><div class="switch on" id="notifSwitch" onclick="toggleSwitch(this,'notif')"></div></div>
-<div class="row"><div><b>Dark Mode</b><small>Dark background for all pages in Settings</small></div><div class="switch" id="darkSwitch" onclick="toggleSwitch(this,'dark')"></div></div>
+<div class="row"><div><b>Dark Mode</b><small>Dark for ALL pages - Home, Shop, Cart, Account, Product</small></div><div class="switch" id="darkSwitch" onclick="toggleSwitch(this,'dark')"></div></div>
 <div class="row"><div><b>Clear Recently Viewed</b><small>Deletes only Recently Viewed, not login</small></div><a href="#" onclick="clearHistory();return false;">Clear</a></div>
-</div>
-<div class="card">
-<h3>Support</h3>
-<div class="row"><div><b>Help & FAQ</b><small>Delivery, Payment, Returns</small></div><a href="/contact">Open →</a></div>
-<div class="row"><div><b>About Dan Kabo Mart</b><small>Our story</small></div><a href="/about">Open →</a></div>
-<div class="row"><div><b>Terms</b><small>Rules</small></div><a href="/terms">Open →</a></div>
-<div class="row"><div><b>Privacy</b><small>Privacy Policy</small></div><a href="/privacy">Open →</a></div>
-<div class="row"><div><b>Contact Us</b><small>WhatsApp, Call, Visit Shop</small></div><a href="/contact">Open →</a></div>
-<div class="row"><div><b>Send Feedback</b><small>Tell us how we are doing on WhatsApp</small></div><a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20Feedback%3A%20" target="_blank">Send →</a></div>
 </div>
 <div class="card">
 <h3>More</h3>
@@ -90,6 +86,7 @@ select:disabled{color:#999;background:#f5f5f5}
 <a href="/account" class="active"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span>Account</a>
 </nav>
 <script>
+if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mode'); }
 function toggleSwitch(el,key){
   var on=el.classList.toggle('on');
   localStorage.setItem('dkm_'+key, on?'1':'0');
@@ -107,7 +104,7 @@ function deleteAccount(){
   window.location.href='https://wa.me/2349072488838?text='+encodeURIComponent('Hello Dan Kabo Mart, I want to delete my account. My phone is: ');
 }
 if(localStorage.getItem('dkm_notif')==='0') document.getElementById('notifSwitch').classList.remove('on');
-if(localStorage.getItem('dkm_dark')==='1'){ document.getElementById('darkSwitch').classList.add('on'); document.body.classList.add('dark-mode'); }
+if(localStorage.getItem('dkm_dark')==='1') document.getElementById('darkSwitch').classList.add('on');
 </script>
 </body>
 </html>

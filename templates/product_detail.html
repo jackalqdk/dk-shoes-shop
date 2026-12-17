@@ -161,6 +161,19 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1'){document.body.classList.add('dark-mode');}</script>
+{% macro img_url(u) -%}
+{%- if not u -%}https://via.placeholder.com/500
+{%- elif u.startswith('http') or u.startswith('//') -%}{{ u }}
+{%- elif u.startswith('/static/') -%}{{ u }}
+{%- elif u.startswith('static/') -%}/{{ u }}
+{%- elif u.startswith('images/') -%}/static/{{ u }}
+{%- elif '/' in u -%}/static/images/{{ u.split('/')[-1] }}
+{%- else -%}/static/images/{{ u }}{%- endif -%}
+{%- endmacro %}
+{% set _all = [] %}
+{% if product.image %}{% set _ = _all.append(product.image) %}{% endif %}
+{% if product.extra_images %}{% for im in product.extra_images %}{% set _u = im.image_url if im.image_url is defined and im.image_url else (im.image if im.image is defined and im.image else im) %}{% if _u and _u not in _all %}{% set _ = _all.append(_u) %}{% endif %}{% endfor %}{% endif %}
+{% if product.images %}{% for im in product.images %}{% set _u = im.image_url if im.image_url is defined and im.image_url else (im.image if im.image is defined and im.image else im) %}{% if _u and _u not in _all %}{% set _ = _all.append(_u) %}{% endif %}{% endfor %}{% endif %}
 <header class="header">
 <a href="javascript:history.back()" class="back">←</a>
 <form action="/shop" method="GET" class="search" style="flex:1">
@@ -171,17 +184,14 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 </header>
 <div class="container">
 <div class="main-wrap" onclick="openFull()">
-<img id="mainImage" src="{% if product.image and product.image.startswith('http') %}{{ product.image }}{% elif product.image and product.image.startswith('/static/') %}{{ product.image }}{% elif product.image %}{{ url_for('static', filename='images/' + product.image) }}{% else %}https://via.placeholder.com/500{% endif %}" alt="{{ product.name }}">
+<img id="mainImage" src="{{ img_url(_all[0] if _all else '') }}" alt="{{ product.name }}" onerror="this.src='https://via.placeholder.com/500'">
 <span class="badge">DAN KABO MART</span>
 {% if product.stock is not none and product.stock != '' and product.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}
 <div class="dots" id="dots"></div>
 </div>
 <div class="thumbs" id="thumbs">
-{% set _all = [] %}
-{% if product.image %}{% set _ = _all.append(product.image) %}{% endif %}
-{% if product.extra_images %}{% for im in product.extra_images %}{% if im.image_url %}{% set _ = _all.append(im.image_url) %}{% endif %}{% endfor %}{% endif %}
 {% for u in _all %}
-<img src="{% if u.startswith('http') %}{{ u }}{% elif u.startswith('/static/') %}{{ u }}{% else %}{{ url_for('static', filename='images/' + u) }}{% endif %}" class="thumb {% if loop.first %}active{% endif %}" onclick="goSlide({{ loop.index0 }}, event)">
+<img src="{{ img_url(u) }}" class="thumb {% if loop.first %}active{% endif %}" onclick="goSlide({{ loop.index0 }}, event)" onerror="this.style.display='none'">
 {% endfor %}
 </div>
 <h1 class="prod-name">{{ product.name }}</h1>
@@ -242,7 +252,7 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 <div class="review">
 {% set _pic = r.profile_pic or r.user_pic or r.avatar or r.image or r.photo %}
 {% set _name = r.user_name or r.name or r.username or r.customer_name or 'Customer' %}
-{% if _pic %}<img src="{% if _pic.startswith('http') %}{{ _pic }}{% elif _pic.startswith('/static/') %}{{ _pic }}{% else %}{{ url_for('static', filename='images/' + _pic) }}{% endif %}" class="review-pic" alt="{{ _name }}">{% else %}<div class="review-initial">{{ _name[0]|upper }}</div>{% endif %}
+{% if _pic %}<img src="{{ img_url(_pic) }}" class="review-pic" alt="{{ _name }}" onerror="this.style.display='none'">{% else %}<div class="review-initial">{{ _name[0]|upper }}</div>{% endif %}
 <div class="review-body">
 <div class="review-top"><span class="review-name">{{ _name }}</span><span class="rating-stars" style="font-size:12px">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</span>{% if r.created_at %}<span class="review-date">{{ r.created_at }}</span>{% endif %}</div>
 {% if r.comment %}<div class="review-comment">{{ r.comment }}</div>{% endif %}
@@ -270,13 +280,13 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 {% if related %}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Matched Products</h3><a href="/shop?category={{ product.category }}" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
 <div class="car-row" id="matchedRow">
-{% for p in related %}<a href="/product/{{ p.id }}" class="car-card">{% if p.stock is not none and p.stock != '' and p.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}<img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image and p.image.startswith('/static/') %}{{ p.image }}{% elif p.image %}{{ url_for('static', filename='images/' + p.image) }}{% else %}https://via.placeholder.com/140{% endif %}"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
+{% for p in related %}<a href="/product/{{ p.id }}" class="car-card">{% if p.stock is not none and p.stock != '' and p.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}<img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
 </div>
 {% endif %}
 {% if reviewed_products %}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Customers Review Products</h3><a href="/shop" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
 <div class="car-row" id="reviewRow">
-{% for p in reviewed_products %}<a href="/product/{{ p.id }}" class="car-card"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}{{ url_for('static', filename='images/' + p.image) }}{% else %}https://via.placeholder.com/140{% endif %}"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
+{% for p in reviewed_products %}<a href="/product/{{ p.id }}" class="car-card"><img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
 </div>
 {% endif %}
 </div>
@@ -309,13 +319,14 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 <script>
 var slides=[];document.querySelectorAll('.thumb').forEach(function(t){slides.push(t.src)});
 var cur=0;
-var SHIP_FEE={{ product.shipment_fee or 0 }};
+var SHIP_FEE={{ (product.shipment_fee or 0)|float }};
 var SHIP_TIME={{ (product.shipping_time or product.delivery_time or '')|tojson }};
-var PRICE={{ product.price or 0 }};
+var PRICE={{ (product.price or 0)|float }};
 var PID={{ product.id }};
 var PNAME={{ product.name|tojson }};
 var PBRAND={{ (product.brand or '')|tojson }};
-var addrType=localStorage.getItem('dkm_addr_type') || '{{ delivery_addr_type or "pickup" }}';
+var addrType='{{ delivery_addr_type or "pickup" }}';
+try{localStorage.setItem('dkm_addr_type',addrType);}catch(e){}
 if(addrType!=='pickup' && addrType!=='owner'){addrType='pickup';}
 var PIMG=document.getElementById('mainImage')?document.getElementById('mainImage').src:'';
 var STOCK_NUM={% if product.stock is not none and product.stock != '' %}{{ product.stock|int }}{% else %}-1{% endif %};
@@ -411,7 +422,7 @@ function _vBuildTable(){
   if(_vHasSize&&_vHasColor)scroll.style.display='flex';
 }
 function initVariant(){
-  var sizeStr="{{ product.size or '' }}",colorStr="{{ product.color or '' }}";
+  var sizeStr={{ (product.size or '')|tojson }},colorStr={{ (product.color or '')|tojson }};
   _vSizeList=sizeStr.split(',').map(function(c){return c.trim();}).filter(function(c){return c;});
   _vColorList=colorStr.split(',').map(function(c){return c.trim();}).filter(function(c){return c;});
   _vHasSize=_vSizeList.length>0;_vHasColor=_vColorList.length>0;
@@ -506,7 +517,7 @@ function addSelected(){
   p.then(function(){_vGrid={};_vSaved[PID]={};try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}_vBuildTable();_vRefresh();var vb=document.getElementById('viewCartBtn');if(vb)vb.style.display='block';var ab=document.getElementById('addCartBtn');if(ab)ab.textContent='Add More';updateDelivery();}).catch(function(){alert('Could not add, try again');});
 }
 document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';var hw=document.querySelector('.head-wish');if(hw){hw.classList.toggle('on',on);hw.textContent=on?'♥':'♡';}});});
-function shareProduct(){var u=window.location.href;if(navigator.share){navigator.share({title:"{{ product.name }} - Dan Kabo Mart",url:u});}else{navigator.clipboard.writeText(u);alert("Link copied!");}}
+function shareProduct(){var u=window.location.href;if(navigator.share){navigator.share({title:PNAME+" - Dan Kabo Mart",url:u});}else{navigator.clipboard.writeText(u);alert("Link copied!");}}
 renderSingleAddr();
 </script>
 </body>

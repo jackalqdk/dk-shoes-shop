@@ -117,8 +117,8 @@ body.dark-mode .size-badge{background:#fff;color:#111}
 <header class="header"><a href="javascript:history.back()" class="back">←</a>
 <form action="/shop" method="GET" class="search"><input name="q" placeholder="Search products..."><button style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px">Search</button></form></header>
 <div class="container">
-{% set _addr = delivery_addr_type|default('',true) or selected_addr_type|default('',true) or address_type|default('',true) or delivery_type|default('',true) or (products[0].delivery_addr if products else 'pickup') %}
-{% set _addr_text = delivery_address_choice|default('',true) or profile_address|default('',true) or user_address|default('',true) or selected_address|default('',true) or delivery_address|default('',true) %}
+{% set _addr = products[0].delivery_addr if products else 'pickup' %}
+{% set _addr_text = delivery_address_choice if delivery_address_choice is defined else '' %}
 <input type="hidden" id="addrType" value="{{_addr or 'pickup'}}">
 {% if products %}
 <div class="summary-top"><h2>Cart</h2>
@@ -136,7 +136,7 @@ body.dark-mode .size-badge{background:#fff;color:#111}
 <a class="name-link" href="/product/{{item.product.id}}"><p class="item-name">{{item.product.name}}</p></a>
 <p class="item-desc">{{(item.product.description or item.product.name)[:80]}}{% if item.product.description and item.product.description|length>80 %}...{% endif %}</p>
 {% if item.product.description and item.product.description|length>80 %}<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More ▾</button><p class="full-desc">{{item.product.description}}</p>{% endif %}
-{% if item.product.stock is not none and item.product.stock!='' and 0<item.product.stock|int<=5 %}<p class="stock">Only {{item.product.stock|int}} left</p>{% endif %}
+{% if item.product.stock is not none and item.product.stock!='' and item.product.stock|int>0 and item.product.stock|int<=5 %}<p class="stock">Only {{item.product.stock|int}} left</p>{% endif %}
 {% if item.size %}<span class="size-badge">Size: {{item.size}}</span>{% endif %}{% if item.color %}<span class="color-badge">Color: {{item.color}}</span>{% endif %}
 <div class="price-row">₦{{"{:,.0f}".format(item.product.price|int)}}{% if item.product.old_price and item.product.old_price>item.product.price %} <span class="old-price">₦{{"{:,.0f}".format(item.product.old_price|int)}}</span> <span class="disc">-{{((item.product.old_price-item.product.price)/item.product.old_price*100)|int}}%</span>{% endif %}</div>
 <div class="qty-row"><button type="button" class="remove-box" onclick="removeCart(this)">Remove</button>
@@ -146,14 +146,13 @@ body.dark-mode .size-badge{background:#fff;color:#111}
 </div>
 {% endfor %}</div>
 {% endif %}
-{% for title,items,link in [('Your Wishlist',wishlist_items,'/wishlist'),('Recently Viewed',recent_items,'/shop'),('Matched Products',matched_items,'/shop')] %}
-{% if items %}<div class="row-sec"><div class="row-head"><h3>{{title}}</h3><a href="{{link}}">See All →</a></div><div class="h-row">
-{% for p in items %}{% set _o=p.stock is not none and p.stock!='' and p.stock|int<=0 %}
+{% if wishlist_items %}<div class="row-sec"><div class="row-head"><h3>Your Wishlist</h3><a href="/wishlist">See All →</a></div><div class="h-row">
+{% for p in wishlist_items %}{% set _o=p.stock is not none and p.stock!='' and p.stock|int<=0 %}
 <div class="h-card" data-name="{{p.name}}" data-desc="{{(p.description or '')|truncate(120)}}" data-img="{{img_url(p.image)}}" data-price="{{p.price}}" data-old="{{p.old_price or 0}}" data-size="{{p.size or ''}}" data-color="{{p.color or ''}}" data-stock="{{p.stock if p.stock is not none else ''}}" data-fee="{{p.shipment_fee or 0}}" data-time="{{p.shipping_time or p.delivery_time or ''}}">
 <div class="img-wrap"><a href="/product/{{p.id}}"><img src="{{img_url(p.image)}}" onerror="this.src='https://via.placeholder.com/140'"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div>
 <p>{{p.name}}</p><b>₦{{"{:,.0f}".format(p.price|int)}}</b>{% if p.old_price and p.old_price>p.price %} <span class="disc">-{{((p.old_price-p.price)/p.old_price*100)|int}}%</span>{% endif %}
 <button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{p.id}},this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
-{% endfor %}</div></div>{% endif %}{% endfor %}
+{% endfor %}</div></div>{% endif %}
 {% if not products %}<div class="empty"><h2>Your cart is empty!</h2><p style="font-size:13px;color:#777;margin:8px 0">You haven[STRIPPED 2709 bytes]₦'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function toggleDesc(b){var f=b.nextElementSibling,o=f.style.display==='block';f.style.display=o?'none':'block';b.textContent=o?'Show More ▾':'Show Less ▴';}
 function daysOf(el){var d=Number(el.dataset.timeDays||0);if(d>0)return d;var m=(el.dataset.timeText||'').match(/(\d+)\s*(day|days)?/i);return m?Number(m[1]):0;}

@@ -250,22 +250,11 @@ def get_cart_products():
         if days > max_days:
             max_days = days
             max_time_text = ship_time or "—"
-        # Per-product address — saved from Product Details
-        a = cart_addr.get(str(pid), {}) or {}
-        if isinstance(a, str):
-            a = {"type": a}
-        addr_type = a.get("type", session.get("delivery_addr_type", "pickup") or "pickup")
-        if addr_type not in ("pickup", "owner"):
-            addr_type = "pickup"
-        addr_label = a.get("label", "")
-        if not addr_label:
-            if addr_type == "pickup":
-                addr_label = "My Pickup"
-            elif addr_type == "owner":
-                addr_label = "My Address"
-            else:
-                addr_label = "My Pickup"
-                addr_type = "pickup"
+        # Real address only - from Profile
+        _ua = current_user()
+        _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
+        addr_type = "owner" if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa else "pickup"
+        addr_label = "My Pickup" if addr_type == "pickup" else "My Address"
         # Group key: pickup = one group, owner = one group, custom = its full address
         group_key = "pickup" if addr_type == "pickup" else "owner"
         if group_key == "pickup":
@@ -593,7 +582,10 @@ def cart():
         matched_items = []
     _u2 = current_user()
     _owner_addr2 = (getattr(_u2, "address", "") or "").strip() if _u2 else ""
-    return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", "Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838"), wishlist_items=wishlist_items, recent_items=recent_items, matched_items=matched_items, owner_address=_owner_addr2)
+    session["delivery_addr_type"] = "owner" if _owner_addr2 and "Zoo Road" not in _owner_addr2 and "Amana Plaza" not in _owner_addr2 else "pickup"
+    if session["delivery_addr_type"] == "owner":
+        session["delivery_address_choice"] = _owner_addr2
+    return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session["delivery_addr_type"], delivery_address_choice=session.get("delivery_address_choice", ""), wishlist_items=wishlist_items, recent_items=recent_items, matched_items=matched_items, owner_address=_owner_addr2)
 
 @app.route("/add-to-cart/<int:product_id>", methods=["POST", "GET"])
 def add_to_cart(product_id):
@@ -772,18 +764,17 @@ def checkout():
         return redirect(url_for("shop"))
     _u = current_user()
     _owner_addr = (getattr(_u, "address", "") or "").strip() if _u else ""
-    delivery_type = session.get("delivery_addr_type", "pickup")
-    if delivery_type not in ("pickup", "owner"):
-        delivery_type = "pickup"
+    delivery_type = "owner" if _owner_addr and "Zoo Road" not in _owner_addr and "Amana Plaza" not in _owner_addr else "pickup"
+    session["delivery_addr_type"] = delivery_type
+    if delivery_type == "owner":
+        session["delivery_address_choice"] = _owner_addr
     if request.method == "POST":
         # NO FILL-IN - name/phone/email come from account, address comes from Cart
         name = (_u.name if _u and _u.name else "").strip()
         phone = (getattr(_u, "phone", "") or "").strip() if _u else ""
         email = (_u.email if _u and _u.email else "").strip()
         payment_method = "paystack"
-        delivery_type = request.form.get("delivery_type", session.get("delivery_addr_type", "pickup")).strip()
-        if delivery_type not in ("pickup", "owner"):
-            delivery_type = "pickup"
+        # delivery_type already real from Profile above, do not take from form
         if delivery_type == "owner":
             if not _owner_addr:
                 flash("Please add your address in Account first.")
@@ -1433,7 +1424,10 @@ def product_detail(product_id):
         _cart_qty = 0
     _u = current_user()
     _owner_addr = (getattr(_u, "address", "") or "").strip() if _u else ""
-    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=_u, cart_qty=_cart_qty, delivery_addr_type=session.get("delivery_addr_type", "pickup"), delivery_address_choice=session.get("delivery_address_choice", ""), owner_address=_owner_addr)
+    session["delivery_addr_type"] = "owner" if _owner_addr and "Zoo Road" not in _owner_addr and "Amana Plaza" not in _owner_addr else "pickup"
+    if session["delivery_addr_type"] == "owner":
+        session["delivery_address_choice"] = _owner_addr
+    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=_u, cart_qty=_cart_qty, delivery_addr_type=session["delivery_addr_type"], delivery_address_choice=session.get("delivery_address_choice", ""), owner_address=_owner_addr)
 
 @app.route("/product/<int:product_id>/review", methods=["POST"])
 def add_review(product_id):

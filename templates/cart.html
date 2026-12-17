@@ -119,10 +119,8 @@ body.dark-mode .size-badge{background:#fff;color:#111}
 <header class="header"><a href="javascript:history.back()" class="back">←</a>
 <form action="/shop" method="GET" class="search"><input name="q" placeholder="Search products..."><button style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px">Search</button></form></header>
 <div class="container">
-{% set _cu = current_user if current_user is defined else none %}
-{% set _addr = (session.get('addr_type') or session.get('address_type') or session.get('delivery_addr') or session.get('delivery_address_type') or (_cu.address_type if _cu and _cu.address_type is defined and _cu.address_type else '') or (_cu.addr_type if _cu and _cu.addr_type is defined and _cu.addr_type else '') or 'pickup') %}
-{% set _addr_text = (session.get('delivery_address_choice') or session.get('delivery_address') or session.get('address') or session.get('my_address') or (delivery_address_choice if delivery_address_choice is defined and delivery_address_choice else '') or (_cu.address if _cu and _cu.address is defined and _cu.address else '') or (_cu.delivery_address if _cu and _cu.delivery_address is defined and _cu.delivery_address else '')) %}
-{% set _is_owner = _addr in ['owner','home','my_address','address','delivery','myaddress'] or (_addr_text and 'Zoo Road' not in _addr_text and _addr not in ['pickup','station','my_pickup_station']) %}
+{% set _addr_text = (owner_address if owner_address is defined and owner_address else '') %}
+{% set _is_owner = _addr_text and 'Zoo Road' not in _addr_text and 'Amana Plaza' not in _addr_text %}
 <input type="hidden" id="addrType" value="{{'owner' if _is_owner else 'pickup'}}">
 {% if products %}
 <div class="summary-top"><h2>Cart</h2>
@@ -204,6 +202,7 @@ wrap.innerHTML='';order.forEach(function(g){wrap.appendChild(g);var sizes=[],col
 var pr=g.querySelector('.cart-item .price-row');if(pr&&(sizes.length||colors.length)){var d=document.createElement('div');d.className='sizes-line';d.textContent=(sizes.length?'Sizes: '+sizes.join(', '):'')+(sizes.length&&colors.length?'  •  ':'')+(colors.length?'Colors: '+colors.join(', '):'');pr.parentNode.insertBefore(d,pr);}
 [].slice.call(g.querySelectorAll('.cart-item')).forEach(function(el,i){['.size-badge','.color-badge'].forEach(function(s){var x=el.querySelector(s);if(x)x.style.display='none';});if(i>0){['.img-wrap','.name-link','.item-desc','.show-more-btn','.full-desc','.price-row'].forEach(function(s){var x=el.querySelector(s);if(x)x.style.display='none';});}});});})();
 function recalc(){var total=0,qty=0,feeTotal=0,seen={},addr=(document.getElementById('addrType')||{}).value||'pickup',latest='';
+document.querySelectorAll('.cart-group').forEach(function(g){var sizes=[],colors=[];g.querySelectorAll('.cart-item').forEach(function(el){var q=+el.dataset.qty||1;var s=el.querySelector('.size-badge');var c=el.querySelector('.color-badge');for(var i=0;i<q;i++){if(s)sizes.push(s.textContent.replace('Size:','').trim());if(c)colors.push(c.textContent.replace('Color:','').trim());}});var line=g.querySelector('.sizes-line');if(line)line.textContent=(sizes.length?'Sizes: '+sizes.join(', '):'')+(sizes.length&&colors.length?'  •  ':'')+(colors.length?'Colors: '+colors.join(', '):'');});
 document.querySelectorAll('.cart-item').forEach(function(el){var p=+el.dataset.price,q=+el.dataset.qty,f=+el.dataset.fee,posted=el.dataset.feePosted==='1';
 total+=p*q;qty+=q;if(rangeOf(el)[1])latest=rangeText(el);
 el.querySelector('.right-total').textContent=fmt(p*q);
@@ -211,7 +210,7 @@ el.querySelector('.r-time').textContent=rangeText(el);
 var rf=el.querySelector('.r-fee');
 if(addr!=='owner'){rf.innerHTML='<span class="free">Free</span>';}
 else if(seen[el.dataset.group]){rf.textContent='';}
-else{seen[el.dataset.group]=1;if(posted)feeTotal+=f;rf.innerHTML=posted?(f>0?fmt(f):'<span class="free">Free</span>'):'';}
+else{seen[el.dataset.group]=1;if(posted&&f>feeTotal)feeTotal=f;rf.innerHTML=posted?(f>0?fmt(f):'<span class="free">Free</span>'):'';}
 });
 if(addr!=='owner')feeTotal=0;
 var badge=document.getElementById('cartBadge');if(badge){badge.textContent=qty;badge.style.display=qty?'flex':'none';}

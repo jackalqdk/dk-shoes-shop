@@ -256,18 +256,24 @@ def get_cart_products():
         addr_type = "owner" if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa else "pickup"
         addr_label = "My Pickup" if addr_type == "pickup" else "My Address"
         # Group key: pickup = one group, owner = one group, custom = its full address
-        group_key = "pickup" if addr_type == "pickup" else "owner"
-        if group_key == "pickup":
-            groups[group_key] = 0
-        else:
-            if group_key not in groups or ship_fee > groups[group_key]:
-                groups[group_key] = ship_fee
+        group_key = "shipment"
+        if group_key not in groups or ship_fee > groups[group_key]:
+            groups[group_key] = ship_fee
         subtotal = price * qty
         products.append({"product": product, "quantity": qty, "subtotal": subtotal, "size": cart_sizes.get(str(pid), ""), "color": cart_colors.get(str(pid), ""), "shipment_fee": ship_fee, "shipping_time": ship_time, "shipping_days": days, "shipment_total": ship_fee * qty, "delivery_addr": addr_type if addr_type in ("pickup", "owner") else group_key, "delivery_addr_label": addr_label})
         total += subtotal
     for k, v in groups.items():
         shipment_total += v
-    return products, total, shipment_total, total + shipment_total
+    _ua = current_user()
+    _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
+    delivery_fee = 0
+    if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa:
+        _addr_low = _oa.lower().replace("nigeria", "")
+        for _state, _fee in DELIVERY_FEES.items():
+            if _state.lower() in _addr_low or (_state == "FCT - Abuja" and "abuja" in _addr_low):
+                delivery_fee = _fee
+                break
+    return products, total, shipment_total + delivery_fee, total + shipment_total + delivery_fee
 
 @app.route("/wishlist")
 def wishlist_page():
@@ -799,7 +805,7 @@ def checkout():
         session['delivery_name'] = name
         session['delivery_phone'] = phone
         session['delivery_email'] = email
-        session['delivery_address'] = address + ", Kano"
+        session['delivery_address'] = address
         session['delivery_type'] = delivery_type
         session['delivery_addr_type'] = delivery_type
         session['delivery_address_choice'] = address

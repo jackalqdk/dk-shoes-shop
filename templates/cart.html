@@ -106,7 +106,9 @@ body.dark-mode .size-badge{background:#fff;color:#111}
 </head><body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 {% macro img_url(u) -%}
-{%- if not u -%}https://via.placeholder.com/140
+{%- set u = (u.url if u.url is defined and u.url else u.image_url if u.image_url is defined and u.image_url else u.filename if u.filename is defined and u.filename else u.image if u.image is defined and u.image else u.path if u.path is defined and u.path else u) -%}
+{%- set u = u|string if u else '' -%}
+{%- if not u or 'ProductImage' in u -%}https://via.placeholder.com/140
 {%- elif u.startswith('http') or u.startswith('//') -%}{{u}}
 {%- elif u.startswith('/static/') -%}{{u}}
 {%- elif u.startswith('static/') -%}/{{u}}
@@ -167,8 +169,30 @@ body.dark-mode .size-badge{background:#fff;color:#111}
 <p>{{p.name}}</p><b>₦{{"{:,.0f}".format(p.price|int)}}</b>{% if p.old_price and p.old_price>p.price %} <span class="disc">-{{((p.old_price-p.price)/p.old_price*100)|int}}%</span>{% endif %}
 <button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{p.id}},this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}</div></div>{% endif %}
-{% if not products %}<div class="empty"><h2>Your cart is empty!</h2><p style="font-size:13px;color:#777;margin:8px 0">You haven[STRIPPED 2709 bytes]₦'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+{% if not products %}<div class="empty"><h2>Your cart is empty!</h2><p style="font-size:13px;color:#777;margin:8px 0">You haven't added anything yet.</p><a href="/shop" style="color:#f68b1e;font-weight:800;text-decoration:none">Start Shopping</a></div>{% endif %}
+</div>
+{% if products %}<div class="checkout-bar"><a class="continue-btn" href="/shop">Continue</a><a class="checkout-btn" href="/checkout">Checkout • <span id="checkoutTotal">₦{{"{:,.0f}".format(grand_total|int)}}</span></a></div>{% endif %}
+<nav class="bottom-nav">
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>▦</span>Categories</a>
+<a href="/cart" class="active"><span>🛒<b class="cart-badge" id="cartBadge" style="display:none">0</b></span>Cart</a>
+<a href="/wishlist"><span>♡</span>Wishlist</a>
+<a href="/profile"><span>👤</span>Account</a>
+</nav>
+<div class="variant-bg" id="variantBg" onclick="closeVariant()"></div>
+<div class="variant-sheet" id="variantSheet">
+<button class="v-close" onclick="closeVariant()">✕</button>
+<div class="v-top"><img id="vImg" src=""><div><p class="v-name" id="vName"></p><p class="v-desc" id="vDesc"></p><p class="v-price"><span id="vPrice"></span><span class="v-old" id="vOld"></span><span class="v-disc" id="vDisc"></span></p><p class="v-stock" id="vStock"></p></div></div>
+<div class="v-color-scroll" id="vColorScroll"></div>
+<div id="vTableBox"></div>
+<div class="v-selected" id="vSelected">Selected: <span id="vSelectedTxt"></span></div>
+<p id="vPickErr" style="display:none;color:#ff3b30;font-size:12px;font-weight:800;margin-top:8px"></p>
+<div class="v-bottom"><button class="v-cont" onclick="confirmVariant(false)">Continue</button><button class="v-view" id="vViewBtn" onclick="confirmVariant(true)">View Cart</button></div>
+</div>
+<script>
+function fmt(n){return '₦'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function toggleDesc(b){var f=b.nextElementSibling,o=f.style.display==='block';f.style.display=o?'none':'block';b.textContent=o?'Show More ▾':'Show Less ▴';}
+
 function daysOf(el){var d=Number(el.dataset.timeDays||0);if(d>0)return d;var m=(el.dataset.timeText||'').match(/(\d+)\s*(day|days)?/i);return m?Number(m[1]):0;}
 function dateOf(days){if(!days)return '';var d=new Date();d.setDate(d.getDate()+days);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
 (function groupCart(){var wrap=document.getElementById('cartGroups');if(!wrap)return;var groups={},order=[];

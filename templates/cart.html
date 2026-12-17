@@ -120,14 +120,15 @@ body.dark-mode .size-badge{background:#fff;color:#111}
 <form action="/shop" method="GET" class="search"><input name="q" placeholder="Search products..."><button style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px">Search</button></form></header>
 <div class="container">
 {% set _cu = current_user if current_user is defined else none %}
-{% set _addr = (_cu.address_type if _cu and _cu.address_type is defined and _cu.address_type else _cu.delivery_addr if _cu and _cu.delivery_addr is defined and _cu.delivery_addr else _cu.addr_type if _cu and _cu.addr_type is defined and _cu.addr_type else products[0].delivery_addr if products else 'pickup') %}
-{% set _addr_text = (delivery_address_choice if delivery_address_choice is defined and delivery_address_choice else _cu.address if _cu and _cu.address is defined and _cu.address else _cu.delivery_address if _cu and _cu.delivery_address is defined and _cu.delivery_address else _cu.home_address if _cu and _cu.home_address is defined and _cu.home_address else '') %}
-<input type="hidden" id="addrType" value="{{_addr or 'pickup'}}">
+{% set _addr = (session.get('addr_type') or session.get('address_type') or session.get('delivery_addr') or session.get('delivery_address_type') or (_cu.address_type if _cu and _cu.address_type is defined and _cu.address_type else '') or (_cu.addr_type if _cu and _cu.addr_type is defined and _cu.addr_type else '') or 'pickup') %}
+{% set _addr_text = (session.get('delivery_address_choice') or session.get('delivery_address') or session.get('address') or session.get('my_address') or (delivery_address_choice if delivery_address_choice is defined and delivery_address_choice else '') or (_cu.address if _cu and _cu.address is defined and _cu.address else '') or (_cu.delivery_address if _cu and _cu.delivery_address is defined and _cu.delivery_address else '')) %}
+{% set _is_owner = _addr in ['owner','home','my_address','address','delivery','myaddress'] or (_addr_text and 'Zoo Road' not in _addr_text and _addr not in ['pickup','station','my_pickup_station']) %}
+<input type="hidden" id="addrType" value="{{'owner' if _is_owner else 'pickup'}}">
 {% if products %}
 <div class="summary-top"><h2>Cart</h2>
 <div class="summary-row"><span><b>Total products price</b></span><span id="sumProducts" style="font-weight:800">₦{{"{:,.0f}".format(total|int)}}</span></div>
 <div class="summary-row"><span><b>Delivery / Shipment</b></span><span id="sumShip" style="text-align:right"></span></div>
-<div class="summary-row"><span><b>Address:</b></span><span id="addrText" style="text-align:right">{% if _addr=='owner' and _addr_text %}{{_addr_text}}{% elif _addr=='owner' %}My Address{% else %}My Pickup Station<br><small>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</small>{% endif %} <a href="/profile" style="color:#f68b1e;font-weight:800;text-decoration:none">Edit</a></span></div>
+<div class="summary-row"><span><b>Address:</b></span><span id="addrText" style="text-align:right">{% if _is_owner and _addr_text %}{{_addr_text}}{% elif _is_owner %}My Address{% else %}My Pickup Station<br><small>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</small>{% endif %} <a href="/profile" style="color:#f68b1e;font-weight:800;text-decoration:none">Edit</a></span></div>
 <div class="summary-row total"><span>Subtotal</span><span id="sumGrand">₦{{"{:,.0f}".format(grand_total|int)}}</span></div>
 </div>
 <div id="cartGroups">
@@ -141,7 +142,7 @@ body.dark-mode .size-badge{background:#fff;color:#111}
 {% if item.product.description and item.product.description|length>80 %}<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More ▾</button><p class="full-desc">{{item.product.description}}</p>{% endif %}
 {% if item.product.stock is not none and item.product.stock!='' and item.product.stock|int>0 and item.product.stock|int<=5 %}<p class="stock">Only {{item.product.stock|int}} left</p>{% endif %}
 {% if item.size %}<span class="size-badge">Size: {{item.size}}</span>{% endif %}{% if item.color %}<span class="color-badge">Color: {{item.color}}</span>{% endif %}
-<div class="price-row">₦{{"{:,.0f}".format(item.product.price|int)}}{% if item.product.old_price and item.product.old_price>item.product.price %} <span class="old-price">₦{{"{:,.0f}".format(item.product.old_price|int)}}</span> <span class="disc">-{{((item.product.old_price-item.product.price)/item.product.old_price*100)|int}}%</span>{% endif %}</div>
+<div class="price-row">₦{{"{:,.0f}".format(item.product.price|int)}}</div>
 <div class="qty-row"><button type="button" class="remove-box" onclick="removeCart(this)">Remove</button>
 {% if _oos %}<button type="button" class="soldout-btn" disabled>SOLD OUT</button>{% else %}<button type="button" class="qty-box" onclick="changeQty(this,-1)">-</button><span class="qty-num">{{item.quantity}}</span><button type="button" class="qty-box" onclick="changeQty(this,1)">+</button>{% endif %}</div>
 </div>
@@ -194,13 +195,14 @@ body.dark-mode .size-badge{background:#fff;color:#111}
 function fmt(n){return '₦'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function toggleDesc(b){var f=b.nextElementSibling,o=f.style.display==='block';f.style.display=o?'none':'block';b.textContent=o?'Show More ▾':'Show Less ▴';}
 function rangeOf(el){var t=(el.dataset.timeText||'').trim();var m=t.match(/(\d+)\s*[-–]\s*(\d+)/);if(m)return[+m[1],+m[2]];m=t.match(/(\d+)\s*(day|days)/i);if(m)return[+m[1],+m[1]];var d=Number(el.dataset.timeDays||0);return d>0?[d,d]:[0,0];}
-function dateOf(days){if(!days)return '';var d=new Date();d.setDate(d.getDate()+days);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
-function rangeText(el){var r=rangeOf(el);if(!r[1])return (el.dataset.timeText||'').trim();return r[0]===r[1]?dateOf(r[1]):dateOf(r[0])+' - '+dateOf(r[1]);}
+function dObj(days){var d=new Date();d.setDate(d.getDate()+days);return d;}
+function dateOf(days){if(!days)return '';return dObj(days).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function rangeText(el){var r=rangeOf(el);if(!r[1])return (el.dataset.timeText||'').trim();if(r[0]===r[1])return dateOf(r[1]);var a=dObj(r[0]),b=dObj(r[1]);if(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear())return a.getDate()+' - '+b.getDate()+' '+b.toLocaleDateString('en-GB',{month:'short',year:'numeric'});return dateOf(r[0])+' - '+dateOf(r[1]);}
 (function groupCart(){var wrap=document.getElementById('cartGroups');if(!wrap)return;var groups={},order=[];
 [].slice.call(wrap.querySelectorAll('.cart-item')).forEach(function(el){var k=el.dataset.group;if(!groups[k]){var g=document.createElement('div');g.className='cart-group';groups[k]=g;order.push(g);}groups[k].appendChild(el);});
-wrap.innerHTML='';order.forEach(function(g){wrap.appendChild(g);var sizes=[];g.querySelectorAll('.cart-item').forEach(function(el){var s=el.querySelector('.size-badge');if(s)sizes.push(s.textContent.replace('Size:','').trim());});
-if(sizes.length>1){var pr=g.querySelector('.cart-item .price-row');if(pr){var d=document.createElement('div');d.className='sizes-line';d.textContent='Sizes: '+sizes.join(', ');pr.parentNode.insertBefore(d,pr);}}
-[].slice.call(g.querySelectorAll('.cart-item')).forEach(function(el,i){if(i>0){['.img-wrap','.name-link','.item-desc','.show-more-btn','.full-desc','.price-row','.color-badge'].forEach(function(s){var x=el.querySelector(s);if(x)x.style.display='none';});}});});})();
+wrap.innerHTML='';order.forEach(function(g){wrap.appendChild(g);var sizes=[],colors=[];g.querySelectorAll('.cart-item').forEach(function(el){var q=+el.dataset.qty||1;var s=el.querySelector('.size-badge');var c=el.querySelector('.color-badge');for(var i=0;i<q;i++){if(s)sizes.push(s.textContent.replace('Size:','').trim());if(c)colors.push(c.textContent.replace('Color:','').trim());}});
+var pr=g.querySelector('.cart-item .price-row');if(pr&&(sizes.length||colors.length)){var d=document.createElement('div');d.className='sizes-line';d.textContent=(sizes.length?'Sizes: '+sizes.join(', '):'')+(sizes.length&&colors.length?'  •  ':'')+(colors.length?'Colors: '+colors.join(', '):'');pr.parentNode.insertBefore(d,pr);}
+[].slice.call(g.querySelectorAll('.cart-item')).forEach(function(el,i){['.size-badge','.color-badge'].forEach(function(s){var x=el.querySelector(s);if(x)x.style.display='none';});if(i>0){['.img-wrap','.name-link','.item-desc','.show-more-btn','.full-desc','.price-row'].forEach(function(s){var x=el.querySelector(s);if(x)x.style.display='none';});}});});})();
 function recalc(){var total=0,qty=0,feeTotal=0,seen={},addr=(document.getElementById('addrType')||{}).value||'pickup',latest='';
 document.querySelectorAll('.cart-item').forEach(function(el){var p=+el.dataset.price,q=+el.dataset.qty,f=+el.dataset.fee,posted=el.dataset.feePosted==='1';
 total+=p*q;qty+=q;if(rangeOf(el)[1])latest=rangeText(el);
@@ -223,8 +225,6 @@ function changeQty(btn,d){var el=btn.closest('.cart-item'),id=el.dataset.id,qEl=
 if(q<=0){removeCart(btn);return;}qEl.textContent=q;el.dataset.qty=q;recalc();
 if(d>0){var fd=new FormData();fd.append('quantity','1');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){qEl.textContent=old;el.dataset.qty=old;recalc();alert(j.message||'Could not add');}});}
 else fetch('/decrease-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}});}
-(function syncAddr(){var t=localStorage.getItem('dkm_addr_type')||localStorage.getItem('addr_type')||'';var txt=localStorage.getItem('dkm_addr_text')||localStorage.getItem('dkm_address')||localStorage.getItem('delivery_address')||'';
-if(t){document.getElementById('addrType').value=t;var a=document.getElementById('addrText');if(a){if(t==='owner'&&txt)a.innerHTML=txt+' <a href="/profile" style="color:#f68b1e;font-weight:800;text-decoration:none">Edit</a>';else if(t!=='owner')a.innerHTML='My Pickup Station<br><small>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</small> <a href="/profile" style="color:#f68b1e;font-weight:800;text-decoration:none">Edit</a>';}}})();
 recalc();
 var _vId=0,_vFee='0',_vTime='',_vPrice=0,_vOldP=0,_vStockNum=-1,_vHasSize=false,_vHasColor=false,_vGrid={},_vSaved={},_vSizeList=[],_vColorList=[];
 try{_vSaved=JSON.parse(localStorage.getItem('dkm_variant')||'{}')||{};}catch(e){}

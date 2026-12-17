@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>Cart | Dan Kabo Mart</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
@@ -173,16 +173,23 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.documentElement.classList.a
 <script>
 if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mode'); }
 </script>
+{% macro img_url(u) -%}
+{%- if not u -%}https://via.placeholder.com/140
+{%- elif u.startswith('http') or u.startswith('//') -%}{{ u }}
+{%- elif u.startswith('/static/') -%}{{ u }}
+{%- elif u.startswith('static/') -%}/{{ u }}
+{%- elif u.startswith('images/') -%}/static/{{ u }}
+{%- elif '/' in u -%}/static/images/{{ u.split('/')[-1] }}
+{%- else -%}/static/images/{{ u }}{%- endif -%}
+{%- endmacro %}
 <header class="header">
 <a href="javascript:history.back()" class="back">←</a>
 <form action="/shop" method="GET" class="search"><input type="text" name="q" placeholder="Search products..."><button type="submit" style="border:none;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer">Search</button></form>
 </header>
 <div class="container">
 {% if products or wishlist_items or recent_items or matched_items %}
-<div class="addr-top">
-<div class="addr-box" id="box-pickup" onclick="selectTopAddress('pickup')"><b>My Pickup</b><small>Zoo Road, Amana Plaza<br>FREE</small></div>
-<div class="addr-box" id="box-owner" onclick="selectTopAddress('owner')"><b>My Address</b><small>{{ (delivery_address_choice or 'From your account')[:28] }}</small></div>
-</div>
+{% set _addr = products[0].delivery_addr if products else 'pickup' %}
+<input type="hidden" id="addrType" value="{{ _addr or 'pickup' }}">
 <div class="summary-top">
 <h2>Cart</h2>
 <p><span id="countLabel">{{ products|sum(attribute='quantity') }} products</span> • Ready for checkout</p>
@@ -190,6 +197,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <div class="summary-row"><span>Total products price</span><span id="sumProducts">₦{{ "{:,.0f}".format(total|int) }}</span></div>
 <div class="summary-row"><span>Delivery / Shipment</span><span id="sumShip">{% if shipment_total and shipment_total > 0 %}₦{{ "{:,.0f}".format(shipment_total|int) }}{% else %}<span class="free">Free</span>{% endif %}</span></div>
 <div class="summary-row"><span>Delivery Time</span><span id="sumTime">—</span></div>
+<div class="summary-row"><span><b>Address:</b></span><span style="text-align:right">{% if _addr == 'owner' %}{{ delivery_address_choice or 'My Address' }}{% else %}My Pickup Station<br><small>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</small>{% endif %} <a href="/profile" style="color:#f68b1e;font-weight:800;text-decoration:none">Edit</a></span></div>
 <div class="summary-row total"><span>Subtotal (Product + Shipping, Delivery)</span><span id="sumGrand">₦{{ "{:,.0f}".format(grand_total|int) }}</span></div>
 </div>
 <div class="cart-card">
@@ -200,15 +208,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 {% set _oos = item.product.stock is not none and item.product.stock != '' and item.product.stock|int <= 0 %}
 <div class="img-wrap">
 <a href="/product/{{ item.product.id }}">
-{% if item.product.image and item.product.image.startswith('http') %}
-<img src="{{ item.product.image }}" alt="">
-{% elif item.product.image and item.product.image.startswith('/static/') %}
-<img src="{{ item.product.image }}" alt="">
-{% elif item.product.image %}
-<img src="/static/images/{{ item.product.image }}" alt="">
-{% else %}
-<img src="https://via.placeholder.com/80" alt="">
-{% endif %}
+<img src="{{ img_url(item.product.image) }}" alt="" onerror="this.src='https://via.placeholder.com/80'">
 </a>
 {% if _oos %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}
 </div>
@@ -223,6 +223,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 {% if item.color %}<span class="color-badge">Color: {{ item.color }}</span>{% endif %}
 <div class="price-row">₦{{ "{:,.0f}".format(item.product.price|int) }} {% if item.product.old_price and item.product.old_price > item.product.price %}<span class="old-price">₦{{ "{:,.0f}".format(item.product.old_price|int) }}</span> <span class="disc">-{{ ((item.product.old_price - item.product.price) / item.product.old_price * 100)|int }}%</span>{% endif %}</div>
 <div class="qty-row">
+<button type="button" class="remove-box" onclick="removeCart({{ item.product.id }})">Remove</button>
 {% if _oos %}
 <button type="button" class="soldout-btn" disabled>SOLD OUT</button>
 {% else %}
@@ -230,14 +231,12 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <span class="qty-num" id="qty-{{ item.product.id }}">{{ item.quantity }}</span>
 <button type="button" class="qty-box" onclick="changeQty({{ item.product.id }}, 1)">+</button>
 {% endif %}
-<button type="button" class="remove-box" onclick="removeCart({{ item.product.id }})">Remove</button>
 </div>
 </div>
 <div class="right-col">
 <small>Delivery</small>
 <small>Time: <b class="r-time">{{ item.shipping_time or '—' }}</b></small>
 <small>Fee: <b class="r-fee">{% if item.shipment_fee and item.shipment_fee > 0 %}₦{{ "{:,.0f}".format(item.shipment_fee|int) }}{% else %}<span class="free">Free</span>{% endif %}</b></small>
-<small>Addr: <b class="r-addr">{{ item.delivery_addr_label or 'My Pickup' }}</b></small>
 <div class="right-label" style="margin-top:8px">Total</div>
 <div class="right-total" id="lineTotal-{{ item.product.id }}">₦{{ "{:,.0f}".format(item.subtotal|int) }}</div>
 </div>
@@ -250,7 +249,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <div class="h-row">
 {% for p in wishlist_items %}
 {% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
-<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image and p.image.startswith('/static/') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price|int) }}</b>{% if p.old_price and p.old_price > p.price %} <span class="disc">-{{ ((p.old_price - p.price) / p.old_price * 100)|int }}%</span>{% endif %}<button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+<div class="h-card" data-name="{{ p.name }}" data-desc="{{ (p.description or '')|truncate(120) }}" data-img="{{ img_url(p.image) }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price|int) }}</b>{% if p.old_price and p.old_price > p.price %} <span class="disc">-{{ ((p.old_price - p.price) / p.old_price * 100)|int }}%</span>{% endif %}<button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}
 </div></div>
 {% endif %}
@@ -259,7 +258,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <div class="h-row">
 {% for p in recent_items %}
 {% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
-<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price|int) }}</b>{% if p.old_price and p.old_price > p.price %} <span class="disc">-{{ ((p.old_price - p.price) / p.old_price * 100)|int }}%</span>{% endif %}<button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+<div class="h-card" data-name="{{ p.name }}" data-desc="{{ (p.description or '')|truncate(120) }}" data-img="{{ img_url(p.image) }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price|int) }}</b>{% if p.old_price and p.old_price > p.price %} <span class="disc">-{{ ((p.old_price - p.price) / p.old_price * 100)|int }}%</span>{% endif %}<button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}
 </div></div>
 {% endif %}
@@ -268,7 +267,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <div class="h-row">
 {% for p in matched_items %}
 {% set _o = p.stock is not none and p.stock != '' and p.stock|int <= 0 %}
-<div class="h-card" data-name="{{ p.name|replace("'", "") }}" data-desc="{{ (p.description or '')|replace("'", "")|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{% if p.image and p.image.startswith('http') %}{{ p.image }}{% elif p.image %}/static/images/{{ p.image }}{% else %}https://via.placeholder.com/140{% endif %}"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price|int) }}</b>{% if p.old_price and p.old_price > p.price %} <span class="disc">-{{ ((p.old_price - p.price) / p.old_price * 100)|int }}%</span>{% endif %}<button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
+<div class="h-card" data-name="{{ p.name }}" data-desc="{{ (p.description or '')|truncate(120) }}" data-img="{{ img_url(p.image) }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}"><div class="img-wrap"><a href="/product/{{ p.id }}"><img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"></a>{% if _o %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}</div><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price|int) }}</b>{% if p.old_price and p.old_price > p.price %} <span class="disc">-{{ ((p.old_price - p.price) / p.old_price * 100)|int }}%</span>{% endif %}<button class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{ p.id }}, this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}
 </div></div>
 {% endif %}
@@ -297,8 +296,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 function fmt(n){return '₦'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function addFromRow(id, btn){
   var fd = new FormData(); fd.append('quantity','1');
-  var _cur = document.querySelector('.addr-box.active');
-  var _t = _cur ? _cur.id.replace('box-','') : 'pickup';
+  var _t = (document.getElementById('addrType')||{}).value || 'pickup';
   if(_t!=='pickup' && _t!=='owner'){_t='pickup';}
   fd.append('addr_type', _t);
   fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){
@@ -349,27 +347,7 @@ function recalc(){
 }
 function removeCart(id){fetch('/remove-from-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(){var el=document.getElementById('cart-'+id);if(el)el.remove();if(!document.querySelector('.cart-item')){location.reload();return;}recalc();});}
 function changeQty(id,d){var qEl=document.getElementById('qty-'+id);var el=document.getElementById('cart-'+id);var oldQ=Number(qEl.textContent);var q=oldQ+d;if(q<=0){removeCart(id);return;}qEl.textContent=q;el.dataset.qty=q;recalc();if(d>0){var fd=new FormData();fd.append('quantity','1');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){qEl.textContent=oldQ;el.dataset.qty=oldQ;recalc();alert(j.message||'Could not add');}});}else{fetch('/decrease-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}});}}
-function markTopActive(kind){['pickup','owner'].forEach(function(k){var b=document.getElementById('box-'+k);if(b)b.classList.toggle('active',k===kind);});}
-function selectTopAddress(kind){
-  if(kind!=='pickup' && kind!=='owner'){kind='pickup';}
-  if(kind==='owner'){
-    var _txt=document.querySelector('#box-owner small') ? document.querySelector('#box-owner small').textContent.trim() : '';
-    if(!_txt || _txt==='From your account' || _txt==='From your account'.slice(0,28)){ alert('No address saved. Add your address in Account first.'); window.location.href='/profile'; return; }
-  }
-  markTopActive(kind);
-  document.querySelectorAll('.cart-item').forEach(function(el){
-    el.dataset.addr=kind;
-    var la=el.querySelector('.r-addr'); if(la) la.textContent = kind==='pickup' ? 'My Pickup' : 'My Address';
-  });
-  fetch('/save-delivery',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({addr_type:kind,apply_to_all:1})});
-  recalc();
-}
-(function(){
-  var addrs={}; document.querySelectorAll('.cart-item').forEach(function(el){addrs[el.dataset.addr||'pickup']=1;});
-  var keys=Object.keys(addrs);
-  if(keys.length===1){ markTopActive(keys[0]==='pickup'?'pickup':'owner'); }
-  recalc();
-})();
+recalc();
 </script>
 <div class="variant-bg" id="variantBg" onclick="closeVariant()"></div>
 <div class="variant-sheet" id="variantSheet">
@@ -432,7 +410,7 @@ function openVariant(id,name,desc,img,price,oldP,size,color,stock,fee,time){
   _vHasColor=((color||'').split(',').map(function(c){return c.trim();}).filter(function(c){return c;}).length>0);
   document.getElementById('vName').textContent=name;
   document.getElementById('vDesc').textContent=desc||'';
-  document.getElementById('vImg').src=(img&&img.indexOf('http')===0)?img:(img&&img.indexOf('/static/')===0)?img:(img?'/static/images/'+img:'https://via.placeholder.com/80');
+  document.getElementById('vImg').src=img||'https://via.placeholder.com/80';
   document.getElementById('vPrice').textContent=money2(price);
   var o=document.getElementById('vOld'),d=document.getElementById('vDisc');
   if(oldP&&oldP>price){o.textContent=money2(oldP);d.textContent='-'+Math.round((oldP-price)/oldP*100)+'%';}else{o.textContent='';d.textContent='';}
@@ -458,7 +436,7 @@ function openVariantCart(id, btn){
 }
 function _vPostOne(sz,cl,qty){
   var fd=new FormData();fd.append('quantity',String(qty));fd.append('size',sz||'');fd.append('color',cl||'');fd.append('shipment_fee',_vFee);fd.append('shipping_time',_vTime);
-  var _cur=document.querySelector('.addr-box.active');var _t=_cur?_cur.id.replace('box-',''):'pickup';if(_t!=='pickup'&&_t!=='owner'){_t='pickup';}fd.append('addr_type',_t);
+  var _t=(document.getElementById('addrType')||{}).value||'pickup';if(_t!=='pickup'&&_t!=='owner'){_t='pickup';}fd.append('addr_type',_t);
   return fetch('/add-to-cart/'+_vId,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();});
 }
 function confirmVariant(goCart){

@@ -208,6 +208,32 @@ def parse_shipping_days(text):
         return 0
 
 def get_cart_products():
+    _variants = (session.get("cart_address", {}) or {}).get("_variants") or []
+    if _variants:
+        products = []; total = 0; groups = {}
+        for _v in _variants:
+            try:
+                _p = db.session.get(Product, int(_v.get("id"))); _q = int(_v.get("qty", 0))
+            except Exception:
+                continue
+            if not _p or _q < 1:
+                continue
+            _price = float(_p.price or 0)
+            try: _fee = float(getattr(_p, "shipment_fee", 0) or 0)
+            except Exception: _fee = 0
+            _time = getattr(_p, "shipping_time", "") or getattr(_p, "delivery_time", "") or ""
+            groups["shipment"] = max(groups.get("shipment", 0), _fee)
+            products.append({"product": _p, "quantity": _q, "subtotal": _price * _q, "size": _v.get("size", ""), "color": _v.get("color", ""), "shipment_fee": _fee, "shipping_time": _time, "shipping_days": parse_shipping_days(_time), "shipment_total": _fee * _q, "delivery_addr": "pickup", "delivery_addr_label": "My Pickup"})
+            total += _price * _q
+        _shipment = sum(groups.values())
+        _ua = current_user(); _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
+        _delivery = 0
+        if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa:
+            _low = _oa.lower().replace("nigeria", "")
+            for _state, _fee2 in DELIVERY_FEES.items():
+                if _state.lower() in _low or (_state == "FCT - Abuja" and "abuja" in _low):
+                    _delivery = _fee2; break
+        return products, total, _shipment + _delivery, total + _shipment + _delivery
     cart_items = session.get("cart", {}) or {}
     products = []
     total = 0
@@ -697,6 +723,38 @@ def add_to_cart(product_id):
         quantity = 0
     cart_items[key] = max(0, quantity) + _qty
     session["cart"] = cart_items
+    _ca2 = session.get("cart_address", {}) or {}
+    _vs = _ca2.get("_variants") or []
+    if not _vs:
+        for _old_id, _old_qty in list((session.get("cart", {}) or {}).items()):
+            if str(_old_id) == str(product_id):
+                continue
+            try:
+                _old_qty = int(_old_qty)
+            except Exception:
+                continue
+            if _old_qty > 0:
+                _vs.append({"id": int(_old_id), "color": (session.get("cart_colors", {}) or {}).get(str(_old_id), ""), "size": (session.get("cart_sizes", {}) or {}).get(str(_old_id), ""), "qty": _old_qty})
+        _old_self_qty = max(0, quantity)
+        if _old_self_qty > 0:
+            _vs.append({"id": product_id, "color": "", "size": "", "qty": _old_self_qty})
+    _sizes_in = [s.strip() for s in chosen_size.split(",") if s.strip()]
+    _colors_in = [c.strip() for c in chosen_color.split(",") if c.strip()]
+    if len(_sizes_in) > 1 or len(_colors_in) > 1:
+        _pairs = [( _colors_in[i] if i < len(_colors_in) else (_colors_in[0] if _colors_in else ""), _sizes_in[i] if i < len(_sizes_in) else (_sizes_in[0] if _sizes_in else ""), 1) for i in range(max(len(_sizes_in), len(_colors_in)))]
+    else:
+        _pairs = [(chosen_color, chosen_size, _qty)]
+    for _c, _s, _n in _pairs:
+        _found = None
+        for _v in _vs:
+            if int(_v.get("id", 0)) == product_id and (_v.get("color", "") or "").lower() == (_c or "").lower() and str(_v.get("size", "")) == str(_s or ""):
+                _found = _v; break
+        if _found:
+            _found["qty"] = int(_found.get("qty", 0)) + _n
+        else:
+            _vs.append({"id": product_id, "color": _c or "", "size": _s or "", "qty": _n})
+    _ca2["_variants"] = _vs
+    session["cart_address"] = _ca2
     session.modified = True
     if _buy_now:
         session["cart"] = cart_items
@@ -709,35 +767,43 @@ def add_to_cart(product_id):
 
 @app.route("/decrease-cart/<int:product_id>", methods=["POST", "GET"])
 def decrease_cart(product_id):
-    cart_items = session.get("cart", {})
-    key = str(product_id)
-    qty = int(cart_items.get(key, 0))
+    cart_items = session.get("cart", {}); key = str(product_id); qty = int(cart_items.get(key, 0))
+    _size = request.form.get("size", ""); _color = request.form.get("color", "")
+    _ca = session.get("cart_address", {}) or {}; _vs = _ca.get("_variants") or []
+    for _v in list(_vs):
+        if int(_v.get("id", 0)) == product_id and str(_v.get("size", "")) == str(_size) and (_v.get("color", "") or "").lower() == (_color or "").lower():
+            _v["qty"] = int(_v.get("qty", 0)) - 1
+            if _v["qty"] < 1: _vs.remove(_v)
+            break
+    _ca["_variants"] = _vs; session["cart_address"] = _ca
     if qty <= 1:
         cart_items.pop(key, None)
-        session.get("cart_sizes", {}).pop(key, None)
-        session.get("cart_colors", {}).pop(key, None)
-        session.get("cart_shipment", {}).pop(key, None)
-        session.get("cart_address", {}).pop(key, None)
+        session.get("cart_sizes", {}).pop(key, None); session.get("cart_colors", {}).pop(key, None); session.get("cart_shipment", {}).pop(key, None)
     else:
         cart_items[key] = qty - 1
-    session["cart"] = cart_items
-    session.modified = True
-    if is_fetch():
-        return jsonify({"success": True})
+    session["cart"] = cart_items; session.modified = True
+    if is_fetch(): return jsonify({"success": True})
     return redirect(url_for("cart"))
 
 @app.route("/remove-from-cart/<int:product_id>", methods=["GET", "POST"])
 def remove_from_cart(product_id):
-    cart_items = session.get("cart", {})
-    cart_items.pop(str(product_id), None)
-    session.get("cart_sizes", {}).pop(str(product_id), None)
-    session.get("cart_colors", {}).pop(str(product_id), None)
-    session.get("cart_shipment", {}).pop(str(product_id), None)
-    session.get("cart_address", {}).pop(str(product_id), None)
-    session["cart"] = cart_items
-    session.modified = True
-    if is_fetch():
-        return jsonify({"success": True})
+    cart_items = session.get("cart", {}); key = str(product_id)
+    _size = request.form.get("size", ""); _color = request.form.get("color", "")
+    _ca = session.get("cart_address", {}) or {}; _vs = _ca.get("_variants") or []; _removed = 0
+    for _v in list(_vs):
+        if int(_v.get("id", 0)) == product_id and str(_v.get("size", "")) == str(_size) and (_v.get("color", "") or "").lower() == (_color or "").lower():
+            _removed = int(_v.get("qty", 0)); _vs.remove(_v); break
+    _ca["_variants"] = _vs; session["cart_address"] = _ca
+    if _removed:
+        _left = int(cart_items.get(key, 0)) - _removed
+        if _left > 0: cart_items[key] = _left
+        else: cart_items.pop(key, None)
+    elif not _vs:
+        cart_items.pop(key, None)
+    if key not in cart_items:
+        session.get("cart_sizes", {}).pop(key, None); session.get("cart_colors", {}).pop(key, None); session.get("cart_shipment", {}).pop(key, None)
+    session["cart"] = cart_items; session.modified = True
+    if is_fetch(): return jsonify({"success": True})
     flash("Item removed from cart.")
     return redirect(url_for("cart"))
 
@@ -752,7 +818,7 @@ def save_delivery():
     session.modified = True
     # Top 3 boxes in Cart: apply this address to ALL products in cart
     if j.get("apply_to_all"):
-        _ca = {}
+        _ca = {"_variants": (session.get("cart_address", {}) or {}).get("_variants") or []}
         if _t not in ("pickup", "owner"):
             _t = "pickup"
         _label = "My Pickup" if _t == "pickup" else "My Address"
@@ -793,8 +859,11 @@ def checkout():
             flash("Please log in with an email to pay with Paystack.")
             return redirect(url_for("login"))
         # Block checkout if any product is now Out of Stock / over stock
+        _qty_by_product = {}
         for _it in products:
-            _p = _it["product"]; _q = _it["quantity"]
+            _qty_by_product[_it["product"].id] = _qty_by_product.get(_it["product"].id, 0) + int(_it["quantity"])
+        for _it in products:
+            _p = _it["product"]; _q = _qty_by_product.get(_p.id, 0)
             _s = getattr(_p, "stock", None)
             if _s is not None and str(_s) != '' and int(_s) <= 0:
                 flash(f"{_p.name} is now out of stock. Remove it to checkout.")
@@ -857,7 +926,7 @@ def paystack_callback():
                 phone=phone,
                 address=address,
                 payment_method='Paystack - Paid',
-                items=str({k: {"qty": v, "size": session.get("cart_sizes", {}).get(str(k), ""), "color": session.get("cart_colors", {}).get(str(k), ""), "shipment_fee": session.get("cart_shipment", {}).get(str(k), {}).get("fee", 0)} for k, v in session.get('cart', {}).items()}),
+                items=str({str(_pid): {"qty": sum(int(_x["quantity"]) for _x in products if _x["product"].id == _pid), "size": ",".join([str(_x.get("size", "")) for _x in products if _x["product"].id == _pid for _ in range(int(_x["quantity"])) if _x.get("size")]), "color": ",".join([str(_x.get("color", "")) for _x in products if _x["product"].id == _pid for _ in range(int(_x["quantity"])) if _x.get("color")]), "shipment_fee": max([float(_x.get("shipment_fee", 0) or 0) for _x in products if _x["product"].id == _pid] or [0])} for _pid in { _x["product"].id for _x in products }}),
                 total=grand_total
             )
             db.session.add(order)

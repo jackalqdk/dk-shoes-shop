@@ -20,7 +20,6 @@ body{background:#f1f1f2;padding-bottom:150px}
 .card-head h3{margin:0}
 .edit-btn{color:#fff;background:#f68b1e;font-size:11px;font-weight:800;text-decoration:none;padding:6px 10px;border-radius:20px}
 .addr-show{font-size:13px;line-height:1.6;color:#333}
-.addr-show b{font-size:14px}
 .summary-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:7px 0}
 .summary-row.total{border-top:1px dashed #ddd;padding-top:9px;font-weight:800;font-size:14px}
 .free{color:#0a8a3a;font-weight:800}
@@ -36,24 +35,27 @@ body{background:#f1f1f2;padding-bottom:150px}
 .full-desc{display:none;font-size:11px;color:#888;line-height:1.5;margin-top:4px}
 .variant-lines{margin-top:6px;margin-left:90px}
 .variant-lines p{font-size:12px;font-weight:800;margin:2px 0}
-.price-row{clear:both;font-weight:800;font-size:16px;margin:6px 0}
+.price-line{clear:both;font-size:13px;font-weight:700;margin:6px 0 2px}
+.price-row{font-weight:800;font-size:16px;margin:2px 0}
 .count-row{font-size:12px;font-weight:700;color:#555}
 .prod-right{width:118px;flex-shrink:0;text-align:right;border-left:1px solid #f0f0f0;padding-left:10px}
 .prod-right small{font-size:11px;color:#555;line-height:1.6;display:block}
 .prod-right .deliv{font-weight:800;color:#111;font-size:12px}
 .pay-option{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid #f68b1e;background:#fef3e9;border-radius:10px}
-.pay-logo{width:90px;height:36px;object-fit:contain;background:#fff;border-radius:6px;padding:4px;flex-shrink:0}
-.pay-option b{font-size:15px}
+.pay-logo{background:#fff;border-radius:6px;padding:8px 10px;flex-shrink:0;display:flex;align-items:center;gap:5px}
+.pay-logo i{width:18px;height:18px;background:#00c3f7;border-radius:4px;display:inline-block;position:relative}
+.pay-logo i:after{content:"";position:absolute;left:4px;top:4px;width:10px;height:3px;background:#011b33;box-shadow:0 4px 0 #011b33}
+.pay-logo b{color:#011b33;font-size:17px;letter-spacing:-.5px}
 .pay-option small{display:block;font-size:11px;color:#666;line-height:1.5}
 .fixed-bar{position:fixed;left:0;right:0;bottom:64px;background:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px;box-shadow:0 -1px 6px rgba(0,0,0,.08);z-index:190}
-.modify-btn{flex:1;background:#f68b1e;color:#fff;border:0;padding:12px 4px;border-radius:8px;font-weight:800;font-size:13px;text-decoration:none;text-align:center}
-.place-btn{flex:2;background:#0a8a3a;color:#fff;border:0;padding:12px 4px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
+.modify-btn{flex:1;background:#f68b1e;color:#fff;padding:12px 4px;border-radius:8px;font-weight:800;font-size:13px;text-decoration:none;text-align:center}
+.place-btn{flex:2;background:#f68b1e;color:#fff;border:0;padding:12px 4px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
 .place-btn:disabled{background:#999}
 .phone-btn{width:42px;height:42px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none;flex-shrink:0}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:7px 0 9px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200}
-.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;flex:1;padding:3px 0;border-radius:12px;position:relative}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;flex:1}
 .bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
-.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;z-index:2}
+.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .up-btn{position:fixed;right:14px;bottom:132px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
 body.dark-mode{background:#111;color:#fff}
 body.dark-mode .header,body.dark-mode .card,body.dark-mode .fixed-bar,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
@@ -100,15 +102,15 @@ body.dark-mode .bottom-nav a{color:#bbb}
 
 <div class="card"><h3>Order Summary</h3>
 <div class="summary-row"><span><b>Total products price</b></span><span id="sumProducts">₦0</span></div>
-<div class="summary-row"><span><b>Shipment:</b></span><span id="sumShip" style="text-align:right"></span></div>
 <div class="summary-row"><span><b>Delivery:</b></span><span id="sumDelivery" style="text-align:right"></span></div>
+<div class="summary-row"><span><b>Shipment:</b></span><span id="sumShip" style="text-align:right"></span></div>
 <div class="summary-row"><span><b>Time:</b></span><span id="sumTime" style="text-align:right"></span></div>
 <div class="summary-row total"><span>Subtotal</span><span id="sumGrand">₦0</span></div>
 </div>
 
 <div class="card"><h3>Payment Method</h3>
 <div class="pay-option">
-<img class="pay-logo" src="https://assets.paystack.com/assets/img/logo/paystack-logo.svg" alt="Paystack">
+<div class="pay-logo"><i></i><b>paystack</b></div>
 <div><b>Paystack</b><small>Pay with Card, Bank Transfer, USSD, Bank Account — all inside Paystack. Fast &amp; secure.</small></div>
 </div></div>
 
@@ -117,7 +119,9 @@ body.dark-mode .bottom-nav a{color:#bbb}
 {% if not products %}<p style="font-size:13px;color:#777">Your cart is empty.</p>{% endif %}
 <div id="variantData" style="display:none">
 {% for item in products %}{% if item.product %}
-<span class="v-row" data-id="{{item.product.id}}" data-name="{{item.product.name}}" data-desc="{{(item.product.description or '')|truncate(200)}}" data-img="{{img_url(item.product.image)}}" data-price="{{item.product.price|int}}" data-stock="{{item.product.stock if item.product.stock is not none else ''}}" data-size="{{item.size or ''}}" data-color="{{item.color or ''}}" data-qty="{{item.quantity}}" data-fee="{{item.shipment_fee|int if item.shipment_fee else item.product.shipment_fee|int if item.product.shipment_fee else 0}}" data-fee-posted="{{1 if item.shipment_fee or item.product.shipment_fee else 0}}" data-time-days="{{item.shipping_days or 0}}" data-time-text="{{item.shipping_time or item.product.shipping_time or ''}}"></span>
+{% set _p = item.product %}
+{% set _img = _p.image if _p.image else (_p.extra_images[0] if _p.extra_images is defined and _p.extra_images else (_p.images[0] if _p.images is defined and _p.images else '')) %}
+<span class="v-row" data-id="{{_p.id}}" data-name="{{_p.name}}" data-desc="{{(_p.description or '')|truncate(200)}}" data-img="{{img_url(_img)}}" data-price="{{_p.price|int}}" data-stock="{{_p.stock if _p.stock is not none else ''}}" data-size="{{item.size or ''}}" data-color="{{item.color or ''}}" data-qty="{{item.quantity}}" data-fee="{{item.shipment_fee|int if item.shipment_fee else _p.shipment_fee|int if _p.shipment_fee else 0}}" data-fee-posted="{{1 if item.shipment_fee or _p.shipment_fee else 0}}" data-time-days="{{item.shipping_days or 0}}" data-time-text="{{item.shipping_time or _p.shipping_time or ''}}"></span>
 {% endif %}{% endfor %}
 </div></div>
 </form></div>
@@ -155,6 +159,7 @@ return days+'<br>'+dates;}
 var GROUPS={},ORDER=[];
 document.querySelectorAll('#variantData .v-row').forEach(function(el){var d=el.dataset,id=d.id;
 if(!GROUPS[id]){GROUPS[id]={id:+id,name:d.name,desc:d.desc,img:d.img,price:+d.price,stock:d.stock,fee:+d.fee,feePosted:d.feePosted==='1',timeText:d.timeText,timeDays:+d.timeDays,variants:[]};ORDER.push(id);}
+if(!GROUPS[id].img||GROUPS[id].img.indexOf('placeholder')>-1)GROUPS[id].img=d.img;
 var c=(d.color||'').trim(),s=(d.size||'').trim(),q=+d.qty||0,old=null;
 GROUPS[id].variants.forEach(function(v){if(v.color.toLowerCase()===c.toLowerCase()&&v.size.toLowerCase()===s.toLowerCase())old=v;});
 if(old)old.qty+=q;else GROUPS[id].variants.push({color:c,size:s,qty:q});});
@@ -174,13 +179,16 @@ if(g.feePosted&&g.fee>feeTotal)feeTotal=g.fee;
 var r=rangeOf(g.timeText,g.timeDays);
 if(r[1]>lastRange[1]||(r[1]===lastRange[1]&&r[0]>lastRange[0]))lastRange=r;
 var desc=g.desc||g.name,short=desc.length>80?desc.slice(0,80)+'...':desc;
+var prodTotal=q*g.price,ship=g.feePosted?g.fee:0;
 var box=document.createElement('div');box.className='prod-item';
 box.innerHTML='<div class="prod-left">'
 +'<div class="img-wrap"><img src="'+esc(g.img)+'" onerror="this.src=\'https://via.placeholder.com/80\'">'+(oos?'<div class="oos-badge">OUT OF STOCK</div>':'')+'</div>'
 +'<p class="item-name">'+esc(g.name)+'</p><p class="item-desc">'+esc(short)+'</p>'
 +(desc.length>80?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More ▾</button><p class="full-desc">'+esc(desc)+'</p>':'')
 +'<div class="variant-lines">'+variantLines(g)+'</div>'
-+'<div class="price-row">'+fmt(q*g.price+(g.feePosted?g.fee:0))+'</div>'
++'<p class="price-line">'+fmt(g.price)+' x '+q+' = '+fmt(prodTotal)+'</p>'
++(ship?'<p class="price-line">+ Shipment '+fmt(ship)+'</p>':'')
++'<div class="price-row">Total: '+fmt(prodTotal+ship)+'</div>'
 +'<p class="count-row">Count: '+q+'</p></div>'
 +'<div class="prod-right"><small class="deliv">Shipment</small><small><b>'+timeText(r)+'</b></small></div>';
 wrap.appendChild(box);});
@@ -191,8 +199,8 @@ Object.keys(fees).forEach(function(s){if(!deliveryKnown&&clean.indexOf(s.toLower
 var grand=total+feeTotal+deliveryFee;
 document.getElementById('prodCount').textContent=qty;
 document.getElementById('sumProducts').textContent=fmt(total);
-document.getElementById('sumShip').innerHTML=feeTotal>0?fmt(feeTotal):'';
 document.getElementById('sumDelivery').innerHTML=addr!=='owner'?'<span class="free">Free</span>':(deliveryKnown?fmt(deliveryFee):'');
+document.getElementById('sumShip').innerHTML=feeTotal>0?fmt(feeTotal):'';
 document.getElementById('sumTime').innerHTML=timeText(lastRange);
 document.getElementById('sumGrand').textContent=fmt(grand);
 document.getElementById('shipmentFeeInput').value=feeTotal;

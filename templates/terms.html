@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Terms and Delivery | Dan Kabo Mart</title>
-<meta name="description" content="Terms, Delivery and Returns - Dan Kabo Mart, Kano, Nigeria.">
+<meta name="description" content="Terms, Delivery and Returns - Dan Kabo Mart, Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano, Nigeria.">
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,69 +14,156 @@
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f1f2;padding-bottom:80px;color:#333}
-.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .dan{color:#0a1a3a}.topbar .kabo{color:white}.topbar .mart{color:#0a1a3a}
-.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.back{font-size:26px;text-decoration:none;color:#333;line-height:1}
-.logo{font-size:17px;font-weight:900;letter-spacing:.5px;text-decoration:none}
-.logo .dan{color:#0a1a3a}.logo .kabo{color:#f68b1e}.logo .mart{color:#0a1a3a}
-.help{margin-left:auto;text-decoration:none;font-size:18px;font-weight:900;color:#333;border:1px solid #ddd;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+html{scroll-behavior:smooth}
+body{background:#f1f1f2;padding-bottom:84px;color:#333}
+.header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-top a{text-decoration:none;color:#333;font-size:22px;font-weight:900}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
+.bell{font-size:20px;position:relative}.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%}
+.dark-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
+.search button{border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer}
 .container{max-width:900px;margin:12px auto;padding:0 10px}
-.hero{text-align:center;padding:10px 0}
-.hero h1{font-size:22px;color:#0a1a3a}
-.hero p{font-size:12px;color:#888;margin-top:6px}
-.card{background:white;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card h2{font-size:16px;margin-bottom:8px;color:#0a1a3a}
-.card p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}
-.card ul{margin-left:18px;font-size:13px;color:#555;line-height:1.7}
-.badge{display:inline-block;padding:4px 10px;border-radius:10px;font-size:11px;font-weight:800}
-.badge.green{background:#d4edda;color:#008000}
-.badge.blue{background:#dbeafe;color:#2b5cff}
-.pickup{background:#fef3e9;border:1px solid #f68b1e;border-radius:10px;padding:12px;font-size:13px;line-height:1.6;margin-top:10px}
+.hero{background:#0a1a3a;color:#fff;border-radius:14px;padding:24px 16px;text-align:center;margin-bottom:12px}
+.hero h1{font-size:22px}.hero h1 .kabo{color:#f68b1e}
+.hero p{font-size:12px;color:#ddd;margin-top:6px;line-height:1.6}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex-shrink:0;background:#fff;color:#333;text-decoration:none;font-size:12px;font-weight:800;padding:9px 14px;border-radius:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);scroll-margin-top:110px}
+.card summary{font-size:15px;font-weight:900;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.card summary::-webkit-details-marker{display:none}
+.card summary:after{content:'⌄';font-size:20px;color:#f68b1e}
+.card[open] summary:after{content:'⌃'}
+.card p{font-size:13px;color:#555;line-height:1.7;margin:8px 0}
+.card ul{margin:8px 0 8px 18px;font-size:13px;color:#555;line-height:1.7}
+.orange{color:#f68b1e}.blue{color:#2456c8}.green{color:#0a8a3a}.red{color:#d92d20}
+.pickup{background:#eefaf1;border:1px solid #bfe8cc;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;margin-top:10px}
+.ship-box{background:#fff7ef;border:1px solid #fde3c2;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;margin-top:10px}
 .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .pay-box{border:1px solid #eee;border-radius:10px;padding:12px 4px;text-align:center;background:#f9f9f9}
 .pay-box b{font-size:12px}
 .pay-box small{font-size:11px;color:#888;display:block;margin-top:4px}
+.btn{display:flex;gap:10px;margin-top:12px}
+.btn a{flex:1;text-align:center;padding:12px 4px;border-radius:25px;text-decoration:none;font-weight:800;font-size:13px;color:#fff}
+.call{background:#2456c8}.wa{background:#25D366}.emailb{background:#0a1a3a}
 .footer-links{display:flex;justify-content:center;gap:16px;padding:12px;font-size:12px}
 .footer-links a{color:#555;text-decoration:none;font-weight:700}
 .copy{text-align:center;padding:0 12px 12px;font-size:12px;color:#888}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 12px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;font-weight:700;flex:1}
 .bottom-nav a.active{color:#f68b1e}
-.bottom-nav span{font-size:20px;display:block;line-height:1;margin-bottom:2px}
+.bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
+.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+body.dark-mode{background:#111;color:#fff}
+body.dark-mode .header,body.dark-mode .card,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
+body.dark-mode .header-top a{color:#fff}
+body.dark-mode .logo .dan{color:#fff}
+body.dark-mode .search,body.dark-mode .dark-btn{background:#2a2a2a}
+body.dark-mode .search input{color:#fff}
+body.dark-mode .jump a{background:#1c1c1c;color:#fff}
+body.dark-mode .card p,body.dark-mode .card ul{color:#ccc}
+body.dark-mode .pay-box{background:#2a2a2a;border-color:#444}
+body.dark-mode .pickup{background:#12261a;border-color:#1f4d30}
+body.dark-mode .ship-box{background:#2a2118;border-color:#5c3a14}
+body.dark-mode .bottom-nav a{color:#bbb}
+body.dark-mode .bottom-nav a.active{color:#f68b1e}
+body.dark-mode .footer-links a{color:#ccc}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
-<header class="header"><a href="javascript:history.back()" class="back">&larr;</a><a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a><a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%2C%20I%20need%20help" target="_blank" class="help">?</a></header>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
+<header class="header">
+<div class="header-top">
+<a href="javascript:history.back()">←</a>
+<a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<a href="/account" class="bell">🔔<i></i></a>
+<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+</div>
+<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><button type="submit">Search</button></form>
+</header>
 
 <div class="container">
-<div class="hero"><h1>Terms, Delivery and Returns</h1><p>DAN KABO MART - E-commerce - Fashion and Apparel - Last updated: December 2026</p></div>
+<div class="hero"><h1>Terms, Delivery and Returns</h1><p>DAN <span class="kabo">KABO</span> MART - Since 2022 - Last updated: December 2026</p></div>
 
-<div class="card"><h2>Terms of Service</h2><p>By using DAN KABO MART - DAN KABO SHOES Nig. Ltd., you agree to our terms. Please read carefully before placing an order.</p><ul><li>All orders are subject to stock availability and confirmation.</li><li>Prices are listed in NGN (Naira).</li><li>We sell Fashion - Shoes, Wears, Bags, Caps, Watches, Textiles, Clothing, Baby Products, Perfumes, Skin Care and Jewelry - Not only shoes.</li><li>DAN KABO MART reserves the right to update terms at any time.</li><li>By ordering, you agree to provide correct address and phone. If we cannot reach you after 2 tries, order may be cancelled.</li></ul></div>
-
-<div class="card"><h2>Delivery Information</h2>
-<p><b>Kano</b><br>Delivery within Kano city. Delivery time shown at checkout. Delivery Fee: <b>NGN 1,500</b></p>
-<p><b>Outside Kano</b> <span class="badge blue">2 - 3 days</span><br>Nationwide delivery to other States typically takes 2 - 3 business days. Delivery Fee: <b>Shown at checkout</b> - based on State you select. Kano 1,500, Katsina 2,500, Kaduna 4,000, Lagos 7,000, Abuja 5,000 and others 2,500 - 7,000. Total fee only, no extra charge added.</p>
-<p><b>Pickup Station - FREE</b><br>Choose My Pickup Station at checkout for FREE pickup. No delivery fee.</p>
-<div class="pickup"><b>My Pickup Station - FREE Pickup</b><br>DAN KABO SHOES Nig. Ltd.<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>Phone: 0907 248 8838 - Come and Collect<br>Open: 2pm - 11pm - Online: 24/7</div>
+<div class="jump">
+<a href="#terms">📄 Terms</a><a href="#delivery">🚚 Delivery</a><a href="#returns">↩️ Returns</a><a href="#payment">💳 Payment</a><a href="#orders">🧾 Orders</a><a href="#contact">📞 Contact</a>
 </div>
 
-<div class="card"><h2>Returns</h2><p><b>Returns within 7 days</b></p><p>Items can be returned within 7 days of delivery if unused and in original packaging.</p><ul><li>Free returns if product is wrong or damaged.</li><li>Product must be unused, in original box.</li><li>WhatsApp us: <b>0907 248 8838</b> to start return.</li><li>Refund after we check product - 2 - 3 days, via Paystack.</li></ul></div>
+<details class="card" id="terms" open><summary><span class="orange">📄 Terms of Service</span></summary>
+<p>By using <b>DAN KABO MART - DAN KABO SHOES Nig. Ltd.</b>, you agree to our terms. Please read carefully before placing an order.</p>
+<ul>
+<li>All orders are subject to stock availability and confirmation.</li>
+<li>Prices are listed in <b>NGN (Naira)</b>.</li>
+<li>We sell our 10 categories: Flash Sales, Fashion &amp; Beauty, Mobiles &amp; Computers, Gaming &amp; Sports, Electronics &amp; Appliances, Health &amp; Skin Care, Office &amp; School, Home &amp; Kitchen, Vehicles &amp; Automobiles, Machines &amp; Engines. Not only shoes.</li>
+<li>Please provide correct address and phone number, and check your size and colour before ordering.</li>
+<li>DAN KABO MART may update these terms. The terms on this page are the current ones.</li>
+</ul>
+</details>
 
-<div class="card"><h2>Payment Methods</h2><p>We do NOT do Pay on Delivery. Pay securely before delivery, via Paystack only:</p>
-<div class="pay-grid"><div class="pay-box"><b>Paystack - Card</b><small>Debit / Credit card - Secure by Paystack</small></div><div class="pay-box"><b>Paystack - Transfer</b><small>Bank Transfer - Secure by Paystack</small></div></div>
-<p style="margin-top:10px">For help with payment, WhatsApp us on 0907 248 8838. Do not send money to any other account - only pay through the checkout on this website.</p></div>
+<details class="card" id="delivery" open><summary><span class="blue">🚚 Delivery Information</span></summary>
+<div class="ship-box"><b class="orange">Shipment vs Delivery - please know the difference:</b><br>
+<b>Shipment fee and time:</b> posted by admin on each product, shown on the product, in cart and at checkout.<br>
+<b>Delivery fee:</b> based on the State of the address you saved in your Profile, shown in cart and at checkout.<br>
+<b>Pickup:</b> FREE, no delivery fee.</div>
+<p><b>My Address:</b> Delivery fee is calculated by your saved address State and shown before you pay. The total shown at checkout is the total you pay, no extra charge added after.</p>
+<p><b>Shipment time:</b> Shown on each product and at checkout, as posted by admin. It is not fixed on this page.</p>
+<div class="pickup"><b class="green">🛍️ My Pickup Station - FREE Pickup</b><br>DAN KABO SHOES Nig. Ltd.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>Phone: 0907 248 8838 - Come and Collect<br>Open: 2pm to 11pm - Online: 24/7</div>
+</details>
 
-<div class="card"><h2>Orders</h2><p>By ordering, you agree to provide correct address and phone. Please check your size / colour before ordering. If product is out of stock, we will call you to choose another or refund you via Paystack.</p></div>
+<details class="card" id="returns" open><summary><span class="orange">↩️ Returns</span></summary>
+<p><b>Contact us on WhatsApp first before returning anything.</b> Do not send any product back without talking to us first.</p>
+<ul>
+<li>WhatsApp us: <b>0907 248 8838</b> and tell us your order number and the problem.</li>
+<li>Keep the product unused and in its original packaging until we reply.</li>
+<li>If the product you received is wrong or damaged, tell us on WhatsApp with a photo.</li>
+<li>We will check and tell you the next step. Refund, if approved, is through Paystack.</li>
+</ul>
+<div class="btn"><a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%2C%20I%20want%20to%20ask%20about%20a%20return" target="_blank" class="wa">💬 Ask on WhatsApp</a></div>
+</details>
 
-<div class="card"><h2>Contact Us</h2><p>Address: Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>Phone: 0907 248 8838 / 0803 446 6999<br>Email: abdulqadirmuhammadumar420@gmail.com<br>Open: 2pm - 11pm - Online: 24/7<br>CEO: Abdulqadir Muhammad Umar - DAN KABO SHOES Nig. Ltd.</p></div>
+<details class="card" id="payment" open><summary><span class="blue">💳 Payment Methods</span></summary>
+<p>We do <b class="red">NOT</b> do Pay on Delivery. Pay securely before delivery, via <b>Paystack only</b>:</p>
+<div class="pay-grid"><div class="pay-box"><b>💳 Paystack - Card</b><small>Debit / Credit card - Secure by Paystack</small></div><div class="pay-box"><b>🏦 Paystack - Transfer</b><small>Bank Transfer - Secure by Paystack</small></div></div>
+<p style="margin-top:10px"><b class="red">⚠️ Do not send money to any other account.</b> Only pay through the checkout on this website. For help with payment, WhatsApp us on 0907 248 8838.</p>
+</details>
+
+<details class="card" id="orders" open><summary><span class="orange">🧾 Orders</span></summary>
+<p>Please check your size, colour and quantity before ordering, and make sure your address and phone number in your Profile are correct.</p>
+<p>If a product is out of stock after you order, we will contact you to choose another product or refund you via Paystack.</p>
+<p>You can see your order and its status in your <a href="/orders" class="blue"><b>Orders</b></a> page after payment.</p>
+</details>
+
+<details class="card" id="contact" open><summary><span class="blue">📞 Contact Us</span></summary>
+<p>📍 Address: Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>
+📞 Phone: <a href="tel:09072488838" class="blue"><b>0907 248 8838</b></a> / <a href="tel:08034466999" class="blue"><b>0803 446 6999</b></a><br>
+✉️ Email: <a href="mailto:abdulqadirmuhammadumar420@gmail.com" class="blue"><b>abdulqadirmuhammadumar420@gmail.com</b></a><br>
+🕒 Open: 2pm to 11pm - Online: 24/7<br>
+👤 CEO: Abdulqadir Muhammad Umar - DAN KABO SHOES Nig. Ltd.</p>
+<div class="btn"><a href="tel:+2349072488838" class="call">📞 Call</a><a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%2C%20I%20need%20help" target="_blank" class="wa">💬 WhatsApp</a><a href="mailto:abdulqadirmuhammadumar420@gmail.com?subject=Hello%20Dan%20Kabo%20Mart" class="emailb">✉️ Email</a></div>
+</details>
 
 <div class="footer-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
-<div class="copy">2027 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
+<div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
 </div>
 
-<nav class="bottom-nav"><a href="/"><span>&#8962;</span>Home</a><a href="/categories"><span>&#9776;</span>Categories</a><a href="/shop"><span>&#9638;</span>Shop</a><a href="/wishlist"><span>&#9825;</span>Wishlist</a><a href="/account"><span>&#9675;</span>Account</a></nav>
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<nav class="bottom-nav">
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>▦</span>Categories</a>
+<a href="/cart"><span>🛒{% if cart_count|default(0) %}<b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>Cart</a>
+<a href="/shop"><span>🛍️</span>Shop</a>
+<a href="/account"><span>👤</span>Account</a>
+</nav>
+<script>
+function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
+if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
+</script>
 </body>
 </html>

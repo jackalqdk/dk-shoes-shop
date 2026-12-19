@@ -1,78 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Customers - DAN KABO MART</title>
+<title>Customers Details | Dan Kabo Mart Admin</title>
+<meta name="description" content="Customers Details - Dan Kabo Mart, Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano, Nigeria.">
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="theme-color" content="#f68b1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <style>
-*{box-sizing:border-box}
-body{background:#f1f1f2;font-family:Arial,sans-serif;margin:0;padding-bottom:80px;color:#222}
-.topbar{background:#f68b1e;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:900}
-.head{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05)}
-.head a{color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
-.wrap{max-width:900px;margin:15px auto;padding:0 12px}
-.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px}
-.card h2{margin:0 0 4px;font-size:17px}
-.card p{margin:0;color:#777;font-size:12px}
-.top-box{display:flex;gap:10px}
-.top-box .card{flex:1;text-align:center}
-.top-box b{font-size:22px;color:#f68b1e;display:block}
-.top-box span{font-size:12px;color:#777}
-input{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
-.cust{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;border-left:4px solid #f68b1e}
-.cust b{font-size:15px;display:block}
-.cust span{font-size:12px;color:#555;display:block;margin-top:2px}
-.cust .row2{display:flex;gap:10px;margin-top:8px}
-.cust .row2 div{flex:1;background:#fff7ed;border-radius:8px;padding:8px;text-align:center}
-.cust .row2 b{font-size:15px;color:#222}
-.cust .row2 small{font-size:11px;color:#777}
-.btn{display:inline-block;margin-top:8px;background:#f68b1e;color:#fff;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px;text-decoration:none}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
-.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f1f2;color:#333;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-top a{color:#333;font-size:22px;font-weight:900}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
+.bell{font-size:20px;position:relative}.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%}
+.dark-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
+.search button{border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer}
+.container{max-width:900px;margin:12px auto;padding:0 10px}
+.title-box{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06);text-align:center}
+.title-box h1{font-size:20px}
+.title-box p{font-size:12px;color:#888;margin-top:4px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:#fff;border-radius:12px;padding:14px 6px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.stat b{display:block;font-size:19px;color:#f68b1e;word-break:break-word}
+.stat span{font-size:11px;color:#888;font-weight:700}
+.top-btns{display:flex;gap:8px;margin-top:12px}
+.top-btns a{flex:1;text-align:center;padding:14px 4px;border-radius:12px;font-size:12px;font-weight:800;color:#fff;line-height:1.6}
+.btn-dashboard{background:#2456c8}.btn-orders{background:#ff6b00}.btn-manage{background:#f68b1e}
+.filter-box{background:#fff;border-radius:12px;padding:12px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.filter-box input,.filter-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:20px;font-size:13px;outline:none;background:#fff;color:#333}
+.filter-box input:focus,.filter-box select:focus{border-color:#f68b1e}
+.filter-box select{margin-top:10px}
+.cust{background:#fff;border-radius:12px;padding:14px;margin-top:12px;border-left:4px solid #f68b1e;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.cust-top{display:flex;align-items:center;gap:12px}
+.avatar{width:52px;height:52px;background:#fff3e0;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.cust-top b{font-size:15px;display:block;word-break:break-word}
+.cust-top small{font-size:11px;color:#888}
+.cust-details{margin-top:10px;line-height:1.8;font-size:12px;color:#555;word-break:break-word}
+.row2{display:flex;gap:10px;margin-top:10px}
+.row2 div{flex:1;background:#fff7ed;border-radius:8px;padding:10px;text-align:center}
+.row2 b{font-size:15px;color:#222;display:block}
+.row2 small{font-size:11px;color:#777}
+.action-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.action-row a,.action-row button{flex:1;min-width:100px;text-align:center;padding:11px 6px;border-radius:20px;font-size:12px;font-weight:800;color:#fff;border:none;cursor:pointer}
+.act-orders{background:#f68b1e}.act-call{background:#2456c8}.act-wa{background:#25D366}.act-copy{background:#374151}
+.empty{background:#fff;padding:30px;border-radius:12px;text-align:center;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);color:#777;font-size:13px;line-height:1.7}
+.copy{text-align:center;padding:14px 10px;font-size:12px;color:#888;line-height:1.6}
+.up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
+.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+body.dark-mode{background:#111;color:#fff}
+body.dark-mode .header,body.dark-mode .title-box,body.dark-mode .stat,body.dark-mode .filter-box,body.dark-mode .cust,body.dark-mode .empty,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
+body.dark-mode .header-top a{color:#fff}
+body.dark-mode .logo .dan{color:#fff}
+body.dark-mode .search,body.dark-mode .dark-btn{background:#2a2a2a}
+body.dark-mode .search input{color:#fff}
+body.dark-mode .filter-box input,body.dark-mode .filter-box select{background:#2a2a2a;color:#fff;border-color:#444}
+body.dark-mode .cust-details{color:#ccc}
+body.dark-mode .row2 div{background:#2a2118}
+body.dark-mode .row2 b{color:#fff}
+body.dark-mode .bottom-nav a{color:#bbb}
+body.dark-mode .bottom-nav a.active{color:#f68b1e}
 </style>
 </head>
 <body>
-<div class="topbar">DAN KABO MART - CUSTOMERS</div>
-<div class="head"><div><b style="font-size:18px">Customers Details</b><div style="font-size:11px;color:#888">All people registered on your website</div></div><a href="/admin">← Admin</a></div>
-<div class="wrap">
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
+<header class="header">
+<div class="header-top">
+<a href="/admin">←</a>
+<a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<a href="/admin/orders" class="bell">🔔<i></i></a>
+<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+</div>
+<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search products on Dan Kabo Mart..."><button type="submit">Search</button></form>
+</header>
 
-<div class="top-box">
-<div class="card"><b>{{ customers|length }}</b><span>Total Customers</span></div>
-<div class="card"><b>{{ total_orders }}</b><span>Total Orders</span></div>
-<div class="card"><b>₦{{ "{:,.0f}".format(total_spent) }}</b><span>Total Spent</span></div>
+<main class="container">
+<div class="title-box">
+<h1>👥 Customers Details</h1>
+<p>All people registered on Dan Kabo Mart</p>
 </div>
 
-<div class="card">
-<input type="text" id="searchBox" placeholder="Search name / email / phone..." oninput="filterCust()">
+<div class="stats">
+<div class="stat"><b>{{ customers|length if customers else 0 }}</b><span>👥 Total Customers</span></div>
+<div class="stat"><b>{{ total_orders|default(0) }}</b><span>🧾 Total Orders</span></div>
+<div class="stat"><b>₦{{ "{:,.0f}".format(total_spent|default(0)|float) }}</b><span>💰 Total Spent</span></div>
+</div>
+
+<div class="top-btns">
+<a href="/admin" class="btn-dashboard">📊<br>Dashboard</a>
+<a href="/admin/orders" class="btn-orders">🧾<br>Manage Orders</a>
+<a href="/admin/edit-products" class="btn-manage">✏️<br>Edit Products</a>
+</div>
+
+<div class="filter-box">
+<input type="text" id="searchBox" placeholder="🔍 Search name / email / phone / address...">
+<select id="sortBox">
+<option value="new">Sort: Newest Joined</option>
+<option value="name">Sort: Name A-Z</option>
+<option value="orders">Sort: Most Orders</option>
+<option value="spent">Sort: Most Spent</option>
+</select>
 </div>
 
 <div id="custList">
 {% for c in customers %}
-<div class="cust" data-search="{{ (c.name ~ ' ' ~ c.email ~ ' ' ~ (c.phone or ''))|lower }}">
-<b>{{ c.name }}</b>
-<span>📧 {{ c.email }}</span>
-<span>📞 {{ c.phone or 'No phone' }}</span>
-<span>📍 {{ c.address or 'No address' }}</span>
-<span>🗓 Joined: {{ c.created_at.strftime('%d %b %Y') if c.created_at else 'Unknown' }}</span>
-<div class="row2">
-<div><b>{{ c.orders_count }}</b><br><small>Orders</small></div>
-<div><b>₦{{ "{:,.0f}".format(c.total_spent) }}</b><br><small>Spent</small></div>
+<div class="cust" data-search="{{ (c.name ~ ' ' ~ c.email ~ ' ' ~ (c.phone or '') ~ ' ' ~ (c.address or ''))|lower }}" data-name="{{ c.name|lower }}" data-orders="{{ c.orders_count|default(0) }}" data-spent="{{ c.total_spent|default(0) }}" data-joined="{{ c.created_at.timestamp() if c.created_at and c.created_at.timestamp is defined else 0 }}">
+<div class="cust-top">
+<div class="avatar">
+{% if c.profile_pic %}
+<img src="{% if c.profile_pic.startswith('http') %}{{ c.profile_pic }}{% elif c.profile_pic.startswith('/static/') %}{{ c.profile_pic }}{% else %}{{ url_for('static', filename='images/' + c.profile_pic) }}{% endif %}" alt="">
+{% else %}👤{% endif %}
 </div>
-<a class="btn" href="/admin/orders?customer={{ c.id }}">View Orders →</a>
+<div>
+<b>{{ c.name }}</b>
+<small>🗓 Joined: {{ c.created_at.strftime('%d %b %Y') if c.created_at and c.created_at.strftime is defined else (c.created_at or 'Unknown') }}</small>
+</div>
+</div>
+<div class="cust-details">
+<p>📧 <span class="email-text">{{ c.email }}</span></p>
+<p>📞 {{ c.phone or 'No phone' }}</p>
+<p>📍 {{ c.address or 'No address' }}</p>
+</div>
+<div class="row2">
+<div><b>{{ c.orders_count|default(0) }}</b><small>🧾 Orders</small></div>
+<div><b>₦{{ "{:,.0f}".format(c.total_spent|default(0)|float) }}</b><small>💰 Spent</small></div>
+</div>
+<div class="action-row">
+<a href="/admin/orders?customer={{ c.id }}" class="act-orders">🧾 View Orders</a>
+{% if c.phone %}
+<a href="tel:{{ c.phone }}" class="act-call">📞 Call</a>
+<a href="https://wa.me/{{ c.phone|replace(' ','')|replace('+','') }}?text=Hello%20{{ c.name|urlencode }}%2C%20this%20is%20Dan%20Kabo%20Mart" target="_blank" class="act-wa">💬 WhatsApp</a>
+{% endif %}
+<button type="button" class="act-copy" onclick="copyEmail(this)">📋 Copy Email</button>
+</div>
 </div>
 {% else %}
-<div class="card" style="text-align:center;color:#777">No customer registered yet.</div>
+<div class="empty">👥<br>No customer registered yet.</div>
 {% endfor %}
 </div>
 
-</div>
-<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<div class="empty" id="noMatch" style="display:none">🔍<br>No customer found. Try another search.</div>
+<div class="copy">2026 Dan Kabo Mart Admin - DAN KABO SHOES Nig. Ltd.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838 • 0803 446 6999</div>
+</main>
+
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<nav class="bottom-nav">
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>▦</span>Categories</a>
+<a href="/cart"><span>🛒{% if cart_count|default(0) %}<b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>Cart</a>
+<a href="/shop"><span>🛍️</span>Shop</a>
+<a href="/account" class="active"><span>👤</span>Account</a>
+</nav>
 <script>
-function filterCust(){
-  let q = document.getElementById('searchBox').value.toLowerCase();
-  document.querySelectorAll('.cust').forEach(function(el){
-    el.style.display = el.getAttribute('data-search').includes(q) ? 'block' : 'none';
-  });
+function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
+if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
+function copyEmail(btn){
+  var text=btn.closest('.cust').querySelector('.email-text').textContent.trim();
+  navigator.clipboard.writeText(text);
+  btn.textContent='✅ Copied';
+  setTimeout(function(){btn.textContent='📋 Copy Email';},1500);
 }
+function filterCust(){
+  var q=document.getElementById('searchBox').value.toLowerCase().trim();
+  var visible=0;
+  document.querySelectorAll('.cust').forEach(function(el){
+    var show=!q||el.getAttribute('data-search').indexOf(q)!==-1;
+    el.style.display=show?'block':'none';
+    if(show)visible++;
+  });
+  document.getElementById('noMatch').style.display=visible===0&&document.querySelectorAll('.cust').length?'block':'none';
+}
+document.getElementById('searchBox').addEventListener('input',filterCust);
+document.getElementById('sortBox').addEventListener('change',function(){
+  var list=document.getElementById('custList');
+  var items=Array.from(list.querySelectorAll('.cust'));
+  var type=this.value;
+  items.sort(function(a,b){
+    if(type==='name')return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+    if(type==='orders')return Number(b.getAttribute('data-orders'))-Number(a.getAttribute('data-orders'));
+    if(type==='spent')return Number(b.getAttribute('data-spent'))-Number(a.getAttribute('data-spent'));
+    return Number(b.getAttribute('data-joined'))-Number(a.getAttribute('data-joined'));
+  });
+  items.forEach(function(el){list.appendChild(el);});
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>
 </body>
 </html>

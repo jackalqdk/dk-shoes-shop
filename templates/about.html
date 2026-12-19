@@ -2,38 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Us | Dan Kabo Mart</title>
-<meta name="description" content="Dan Kabo Mart - Nigeria's trusted online mart. Founded in Kano, launching online in 2027. Shop 10 categories with secure Paystack payment and delivery across Nigeria.">
+<meta name="description" content="Dan Kabo Mart - trusted store in Kano since 2022, now online. Shop 10 categories with secure Paystack payment and delivery across Nigeria.">
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f1f2;padding-bottom:80px;color:#333}
-.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .dan{color:#0a1a3a}.topbar .kabo{color:white}.topbar .mart{color:#0a1a3a}
-.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.back{font-size:26px;text-decoration:none;color:#333;line-height:1}
-.logo{font-size:17px;font-weight:900;letter-spacing:.5px;text-decoration:none}
-.logo .dan{color:#0a1a3a}.logo .kabo{color:#f68b1e}.logo .mart{color:#0a1a3a}
-.share{margin-left:auto;text-decoration:none;font-size:22px;color:#333}
-.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin:10px 12px 0}
+body{background:#f1f1f2;padding-bottom:84px;color:#333}
+.header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-top a{text-decoration:none;color:#333;font-size:22px;font-weight:900}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
+.bell{font-size:20px;position:relative}
+.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%}
+.dark-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
 .search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
-.search a{color:#333;text-decoration:none;font-size:13px;font-weight:700}
+.search button{border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer}
 .container{max-width:900px;margin:12px auto;padding:0 10px}
-.hero{background:#0a1a3a;color:white;border-radius:12px;padding:26px 16px;text-align:center}
-.hero .launch{display:inline-block;background:#f68b1e;color:white;font-size:11px;font-weight:900;letter-spacing:1px;padding:6px 12px;border-radius:20px;margin-bottom:10px}
+.hero{background:#0a1a3a;color:#fff;border-radius:14px;padding:26px 16px;text-align:center;margin-bottom:12px}
+.hero .launch{display:inline-block;background:#f68b1e;color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;padding:6px 12px;border-radius:20px;margin-bottom:10px}
 .hero h1{font-size:26px;letter-spacing:1px}
 .hero h1 .kabo{color:#f68b1e}
 .hero p{font-size:13px;color:#ddd;margin-top:8px;line-height:1.6}
-.hero .btn{display:inline-block;margin-top:14px;background:#f68b1e;color:white;text-decoration:none;padding:11px 22px;border-radius:25px;font-weight:800;font-size:13px}
-.card{background:white;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card h2{font-size:15px;margin-bottom:8px;color:#0a1a3a}
+.hero .btn{display:inline-block;margin-top:14px;background:#f68b1e;color:#fff;text-decoration:none;padding:11px 22px;border-radius:25px;font-weight:800;font-size:13px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card h2{font-size:15px;margin-bottom:8px}
+.orange{color:#f68b1e}.blue{color:#2456c8}.green{color:#0a8a3a}
 .card p{font-size:13px;color:#555;line-height:1.7;margin:6px 0}
 .card ul{list-style:none;margin:6px 0}
 .card ul li{font-size:13px;color:#555;line-height:1.7;padding:6px 0;border-bottom:1px solid #f1f1f1}
 .card ul li:last-child{border-bottom:none}
-.card ul li b{color:#333}
 .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .cat-grid a{background:#f8f8f8;border:1px solid #eee;border-radius:10px;padding:12px;text-decoration:none;color:#333;font-size:13px;font-weight:700;line-height:1.4;display:block}
 .cat-grid a span{display:block;font-size:12px;font-weight:400;color:#888;margin-top:3px}
@@ -45,73 +46,110 @@ body{background:#f1f1f2;padding-bottom:80px;color:#333}
 .contact-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f1f1f1;font-size:13px}
 .contact-row:last-child{border-bottom:none}
 .contact-row span{color:#888;flex-shrink:0}
-.contact-row b{text-align:right}
-.contact-row a{color:#0a1a3a;text-decoration:none}
+.contact-row b{text-align:right;word-break:break-word}
+.contact-row a{color:#2456c8;text-decoration:none}
 .ceo{display:flex;gap:12px;align-items:center}
-.ceo .avatar{width:52px;height:52px;background:#0a1a3a;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0}
-.ceo b{font-size:15px}
-.ceo span{font-size:12px;color:#777}
+.ceo .avatar{width:52px;height:52px;background:#f68b1e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0}
+.ceo b{font-size:15px}.ceo span{font-size:12px;color:#777}
 .footer-links{display:flex;justify-content:center;gap:16px;padding:12px;font-size:12px}
 .footer-links a{color:#555;text-decoration:none;font-weight:700}
-.copy{ text-align:center;padding:0 12px 12px;font-size:12px;color:#888}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 12px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.copy{text-align:center;padding:0 12px 12px;font-size:12px;color:#888}
+.up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
 .bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;font-weight:700;flex:1}
 .bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
+.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+body.dark-mode{background:#111;color:#fff}
+body.dark-mode .header,body.dark-mode .card,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
+body.dark-mode .header-top a{color:#fff}
+body.dark-mode .logo .dan{color:#fff}
+body.dark-mode .search,body.dark-mode .dark-btn{background:#2a2a2a}
+body.dark-mode .search input{color:#fff}
+body.dark-mode .card p,body.dark-mode .card ul li{color:#ccc}
+body.dark-mode .card ul li,body.dark-mode .contact-row{border-color:#333}
+body.dark-mode .cat-grid a{background:#2a2a2a;color:#fff;border-color:#444}
+body.dark-mode .why div{background:#2a2118;border-color:#5c3a14}
+body.dark-mode .why span{color:#ccc}
+body.dark-mode .bottom-nav a{color:#bbb}
+body.dark-mode .bottom-nav a.active{color:#f68b1e}
+body.dark-mode .footer-links a{color:#ccc}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
-<header class="header"><a href="javascript:history.back()" class="back">&larr;</a><a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a><a href="#" onclick="navigator.share ? navigator.share({title:'Dan Kabo Mart',url:location.href}) : alert('Link copied!'); return false;" class="share">&nearr;</a></header>
-<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><a href="/shop">Search</a></form>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
+<header class="header">
+<div class="header-top">
+<a href="javascript:history.back()">←</a>
+<a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<a href="/account" class="bell">🔔<i></i></a>
+<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+</div>
+<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><button type="submit">Search</button></form>
+</header>
 
 <div class="container">
-<div class="hero"><span class="launch">ONLINE LAUNCHING 2027</span><h1>DAN <span class="kabo">KABO</span> MART</h1><p>From a trusted store in Kano since 2019, to a full online mart for all of Nigeria in 2027.</p><a href="/shop" class="btn">Shop Now</a></div>
+<div class="hero"><span class="launch">SINCE 2022</span><h1>DAN <span class="kabo">KABO</span> MART</h1><p>Trusted store in Kano since 2022, now online for customers across Nigeria.</p><a href="/shop" class="btn">🛍️ Shop Now</a></div>
 
-<div class="card"><h2>ABOUT OUR STORY</h2><p><b>DAN KABO MART - DAN KABO SHOES Nig. Ltd.</b></p><p>Established in Kano in 2019, Dan Kabo Mart began as a family-run store built on trust, quality, and fair prices. For years, our customers knew us for one thing: if it came from Dan Kabo, it was original and worth the price.</p><p>In 2027, we are taking that same trust online. Dan Kabo Mart is now a complete online shopping destination, serving customers in Kano and across all 36 States of Nigeria.</p></div>
+<div class="card"><h2 class="orange">📖 ABOUT OUR STORY</h2><p><b>DAN KABO MART - DAN KABO SHOES Nig. Ltd.</b></p><p>Established in Kano in <b>2022</b>, Dan Kabo Mart began as a store built on trust, quality, and fair prices.</p><p>Now Dan Kabo Mart is also online, serving customers in Kano and across Nigeria, with the same shop you can visit at Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano.</p></div>
 
-<div class="card"><h2>WHAT WE SELL - OUR 10 CATEGORIES</h2><p>Everything you need, in one trusted place. Select a category to view its products.</p>
+<div class="card"><h2 class="blue">🛒 WHAT WE SELL - OUR 10 CATEGORIES</h2><p>Everything you need, in one trusted place. Select a category to view its products.</p>
 <div class="cat-grid">
-<a href="/shop?category=Flash Sales">Flash Sales<span>Special prices for a limited time</span><i>View Products &rarr;</i></a>
-<a href="/shop?category=Fashion &amp; Beauty">Fashion &amp; Beauty<span>Shoes, Wears, Bags, Caps, Watches, Clothing, Textiles</span><i>View Products &rarr;</i></a>
-<a href="/shop?category=Mobiles &amp; Computers">Mobiles &amp; Computers<span>Phones, Laptops and Accessories</span><i>View Products &rarr;</i></a>
-<a href="/shop?category=Gaming &amp; Sports">Gaming &amp; Sports<span>Consoles, Games and Sport Wears</span><i>View Products &rarr;</i></a>
-<a href="/shop?category=Electronics &amp; Appliances">Electronics &amp; Appliances<span>Television and Home Electronics</span><i>View Products &rarr;</i></a>
-<a href="/shop?category=Health &amp; Skin Care">Health &amp; Skin Care<span>Perfumes, Skin Care, Baby Products and Jewelry</span><i>View Products &rarr;</i></a>
-<a href="/shop?category=Office &amp; School">Office &amp; School<span>Stationery and School Items</span><i>View Products &rarr;</i></a>
-<a href="/shop?category=Home &amp; Kitchen">Home &amp; Kitchen<span>Home and Kitchen Essentials</span><i>View Products &rarr;</i></a>
-<a href="/shop?category=Vehicles &amp; Automobiles">Vehicles &amp; Automobiles<span>Car Items and Accessories</span><i>View Products &rarr;</i></a>
-<a href="/shop?category=Machines &amp; Engines">Machines &amp; Engines<span>Machines, Engines and Tools</span><i>View Products &rarr;</i></a>
+<a href="/shop?category=Flash Sales">⚡ Flash Sales<span>Special prices for a limited time</span><i>View Products →</i></a>
+<a href="/shop?category=Fashion &amp; Beauty">👕 Fashion &amp; Beauty<span>Shoes, Wears, Bags, Caps, Watches, Clothing, Textiles</span><i>View Products →</i></a>
+<a href="/shop?category=Mobiles &amp; Computers">📱 Mobiles &amp; Computers<span>Phones, Laptops and Accessories</span><i>View Products →</i></a>
+<a href="/shop?category=Gaming &amp; Sports">🎮 Gaming &amp; Sports<span>Consoles, Games and Sport Wears</span><i>View Products →</i></a>
+<a href="/shop?category=Electronics &amp; Appliances">📺 Electronics &amp; Appliances<span>Television and Home Electronics</span><i>View Products →</i></a>
+<a href="/shop?category=Health &amp; Skin Care">🧴 Health &amp; Skin Care<span>Perfumes, Skin Care, Baby Products and Jewelry</span><i>View Products →</i></a>
+<a href="/shop?category=Office &amp; School">🎒 Office &amp; School<span>Stationery and School Items</span><i>View Products →</i></a>
+<a href="/shop?category=Home &amp; Kitchen">🏠 Home &amp; Kitchen<span>Home and Kitchen Essentials</span><i>View Products →</i></a>
+<a href="/shop?category=Vehicles &amp; Automobiles">🚗 Vehicles &amp; Automobiles<span>Car Items and Accessories</span><i>View Products →</i></a>
+<a href="/shop?category=Machines &amp; Engines">⚙️ Machines &amp; Engines<span>Machines, Engines and Tools</span><i>View Products →</i></a>
 </div>
 </div>
 
-<div class="card"><h2>WHY SHOP WITH US</h2>
+<div class="card"><h2 class="orange">⭐ WHY SHOP WITH US</h2>
 <div class="why">
-<div><b>Verified Quality</b><span>Every product is checked before delivery.</span></div>
-<div><b>Secure Payment</b><span>Pay safely with Paystack. No Pay on Delivery.</span></div>
-<div><b>Fast Delivery</b><span>Kano Same Day. Outside Kano, 2 to 3 Days.</span></div>
-<div><b>Easy Returns</b><span>Free returns within 7 days on eligible items.</span></div>
+<div><b class="blue">💳 Secure Payment</b><span>Pay safely with Paystack. No Pay on Delivery.</span></div>
+<div><b class="green">🛍️ Pickup Station</b><span>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - FREE.</span></div>
+<div><b class="orange">🚚 Delivery by State</b><span>My Address delivery fee is calculated by your State in your Profile.</span></div>
+<div><b class="green">💬 WhatsApp Support</b><span>Chat with our team directly on WhatsApp.</span></div>
 </div>
 <ul>
-<li><b>Delivery:</b> My Pickup Station at Zoo Road, Amana Plaza, Kano - FREE. My Address - delivery fee is calculated by State.</li>
-<li><b>Support:</b> Contact us by Call or WhatsApp at any time. You will speak with our team directly.</li>
+<li><b>Shipment:</b> Shipment fee and time are shown on each product, as posted by admin.</li>
+<li><b>Shop Time:</b> Open 2pm to 11pm. Online 24/7.</li>
 </ul>
 </div>
 
-<div class="card"><h2>OUR MISSION</h2><p>To provide premium products that combine style, comfort, and affordability, while empowering our community to shop with confidence and supporting local growth and craftsmanship across Nigeria.</p></div>
+<div class="card"><h2 class="blue">🎯 OUR MISSION</h2><p>To provide products that combine style, comfort, and affordability, while helping our customers shop with confidence and supporting local growth across Nigeria.</p></div>
 
-<div class="card"><h2>CONTACT US</h2>
-<div class="contact-row"><span>Address</span><b>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</b></div>
-<div class="contact-row"><span>Phone</span><b><a href="tel:09072488838">0907 248 8838</a> / <a href="tel:08034466999">0803 446 6999</a></b></div>
-<div class="contact-row"><span>WhatsApp</span><b><a href="https://wa.me/2349072488838">Chat on WhatsApp</a></b></div>
-<div class="contact-row"><span>Email</span><b><a href="mailto:abdulqadirmuhammadumar420@gmail.com">abdulqadirmuhammadumar420@gmail.com</a></b></div>
+<div class="card"><h2 class="orange">📞 CONTACT US</h2>
+<div class="contact-row"><span>📍 Address</span><b>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</b></div>
+<div class="contact-row"><span>📞 Phone</span><b><a href="tel:09072488838">0907 248 8838</a> / <a href="tel:08034466999">0803 446 6999</a></b></div>
+<div class="contact-row"><span>💬 WhatsApp</span><b><a href="https://wa.me/2349072488838" class="green">Chat on WhatsApp</a></b></div>
+<div class="contact-row"><span>✉️ Email</span><b><a href="mailto:abdulqadirmuhammadumar420@gmail.com">abdulqadirmuhammadumar420@gmail.com</a></b></div>
+<div class="contact-row"><span>🕒 Shop Time</span><b>2pm to 11pm, Online 24/7</b></div>
 </div>
 
-<div class="card"><h2>OUR CEO</h2><div class="ceo"><div class="avatar">AMU</div><div><b>Abdulqadir Muhammad Umar</b><br><span>Founder &amp; Chief Executive Officer</span></div></div></div>
+<div class="card"><h2 class="blue">👤 OUR CEO</h2><div class="ceo"><div class="avatar">AMU</div><div><b>Abdulqadir Muhammad Umar</b><br><span>Founder &amp; Chief Executive Officer</span></div></div></div>
 
 <div class="footer-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
-<div class="copy">2027 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
+<div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
 </div>
 
-<nav class="bottom-nav"><a href="/">Home</a><a href="/categories">Categories</a><a href="/shop">Shop</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<nav class="bottom-nav">
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>▦</span>Categories</a>
+<a href="/cart"><span>🛒{% if cart_count|default(0) %}<b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>Cart</a>
+<a href="/shop"><span>🛍️</span>Shop</a>
+<a href="/account"><span>👤</span>Account</a>
+</nav>
+<script>
+function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
+if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
+</script>
 </body>
 </html>

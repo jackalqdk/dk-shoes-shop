@@ -1,148 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Orders | Dan Kabo Mart Admin</title>
+<meta name="description" content="Manage Orders - Dan Kabo Mart, Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano, Nigeria.">
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard | Dan Kabo Mart</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f1f2;font-family:Arial,sans-serif;color:#333;padding-bottom:30px}
-.topbar{background:linear-gradient(135deg,#f68b1e,#ff6b00);color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.logo{font-size:22px;font-weight:900;letter-spacing:.5px}
-.logo span{font-size:11px;display:block;font-weight:400;opacity:.9;letter-spacing:1px}
-.navigation{display:flex;flex-wrap:wrap;gap:8px}
-.navigation a{color:white;text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);padding:7px 14px;border-radius:20px}
-.navigation a:hover{background:white;color:#f68b1e}
-.navigation a.active{background:white;color:#f68b1e}
-.page{max-width:1100px;margin:20px auto;padding:0 15px}
-/* STATS */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
-.stat{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);text-align:center}
-.stat b{font-size:26px;color:#f68b1e;display:block}
-.stat span{font-size:12px;color:#777}
-/* MANAGE PRODUCTS BUTTON */
-.manage-box{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-left:5px solid #f68b1e}
-.manage-box h2{margin:0;font-size:18px}
-.manage-box p{margin:4px 0 0 0;font-size:13px;color:#777}
-.manage-btn{background:#f68b1e;color:white;padding:12px 24px;border-radius:25px;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(246,139,30,.4)}
-.manage-btn:hover{background:#e07a15;transform:translateY(-1px)}
-.welcome{background:white;padding:18px;border-radius:12px;margin-bottom:15px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.welcome h1{margin:0 0 5px 0;font-size:18px}
-.welcome p{margin:0;font-size:13px;color:#777}
-.order-card{background:white;border-radius:12px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.05);border-top:3px solid #f68b1e}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f1f2;color:#333;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-top a{color:#333;font-size:22px;font-weight:900}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
+.bell{font-size:20px;position:relative}.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%}
+.dark-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
+.search button{border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer}
+.container{max-width:900px;margin:12px auto;padding:0 10px}
+.title-box{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06);text-align:center}
+.title-box h1{font-size:20px}
+.title-box p{font-size:12px;color:#888;margin-top:4px;line-height:1.6}
+.flash{padding:10px;border-radius:8px;margin-top:12px;font-size:13px;background:#eefaf1;color:#0a8a3a;border:1px solid #bfe8cc;line-height:1.6}
+.flash.error{background:#fff0f0;color:#a12626;border-color:#fcc}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.stat{background:#fff;border-radius:12px;padding:14px 6px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.stat b{display:block;font-size:19px;color:#f68b1e;word-break:break-word}
+.stat span{font-size:11px;color:#888;font-weight:700}
+.top-btns{display:flex;gap:8px;margin-top:12px}
+.top-btns a{flex:1;text-align:center;padding:14px 4px;border-radius:12px;font-size:12px;font-weight:800;color:#fff;line-height:1.6}
+.btn-dashboard{background:#2456c8}.btn-manage{background:#f68b1e}.btn-customers{background:#7c3aed}
+.filter-box{background:#fff;border-radius:12px;padding:12px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.filter-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:20px;font-size:13px;outline:none;background:#fff;color:#333}
+.filter-box input:focus{border-color:#f68b1e}
+.filter-row{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.filter-btn{border:1px solid #ddd;background:#fff;color:#333;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.filter-btn.active{background:#f68b1e;color:#fff;border-color:#f68b1e}
+.order-card{background:#fff;border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:3px solid #f68b1e}
 .order-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #eee;padding-bottom:12px}
-.order-heading h2{margin:0;font-size:16px}
-.status{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700}
-.status-Pending{background:#fff0cc;color:#805500}
-.status-Processing{background:#e3f2fd;color:#1565c0}
-.status-Shipped{background:#fff3e0;color:#e65100}
-.status-Delivered{background:#e8f5e9;color:#2e7d32}
-.status-Cancelled{background:#ffebee;color:#c62828}
-.order-details{line-height:1.7;margin-top:12px;font-size:13px}
-.order-total{font-size:18px;font-weight:700;color:#f68b1e}
-.status-form{margin-top:15px;padding-top:12px;border-top:1px solid #eee;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.status-form label{font-weight:700;font-size:12px}
-.status-form select{padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;min-width:150px}
+.order-heading h2{font-size:16px}
+.order-heading small{display:block;color:#888;font-size:11px;margin-top:3px}
+.status{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800}
+.status-pending{background:#fff0cc;color:#805500}
+.status-processing{background:#e3f2fd;color:#1565c0}
+.status-shipped,.status-ready{background:#fff3e0;color:#e65100}
+.status-delivered{background:#e8f5e9;color:#2e7d32}
+.status-cancelled{background:#ffebee;color:#c62828}
+.order-details{line-height:1.8;margin-top:12px;font-size:13px;word-break:break-word}
+.order-total{font-size:18px;font-weight:900;color:#f68b1e}
+.action-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.action-row a,.action-row button{flex:1;min-width:100px;text-align:center;padding:11px 6px;border-radius:20px;font-size:12px;font-weight:800;color:#fff;border:none;cursor:pointer}
+.act-call{background:#2456c8}.act-wa{background:#25D366}.act-copy{background:#374151}
+.status-form{margin-top:14px;padding-top:12px;border-top:1px solid #eee;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status-form label{font-weight:800;font-size:12px}
+.status-form select{flex:1;min-width:150px;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:13px;background:#fff;color:#333}
 .status-form select:focus{border-color:#f68b1e;outline:none}
-.update-button{padding:9px 18px;background:#f68b1e;color:white;border:none;border-radius:20px;cursor:pointer;font-weight:700;font-size:12px}
-.update-button:hover{background:#e07a15}
-.empty-orders{background:white;padding:30px;border-radius:12px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.flash{padding:10px;border-radius:8px;margin-bottom:12px;font-size:13px;background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9}
-@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}.manage-box{flex-direction:column;text-align:center}}
+.update-button{padding:11px 18px;background:#f68b1e;color:#fff;border:none;border-radius:20px;cursor:pointer;font-weight:800;font-size:12px}
+.update-button:disabled{opacity:.6;cursor:wait}
+.empty{background:#fff;padding:30px;border-radius:12px;text-align:center;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.empty p{font-size:13px;color:#777;margin-top:6px;line-height:1.7}
+.copy{text-align:center;padding:14px 10px;font-size:12px;color:#888;line-height:1.6}
+.up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
+.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+body.dark-mode{background:#111;color:#fff}
+body.dark-mode .header,body.dark-mode .title-box,body.dark-mode .stat,body.dark-mode .filter-box,body.dark-mode .order-card,body.dark-mode .empty,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
+body.dark-mode .header-top a{color:#fff}
+body.dark-mode .logo .dan{color:#fff}
+body.dark-mode .search,body.dark-mode .dark-btn{background:#2a2a2a}
+body.dark-mode .search input{color:#fff}
+body.dark-mode .filter-box input,body.dark-mode .status-form select{background:#2a2a2a;color:#fff;border-color:#444}
+body.dark-mode .filter-btn{background:#2a2a2a;color:#fff;border-color:#444}
+body.dark-mode .filter-btn.active{background:#f68b1e}
+body.dark-mode .order-heading,.body.dark-mode .status-form{border-color:#333}
+body.dark-mode .bottom-nav a{color:#bbb}
+body.dark-mode .bottom-nav a.active{color:#f68b1e}
 </style>
 </head>
 <body>
-
-<header class="topbar">
-<div class="logo">DAN KABO MART ADMIN<span>DAN KABO SHOES Nig. Ltd.</span></div>
-<nav class="navigation">
-<a href="/categories">Categories</a>
-<a href="/cart">Cart</a>
-<a href="/account">My Account</a>
-<a href="/admin" class="active">Dashboard</a>
-</nav>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
+<header class="header">
+<div class="header-top">
+<a href="/admin">←</a>
+<a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<a href="/admin/orders" class="bell">🔔<i></i></a>
+<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+</div>
+<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search products on Dan Kabo Mart..."><button type="submit">Search</button></form>
 </header>
 
-<main class="page">
-
-<!-- STATS -->
-<div class="stats">
-<div class="stat"><b>{{ orders|length if orders else 0 }}</b><span>Total Orders</span></div>
-<div class="stat"><b>₦{{ "{:,.0f}".format(orders|sum(attribute='total')|float) if orders else 0 }}</b><span>Total Sales</span></div>
-<div class="stat"><b>{{ orders|selectattr('status','equalto','Pending')|list|length if orders else 0 }}</b><span>Pending</span></div>
-<div class="stat"><b>{{ orders|selectattr('status','equalto','Delivered')|list|length if orders else 0 }}</b><span>Delivered</span></div>
+<main class="container">
+<div class="title-box">
+<h1>🧾 Manage Orders</h1>
+<p>Customer Orders ({{ orders|length if orders else 0 }})<br>View customer purchases and manage their order status.</p>
 </div>
 
-<!-- MANAGE PRODUCTS BUTTON - CLICK TO EDIT/DELETE -->
-<div class="manage-box">
-<div>
-<h2>📦 Manage Your Products</h2>
-<p>Add new shoes, edit price, add many photos, or delete products.</p>
-</div>
-<a href="/admin" class="manage-btn">Manage Products →</a>
-</div>
-
-<section class="welcome">
-<h1>Customer Orders ({{ orders|length if orders else 0 }})</h1>
-<p>View customer purchases and manage their order status.</p>
-</section>
-
-{% with messages = get_flashed_messages() %}
+{% with messages = get_flashed_messages(with_categories=true) %}
 {% if messages %}
-{% for m in messages %}
-<div class="flash">{{ m }}</div>
+{% for category, message in messages %}
+<div class="flash {{ category }}">{{ message }}</div>
 {% endfor %}
 {% endif %}
 {% endwith %}
 
+{% set ns = namespace(pending=0, delivered=0, cancelled=0, sales=0) %}
+{% if orders %}
+{% for o in orders %}
+{% set s = (o.status or 'pending')|lower %}
+{% if s == 'pending' %}{% set ns.pending = ns.pending + 1 %}{% endif %}
+{% if s == 'delivered' %}{% set ns.delivered = ns.delivered + 1 %}{% endif %}
+{% if s in ['cancelled','canceled'] %}{% set ns.cancelled = ns.cancelled + 1 %}{% else %}{% set ns.sales = ns.sales + (o.total|float) %}{% endif %}
+{% endfor %}
+{% endif %}
+
+<div class="stats">
+<div class="stat"><b>{{ orders|length if orders else 0 }}</b><span>🧾 Total Orders</span></div>
+<div class="stat"><b>₦{{ "{:,.0f}".format(ns.sales) }}</b><span>💰 Total Sales</span></div>
+<div class="stat"><b>{{ ns.pending }}</b><span>🕒 Pending</span></div>
+<div class="stat"><b>{{ ns.delivered }}</b><span>✅ Delivered</span></div>
+</div>
+
+<div class="top-btns">
+<a href="/admin" class="btn-dashboard">📊<br>Dashboard</a>
+<a href="/admin/edit-products" class="btn-manage">✏️<br>Edit Products</a>
+<a href="/admin/customers" class="btn-customers">👥<br>Customers Details</a>
+</div>
+
+{% if orders %}
+<div class="filter-box">
+<input type="text" id="orderSearch" placeholder="🔍 Search order number, customer, phone...">
+<div class="filter-row">
+<button type="button" class="filter-btn active" data-filter="all">All</button>
+<button type="button" class="filter-btn" data-filter="pending">🕒 Pending</button>
+<button type="button" class="filter-btn" data-filter="processing">⚙️ Processing</button>
+<button type="button" class="filter-btn" data-filter="shipped">🚚 Shipped</button>
+<button type="button" class="filter-btn" data-filter="ready">🛍️ Ready to Pickup</button>
+<button type="button" class="filter-btn" data-filter="delivered">✅ Delivered</button>
+<button type="button" class="filter-btn" data-filter="cancelled">❌ Cancelled</button>
+</div>
+</div>
+{% endif %}
+
 {% for order in orders %}
-<section class="order-card">
+{% set st = (order.status or 'Pending') %}
+{% set st_low = st|lower %}
+<section class="order-card" data-status="{{ st_low }}" data-search="{{ order.id }} {{ order.customer_name }} {{ order.phone }} {{ order.address }} {{ order.items }}">
 <div class="order-heading">
-<h2>Order #{{ order.id }}</h2>
-<span class="status status-{{ order.status or 'Pending' }}">{{ order.status or "Pending" }}</span>
+<div><h2>🧾 Order #{{ order.id }}</h2>{% if order.created_at %}<small>🕑 {{ order.created_at }}</small>{% endif %}</div>
+<span class="status status-{{ st_low|replace(' ','-') }}">{{ st }}</span>
 </div>
 <div class="order-details">
-<p><strong>Customer:</strong> {{ order.customer_name }}</p>
-<p><strong>Phone:</strong> {{ order.phone }}</p>
-<p><strong>Delivery Address:</strong> {{ order.address }}</p>
-<p><strong>Items:</strong> {{ order.items }}</p>
+<p><strong>👤 Customer:</strong> {{ order.customer_name }}</p>
+<p><strong>📞 Phone:</strong> {{ order.phone }}</p>
+<p><strong>📍 Delivery Address:</strong> <span class="addr-text">{{ order.address }}</span></p>
+<p><strong>📦 Items:</strong> {{ order.items }}</p>
 <p class="order-total">Total: ₦{{ "{:,.0f}".format(order.total|float) }}</p>
-<p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
-<p><strong>Current Status:</strong> {{ order.status or "Pending" }}</p>
+<p><strong>💳 Payment Method:</strong> {{ order.payment_method }}</p>
+<p><strong>📌 Current Status:</strong> {{ st }}</p>
+</div>
+<div class="action-row">
+<a href="tel:{{ order.phone }}" class="act-call">📞 Call Customer</a>
+<a href="https://wa.me/{{ order.phone|replace(' ','')|replace('+','')|replace('080','23480',1) if order.phone else '' }}?text=Hello%20{{ order.customer_name|urlencode }}%2C%20this%20is%20Dan%20Kabo%20Mart%20about%20your%20Order%20%23{{ order.id }}" target="_blank" class="act-wa">💬 WhatsApp</a>
+<button type="button" class="act-copy" onclick="copyAddress(this)">📋 Copy Address</button>
 </div>
 <form class="status-form" method="POST" action="/admin/orders/{{ order.id }}/status">
 <label>Update Status:</label>
 <select name="status" required>
-<option value="Pending" {% if order.status == "Pending" %}selected{% endif %}>Pending</option>
-<option value="Processing" {% if order.status == "Processing" %}selected{% endif %}>Processing</option>
-<option value="Shipped" {% if order.status == "Shipped" %}selected{% endif %}>Shipped</option>
-<option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>Delivered</option>
-<option value="Cancelled" {% if order.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+<option value="Pending" {% if st_low == "pending" %}selected{% endif %}>🕒 Pending</option>
+<option value="Processing" {% if st_low == "processing" %}selected{% endif %}>⚙️ Processing</option>
+<option value="Shipped" {% if st_low == "shipped" %}selected{% endif %}>🚚 Shipped</option>
+<option value="Ready to Pickup" {% if st_low == "ready to pickup" %}selected{% endif %}>🛍️ Ready to Pickup</option>
+<option value="Delivered" {% if st_low == "delivered" %}selected{% endif %}>✅ Delivered</option>
+<option value="Cancelled" {% if st_low in ["cancelled","canceled"] %}selected{% endif %}>❌ Cancelled</option>
 </select>
 <button class="update-button" type="submit">Update Status</button>
 </form>
 </section>
 {% else %}
-<section class="empty-orders">
-<h2 style="margin:0 0 8px 0;font-size:18px">No Orders Yet</h2>
-<p style="font-size:13px;color:#777;margin:0">Customer orders will appear here when customers purchase shoes.</p>
+<section class="empty">
+<h2>🧾 No Orders Yet</h2>
+<p>Customer orders will appear here when customers buy from Dan Kabo Mart.</p>
 </section>
 {% endfor %}
+
+<div class="empty" id="noMatch" style="display:none"><h2>🔍 No Order Found</h2><p>Try another search or status.</p></div>
+<div class="copy">2026 Dan Kabo Mart Admin - DAN KABO SHOES Nig. Ltd.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838 • 0803 446 6999</div>
 </main>
 
-<footer style="background:#222;color:white;text-align:center;padding:15px;margin-top:20px;font-size:11px">
-<h3 style="margin:0 0 5px 0;color:#f68b1e">DAN KABO SHOES Nig. Ltd.</h3>
-Kano, Zoo Road, Amana Plaza<br>WhatsApp: 09072488838<br>© 2026 Dan Kabo Mart
-</footer>
-
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<nav class="bottom-nav">
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>▦</span>Categories</a>
+<a href="/cart"><span>🛒{% if cart_count|default(0) %}<b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>Cart</a>
+<a href="/shop"><span>🛍️</span>Shop</a>
+<a href="/account" class="active"><span>👤</span>Account</a>
+</nav>
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/static/sw.js');
+function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
+if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
+function copyAddress(btn){
+  var card=btn.closest('.order-card');
+  var text=card.querySelector('.addr-text').textContent.trim();
+  navigator.clipboard.writeText(text);
+  btn.textContent='✅ Copied';
+  setTimeout(function(){btn.textContent='📋 Copy Address';},1500);
 }
+var activeFilter='all';
+function applyFilter(){
+  var q=(document.getElementById('orderSearch')?document.getElementById('orderSearch').value:'').toLowerCase().trim();
+  var visible=0;
+  document.querySelectorAll('.order-card').forEach(function(card){
+    var status=card.getAttribute('data-status');
+    var matchStatus=activeFilter==='all'||status.indexOf(activeFilter)!==-1||(activeFilter==='cancelled'&&status==='canceled');
+    var matchSearch=!q||card.getAttribute('data-search').toLowerCase().indexOf(q)!==-1;
+    var show=matchStatus&&matchSearch;
+    card.style.display=show?'block':'none';
+    if(show)visible++;
+  });
+  var no=document.getElementById('noMatch');
+  if(no)no.style.display=visible===0&&document.querySelectorAll('.order-card').length?'block':'none';
+}
+var searchInput=document.getElementById('orderSearch');
+if(searchInput)searchInput.addEventListener('input',applyFilter);
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    activeFilter=btn.getAttribute('data-filter');
+    applyFilter();
+  });
+});
+document.querySelectorAll('.status-form').forEach(function(form){
+  form.addEventListener('submit',function(e){
+    var status=form.querySelector('select').value;
+    if(status==='Cancelled'&&!confirm('Cancel this order?')){e.preventDefault();return;}
+    var btn=form.querySelector('.update-button');
+    btn.disabled=true;btn.textContent='⏳ Updating...';
+  });
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>
 </body>
 </html>

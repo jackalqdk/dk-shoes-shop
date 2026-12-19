@@ -11,72 +11,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Orders | Dan Kabo Mart</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <style>
 *{box-sizing:border-box}
-body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80px}
-.header{background:white;padding:10px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.header .back{font-size:22px;text-decoration:none;color:#333}
-.search-box{flex:1;display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:7px 12px;gap:6px}
-.search-box input{border:none;background:transparent;outline:none;width:100%;font-size:13px}
+body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;color:#333;padding-bottom:84px}
+.header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-top a{text-decoration:none;color:#333;font-size:22px;font-weight:900}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
+.bell{font-size:20px;position:relative;text-decoration:none}
+.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%}
+.dark-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
 .orders-container{max-width:1000px;margin:12px auto;padding:0 10px}
 .count{font-size:12px;color:#666;margin:2px 2px 10px}
-.filter-tabs{background:white;border-radius:10px;padding:10px;display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.orange{color:#f68b1e}.blue{color:#2456c8}.green{color:#0a8a3a}.red{color:#c62828}
+.filter-tabs{background:#fff;border-radius:14px;padding:10px;display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .filter-tabs::-webkit-scrollbar{display:none}
 .filter-tabs a{padding:8px 14px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;color:#333;background:#f1f1f2;white-space:nowrap}
-.filter-tabs a.active{background:#f68b1e;color:white}
-.order-card{background:white;padding:14px;margin-bottom:12px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
+.filter-tabs a.active{background:#f68b1e;color:#fff}
+.order-card{background:#fff;padding:14px;margin-bottom:12px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
 .order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .order-top h3{color:#111;font-size:15px;margin:0;font-weight:800}
-.order-top p{font-size:11px;color:#888;margin:3px 0 0 0}
-.badge{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}
-.badge.Pending,.badge.Processing{background:#fff3cd;color:#e68a00}
-.badge.Shipped{background:#dbeafe;color:#0056b3}
-.badge.Delivered{background:#d4edda;color:#155724}
+.order-top p{font-size:11px;color:#888;margin:3px 0 0}
+.badge{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap;background:#fff3cd;color:#e68a00}
+.badge.Shipped,.badge.Ready{background:#dbeafe;color:#0056b3}
+.badge.Delivered,.badge.Picked{background:#d4edda;color:#155724}
 .badge.Cancelled{background:#f8d7da;color:#721c24}
 .order-summary{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0f0}
 .order-summary span{font-size:12px;color:#888}
-.total{font-size:15px;font-weight:800;color:#000}
+.total{font-size:16px;font-weight:900;color:#000}
 .view-btn{font-size:12px;color:#f68b1e;font-weight:700}
-.timeline{display:flex;align-items:center;gap:0;margin-top:10px}
-.t-step{flex:1;text-align:center;font-size:10px;font-weight:700;line-height:1.2;text-decoration:none;color:inherit}
+.timeline{display:flex;align-items:flex-start;margin-top:12px}
+.t-step{flex:1;text-align:center;font-size:10px;font-weight:700;line-height:1.2;text-decoration:none;color:#aaa}
 .t-step span{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px;border:2px solid #ddd;background:#f1f1f2;color:#aaa}
-.t-line{flex:1;height:2px;background:#ddd;margin-bottom:18px}
-.t-green span{background:#e8f5e9 !important;color:#2e7d32;border-color:#2e7d32}
-.t-green{color:#2e7d32}
-.t-blue span{background:#e3f2fd !important;color:#1565c0;border-color:#1565c0}
-.t-blue{color:#1565c0}
-.t-grey span{background:#f1f1f2 !important;color:#aaa;border-color:#ddd}
-.t-grey{color:#aaa}
-.t-red span{background:#fdecea !important;color:#c62828;border-color:#c62828}
-.t-red{color:#c62828}
-.t-green + .t-line,.t-blue + .t-line{background:#2e7d32}
-.delivery-caption{font-size:11px;font-weight:700;margin-top:6px;color:#1565c0}
+.t-line{flex:.6;height:2px;background:#ddd;margin-top:14px}
+.t-green span{background:#e8f5e9;color:#2e7d32;border-color:#2e7d32}.t-green{color:#2e7d32}
+.t-blue span{background:#e3f2fd;color:#1565c0;border-color:#1565c0}.t-blue{color:#1565c0}
+.t-red span{background:#fdecea;color:#c62828;border-color:#c62828}.t-red{color:#c62828}
+.delivery-caption{font-size:11px;font-weight:700;margin-top:8px;color:#1565c0}
 .delivery-caption.pickup{color:#2e7d32}
 .order-details{display:none;margin-top:12px;padding-top:12px;border-top:1px solid #eee}
 .order-details.open{display:block}
-.order-details p{font-size:13px;margin:6px 0;color:#333}
-.order-details b{color:#111}
-.size-badge{display:inline-block;background:#111;color:white;font-size:11px;font-weight:800;padding:3px 9px;border-radius:15px;margin-left:6px}
-.empty-orders{background:white;padding:30px;border-radius:12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:11px;flex:1}
-.bottom-nav a.active{color:#f68b1e;font-weight:700}
-.bottom-nav svg{width:22px;height:22px;display:block;margin:0 auto 2px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.bottom-nav a.active svg{stroke:#f68b1e}
+.order-details p{font-size:13px;margin:6px 0}
+.fee-line{display:flex;justify-content:space-between;font-size:13px;padding:5px 0}
+.total-line{display:flex;justify-content:space-between;font-size:16px;font-weight:900;color:#000;padding:8px 0;border-top:1px solid #eee;margin-top:6px}
+.size-badge{display:inline-block;background:#111;color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:15px;margin-left:6px}
+.prod-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:center}
+.prod-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.empty-orders{background:#fff;padding:30px;border-radius:14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
+.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+body.dark-mode{background:#111;color:#fff}
+body.dark-mode .header,body.dark-mode .filter-tabs,body.dark-mode .order-card,body.dark-mode .empty-orders,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
+body.dark-mode .header-top a,body.dark-mode .order-top h3,body.dark-mode .total,body.dark-mode .total-line{color:#fff}
+body.dark-mode .logo .dan{color:#fff}
+body.dark-mode .search,body.dark-mode .dark-btn,body.dark-mode .filter-tabs a{background:#2a2a2a;color:#fff}
+body.dark-mode .search input{color:#fff}
+body.dark-mode .filter-tabs a.active{background:#f68b1e;color:#fff}
+body.dark-mode .order-summary,body.dark-mode .order-details,body.dark-mode .prod-row,body.dark-mode .total-line{border-color:#333}
+body.dark-mode .bottom-nav a{color:#bbb}
+body.dark-mode .bottom-nav a.active{color:#f68b1e}
+body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 </style>
 </head>
 <body>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header">
-<a href="javascript:history.back()" class="back">←</a>
-<div class="search-box">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-<input type="text" id="orderSearch" placeholder="Search order # or product name..." oninput="filterOrders()">
+<div class="header-top">
+<a href="javascript:history.back()">←</a>
+<div class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
+<a href="/account" class="bell">🔔<i></i></a>
+<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
 </div>
+<div class="search"><input type="text" id="orderSearch" placeholder="Search order # or product name..." oninput="filterOrders()"></div>
 </header>
 
 <main class="orders-container">
-<div class="count">{{ orders|length }} order(s)</div>
+<div class="count">📦 {{ orders|length }} order(s)</div>
 <div class="filter-tabs">
 <a href="/orders?status=All" class="{% if selected_status=='All' %}active{% endif %}">All</a>
 <a href="/orders?status=Pending" class="{% if selected_status=='Pending' %}active{% endif %}">Pending</a>
@@ -89,136 +106,110 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;padding-bottom:80p
 
 {% if orders %}
 {% for order in orders %}
-<div class="order-card" data-search="order {{ order.id }} {% for item in order_products[order.id] %}{{ item.product.name }} {% endfor %}" onclick="toggleDetails('details-{{ order.id }}', this)">
 {% set st = (order.status or 'pending')|lower %}
 {% set addr_low = (order.address or '')|lower %}
 {% set is_pickup = 'amana' in addr_low or 'pickup' in addr_low or 'zoo road' in addr_low %}
-{% set is_cancelled = st == 'cancelled' or st == 'canceled' %}
+{% set is_cancelled = st in ['cancelled','canceled'] %}
 {% if st == 'pending' %}{% set cur = 0 %}
 {% elif st == 'processing' %}{% set cur = 1 %}
-{% elif st == 'shipped' or st == 'ready' or st == 'ready to pickup' or st == 'ready_to_pickup' %}{% set cur = 2 %}
-{% elif st == 'delivered' or st == 'picked up' or st == 'pickedup' %}{% set cur = 3 %}
+{% elif st in ['shipped','ready','ready to pickup','ready_to_pickup'] %}{% set cur = 2 %}
+{% elif st in ['delivered','picked up','pickedup'] %}{% set cur = 3 %}
 {% else %}{% set cur = 0 %}{% endif %}
+<div class="order-card" data-search="order {{ order.id }} {% for item in order_products[order.id] %}{{ item.product.name }} {% endfor %}" onclick="toggleDetails('details-{{ order.id }}', this)">
 <div class="order-top">
 <div><h3>Order #{{ order.id }}</h3><p>Your Order {{ loop.revindex }}</p><p>📅 {% if order.created_at %}{{ order.created_at.strftime('%d %b %Y') }} • 🕒 {{ order.created_at.strftime('%I:%M %p') }}{% else %}Date not saved{% endif %}</p><p>Tap to view details ↓</p></div>
-<span class="badge {{ order.status or 'Pending' }}">{{ order.status or 'Pending' }}</span>
+<span class="badge {{ (order.status or 'Pending').split(' ')[0] }}">{{ order.status or 'Pending' }}</span>
 </div>
+
 <div class="timeline">
-<a href="/orders?status=Pending" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 0 %}t-green{% elif cur == 0 %}t-blue{% else %}t-grey{% endif %}"><span>🕒</span>Pending</a><div class="t-line"></div>
-<a href="/orders?status=Processing" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 1 %}t-green{% elif cur == 1 %}t-blue{% else %}t-grey{% endif %}"><span>⚙</span>Processing</a><div class="t-line"></div>
+<a href="/orders?status=Pending" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 0 %}t-green{% elif cur == 0 %}t-blue{% endif %}"><span>🕒</span>Pending</a><div class="t-line"></div>
+<a href="/orders?status=Processing" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 1 %}t-green{% elif cur == 1 %}t-blue{% endif %}"><span>⚙️</span>Processing</a><div class="t-line"></div>
 {% if is_pickup %}
-<a href="/orders?status=Ready to Pickup" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% else %}t-grey{% endif %}"><span>🛍</span>Ready to Pickup</a>
+<a href="/orders?status=Ready to Pickup" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% endif %}"><span>🛍️</span>Ready to Pickup</a><div class="t-line"></div>
+<a href="/orders?status=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur == 3 %}t-blue{% endif %}"><span>✅</span>Picked Up</a><div class="t-line"></div>
 {% else %}
-<a href="/orders?status=Shipped" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% else %}t-grey{% endif %}"><span>🚚</span>Shipping</a><div class="t-line"></div>
-<a href="/orders?status=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-grey{% elif cur > 3 %}t-green{% elif cur == 3 %}t-blue{% else %}t-grey{% endif %}"><span>✅</span>Delivered</a>
+<a href="/orders?status=Shipped" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% endif %}"><span>🚚</span>Shipping</a><div class="t-line"></div>
+<a href="/orders?status=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur == 3 %}t-blue{% endif %}"><span>✅</span>Delivered</a><div class="t-line"></div>
 {% endif %}
-<div class="t-line"></div>
-<a href="/orders?status=Cancelled" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-red{% else %}t-grey{% endif %}"><span>❌</span>Cancelled</a>
+<a href="/orders?status=Cancelled" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-red{% endif %}"><span>❌</span>Cancelled</a>
 </div>
+
 {% if is_cancelled %}
-<p class="delivery-caption" style="color:#c62828">❌ Cancelled - Refund will be sent to your Paystack payment</p>
-<p style="font-size:12px;margin:6px 0"><a href="/shop" style="color:#f68b1e;font-weight:700;text-decoration:none">↻ Re-order Again ›</a></p>
+<p class="delivery-caption red">❌ Cancelled - Refund will be sent to your Paystack payment</p>
+<p style="font-size:12px;margin:6px 0"><a href="/shop" class="orange" style="font-weight:700;text-decoration:none">↻ Re-order Again ›</a></p>
 {% elif cur == 3 %}
-{% if is_pickup %}
-<p class="delivery-caption pickup">✅ Picked Up - Thank you! Pickup Code: Order #{{ order.id }} - Show this at counter</p>
-{% else %}
-<p class="delivery-caption pickup">✅ Delivered - Thank you!</p>
-{% endif %}
-<p style="font-size:12px;margin:6px 0"><a href="/shop" style="color:#f68b1e;font-weight:700;text-decoration:none">↻ Buy Again ›</a></p>
+<p class="delivery-caption pickup">{% if is_pickup %}✅ Picked Up - Thank you! Pickup Code: Order #{{ order.id }}{% else %}✅ Delivered - Thank you!{% endif %}</p>
+<p style="font-size:12px;margin:6px 0"><a href="/shop" class="orange" style="font-weight:700;text-decoration:none">↻ Buy Again ›</a></p>
 {% elif is_pickup %}
-<p class="delivery-caption pickup">🛍 Ready to Pickup - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - FREE - Code: Order #{{ order.id }}</p>
+<p class="delivery-caption pickup">🛍️ Ready to Pickup - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - FREE - Code: Order #{{ order.id }}</p>
 {% else %}
 <p class="delivery-caption">🚚 Out for Delivery</p>
 {% endif %}
+
 <div class="order-summary">
 <span>{{ order_products[order.id]|length }} item(s)</span>
 <span class="total">₦{{ "{:,.0f}".format(order.total) }}</span>
 </div>
+
 <div class="order-details" id="details-{{ order.id }}" onclick="event.stopPropagation()">
-<p><b>Address:</b> {{ order.address }}</p>
-<p><b>Payment:</b> {{ order.payment_method or 'Paystack' }}</p>
-<p><b>Delivery Fee:</b> {% if is_pickup %}FREE{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% elif order.shipment_fee %}₦{{ "{:,.0f}".format(order.shipment_fee) }}{% else %}—{% endif %}</p>
-<p><b>Total:</b> <b style="color:#000;">₦{{ "{:,.0f}".format(order.total) }}</b></p>
+<p><b class="blue">📍 Address:</b> {{ order.address }}</p>
+<p><b class="orange">💳 Payment:</b> {{ order.payment_method or 'Paystack' }}</p>
+<div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
+<div class="fee-line"><span class="orange">📦 Shipment</span><b>{% if order.shipment_fee %}₦{{ "{:,.0f}".format(order.shipment_fee) }}{% else %}—{% endif %}</b></div>
+<div class="fee-line"><span>🕒 Time</span><b>{% if order.shipping_time %}{{ order.shipping_time }}{% elif order_products[order.id] and order_products[order.id][0].shipping_time %}{{ order_products[order.id][0].shipping_time }}{% else %}—{% endif %}</b></div>
+<div class="total-line"><span>Total</span><span>₦{{ "{:,.0f}".format(order.total) }}</span></div>
 <p><b>Order Products:</b></p>
 {% for item in order_products[order.id] %}
-<div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:center;">
-<a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none">
-{% if item.product.image and item.product.image.startswith('http') %}
-<img src="{{ item.product.image }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
-{% elif item.product.image and item.product.image.startswith('/static/') %}
-<img src="{{ item.product.image }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
-{% elif item.product.image %}
-<img src="{{ url_for('static', filename='images/' + item.product.image) }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
-{% endif %}
+<div class="prod-row">
+<a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()">
+{% set img = item.product.image %}
+{% if not img and item.product.extra_images %}{% set img = item.product.extra_images[0].image if item.product.extra_images[0].image is defined else item.product.extra_images[0] %}{% endif %}
+{% if img and (img.startswith('http') or img.startswith('/static/')) %}<img src="{{ img }}">
+{% elif img %}<img src="{{ url_for('static', filename='images/' + img) }}">{% endif %}
 </a>
-<div style="flex:1;">
-<a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none"><div style="font-size:13px;font-weight:700;color:#111;">{{ item.product.name }} ›</div></a>
-<div style="font-size:11px;color:#888;margin:3px 0;">{{ item.product.description or '' }}</div>
-<div style="font-size:12px;color:#333;">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b style="color:#000;">₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}{% if item.color %} <span class="size-badge">Color: {{ item.color }}</span>{% endif %}</div>
-{% if item.shipment_fee %}<div style="font-size:11px;color:#888;margin-top:3px;">Shipment: ₦{{ "{:,.0f}".format(item.shipment_fee) }}{% if item.shipping_time %} • {{ item.shipping_time }}{% endif %}</div>{% endif %}
+<div style="flex:1">
+<a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none;color:inherit"><div style="font-size:13px;font-weight:700">{{ item.product.name }} ›</div></a>
+<div style="font-size:11px;color:#888;margin:3px 0">{{ item.product.description or '' }}</div>
+<div style="font-size:12px">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b>₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}{% if item.color %} <span class="size-badge">Color: {{ item.color }}</span>{% endif %}</div>
+<div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
+<div class="fee-line"><span class="orange">📦 Shipment</span><b>{% if item.shipment_fee %}₦{{ "{:,.0f}".format(item.shipment_fee) }}{% elif order.shipment_fee %}₦{{ "{:,.0f}".format(order.shipment_fee) }}{% else %}—{% endif %}</b></div>
+<div class="fee-line"><span>🕒 Time</span><b>{{ item.shipping_time or order.shipping_time or '—' }}</b></div>
 </div>
 </div>
 {% endfor %}
-{% if not order_products[order.id] %}
-<p style="font-size:12px;color:#888;">No product details saved for this order.</p>
-{% endif %}
-<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20want%20to%20ask%20about%20Order%20%23{{ order.id }}" target="_blank" style="display:inline-block;background:#25D366;color:white;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:700;font-size:12px;margin-top:8px;">Ask About This Order</a>
+{% if not order_products[order.id] %}<p style="font-size:12px;color:#888">No product details saved for this order.</p>{% endif %}
+<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20want%20to%20ask%20about%20Order%20%23{{ order.id }}" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:700;font-size:12px;margin-top:8px">💬 Ask About This Order</a>
 </div>
-<div style="text-align:center;margin-top:8px;"><span class="view-btn">View Details ▼</span></div>
+<div style="text-align:center;margin-top:8px"><span class="view-btn">View Details ▼</span></div>
 </div>
 {% endfor %}
 {% else %}
 <div class="empty-orders">
 <div style="font-size:50px">📦</div>
 <h2>No {{ selected_status if selected_status != 'All' else '' }} orders yet</h2>
-<p style="font-size:13px;color:#777;">Your orders will appear here after you place them.</p>
-<a href="{{ url_for('shop') }}" style="display:inline-block;margin-top:15px;padding:11px 22px;background:#f68b1e;color:white;text-decoration:none;border-radius:25px;font-weight:800;">Start Shopping</a>
+<p style="font-size:13px;color:#777">Your orders will appear here after you place them.</p>
+<a href="{{ url_for('shop') }}" style="display:inline-block;margin-top:15px;padding:11px 22px;background:#f68b1e;color:#fff;text-decoration:none;border-radius:25px;font-weight:800">Start Shopping</a>
 </div>
 {% endif %}
 </main>
 
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <nav class="bottom-nav">
-<a href="/"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
-<a href="/categories"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Categories</a>
-<a href="/shop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13L4 7z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>Shop</a>
-<a href="/cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3h2l2.5 12h11L21 7H6"/></svg>Cart</a>
-<a href="/account" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>Account</a>
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>▦</span>Categories</a>
+<a href="/cart"><span>🛒{% if cart_count|default(0) %}<b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>Cart</a>
+<a href="/shop"><span>🛍️</span>Shop</a>
+<a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
 
 <script>
-function filterOrders(){
-  var q = document.getElementById('orderSearch').value.toLowerCase().trim();
-  document.querySelectorAll('.order-card').forEach(function(card){
-    var txt = (card.getAttribute('data-search') || '').toLowerCase();
-    card.style.display = (!q || txt.indexOf(q) !== -1) ? '' : 'none';
-  });
-}
-window.addEventListener('load', function(){
-  var openId = "{{ open_id or '' }}";
-  if(openId){
-    var el = document.getElementById('details-' + openId);
-    if(el){
-      el.classList.add('open');
-      var card = el.closest('.order-card');
-      var btn = card.querySelector('.view-btn');
-      if(btn) btn.textContent = 'Hide Details ▲';
-    }
-  }
-});
-function toggleDetails(id, card){
-  var el = document.getElementById(id);
-  var btn = card.querySelector('.view-btn');
-  var isOpen = el.classList.contains('open');
-  document.querySelectorAll('.order-details').forEach(function(d){ d.classList.remove('open'); });
-  document.querySelectorAll('.view-btn').forEach(function(b){ b.textContent = 'View Details ▼'; });
-  if(!isOpen){
-    el.classList.add('open');
-    btn.textContent = 'Hide Details ▲';
-  }
-}
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/static/sw.js');
-}
+function filterOrders(){var q=document.getElementById('orderSearch').value.toLowerCase().trim();document.querySelectorAll('.order-card').forEach(function(card){var txt=(card.getAttribute('data-search')||'').toLowerCase();card.style.display=(!q||txt.indexOf(q)!==-1)?'':'none';});}
+function toggleDetails(id,card){var el=document.getElementById(id);var btn=card.querySelector('.view-btn');var isOpen=el.classList.contains('open');document.querySelectorAll('.order-details').forEach(function(d){d.classList.remove('open');});document.querySelectorAll('.view-btn').forEach(function(b){b.textContent='View Details ▼';});if(!isOpen){el.classList.add('open');btn.textContent='Hide Details ▲';}}
+function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
+if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
+window.addEventListener('load',function(){var openId="{{ open_id or '' }}";if(openId){var el=document.getElementById('details-'+openId);if(el){el.classList.add('open');var btn=el.closest('.order-card').querySelector('.view-btn');if(btn)btn.textContent='Hide Details ▲';el.scrollIntoView({behavior:'smooth'});}}});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>
 </body>
 </html>

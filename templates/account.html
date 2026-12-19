@@ -3,133 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dan Kabo Mart - My Account</title>
+<title>My Account | Dan Kabo Mart</title>
+<meta name="description" content="My Account - Dan Kabo Mart, Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano, Nigeria.">
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f1f1f2;padding-bottom:80px}
+body{background:#f1f1f2;color:#333;padding-bottom:90px}
 a{text-decoration:none;color:inherit}
-/* TOP HEADER - SAME AS HOME */
-.top-head{background:#fff;padding:10px 12px 0;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.back{font-size:22px;padding:4px 8px;color:#111}
-.logo{font-size:20px;font-weight:900;letter-spacing:.3px;white-space:nowrap}
-.logo b{color:#111}.logo i{color:#f68b1e;font-style:normal}.logo em{color:#1d4ed8;font-style:normal}
-.bell{font-size:22px;padding:4px 8px;position:relative}
-.bell-dot{position:absolute;top:4px;right:6px;width:8px;height:8px;background:#f68b1e;border-radius:50%}
-.search-box{padding:10px 0 12px}
-.search-box form{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:9px 12px;gap:8px}
-.search-box input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
+.header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-top a{color:#333;font-size:22px;font-weight:900}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
+.bell{font-size:20px;position:relative}.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%}
+.dark-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
+.search button{border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer}
 .container{max-width:900px;margin:12px auto;padding:0 10px}
-/* ORANGE PROFILE BUTTON */
 .profile-head{background:#f68b1e;border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.avatar-wrap{position:relative;width:60px;height:60px;flex-shrink:0}
-.avatar{width:60px;height:60px;background:#fff;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
+.avatar{width:60px;height:60px;background:#fff;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;flex-shrink:0}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.cam{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer;color:#111}
-.profile-head h2{font-size:18px;font-weight:700}
-.profile-head p{font-size:12px;opacity:.95;margin-top:3px}
-.profile-head .go{margin-left:auto;font-size:22px}
-/* CARDS */
+.profile-head h2{font-size:18px;font-weight:700;word-break:break-word}
+.profile-head p{font-size:12px;opacity:.95;margin-top:3px;word-break:break-all}
+.profile-head .go{margin-left:auto;font-size:24px}
 .card{background:#fff;border-radius:12px;padding:14px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .card-top h3{font-size:15px}
 .card-top a{color:#f68b1e;font-size:13px;font-weight:700}
 .orders-row{display:flex;justify-content:space-between;text-align:center;gap:4px;overflow-x:auto}
-.orders-row a{flex:1;min-width:52px;color:#333;font-size:11px}
+.orders-row a{flex:1;min-width:52px;color:#333}
 .orders-row span{width:44px;height:44px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 5px}
-.orders-row a{opacity:1}
-.orders-row a b{display:block;font-size:11px;font-weight:700}
-.step-green span{background:#e8f5e9 !important;color:#2e7d32;border:2px solid #2e7d32}
+.orders-row b{display:block;font-size:11px;font-weight:700}
+.step-green span{background:#e8f5e9!important;color:#2e7d32;border:2px solid #2e7d32}
 .step-green b{color:#2e7d32}
-.step-blue span{background:#e3f2fd !important;color:#1565c0;border:2px solid #1565c0}
+.step-blue span{background:#e3f2fd!important;color:#1565c0;border:2px solid #1565c0}
 .step-blue b{color:#1565c0}
-.step-grey span{background:#f1f1f2 !important;color:#aaa;border:2px solid #ddd}
+.step-grey span{background:#f1f1f2!important;color:#aaa;border:2px solid #ddd}
 .step-grey b{color:#aaa}
-.step-red span{background:#fdecea !important;color:#c62828;border:2px solid #c62828}
+.step-red span{background:#fdecea!important;color:#c62828;border:2px solid #c62828}
 .step-red b{color:#c62828}
 .row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #f0f0f0;color:#333;font-size:14px}
 .row:last-child{border-bottom:none}
 .row .ic{font-size:19px;width:28px;text-align:center}
-.row small{display:block;font-size:11px;color:#888}
+.row small{display:block;font-size:11px;color:#888;margin-top:2px;line-height:1.5;word-break:break-word}
 .row i{margin-left:auto;color:#aaa;font-style:normal}
+.red-heart{color:#ff3b30}
 .help-box{display:none;margin-top:10px;background:#f9f9f9;border-radius:10px;padding:8px}
 .help-box a{display:flex;justify-content:space-between;padding:12px 8px;border-bottom:1px solid #eee;color:#333;font-size:13px}
 .help-box a:last-child{border-bottom:none}
-/* CONTACT + SHARE */
 .two-btn{display:flex;gap:10px;margin-top:12px}
-.two-btn a,.two-btn button{flex:1;background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06);font-size:14px;color:#333;border:none;cursor:pointer}
-/* LOGOUT - NORMAL BUTTON LIKE OTHERS */
+.two-btn a,.two-btn button{flex:1;background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06);font-size:14px;color:#333;border:none;cursor:pointer;font-weight:700}
 .logout-row{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:12px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);color:#e63946;font-size:14px;font-weight:700}
 .logout-row i{margin-left:auto;color:#aaa;font-style:normal}
-/* ADMIN - ONE BUTTON ONLY */
-.admin-btn{display:block;text-align:center;background:#f68b1e;color:#fff;padding:14px;border-radius:12px;font-weight:800;margin-top:12px;font-size:14px}
-/* NOT LOGGED IN */
-.account-box{background:#fff;padding:20px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.account-box h2{font-size:18px}
-.account-box p{font-size:13px;color:#666;margin:6px 0 14px}
+.admin-btn{display:block;text-align:center;background:#2456c8;color:#fff;padding:14px;border-radius:12px;font-weight:800;margin-top:12px;font-size:14px}
+.account-box{background:#fff;padding:22px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.logo-big{text-align:center;font-size:28px;font-weight:900;letter-spacing:.5px}
+.logo-big .dan{color:#000}.logo-big .kabo{color:#f68b1e}.logo-big .mart{color:#2456c8}
+.account-box h2{font-size:18px;text-align:center;margin-top:10px}
+.account-box p{font-size:13px;color:#666;margin:6px 0 14px;text-align:center;line-height:1.6}
 .big-btn{display:block;padding:14px;background:#fff;border:1px solid #eee;border-radius:10px;color:#333;margin-top:10px;font-size:14px}
 .big-btn b{display:block}
 .big-btn span{font-size:12px;color:#888}
 .google-btn{display:block;text-align:center;padding:13px;background:#fff;border:1px solid #ddd;border-radius:25px;font-weight:700;margin-top:12px;font-size:14px;color:#333}
-.links-row{display:flex;gap:10px;justify-content:center;margin-top:14px;font-size:12px}
+.links-row{display:flex;gap:12px;justify-content:center;margin-top:14px;font-size:12px}
 .links-row a{color:#f68b1e;font-weight:700}
-/* BOTTOM NAV - SAME AS OTHERS */
+.copy{text-align:center;padding:14px 10px;font-size:12px;color:#888;line-height:1.6}
+.up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-.bottom-nav a{color:#666;text-align:center;font-size:11px;flex:1}
-.bottom-nav a.active{color:#f68b1e;font-weight:700}
-.bottom-nav span{font-size:22px;display:block;line-height:1}
+.bottom-nav a{color:#666;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
+.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+body.dark-mode{background:#111;color:#fff}
+body.dark-mode .header,body.dark-mode .card,body.dark-mode .two-btn a,body.dark-mode .two-btn button,body.dark-mode .logout-row,body.dark-mode .account-box,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
+body.dark-mode .header-top a{color:#fff}
+body.dark-mode .logo .dan,body.dark-mode .logo-big .dan{color:#fff}
+body.dark-mode .search,body.dark-mode .dark-btn{background:#2a2a2a}
+body.dark-mode .search input{color:#fff}
+body.dark-mode .row,body.dark-mode .help-box a,body.dark-mode .big-btn,body.dark-mode .google-btn{color:#fff}
+body.dark-mode .row{border-color:#333}
+body.dark-mode .help-box{background:#2a2a2a}
+body.dark-mode .help-box a{border-color:#333}
+body.dark-mode .big-btn{background:#2a2a2a;border-color:#333}
+body.dark-mode .google-btn{background:#fff;color:#333}
+body.dark-mode .bottom-nav a{color:#bbb}
+body.dark-mode .bottom-nav a.active{color:#f68b1e}
 </style>
 </head>
 <body>
-<!-- TOP HEADER: BACK + NAME + BELL, SEARCH BELOW -->
-<header class="top-head">
-<div class="top-row">
-<a class="back" href="javascript:history.back()">‹</a>
-<a class="logo" href="{{ url_for('home') }}"><b>DAN</b> <i>KABO</i> <em>MART</em></a>
-<a class="bell" href="{{ url_for('orders') }}">🔔<span class="bell-dot"></span></a>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
+<header class="header">
+<div class="header-top">
+<a href="javascript:history.back()">←</a>
+<a href="{{ url_for('home') }}" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<a href="{{ url_for('orders') }}" class="bell">🔔<i></i></a>
+<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
 </div>
-<div class="search-box">
-<form action="{{ url_for('shop') }}" method="get">
-<span>🔍</span><input type="search" name="q" placeholder="Search products on Dan Kabo Mart...">
-</form>
-</div>
+<form class="search" action="{{ url_for('shop') }}" method="GET"><input type="text" name="q" placeholder="Search products on Dan Kabo Mart..."><button type="submit">Search</button></form>
 </header>
 
 <div class="container">
 {% if user %}
-
-<!-- ORANGE PROFILE BUTTON - CLICK GOES TO PROFILE -->
 <a href="{{ url_for('profile') }}" class="profile-head">
-<div class="avatar-wrap">
-<div class="avatar" id="avatarBox">
+<div class="avatar">
 {% if user.profile_pic %}
-<img id="avatarImg" src="{% if user.profile_pic.startswith('http') %}{{ user.profile_pic }}{% elif user.profile_pic.startswith('/static/') %}{{ user.profile_pic }}{% else %}{{ url_for('static', filename='images/' + user.profile_pic) }}{% endif %}" alt="profile">
-{% else %}
-<span id="avatarIcon">👤</span><img id="avatarImg" src="" style="display:none" alt="">
-{% endif %}
-</div>
-
+<img src="{% if user.profile_pic.startswith('http') %}{{ user.profile_pic }}{% elif user.profile_pic.startswith('/static/') %}{{ user.profile_pic }}{% else %}{{ url_for('static', filename='images/' + user.profile_pic) }}{% endif %}" alt="profile">
+{% else %}👤{% endif %}
 </div>
 <div>
 <h2>{{ user.name }}</h2>
 <p>{{ user.email }}</p>
-<p>{% if user.phone %}{{ user.phone }}{% else %}Add your phone number ›{% endif %}</p>
+<p>{% if user.phone %}📞 {{ user.phone }}{% else %}Add your phone number ›{% endif %}</p>
 </div>
 <span class="go">›</span>
 </a>
 
-<!-- MY ORDERS - NUMBER + REAL STEPS FROM LATEST ORDER -->
 <div class="card">
-<div class="card-top">
-<h3>My Orders</h3>
-<a href="{{ url_for('orders') }}">{{ orders|length if orders is defined else 0 }} Orders ›</a>
-</div>
+<div class="card-top"><h3>📦 My Orders</h3><a href="{{ url_for('orders') }}">{{ orders|length if orders is defined else 0 }} Orders ›</a></div>
 {% if orders is defined and orders|length > 0 %}
 {% set latest = orders[0] %}
 {% set st = (latest.status or 'pending')|lower %}
@@ -138,27 +135,25 @@ a{text-decoration:none;color:inherit}
 {% set is_cancelled = st == 'cancelled' or st == 'canceled' %}
 {% if st == 'pending' %}{% set cur = 0 %}
 {% elif st == 'processing' %}{% set cur = 1 %}
-{% elif st == 'shipped' or st == 'ready' or st == 'ready to pickup' or st == 'ready_to_pickup' %}{% set cur = 2 %}
-{% elif st == 'delivered' or st == 'picked up' or st == 'pickedup' %}{% set cur = 3 %}
+{% elif st in ['shipped','ready','ready to pickup','ready_to_pickup'] %}{% set cur = 2 %}
+{% elif st in ['delivered','picked up','pickedup'] %}{% set cur = 3 %}
 {% else %}{% set cur = 0 %}{% endif %}
-<p style="font-size:12px;color:#888;margin:-6px 0 10px">Latest order: <b style="color:#333">{{ st|title }}</b>{% if is_pickup %} • Pickup Station{% endif %}</p>
+<p style="font-size:12px;color:#888;margin:-6px 0 10px">Latest order: <b>{{ st|title }}</b>{% if is_pickup %} • Pickup Station{% endif %}</p>
 <div class="orders-row">
 <a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 0 %}step-green{% elif cur == 0 %}step-blue{% else %}step-grey{% endif %}"><span>🕒</span><b>Pending</b></a>
-<a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 1 %}step-green{% elif cur == 1 %}step-blue{% else %}step-grey{% endif %}"><span>⚙</span><b>Processing</b></a>
+<a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 1 %}step-green{% elif cur == 1 %}step-blue{% else %}step-grey{% endif %}"><span>⚙️</span><b>Processing</b></a>
 {% if is_pickup %}
-<a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 2 %}step-green{% elif cur == 2 %}step-blue{% else %}step-grey{% endif %}"><span>🛍</span><b>Ready to Pickup</b></a>
+<a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 2 %}step-green{% elif cur == 2 %}step-blue{% else %}step-grey{% endif %}"><span>🛍️</span><b>Ready to Pickup</b></a>
 {% else %}
 <a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 2 %}step-green{% elif cur == 2 %}step-blue{% else %}step-grey{% endif %}"><span>🚚</span><b>Shipped</b></a>
 <a href="{{ url_for('orders') }}" class="{% if is_cancelled %}step-red{% elif cur > 3 %}step-green{% elif cur == 3 %}step-blue{% else %}step-grey{% endif %}"><span>✅</span><b>Delivered</b></a>
 {% endif %}
-{% if is_cancelled %}
-<a href="{{ url_for('orders') }}" class="step-red"><span>❌</span><b>Cancelled</b></a>
-{% endif %}
+{% if is_cancelled %}<a href="{{ url_for('orders') }}" class="step-red"><span>❌</span><b>Cancelled</b></a>{% endif %}
 </div>
 {% else %}
 <div class="orders-row">
 <a href="{{ url_for('orders') }}" class="step-grey"><span>🕒</span><b>Pending</b></a>
-<a href="{{ url_for('orders') }}" class="step-grey"><span>⚙</span><b>Processing</b></a>
+<a href="{{ url_for('orders') }}" class="step-grey"><span>⚙️</span><b>Processing</b></a>
 <a href="{{ url_for('orders') }}" class="step-grey"><span>🚚</span><b>Shipped</b></a>
 <a href="{{ url_for('orders') }}" class="step-grey"><span>✅</span><b>Delivered</b></a>
 </div>
@@ -166,69 +161,70 @@ a{text-decoration:none;color:inherit}
 {% endif %}
 </div>
 
-<!-- WISHLIST + HELP & INFO + SETTINGS -->
 <div class="card">
-<a href="/wishlist" class="row"><span class="ic">❤️</span><div>My Wishlist<small>Saved items</small></div><i>›</i></a>
-<a href="javascript:void(0)" onclick="toggleHelp()" class="row"><span class="ic">❓</span><div>Help & Info<small>About, Contact, Delivery, Privacy</small></div><i>›</i></a>
+<a href="{{ url_for('profile') }}" class="row"><span class="ic">👤</span><div>My Profile<small>Edit name, phone and profile picture</small></div><i>›</i></a>
+<a href="{{ url_for('profile') }}" class="row"><span class="ic">📍</span><div>My Address<small>{% if user.address %}{{ user.address }}{% else %}Add your delivery address{% endif %}</small></div><i>›</i></a>
+<a href="/wishlist" class="row"><span class="ic red-heart">❤️</span><div>My Wishlist<small>Saved items</small></div><i>›</i></a>
+<a href="/cart" class="row"><span class="ic">🛒</span><div>My Cart<small>{% if cart_count|default(0) %}{{ cart_count }} item(s) in cart{% else %}Your cart{% endif %}</small></div><i>›</i></a>
+<a href="javascript:void(0)" onclick="toggleHelp()" class="row"><span class="ic">❓</span><div>Help &amp; Info<small>About, Contact, Delivery, Privacy</small></div><i id="helpArrow">›</i></a>
 <div class="help-box" id="helpBox">
-<a href="/about">About Us <span>›</span></a>
-<a href="/contact">Contact Us <span>›</span></a>
-<a href="/terms">Delivery & Returns <span>›</span></a>
-<a href="/privacy">Privacy Policy <span>›</span></a>
+<a href="/about">ℹ️ About Us <span>›</span></a>
+<a href="/contact">📞 Contact Us <span>›</span></a>
+<a href="/terms">🚚 Delivery &amp; Returns <span>›</span></a>
+<a href="/privacy">🔒 Privacy Policy <span>›</span></a>
 </div>
 <a href="/settings" class="row"><span class="ic">⚙️</span><div>App Settings<small>Notifications, theme, account</small></div><i>›</i></a>
 </div>
 
-<!-- CONTACT + SHARE - JUST BEFORE LOGOUT -->
 <div class="two-btn">
-<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20need%20help" target="_blank">📞<br>Contact</a>
+<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20need%20help" target="_blank">💬<br>Contact</a>
 <button type="button" onclick="shareShop()">🔗<br>Share</button>
 </div>
 
-<!-- LOGOUT - NORMAL BUTTON LIKE OTHERS -->
-<a href="{{ url_for('logout') }}" class="logout-row">🚪 Logout <i>›</i></a>
+<a href="{{ url_for('logout') }}" class="logout-row" onclick="return confirm('Logout from Dan Kabo Mart?')">🚪 Logout <i>›</i></a>
 
-<!-- ADMIN - ONE BUTTON ONLY, ONLY FOR YOUR EMAIL -->
 {% if is_admin %}
 <a href="{{ url_for('admin') }}" class="admin-btn">📊 Admin Dashboard</a>
 {% endif %}
 
 {% else %}
-<!-- NOT LOGGED IN -->
 <div class="account-box">
+<div class="logo-big"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
 <h2>Welcome to Dan Kabo Mart</h2>
-<p>Login or create an account to continue.</p>
-<a href="{{ url_for('login') }}" class="big-btn"><b>🔐 Login</b><span>Sign in</span></a>
+<p>Login or create an account to see your orders, wishlist and delivery address.</p>
+<a href="{{ url_for('login') }}" class="big-btn"><b>🔐 Login</b><span>Sign in to your account</span></a>
 <a href="{{ url_for('register') }}" class="big-btn"><b>👤 Create Account</b><span>Create new account</span></a>
-<a href="{{ url_for('login') }}" class="google-btn">G &nbsp; Continue with Google</a>
+<a href="/login/google" class="google-btn"><span style="color:#4285F4;font-weight:900">G</span> &nbsp; Continue with Google</a>
 <div class="links-row"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838" target="_blank">Help</a></div>
 </div>
 {% endif %}
+<div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>🕑 Shop: 2pm - 11pm • 🌐 Online: 24/7</div>
 </div>
 
-<!-- BOTTOM NAV - SAME AS OTHERS -->
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
-<a href="/categories"><span>📂</span>Categories</a>
+<a href="/categories"><span>▦</span>Categories</a>
+<a href="/cart"><span>🛒{% if cart_count|default(0) %}<b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>Cart</a>
 <a href="/shop"><span>🛍️</span>Shop</a>
-<a href="/cart"><span>🛒</span>Cart</a>
 <a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
-
 <script>
+function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
+if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 function toggleHelp(){
   var b=document.getElementById('helpBox');
-  b.style.display = (b.style.display==='block') ? 'none' : 'block';
+  var open=b.style.display==='block';
+  b.style.display=open?'none':'block';
+  document.getElementById('helpArrow').textContent=open?'›':'⌄';
 }
 function shareShop(){
-  var link = window.location.origin + '/shop';
-  if(navigator.share){ navigator.share({title:'Dan Kabo Mart', text:'Shop on Dan Kabo Mart', url:link}); }
-  else{
-    navigator.clipboard.writeText(link);
-    alert('Shop link copied: ' + link);
-  }
+  var link=window.location.origin+'/shop';
+  if(navigator.share){navigator.share({title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:link});}
+  else{navigator.clipboard.writeText(link);alert('Shop link copied: '+link);}
 }
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/static/sw.js'); }
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>
 </body>
 </html>

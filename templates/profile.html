@@ -274,6 +274,7 @@ function toggleDark(){let on=document.body.classList.toggle('dark-mode');localSt
 if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 (function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup=saved.includes('Amana Plaza')||localStorage.getItem('dkm_addr_type')==='pickup';let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
+if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}
 let box=document.getElementById('savedDeliveryFeeBox');
 if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';box.style.display='block';}
 else{let city=feeForText(saved);if(city){document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();box.style.display='block';}}})();

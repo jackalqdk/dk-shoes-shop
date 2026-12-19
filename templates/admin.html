@@ -1,82 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Dan Kabo Mart</title>
+<meta name="description" content="Admin Dashboard - Dan Kabo Mart, Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano, Nigeria.">
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Dan Kabo Mart | Admin Dashboard</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <style>
-*{box-sizing:border-box}
-body{background:#f1f1f2;color:#222;font-family:Arial,sans-serif;margin:0;padding-bottom:80px}
-.topbar{background:#f68b1e;color:white;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px}
-.topbar .kabo{color:white}.topbar .shop{color:#0a1a3a}
-.admin-header{background:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
-.admin-container{max-width:900px;margin:15px auto;padding:0 12px}
-.top-btns{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.top-btns a{flex:1;text-align:center;padding:12px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;min-width:110px}
-.btn-orders{background:#ff6b00}.btn-manage{background:#0a1a3a}.btn-customers{background:#7c3aed}.btn-add{background:#f68b1e}
-.admin-card{background:white;padding:18px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin-bottom:15px}
-.admin-card h2{margin:0 0 8px;font-size:18px}
-.back-btn{display:inline-block;margin-bottom:10px;color:#f68b1e;text-decoration:none;font-weight:800;font-size:13px}
-.flash{padding:10px;border-radius:6px;margin-bottom:12px;font-size:13px;background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9}
-.product-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee;align-items:center}
-.product-row img{width:70px;height:70px;object-fit:cover;border-radius:8px}
-.delete-btn{background:#ff4444!important;color:white;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;font-weight:700;font-size:12px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px;z-index:100}
-.bottom a{flex:1;text-align:center;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none}
-.bottom a.active{color:#f68b1e}
-.bottom svg{width:24px;height:24px;display:block}
-.hidden{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f1f2;color:#333;padding-bottom:90px}
+a{text-decoration:none;color:inherit}
+.header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-top a{color:#333;font-size:22px;font-weight:900}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
+.bell{font-size:20px;position:relative}.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%}
+.dark-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
+.search button{border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer}
+.container{max-width:900px;margin:12px auto;padding:0 10px}
+.title-box{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06);text-align:center}
+.title-box h1{font-size:20px}
+.title-box p{font-size:12px;color:#888;margin-top:4px;line-height:1.6}
+.flash{padding:10px;border-radius:8px;margin-top:12px;font-size:13px;background:#eefaf1;color:#0a8a3a;border:1px solid #bfe8cc;line-height:1.6}
+.flash.error{background:#fff0f0;color:#a12626;border-color:#fcc}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:#fff;border-radius:12px;padding:14px 6px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.stat b{display:block;font-size:22px;color:#f68b1e}
+.stat span{font-size:11px;color:#888;font-weight:700}
+.top-btns{display:flex;gap:8px;margin-top:12px}
+.top-btns a{flex:1;text-align:center;padding:16px 4px;border-radius:12px;font-size:13px;font-weight:800;color:#fff;line-height:1.6}
+.btn-orders{background:#ff6b00}.btn-manage{background:#2456c8}.btn-customers{background:#7c3aed}
+.card{background:#fff;border-radius:12px;padding:14px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h2{font-size:16px;margin-bottom:10px}
+.card p{color:#777;font-size:13px;line-height:1.7}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-grid a{text-align:center;padding:16px 6px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;line-height:1.6}
+.cat-flash{background:#e63946}.cat-fashion{background:#f68b1e}.cat-mobiles{background:#2456c8}.cat-gaming{background:#111}
+.cat-electronics{background:#0a8a3a}.cat-health{background:#ec4899}.cat-office{background:#7c3aed}.cat-home{background:#b45309}
+.cat-vehicles{background:#374151}.cat-machines{background:#0f766e}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick a{background:#f9f9f9;border:1px solid #eee;border-radius:10px;padding:14px;text-align:center;font-size:13px;font-weight:700;color:#333;line-height:1.7}
+.copy{text-align:center;padding:14px 10px;font-size:12px;color:#888;line-height:1.6}
+.up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
+.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+body.dark-mode{background:#111;color:#fff}
+body.dark-mode .header,body.dark-mode .title-box,body.dark-mode .stat,body.dark-mode .card,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
+body.dark-mode .header-top a{color:#fff}
+body.dark-mode .logo .dan{color:#fff}
+body.dark-mode .search,body.dark-mode .dark-btn{background:#2a2a2a}
+body.dark-mode .search input{color:#fff}
+body.dark-mode .quick a{background:#2a2a2a;border-color:#333;color:#fff}
+body.dark-mode .bottom-nav a{color:#bbb}
+body.dark-mode .bottom-nav a.active{color:#f68b1e}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
-<header class="admin-header">
-<div><h1 style="margin:0;font-size:18px">DAN KABO MART - Admin</h1><p style="margin:2px 0 0;color:#888;font-size:11px">DAN KABO SHOES Nig. Ltd.</p></div>
-<div style="font-size:22px">🔔 👤</div>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
+<header class="header">
+<div class="header-top">
+<a href="/account">←</a>
+<a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<a href="/admin/orders" class="bell">🔔<i></i></a>
+<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+</div>
+<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search products on Dan Kabo Mart..."><button type="submit">Search</button></form>
 </header>
-<main class="admin-container">
-{% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
-<div id="dashboardView">
-<div class="top-btns">
-<a href="/admin/orders" class="btn-orders">Manage<br>Orders</a>
-<a href="/admin/edit-products" class="btn-manage">Edit<br>Products ({{ products|length if products else 0 }})</a>
-<a href="/admin/customers" class="btn-customers">Customers<br>Details</a>
+
+<main class="container">
+<div class="title-box">
+<h1>📊 Admin Dashboard</h1>
+<p>DAN KABO SHOES Nig. Ltd.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>🕑 Shop: 2pm - 11pm • 🌐 Online: 24/7</p>
 </div>
 
-<div style="background:white;padding:12px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin-bottom:15px">
-<h2 style="margin:0 0 10px;font-size:16px">Add Product - Choose Category</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<a href="/admin/add/flash" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Flash Sales</a>
-<a href="/admin/add/fashion" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Fashion & Beauty</a>
-<a href="/admin/add/mobiles" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Mobiles & Computers</a>
-<a href="/admin/add/gaming" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Gaming & Sports</a>
-<a href="/admin/add/electronics" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Electronics & Appliances</a>
-<a href="/admin/add/health" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Health & Skin Care</a>
-<a href="/admin/add/office" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Office & School</a>
-<a href="/admin/add/home" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Home & Kitchen</a>
-<a href="/admin/add/vehicles" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Vehicles & Automobiles</a>
-<a href="/admin/add/machines" class="btn-add" style="text-align:center;padding:14px 4px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;color:white;display:block">Machines & Engines</a>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<div class="flash {{ category }}">{{ message }}</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="stats">
+<div class="stat"><b>{{ products|length if products is defined and products else 0 }}</b><span>📦 Products</span></div>
+<div class="stat"><b>{{ orders|length if orders is defined and orders else 0 }}</b><span>🧾 Orders</span></div>
+<div class="stat"><b>{{ customers|length if customers is defined and customers else (users|length if users is defined and users else 0) }}</b><span>👥 Customers</span></div>
 </div>
+
+<div class="top-btns">
+<a href="/admin/orders" class="btn-orders">🧾<br>Manage<br>Orders</a>
+<a href="/admin/edit-products" class="btn-manage">✏️<br>Edit<br>Products ({{ products|length if products is defined and products else 0 }})</a>
+<a href="/admin/customers" class="btn-customers">👥<br>Customers<br>Details</a>
 </div>
-<section class="admin-card"><h2>Welcome Admin</h2><p style="color:#777;font-size:13px;margin:0">Choose a category above to add new product. Click <b>Edit Products</b> to edit or delete products.</p></section>
+
+<section class="card">
+<h2>➕ Add Product - Choose Category</h2>
+<div class="cat-grid">
+<a href="/admin/add/flash" class="cat-flash">⚡<br>Flash Sales</a>
+<a href="/admin/add/fashion" class="cat-fashion">👗<br>Fashion &amp; Beauty</a>
+<a href="/admin/add/mobiles" class="cat-mobiles">📱<br>Mobiles &amp; Computers</a>
+<a href="/admin/add/gaming" class="cat-gaming">🎮<br>Gaming &amp; Sports</a>
+<a href="/admin/add/electronics" class="cat-electronics">📺<br>Electronics &amp; Appliances</a>
+<a href="/admin/add/health" class="cat-health">🧴<br>Health &amp; Skin Care</a>
+<a href="/admin/add/office" class="cat-office">🎒<br>Office &amp; School</a>
+<a href="/admin/add/home" class="cat-home">🏠<br>Home &amp; Kitchen</a>
+<a href="/admin/add/vehicles" class="cat-vehicles">🚗<br>Vehicles &amp; Automobiles</a>
+<a href="/admin/add/machines" class="cat-machines">⚙️<br>Machines &amp; Engines</a>
 </div>
-<div id="customersView" class="hidden">
-<a href="#" class="back-btn" onclick="showDashboard();return false">Back to Dashboard</a>
-<section class="admin-card"><h2>Customers Details</h2><p style="color:#777;font-size:13px">Customers page coming soon.</p></section>
+</section>
+
+<section class="card">
+<h2>⚡ Quick Open</h2>
+<div class="quick">
+<a href="/shop">🛍️<br>View Shop</a>
+<a href="/categories">▦<br>Categories</a>
+<a href="/account">👤<br>My Account</a>
+<a href="/contact">📞<br>Contact Page</a>
 </div>
+</section>
+
+<section class="card">
+<h2>👋 Welcome Admin</h2>
+<p>Choose a category above to add new product. Click <b>Edit Products</b> to edit or delete products, <b>Manage Orders</b> to change order status, and <b>Customers Details</b> to see registered customers.</p>
+</section>
+
+<div class="copy">2026 Dan Kabo Mart Admin - DAN KABO SHOES Nig. Ltd.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</div>
 </main>
-<div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 Dan Kabo Mart Admin - Kano, Zoo Road, Amana Plaza</div>
-<nav class="bottom">
-<a href="/"><span>Home</span></a>
-<a href="/categories"><span>Categories</span></a>
-<a href="/cart"><span>Cart</span></a>
-<a href="/wishlist"><span>Wishlist</span></a>
-<a href="/account"><span>Account</span></a>
+
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<nav class="bottom-nav">
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>▦</span>Categories</a>
+<a href="/cart"><span>🛒{% if cart_count|default(0) %}<b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>Cart</a>
+<a href="/shop"><span>🛍️</span>Shop</a>
+<a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
 <script>
-function showDashboard(){ document.getElementById('customersView').classList.add('hidden'); document.getElementById('dashboardView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
-function showCustomers(){ document.getElementById('dashboardView').classList.add('hidden'); document.getElementById('customersView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
+function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
+if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>
 </body>
 </html>

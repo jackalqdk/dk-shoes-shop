@@ -4,107 +4,193 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Settings | Dan Kabo Mart</title>
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="theme-color" content="#f68b1e">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f1f1f2;padding-bottom:90px}
-body.dark-mode{background:#111;color:#fff}
-body.dark-mode .card{background:#1c1c1c;color:#fff}
-body.dark-mode .row{border-color:#333}
-body.dark-mode .row small{color:#aaa}
-body.dark-mode .header{background:#1c1c1c}
-body.dark-mode .header a,body.dark-mode .header span{color:#fff}
-body.dark-mode .topbar{background:#111;border-color:#222}
-body.dark-mode .topbar .dan{color:#fff}
-body.dark-mode select{background:#222;color:#fff;border-color:#444}
-.topbar{background:#fff;color:#111;text-align:center;padding:7px;font-size:13px;font-weight:900;letter-spacing:1px;border-bottom:1px solid #eee}
-.topbar .dan{color:#111}
-.topbar .kabo{color:#f68b1e}
-.topbar .mart{color:#0a1a3a}
-.header{background:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.back{font-size:22px;text-decoration:none;color:#333}
-.logo{text-decoration:none;color:#111;font-weight:900;font-size:19px}
-.logo .o{color:#f68b1e}
-.logo .m{color:#0a1a3a}
+body{background:#f1f1f2;padding-bottom:90px;color:#333}
+.header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-top a{text-decoration:none;color:#333;font-size:22px;font-weight:900}
+.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
+.bell{font-size:20px;position:relative}.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%}
+.dark-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer}
+.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
+.search button{border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer}
 .container{max-width:650px;margin:12px auto;padding:0 10px}
-.card{background:white;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card h3{font-size:15px;margin-bottom:10px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card h3{font-size:15px;margin-bottom:6px}
+.orange{color:#f68b1e}.blue{color:#2456c8}.green{color:#0a8a3a}.red{color:#d92d20}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0f0f0}
 .row:last-child{border:none}
 .row b{font-size:14px}
-.row small{display:block;font-size:11px;color:#888;margin-top:2px}
-.row a{font-size:13px;color:#f68b1e;text-decoration:none;font-weight:700}
-select{padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;background:white}
-select:disabled{color:#999;background:#f5f5f5}
-.switch{position:relative;width:48px;height:26px;background:#ddd;border-radius:20px;cursor:pointer;flex-shrink:0}
+.row small{display:block;font-size:11px;color:#888;margin-top:2px;line-height:1.5}
+.row a,.row button.link{font-size:13px;color:#f68b1e;text-decoration:none;font-weight:800;background:none;border:0;cursor:pointer;flex-shrink:0}
+.row .val{font-size:12px;color:#555;text-align:right;flex-shrink:0}
+.switch{position:relative;width:48px;height:26px;background:#ddd;border-radius:20px;cursor:pointer;flex-shrink:0;border:0}
 .switch.on{background:#25D366}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:white;border-radius:50%;transition:0.2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
 .switch.on::after{left:25px}
 .btn{width:100%;padding:13px;border:none;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;margin-top:8px}
-.btn-orange{background:#f68b1e;color:white}
+.btn-orange{background:#f68b1e;color:#fff}
 .btn-red{background:#fff0f0;color:#ff3b30;border:1px solid #ffcaca}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:5px 0 7px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-body.dark-mode .bottom-nav{background:#1c1c1c;border-color:#222}
-body.dark-mode .bottom-nav a{color:#aaa}
-.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:10px;flex:1;padding:3px 0;border-radius:12px}
-.bottom-nav a.active{color:#f68b1e;font-weight:800;background:#fef3e9}
-body.dark-mode .bottom-nav a.active{background:#2a1a0a}
-.bottom-nav span{display:flex;justify-content:center;line-height:1;margin-bottom:2px}
-.bottom-nav span svg{width:22px;height:22px}
-.note{font-size:11px;color:#888;text-align:center;margin-top:10px;line-height:1.6}
+.btn-green{background:#25D366;color:#fff;display:none}
+.note{font-size:11px;color:#888;text-align:center;margin-top:12px;line-height:1.7}
+.note a{color:#2456c8;text-decoration:none;font-weight:700}
+.up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
+.bottom-nav a{color:#666;text-decoration:none;text-align:center;font-size:12px;font-weight:700;flex:1}
+.bottom-nav a.active{color:#f68b1e}
+.bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
+.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+body.dark-mode{background:#111;color:#fff}
+body.dark-mode .header,body.dark-mode .card,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
+body.dark-mode .header-top a{color:#fff}
+body.dark-mode .logo .dan{color:#fff}
+body.dark-mode .search,body.dark-mode .dark-btn{background:#2a2a2a}
+body.dark-mode .search input{color:#fff}
+body.dark-mode .row{border-color:#333}
+body.dark-mode .row small{color:#aaa}
+body.dark-mode .row .val{color:#ccc}
+body.dark-mode .bottom-nav a{color:#bbb}
+body.dark-mode .bottom-nav a.active{color:#f68b1e}
+body.dark-mode .btn-red{background:#2a1414;border-color:#5c2222}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header">
-<a href="javascript:history.back()" class="back">←</a>
-<a href="/" class="logo">DAN <span class="o">KABO</span> <span class="m">MART</span></a>
-<span style="font-weight:700;font-size:15px;">Settings</span>
+<div class="header-top">
+<a href="javascript:history.back()">←</a>
+<a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<a href="/account" class="bell">🔔<i></i></a>
+<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+</div>
+<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><button type="submit">Search</button></form>
 </header>
+
 <div class="container">
 <div class="card">
-<h3>App Settings</h3>
-<div class="row"><div><b>Language</b><small>English only for now</small></div><select id="lang"><option value="en">English</option><option value="ha" disabled>Hausa - Coming soon</option></select></div>
-<div class="row"><div><b>Notifications</b><small>Order updates, Deals, Flash Sales</small></div><div class="switch on" id="notifSwitch" onclick="toggleSwitch(this,'notif')"></div></div>
-<div class="row"><div><b>Dark Mode</b><small>Dark for ALL pages - Home, Shop, Cart, Account, Product</small></div><div class="switch" id="darkSwitch" onclick="toggleSwitch(this,'dark')"></div></div>
-<div class="row"><div><b>Clear Recently Viewed</b><small>Deletes only Recently Viewed, not login</small></div><a href="#" onclick="clearHistory();return false;">Clear</a></div>
+<h3 class="orange">⚙️ App Settings</h3>
+<div class="row"><div><b>🌐 Language</b><small>Shop language</small></div><span class="val"><b>English</b></span></div>
+<div class="row"><div><b>🌙 Dark Mode</b><small>Dark for pages that support it</small></div><button type="button" class="switch" id="darkSwitch" onclick="toggleSwitch(this,'dark')"></button></div>
+<div class="row"><div><b>🔔 Browser Notifications</b><small id="notifText">Allow this phone / browser to show notifications</small></div><button type="button" class="switch" id="notifSwitch" onclick="toggleNotif(this)"></button></div>
+<div class="row"><div><b>🕒 Recently Viewed</b><small>Deletes only Recently Viewed, not login</small></div><button type="button" class="link" onclick="clearHistory()">Clear</button></div>
+<div class="row"><div><b>↺ Reset Settings</b><small>Dark mode, address choice and saved contact form on this phone</small></div><button type="button" class="link" onclick="resetSettings()">Reset</button></div>
 </div>
+
 <div class="card">
-<h3>More</h3>
-<div class="row"><div><b>App Version</b><small>Dan Kabo Mart</small></div><span style="font-size:12px;color:#888;">v1.0 - 2027</span></div>
-<div class="row"><div><b>Open Hours</b><small>Shop open time</small></div><span style="font-size:12px;color:#333;">2pm - 11pm • Online 24/7</span></div>
-<div class="row"><div><b>Shop Address</b><small>Pickup Station</small></div><span style="font-size:12px;color:#333;text-align:right;">Zoo Road, Amana Plaza, Kano</span></div>
+<h3 class="blue">👤 My Account</h3>
+<div class="row"><div><b>👤 Profile</b><small>Name, phone and address</small></div><a href="/profile">Open →</a></div>
+<div class="row"><div><b>🧾 My Orders</b><small>See order status</small></div><a href="/orders">Open →</a></div>
+<div class="row"><div><b>❤️ Wishlist</b><small>Products you saved</small></div><a href="/wishlist">Open →</a></div>
+<div class="row"><div><b>🛒 Cart</b><small>Products you want to buy</small></div><a href="/cart">Open →</a></div>
 </div>
-<button class="btn btn-orange" onclick="location.href='/logout'">Log Out</button>
-<button class="btn btn-red" onclick="deleteAccount()">Delete My Account</button>
-<p class="note">© 2027 Dan Kabo Mart • Zoo Road, Amana Plaza, Kano<br>0907 248 8838 • Instagram: @abdoul_kabo</p>
+
+<div class="card">
+<h3 class="orange">📱 App</h3>
+<button type="button" class="btn btn-green" id="installBtn" onclick="installApp()">📲 Install Dan Kabo Mart App</button>
+<div class="row"><div><b>📲 Install App</b><small id="installText">If install button does not show, use browser menu: Add to Home Screen</small></div><span class="val">PWA</span></div>
+<div class="row"><div><b>🔗 Share App</b><small>Send shop link to family and friends</small></div><button type="button" class="link" onclick="shareApp()">Share</button></div>
+<div class="row"><div><b>🛡️ Privacy Policy</b><small id="privacyText">Checking...</small></div><a href="/privacy">Open →</a></div>
+<div class="row"><div><b>📄 Terms</b><small>Terms, delivery and returns</small></div><a href="/terms">Open →</a></div>
+<div class="row"><div><b>📖 About Us</b><small>Our story since 2022</small></div><a href="/about">Open →</a></div>
+<div class="row"><div><b>📞 Contact Us</b><small>Call, WhatsApp and Email</small></div><a href="/contact">Open →</a></div>
 </div>
+
+<div class="card">
+<h3 class="blue">🏪 Shop Information</h3>
+<div class="row"><div><b>🕒 Open Hours</b><small id="openText">Shop open time</small></div><span class="val">2pm - 11pm<br>Online 24/7</span></div>
+<div class="row"><div><b>📍 Shop Address</b><small>Pickup Station - FREE</small></div><span class="val">Shop 19, Zoo Road,<br>Amana Plaza, Opp Sufi Mart, Kano</span></div>
+<div class="row"><div><b>📞 Phone</b><small>Call or WhatsApp</small></div><span class="val"><a href="tel:09072488838">0907 248 8838</a><br><a href="tel:08034466999">0803 446 6999</a></span></div>
+<div class="row"><div><b>📸 Instagram</b><small>Follow us</small></div><a href="https://instagram.com/abdoul_kabo" target="_blank">@abdoul_kabo</a></div>
+<div class="row"><div><b>ℹ️ App Version</b><small>Dan Kabo Mart</small></div><span class="val">v1.0 - 2026</span></div>
+</div>
+
+<button type="button" class="btn btn-orange" onclick="logout()">🚪 Log Out</button>
+<button type="button" class="btn btn-red" onclick="deleteAccount()">🗑️ Request Delete My Account</button>
+<p class="note">© 2026 Dan Kabo Mart • Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br><a href="tel:09072488838">0907 248 8838</a> • Instagram: <a href="https://instagram.com/abdoul_kabo" target="_blank">@abdoul_kabo</a></p>
+</div>
+
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <nav class="bottom-nav">
-<a href="/"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>Home</a>
-<a href="/categories"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span>Categories</a>
-<a href="/shop"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h15l-1.5 12h-12L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>Shop</a>
-<a href="/cart"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3h2l2.5 12h11L21 7H6"/></svg></span>Cart</a>
-<a href="/account" class="active"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span>Account</a>
+<a href="/"><span>🏠</span>Home</a>
+<a href="/categories"><span>▦</span>Categories</a>
+<a href="/cart"><span>🛒{% if cart_count|default(0) %}<b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>Cart</a>
+<a href="/shop"><span>🛍️</span>Shop</a>
+<a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
 <script>
-if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mode'); }
+function syncDark(){
+  var on=document.body.classList.contains('dark-mode');
+  document.getElementById('darkBtn').textContent=on?'☀️':'🌙';
+  document.getElementById('darkSwitch').classList.toggle('on',on);
+}
+function toggleDark(){
+  var on=document.body.classList.toggle('dark-mode');
+  localStorage.setItem('dkm_dark',on?'1':'0');syncDark();
+}
 function toggleSwitch(el,key){
   var on=el.classList.toggle('on');
-  localStorage.setItem('dkm_'+key, on?'1':'0');
-  if(key==='dark'){ document.body.classList.toggle('dark-mode', on); }
+  localStorage.setItem('dkm_'+key,on?'1':'0');
+  if(key==='dark'){document.body.classList.toggle('dark-mode',on);syncDark();}
+}
+syncDark();
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
+var h=new Date().getHours();
+document.getElementById('openText').textContent=(h>=14&&h<23)?'🟢 Open Now - closes 11pm':'🔴 Shop Closed - opens 2pm, Online 24/7';
+document.getElementById('privacyText').textContent=localStorage.getItem('dk_privacy_accepted')==='yes'?'✅ Accepted on this phone':'Not accepted yet on this phone';
+function notifState(){
+  var sw=document.getElementById('notifSwitch'),t=document.getElementById('notifText');
+  if(!('Notification' in window)){sw.classList.remove('on');t.textContent='Not supported on this browser';return;}
+  if(Notification.permission==='granted'){sw.classList.add('on');t.textContent='✅ Allowed on this phone / browser';}
+  else if(Notification.permission==='denied'){sw.classList.remove('on');t.textContent='Blocked. Allow it in browser settings';}
+  else{sw.classList.remove('on');t.textContent='Tap to allow on this phone / browser';}
+}
+notifState();
+function toggleNotif(el){
+  if(!('Notification' in window)){alert('Notifications are not supported on this browser.');return;}
+  if(Notification.permission==='granted'){alert('Notifications are already allowed. To turn off, use your browser settings for this site.');notifState();return;}
+  if(Notification.permission==='denied'){alert('Notifications are blocked. Allow them in your browser settings for this site.');notifState();return;}
+  Notification.requestPermission().then(function(){notifState();});
 }
 function clearHistory(){
-  localStorage.removeItem('dkm_recently_viewed');
-  localStorage.removeItem('recently_viewed');
-  localStorage.removeItem('dkm_recent');
+  ['dkm_recently_viewed','recently_viewed','dkm_recent'].forEach(function(k){localStorage.removeItem(k);});
   alert('Recently Viewed cleared. Your login and settings were not deleted.');
 }
-function deleteAccount(){
-  if(!confirm('Are you sure you want to delete your account? This cannot be undone.')) return;
-  if(!confirm('Last check: Delete your account now? We will confirm on WhatsApp.')) return;
-  window.location.href='https://wa.me/2349072488838?text='+encodeURIComponent('Hello Dan Kabo Mart, I want to delete my account. My phone is: ');
+function resetSettings(){
+  if(!confirm('Reset settings on this phone? Login, cart and orders will not be deleted.'))return;
+  ['dkm_dark','dkm_addr_type','dkm_cName','dkm_cEmail','dkm_cPhone'].forEach(function(k){localStorage.removeItem(k);});
+  document.body.classList.remove('dark-mode');syncDark();
+  alert('Settings reset on this phone.');
 }
-if(localStorage.getItem('dkm_notif')==='0') document.getElementById('notifSwitch').classList.remove('on');
-if(localStorage.getItem('dkm_dark')==='1') document.getElementById('darkSwitch').classList.add('on');
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();deferredPrompt=e;
+  document.getElementById('installBtn').style.display='block';
+  document.getElementById('installText').textContent='Tap Install button above';
+});
+function installApp(){
+  if(!deferredPrompt){alert('Use browser menu: Add to Home Screen');return;}
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){deferredPrompt=null;document.getElementById('installBtn').style.display='none';});
+}
+function shareApp(){
+  var data={title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:window.location.origin+'/'};
+  if(navigator.share){navigator.share(data);}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){alert('Shop link copied: '+data.url);});}
+  else{alert(data.url);}
+}
+function logout(){
+  if(confirm('Log out of Dan Kabo Mart?'))window.location.href='/logout';
+}
+function deleteAccount(){
+  if(!confirm('Request delete your account? We will confirm with you on WhatsApp before deleting.'))return;
+  window.location.href='https://wa.me/2349072488838?text='+encodeURIComponent('Hello Dan Kabo Mart, I want to request delete my account. My email / phone is: ');
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>
 </body>
 </html>

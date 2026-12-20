@@ -115,7 +115,7 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 {%- endmacro %}
 <header class="header"><a href="javascript:history.back()" class="back">←</a>
 <form action="/shop" method="GET" class="search"><input name="q" placeholder="Search products..."><button type="submit" style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px">Search</button></form>
-<a href="/wishlist" class="wish-top" title="Wishlist">♥</a></header>
+</header>
 <div class="container">
 {% set _addr_text = (owner_address if owner_address is defined and owner_address else '') %}
 {% set _is_owner = _addr_text and 'Zoo Road' not in _addr_text and 'Amana Plaza' not in _addr_text %}

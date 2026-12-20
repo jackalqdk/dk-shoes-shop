@@ -1279,7 +1279,14 @@ def admin_add_page(page):
     if _name not in ("fashion","flash","mobiles","gaming","electronics","health","office","home","vehicles","machines"):
         _name = "fashion"
     _cat = _map.get(_name, selected_cat or _name)
-    return render_template(f"admin_add/{_name}.html", selected_cat=_cat)
+    _data = []
+    for _p in Product.query.order_by(Product.id.desc()).all():
+        try:
+            _extras = [e.image_url for e in _p.extra_images] if getattr(_p, "extra_images", None) else []
+        except Exception:
+            _extras = []
+        _data.append({"id": _p.id, "name": _p.name, "description": _p.description or "", "price": float(_p.price or 0), "old_price": float(getattr(_p, "old_price", 0) or 0), "brand": getattr(_p, "brand", "") or "", "color": getattr(_p, "color", "") or "", "condition": getattr(_p, "condition", "New") or "New", "stock": getattr(_p, "stock", 1) or 1, "material": getattr(_p, "material", "") or "", "delivery_time": getattr(_p, "delivery_time", "") or "", "fits_model": getattr(_p, "fits_model", "") or "", "flash_end": getattr(_p, "flash_end", "") or "", "shipment_fee": float(getattr(_p, "shipment_fee", 0) or 0), "shipping_time": getattr(_p, "shipping_time", "") or getattr(_p, "delivery_time", "") or "", "size": getattr(_p, "size", "") or "", "category": _p.category or "", "subcategory": getattr(_p, "subcategory", "") or _p.category or "", "image": _p.image or "", "extra_images": _extras})
+    return render_template(f"admin_add/{_name}.html", selected_cat=_cat, products=_data)
 
 @app.route("/admin", methods=["GET", "POST"])
 def admin():

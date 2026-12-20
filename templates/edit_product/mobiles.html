@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Edit Product - Mobiles | DAN KABO MART</title>
 <style>
 *{box-sizing:border-box}
@@ -40,7 +43,7 @@ textarea{height:70px}
 .sizes label{margin:0;font-weight:400;background:#f5f5f5;padding:7px 10px;border-radius:20px;cursor:pointer}
 .sizes input{width:auto}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
-.bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
+.bottom a{flex:1;text-align:center;font-size:12px;color:#666;text-decoration:none;font-weight:700}.bottom a.active{color:#f68b1e}.bottom span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}.chip{display:inline-block;padding:6px 10px;margin:4px 4px 0 0;border:1px solid #ddd;border-radius:20px;font-size:12px;cursor:pointer;background:#fff;color:#222}body.dark-mode{background:#111;color:#fff}body.dark-mode .head,body.dark-mode .white-box,body.dark-mode .list,body.dark-mode .card,body.dark-mode .edit-row,body.dark-mode .bottom{background:#1c1c1c;color:#fff}body.dark-mode .item,body.dark-mode .row{color:#fff}body.dark-mode .row{border-color:#333}body.dark-mode input,body.dark-mode textarea,body.dark-mode select{background:#2a2a2a;color:#fff;border-color:#444}body.dark-mode .bottom a{color:#bbb}body.dark-mode .bottom a.active{color:#f68b1e}body.dark-mode header{background:#1c1c1c!important}body.dark-mode header a{color:#fff!important}body.dark-mode .lock{background:#2a2118;color:#fff}body.dark-mode .sizes label{background:#2a2a2a;color:#fff}body.dark-mode .chip{background:#2a2a2a;color:#fff;border-color:#444}body.dark-mode #mainPreviewBox{background:#1c1c1c!important;border-color:#333!important}
 .row2{display:flex;gap:10px}.row2>div{flex:1}
 .edit-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;background:#fff}
 .edit-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
@@ -51,8 +54,9 @@ textarea{height:70px}
 </style>
 </head>
 <body>
-<div class="topbar">DAN KABO MART - EDIT PRODUCT</div>
-<div class="head"><div><b style="font-size:18px">Mobiles & Computers</b><div style="font-size:11px;color:#888">Edit only products in this category</div></div><a href="/admin">← Admin</a></div>
+<header style="background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><a href="/admin" style="color:#333;font-size:22px;font-weight:900;text-decoration:none">&#8592;</a><a href="/" style="font-size:17px;font-weight:900;letter-spacing:.5px;text-decoration:none"><span style="color:#000">DAN</span> <span style="color:#f68b1e">KABO</span> <span style="color:#2456c8">MART</span></a><a href="/admin/orders" style="font-size:20px;text-decoration:none">&#128276;</a><button type="button" id="darkBtn" onclick="toggleDark()" style="width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer">&#127769;</button></div><form action="/shop" method="GET" style="display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px"><input type="text" name="q" placeholder="Search products on Dan Kabo Mart..." style="border:none;outline:none;background:transparent;flex:1;font-size:13px;width:auto;padding:0"><button type="submit" style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer;width:auto">Search</button></form></header>
+<div class="head"><div><b style="font-size:18px">&#128241; Mobiles &amp; Computers</b><div style="font-size:11px;color:#888">Edit only products in this category</div></div><a href="/admin">← Admin</a></div>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <div class="wrap">
 
 <div class="panel active" id="panel-mobiles">
@@ -80,11 +84,11 @@ textarea{height:70px}
 </div>
 
 <div class="panel" id="panel-android"><div class="card"><h2>Android</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-【entity-Samsung¦canonical_name=Samsung】','Android 【entity-Samsung¦canonical_name=Samsung】');return false;">【entity-Samsung¦canonical_name=Samsung】 - Galaxy A / S Series <span>›</span></a>
-<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-【entity-Tecno¦canonical_name=Tecno】','Android 【entity-Tecno¦canonical_name=Tecno】');return false;">【entity-Tecno¦canonical_name=Tecno】 - Camon / Spark / Pop <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-Samsung¦canonical_name=Samsun','Android Samsung¦canonical_name=Samsun');return false;">Samsung¦canonical_name=Samsun - Galaxy A / S Series <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-Tecno¦canonical_name=Tecn','Android Tecno¦canonical_name=Tecn');return false;">Tecno¦canonical_name=Tecn - Camon / Spark / Pop <span>›</span></a>
 <a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-Infinix','Android Infinix');return false;">Infinix - Hot / Note / Smart <span>›</span></a>
-<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-【entity-Redmi¦canonical_name=Redmi】','Android 【entity-Redmi¦canonical_name=Redmi】');return false;">【entity-Redmi¦canonical_name=Redmi】 / 【entity-Xiaomi¦canonical_name=Xiaomi】 / 【entity-Poco¦canonical_name=Poco】 <span>›</span></a>
-<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-Others','Android Others');return false;">Itel / 【entity-Oppo¦canonical_name=Oppo】 / 【entity-Vivo¦canonical_name=Vivo】 / 【entity-Huawei¦canonical_name=Huawei】 <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-Redmi¦canonical_name=Redm','Android Redmi¦canonical_name=Redm');return false;">Redmi¦canonical_name=Redm / Xiaomi¦canonical_name=Xiaom / Poco¦canonical_name=Poc <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-Others','Android Others');return false;">Itel / Oppo¦canonical_name=Opp / Vivo¦canonical_name=Viv / Huawei¦canonical_name=Huawe <span>›</span></a>
 <a href="#" class="row" onclick="showEditList('Mobiles-Phones-Android-Used','Android Used');return false;">Android - UK Used / Fairly Used <span>›</span></a>
 </div><div class="back"><a href="#" onclick="showCat('mobiles');return false;">← Back to Mobiles</a></div></div>
 
@@ -96,7 +100,7 @@ textarea{height:70px}
 </div><div class="back"><a href="#" onclick="showCat('mobiles');return false;">← Back to Mobiles</a></div></div>
 
 <div class="panel" id="panel-cellphones"><div class="card"><h2>Cell Phones</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Cell-Button','Cell Button');return false;">Button Phone - 【entity-Nokia¦canonical_name=Nokia】 / Itel / 【entity-Tecno¦canonical_name=Tecno】 T352 <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Mobiles-Phones-Cell-Button','Cell Button');return false;">Button Phone - Nokia¦canonical_name=Noki / Itel / Tecno¦canonical_name=Tecn T352 <span>›</span></a>
 <a href="#" class="row" onclick="showEditList('Mobiles-Phones-Cell-Torch','Cell Torch');return false;">Torch Phone / Dual SIM Phone <span>›</span></a>
 <a href="#" class="row" onclick="showEditList('Mobiles-Phones-Cell-Flip','Cell Flip');return false;">Flip Phone <span>›</span></a>
 <a href="#" class="row" onclick="showEditList('Mobiles-Phones-Cell-Battery','Cell Battery');return false;">Phone Battery / Phone Charger - Small Phone <span>›</span></a>
@@ -150,8 +154,8 @@ textarea{height:70px}
 </div><div class="back"><a href="#" onclick="showCat('mobiles');return false;">← Back to Mobiles</a></div></div>
 
 <div class="panel" id="panel-computers"><div class="card"><h2>Computers</h2><p>Tap one - Edit List for that type only</p></div><div class="list">
-<a href="#" class="row" onclick="showEditList('Mobiles-Computers-Computers-LaptopNew','Laptop New');return false;">Laptop - New - 【entity-HP¦canonical_name=HP】 / 【entity-Dell¦canonical_name=Dell】 / 【entity-Lenovo¦canonical_name=Lenovo】 <span>›</span></a>
-<a href="#" class="row" onclick="showEditList('Mobiles-Computers-Computers-LaptopUsed','Laptop Used');return false;">Laptop - UK Used - 【entity-HP¦canonical_name=HP】 / 【entity-Dell¦canonical_name=Dell】 / 【entity-Lenovo¦canonical_name=Lenovo】 <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Mobiles-Computers-Computers-LaptopNew','Laptop New');return false;">Laptop - New - HP¦canonical_name=H / Dell¦canonical_name=Del / Lenovo¦canonical_name=Lenov <span>›</span></a>
+<a href="#" class="row" onclick="showEditList('Mobiles-Computers-Computers-LaptopUsed','Laptop Used');return false;">Laptop - UK Used - HP¦canonical_name=H / Dell¦canonical_name=Del / Lenovo¦canonical_name=Lenov <span>›</span></a>
 <a href="#" class="row" onclick="showEditList('Mobiles-Computers-Computers-Desktop','Desktop');return false;">Desktop - Complete Set / Monitor Only <span>›</span></a>
 <a href="#" class="row" onclick="showEditList('Mobiles-Computers-Computers-Mini','Mini PC');return false;">Mini PC / All-in-One PC <span>›</span></a>
 </div><div class="back"><a href="#" onclick="showCat('mobiles');return false;">← Back to Mobiles</a></div></div>
@@ -171,7 +175,7 @@ textarea{height:70px}
 </div><div class="back"><a href="#" onclick="showCat('mobiles');return false;">← Back to Mobiles</a></div></div>
 
 <div class="panel" id="panel-editlist">
-<div class="card"><h2 id="listTitle">Edit List</h2><p id="listSub">Products in this type only</p><div class="lock">Showing: <b id="listLabel">-</b><br>Code: <b id="listCode">-</b></div></div>
+<div class="card"><h2 id="listTitle">Edit List</h2><p id="listSub">Products in this type only</p><div class="lock">Showing: <b id="listLabel">-</b><br>Code: <b id="listCode">-</b><br>Products: <b id="listCount">0</b></div><input type="text" id="editSearch" placeholder="Search product name / brand / price..." oninput="filterEditList()" style="margin-top:10px;border-radius:20px"><select id="editSort" onchange="sortEditList()" style="margin-top:8px;border-radius:20px"><option value="new">Sort: As Posted</option><option value="name">Sort: Name A-Z</option><option value="low">Sort: Price Low to High</option><option value="high">Sort: Price High to Low</option><option value="stock">Sort: Stock Low First</option></select></div>
 <div class="card" id="listBox" style="padding:0;overflow:hidden"></div>
 <div class="back"><a href="#" onclick="showCat('mobiles');return false;">← Back to Mobiles</a></div>
 </div>
@@ -189,13 +193,13 @@ textarea{height:70px}
 <input type="hidden" name="filter_data" id="filterData">
 <input type="hidden" name="text_data" id="textData">
 <label>Product Name *</label><input name="name" id="e_name" required>
-<label>Description</label><textarea name="description" id="e_desc"></textarea>
+<label>Description / Full Details - add RAM, Battery, Warranty here</label><textarea name="description" id="e_desc"></textarea>
 <label>Price (N) *</label><input name="price" id="e_price" type="number" step="0.01" required>
 <label>Old Price (N) - optional</label><input name="old_price" id="e_old" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" id="e_brand">
-<div class="row2"><div><label>Color</label><input name="color" id="e_color"></div><div><label>Condition</label><select name="condition" id="e_cond"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
-<div class="row2"><div><label>Stock / Quantity</label><input name="stock" id="e_stock" type="number" min="1" value="1"></div><div><label>Material / Fabric</label><input name="material" id="e_mat"></div></div>
-<label>Delivery Time</label><input name="delivery_time" id="e_del">
+<div class="row2"><div><label>Color</label><input name="color" id="e_color" placeholder="Tap colour below or type"><div><span class="chip" onclick="tapColor(this)">Black</span><span class="chip" onclick="tapColor(this)">White</span><span class="chip" onclick="tapColor(this)">Blue</span><span class="chip" onclick="tapColor(this)">Red</span><span class="chip" onclick="tapColor(this)">Green</span><span class="chip" onclick="tapColor(this)">Gold</span><span class="chip" onclick="tapColor(this)">Silver</span><span class="chip" onclick="tapColor(this)">Grey</span><span class="chip" onclick="tapColor(this)">Purple</span><span class="chip" onclick="tapColor(this)">Pink</span></div></div><div><label>Condition</label><select name="condition" id="e_cond"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option><option value="Fairly Used">Fairly Used</option></select></div></div>
+<div class="row2"><div><label>Stock / Quantity</label><input name="stock" id="e_stock" type="number" min="0" value="1"></div><div><label>Material</label><input name="material" id="e_mat" placeholder="e.g. Glass / Metal / Plastic"></div></div>
+<label>Fits Model / For</label><input name="fits_model" id="e_fits" placeholder="e.g. iPhone 12 / Samsung A15 / HP Laptop"><div class="row2"><div><label>Shipment Fee (N)</label><input name="shipment_fee" id="e_shipfee" type="number" min="0" step="0.01" placeholder="0 = Free"></div><div><label>Shipping Time</label><input name="shipping_time" id="e_shiptime" placeholder="e.g. 1-2 days"></div></div><label>Flash End - only Flash products</label><input name="flash_end" id="e_flashend" type="datetime-local">
 <label>Sizes - tick all that apply</label>
 <div class="sizes" id="sizeBox"></div>
 <label>Or type size manually</label><input name="size" id="e_size">
@@ -255,7 +259,7 @@ textarea{height:70px}
   </div>
 </div>
 
-<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<div style="text-align:center;padding:14px 10px;font-size:12px;color:#888;line-height:1.6">2026 Dan Kabo Mart Admin - DAN KABO SHOES Nig. Ltd.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</div><button type="button" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none">&#8593;</button><nav class="bottom"><a href="/"><span>&#127968;</span>Home</a><a href="/categories"><span>&#8862;</span>Categories</a><a href="/cart"><span>&#128722;{% if cart_count|default(0) %}<b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>Cart</a><a href="/shop"><span>&#128717;</span>Shop</a><a href="/account" class="active"><span>&#128100;</span>Account</a></nav>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 <script>
@@ -263,7 +267,7 @@ let currentCode='', currentLabel='', currentListPanel='mobiles', currentList=[],
 let cropper=null, cropTarget='main', cropExtraRow=null;
 let ALL = [];
 try{ ALL = {{ products|tojson|safe }}; }catch(e){ ALL = []; }
-function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});}
+function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');window.scrollTo({top:0});try{sessionStorage.setItem('dkm_edit_mobiles',JSON.stringify({panel:id,code:currentCode,label:currentLabel}));}catch(e){}}
 function getCommonCode(codes){
   if(!codes.length) return '';
   let p = codes[0];
@@ -307,13 +311,13 @@ function showEditList(code,label){
     let cat=(p.category||''), sub=(p.subcategory||'');
     return cat==code || sub==code || cat.startsWith(code+'-') || sub.startsWith(code+'-');
   });
-  currentList=list;
+  currentList=list;document.getElementById('listCount').textContent=list.length;document.getElementById('editSearch').value='';document.getElementById('editSort').value='new';
   let box=document.getElementById('listBox');
   if(!list.length){ box.innerHTML='<div style="padding:16px;text-align:center;color:#777">No product yet in '+label+'<br>Go to Add Product to add one.</div>'; }
   else{
     box.innerHTML=list.map((p,i)=>{
-      let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
-      return '<div class="edit-row"><img src="'+img+'" onerror="this.src=\'https://via.placeholder.com/60\'"><div class="info"><b>'+(p.name||'')+'</b><span>₦'+(p.price||'')+' | '+(p.subcategory||p.category||'')+'</span></div><button type="button" class="edit-btn" onclick="openEdit('+i+')">Edit →</button></div>';
+      let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/static/')) img='/static/images/'+img.replace(/^\/+/,"");let stock=(p.stock===undefined||p.stock===null)?1:p.stock;let stockText=Number(stock)<=0?'<span style="color:#c62828;font-weight:800">Out of Stock</span>':'<span>Stock: '+stock+'</span>';
+      return '<div class="edit-row" data-search="'+((p.name||'')+' '+(p.brand||'')+' '+(p.price||'')).toLowerCase()+'"><img src="'+img+'" onerror="this.src=\'https://via.placeholder.com/60\'"><div class="info"><b>'+(p.name||'')+'</b><span>₦'+(p.price||'')+' | '+(p.subcategory||p.category||'')+'</span></div><button type="button" class="edit-btn" onclick="openEdit('+i+')">Edit →</button></div>';
     }).join('');
   }
   showCat('editlist');
@@ -340,14 +344,14 @@ function openEdit(i){
   document.getElementById('e_brand').value=p.brand||'';
   document.getElementById('e_color').value=p.color||'';
   document.getElementById('e_cond').value=p.condition||'New';
-  document.getElementById('e_stock').value=p.stock||1;
+  document.getElementById('e_stock').value=(p.stock===undefined||p.stock===null)?1:p.stock;
   document.getElementById('e_mat').value=p.material||'';
-  document.getElementById('e_del').value=p.delivery_time||'';
-  document.getElementById('e_size').value=p.size||'';
+  document.getElementById('e_fits').value=p.fits_model||p.ram_storage||'';document.getElementById('e_shipfee').value=(p.shipment_fee===undefined||p.shipment_fee===null)?0:p.shipment_fee;document.getElementById('e_shiptime').value=p.shipping_time||p.delivery_time||'';document.getElementById('e_flashend').value=(p.flash_end||'').replace(' ','T').slice(0,16);
+  document.getElementById('e_size').value='';
   let saved=(p.size||'').split(',').map(s=>s.trim());
-  let sizes=sizesFor(currentCode);
+  let sizes=sizesFor(p.subcategory||p.category||currentCode);document.getElementById('e_size').value=saved.filter(s=>s&&!sizes.includes(s)).join(', ');
   document.getElementById('sizeBox').innerHTML=sizes.map(s=>'<label><input type="checkbox" name="sizes" value="'+s+'" '+(saved.includes(s)?'checked':'')+'> '+s+'</label>').join('');
-  let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/')) img='/'+img;
+  let img=p.image||''; if(img && !img.startsWith('http') && !img.startsWith('/static/')) img='/static/images/'+img.replace(/^\/+/,"");
   document.getElementById('mainPreview').src=img;
   document.getElementById('mainImageInput').value='';
   document.getElementById('removeMainFlag').value='0';
@@ -356,7 +360,7 @@ function openEdit(i){
   let html='';
   if(extras.length){
     extras.forEach(u=>{
-      let uu=u; if(uu && !uu.startsWith('http') && !uu.startsWith('/')) uu='/'+uu;
+      let uu=u; if(uu && !uu.startsWith('http') && !uu.startsWith('/static/')) uu='/static/images/'+uu.replace(/^\/+/,"");
       html+='<div class="extraRow" style="margin-bottom:10px"><input name="extra_images" type="file" accept="image/*" onchange="previewExtra(this)" style="margin-bottom:6px"><div style="text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px"><img class="extraPreview" src="'+uu+'" style="width:80px;height:80px;object-fit:cover;border-radius:8px;margin:0 auto"><div style="display:flex;gap:6px;margin-top:8px;justify-content:center"><button type="button" onclick="changeExtra(this)" style="padding:6px 10px;background:#fff;color:#f68b1e;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Change</button><button type="button" onclick="openCropExtra(this)" style="padding:6px 10px;background:#f68b1e;color:#fff;border:1px solid #f68b1e;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Edit Image</button><button type="button" onclick="removeExtra(this)" style="padding:6px 10px;background:#fff;color:#e00;border:1px solid #e00;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer">Remove ✕</button></div></div><input type="hidden" name="keep_extra" value="'+u+'"></div>';
     });
   }
@@ -365,8 +369,8 @@ function openEdit(i){
   document.getElementById('cropData').value='';document.getElementById('filterData').value='';document.getElementById('textData').value='';
   showCat('edit');
 }
-function confirmSave(){ if(confirm('Save changes for:\n\n'+document.getElementById('e_name').value+'\nTo: '+currentCode+'\n\nPress OK to Save.')){ document.getElementById('editForm').submit(); } }
-function confirmSaveNext(){ if(confirm('Save this one and open next product in same list?')){ document.getElementById('editForm').action=document.getElementById('editForm').action+'?next=1'; document.getElementById('editForm').submit(); } }
+function confirmSave(){if(!validateEdit())return; if(confirm('Save changes for:\n\n'+document.getElementById('e_name').value+'\nTo: '+currentCode+'\n\nPress OK to Save.')){ document.getElementById('editForm').submit(); } }
+function confirmSaveNext(){if(!validateEdit())return; if(confirm('Save this one and open next product in same list?')){ document.getElementById('editForm').action=document.getElementById('editForm').action+'?next=1'; document.getElementById('editForm').submit(); } }
 function previewMain(input){ if(input.files && input.files[0]){ document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='0'; var r=new FileReader(); r.onload=function(e){ document.getElementById('mainPreview').src=e.target.result; openCropMain(); }; r.readAsDataURL(input.files[0]); } }
 function removeMain(){ document.getElementById('mainImageInput').value=''; document.getElementById('mainPreview').src=''; document.getElementById('removeMainFlag').value='1'; document.getElementById('mainEditedFlag').value='0'; document.getElementById('cropData').value=''; document.getElementById('filterData').value=''; document.getElementById('textData').value=''; }
 function changeExtra(btn){ btn.closest('.extraRow').querySelector('input[type="file"]').click(); }
@@ -380,6 +384,17 @@ function closeCrop(){ document.getElementById('cropModal').style.display='none';
 function updateTextPreview(){ let p=document.getElementById('textPreview'); p.textContent=document.getElementById('imgText').value; p.style.color=document.getElementById('imgTextColor').value; p.style.fontSize=document.getElementById('imgTextSize').value+'px'; let pos=document.getElementById('imgTextPos').value; p.style.top=pos=='top'?'12px':'auto'; p.style.bottom=pos=='bottom'?'12px':'auto'; if(pos=='center'){p.style.top='45%';p.style.bottom='auto';} p.style.background=document.getElementById('imgTextBg').checked?'rgba(0,0,0,.6)':'transparent'; }
 function applyFilter(){ let b=document.getElementById('fBright').value,c=document.getElementById('fContrast').value,s=document.getElementById('fSat').value,blur=document.getElementById('fBlur').value,gray=document.getElementById('fGray').checked?'grayscale(100%)':''; document.getElementById('cropImg').style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${blur}px) ${gray}`; if(cropTarget=='main') document.getElementById('filterData').value=JSON.stringify({brightness:b,contrast:c,saturate:s,blur:blur,gray:gray?1:0,sharp:document.getElementById('fSharp').checked?1:0}); }
 function saveCrop(){ let d=cropper.getData(true); let canvas=cropper.getCroppedCanvas(); if(!canvas){ closeCrop(); return; } let ctx=canvas.getContext('2d'); let txt=document.getElementById('imgText').value; if(txt){ let sz=parseInt(document.getElementById('imgTextSize').value); ctx.font='800 '+sz+'px Arial'; ctx.textAlign='center'; let y = document.getElementById('imgTextPos').value=='top' ? sz+20 : document.getElementById('imgTextPos').value=='center' ? canvas.height/2 : canvas.height-20; if(document.getElementById('imgTextBg').checked){ let w=ctx.measureText(txt).width; ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(canvas.width/2-w/2-10, y-sz-6, w+20, sz+12); } ctx.fillStyle=document.getElementById('imgTextColor').value; ctx.strokeStyle='#000'; ctx.lineWidth=2; ctx.strokeText(txt, canvas.width/2, y); ctx.fillText(txt, canvas.width/2, y); } if(cropTarget=='main'){ document.getElementById('cropData').value=''; document.getElementById('textData').value=JSON.stringify({text:txt,color:document.getElementById('imgTextColor').value,size:document.getElementById('imgTextSize').value,pos:document.getElementById('imgTextPos').value,bg:document.getElementById('imgTextBg').checked?1:0}); document.getElementById('mainPreview').src=canvas.toDataURL('image/jpeg',0.9); document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='1'; canvas.toBlob(function(blob){ let file=new File([blob],'edited-main.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); document.getElementById('mainImageInput').files=dt.files; },'image/jpeg',0.9); } else if(cropExtraRow){ let img=cropExtraRow.querySelector('.extraPreview'); img.src=canvas.toDataURL('image/jpeg',0.9); let k2=cropExtraRow.querySelector('input[name="keep_extra"]'); if(k2) k2.value=''; canvas.toBlob(function(blob){ let file=new File([blob],'edited.jpg',{type:'image/jpeg'}); let dt=new DataTransfer(); dt.items.add(file); cropExtraRow.querySelector('input[type="file"]').files=dt.files; },'image/jpeg',0.9); } closeCrop(); }
+
+function tapColor(el){var b=document.getElementById('e_color');var v=el.textContent;var a=b.value.split(',').map(x=>x.trim()).filter(x=>x);if(a.includes(v))a=a.filter(x=>x!=v);else a.push(v);b.value=a.join(', ');}
+function validateEdit(){var pr=parseFloat(document.getElementById('e_price').value),op=parseFloat(document.getElementById('e_old').value||0);if(!document.getElementById('e_name').value.trim()){alert('Add Product Name first');return false;}if(!pr||pr<=0){alert('Add correct Price');return false;}if(op&&op<=pr){alert('Old Price must be higher than Price, or put 0');return false;}return true;}
+function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'\u2600':'\U0001f319';}
+if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='\u2600';
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
+function filterEditList(){var q=document.getElementById('editSearch').value.toLowerCase().trim(),v=0;document.querySelectorAll('#listBox .edit-row').forEach(function(row){var s=!q||row.getAttribute('data-search').indexOf(q)!==-1;row.style.display=s?'flex':'none';if(s)v++;});document.getElementById('listCount').textContent=v;}
+function sortEditList(){var type=document.getElementById('editSort').value;if(type==='new'){showEditList(currentCode,currentLabel);return;}currentList.sort(function(a,b){if(type==='name')return (a.name||'').localeCompare(b.name||'');if(type==='low')return Number(a.price||0)-Number(b.price||0);if(type==='high')return Number(b.price||0)-Number(a.price||0);if(type==='stock')return Number(a.stock||0)-Number(b.stock||0);return 0;});document.getElementById('listBox').innerHTML=currentList.map(function(p,i){var img=p.image||'';if(img&&!img.startsWith('http')&&!img.startsWith('/static/'))img='/static/images/'+img.replace(/^\/+/,'');var stock=(p.stock===undefined||p.stock===null)?1:p.stock;var st=Number(stock)<=0?'<span style="color:#c62828;font-weight:800">Out of Stock</span>':'<span>Stock: '+stock+'</span>';return '<div class="edit-row" data-search="'+((p.name||'')+' '+(p.brand||'')+' '+(p.price||'')).toLowerCase()+'"><img src="'+img+'" onerror="this.style.display=\'none\'"><div class="info"><b>'+(p.name||'')+'</b><span>\u20a6'+Number(p.price||0).toLocaleString()+' | '+(p.subcategory||p.category||'')+'</span><br>'+st+'</div><button type="button" class="edit-btn" onclick="openEdit('+i+')">Edit</button></div>';}).join('');filterEditList();}
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}
+if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}
+window.addEventListener('load',function(){try{var s=JSON.parse(sessionStorage.getItem('dkm_edit_mobiles')||'null');if(!s||!s.panel)return;if(s.panel=='editlist'&&s.code){showEditList(s.code,s.label);}else if(s.panel!='edit'&&document.getElementById('panel-'+s.panel)){showCat(s.panel);}}catch(e){}});
 </script>
 </body>
 </html>

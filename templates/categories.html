@@ -40,8 +40,16 @@ a{text-decoration:none;color:inherit}
 .bottom a.active{color:#f68b1e}
 .bottom svg{width:24px;height:24px;display:block}
 </style>
+<style>/*DKM_DARK*/
+body.dark-mode{background:#111!important;color:#fff!important}
+body.dark-mode .top,body.dark-mode .left,body.dark-mode .right,body.dark-mode .white-box,body.dark-mode .panel,body.dark-mode .list,body.dark-mode .item,body.dark-mode .all-row,body.dark-mode .group-head,body.dark-mode .bottom{background:#1c1c1c!important;color:#fff!important;border-color:#333!important}
+body.dark-mode .search,body.dark-mode .search input{background:#2a2a2a!important;color:#fff!important}
+body.dark-mode .item,body.dark-mode .all-row,body.dark-mode .group-head,body.dark-mode .bottom a,body.dark-mode .back{color:#fff!important}
+body.dark-mode .item.active,body.dark-mode .bottom a.active{color:#f68b1e!important}
+</style>
 </head>
 <body>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <div class="top">
 <a href="/" class="back">←</a>
 <form class="search" action="/shop" method="GET"><span>🔍</span><input type="search" name="q" placeholder="Search on Dan Kabo Mart"></form>

@@ -88,7 +88,7 @@ body.dark-mode .footer-links a{color:#ccc}
 <a href="javascript:history.back()">←</a>
 <a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
 <a href="/account" class="bell">🔔<i></i></a>
-<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+
 </div>
 <form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><button type="submit">Search</button></form>
 </header>
@@ -144,8 +144,6 @@ body.dark-mode .footer-links a{color:#ccc}
 <a href="/account"><span>👤</span>Account</a>
 </nav>
 <script>
-function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
-if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 var h=new Date().getHours(),st=document.getElementById('openStatus');
 if(h>=14&&h<23){st.textContent='🟢 Open Now - closes 11pm';}else{st.textContent='🔴 Shop Closed - opens 2pm, Online 24/7';st.classList.add('closed');}

@@ -100,7 +100,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <a href="javascript:history.back()">←</a>
 <div class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
 <a href="/account" class="bell">🔔<i></i></a>
-<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+
 </div>
 <div class="search"><input type="text" id="orderSearch" placeholder="Search order # or product name..." oninput="filterOrders()"></div>
 </header>
@@ -237,8 +237,6 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <script>
 function filterOrders(){var q=document.getElementById('orderSearch').value.toLowerCase().trim();document.querySelectorAll('.order-card').forEach(function(card){var txt=(card.getAttribute('data-search')||'').toLowerCase();card.style.display=(!q||txt.indexOf(q)!==-1)?'':'none';});}
 function toggleDetails(id,card){var el=document.getElementById(id);var btn=card.querySelector('.view-btn');var isOpen=el.classList.contains('open');document.querySelectorAll('.order-details').forEach(function(d){d.classList.remove('open');});document.querySelectorAll('.view-btn').forEach(function(b){b.textContent='View Details ▼';});if(!isOpen){el.classList.add('open');btn.textContent='Hide Details ▲';}}
-function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
-if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 window.addEventListener('load',function(){var openId="{{ open_id or '' }}";if(openId){var el=document.getElementById('details-'+openId);if(el){el.classList.add('open');var btn=el.closest('.order-card').querySelector('.view-btn');if(btn)btn.textContent='Hide Details ▲';el.scrollIntoView({behavior:'smooth'});}}});
 var rateWords=['Tap the stars','😞 Bad','😐 Fair','🙂 Good','😊 Very good','🤩 Excellent!'];

@@ -44,7 +44,7 @@ body.dark{background:#121212;color:#eee}body.dark .head,body.dark .white-box,bod
 </head>
 <body>
 <div class="topbar">DAN KABO MART - ADD PRODUCT</div>
-<div class="head"><div><b style="font-size:18px">Flash Sales</b><div style="font-size:11px;color:#888">Add to Flash only</div></div><a href="#" onclick="toggleDark();return false;" style="margin-right:10px">🌙 Dark</a><a href="/admin">← Admin</a></div>
+<div class="head"><div><b style="font-size:18px">Flash Sales</b><div style="font-size:11px;color:#888">Add to Flash only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
 <!-- MAIN FLASH -->
@@ -462,7 +462,6 @@ body.dark{background:#121212;color:#eee}body.dark .head,body.dark .white-box,bod
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 <script>
 let lastPanel='flash';
-function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dkm_dark',document.body.classList.contains('dark')?'1':'0');}
 if(localStorage.getItem('dkm_dark')=='1')document.body.classList.add('dark');
 function tapColor(el){var b=document.getElementById('colorBox');var v=el.textContent;var a=b.value.split(',').map(x=>x.trim()).filter(x=>x);if(a.includes(v))a=a.filter(x=>x!=v);else a.push(v);b.value=a.join(', ');}
 let cropper=null, cropTarget='main', cropExtraRow=null;

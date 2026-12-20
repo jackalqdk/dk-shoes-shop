@@ -93,8 +93,17 @@ body{background:#f1f1f2;padding-bottom:70px}
  .cat-box-img{width:100px;height:100px}
 }
 </style>
+<style>/*DKM_DARK*/
+body.dark-mode{background:#111!important;color:#fff!important}
+body.dark-mode .header,body.dark-mode .topbar,body.dark-mode .bottom-nav,body.dark-mode .footer,body.dark-mode .section,body.dark-mode .card,body.dark-mode .cat-box,body.dark-mode .deal-box,body.dark-mode .notif-box,body.dark-mode .menu-box{background:#1c1c1c!important;color:#fff!important;border-color:#333!important}
+body.dark-mode .search,body.dark-mode .search input{background:#2a2a2a!important;color:#fff!important}
+body.dark-mode .card-name,body.dark-mode .section-head,body.dark-mode .hero-text,body.dark-mode .deal-box-info,body.dark-mode .bottom-nav a{color:#fff!important}
+body.dark-mode .card-detail,body.dark-mode .card-ranks{color:#bbb!important}
+body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
+</style>
 </head>
 <body>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
 <header class="header">
 <a href="/" class="logo">DK <span>SHOP</span></a>

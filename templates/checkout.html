@@ -82,7 +82,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 {% set _is_owner = (delivery_addr_type == 'owner') if delivery_addr_type is defined and delivery_addr_type else (_addr_text and 'Zoo Road' not in _addr_text and 'Amana Plaza' not in _addr_text) %}
 <header class="header"><a href="/cart" class="back">←</a>
 <form action="/shop" method="GET" class="search"><input name="q" placeholder="Search products..."><button type="submit" style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px">Search</button></form>
-<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button></header>
+</header>
 <div class="container">
 <form method="POST" action="/checkout" id="checkoutForm">
 <input type="hidden" name="payment_method" value="paystack">
@@ -140,8 +140,6 @@ body.dark-mode .bottom-nav a{color:#bbb}
 <a href="/profile"><span>👤</span>Account</a>
 </nav>
 <script>
-function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
-if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
 function fmt(n){return '₦'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});

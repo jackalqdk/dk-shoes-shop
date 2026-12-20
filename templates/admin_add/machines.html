@@ -41,7 +41,7 @@ textarea{height:70px}
 </style>
 </head>
 <body>
-<div class="topbar"><span style="color:#111">DAN</span> KABO <span style="color:#7db4ff">MART</span> - ADD PRODUCT <button type="button" onclick="toggleDark()" style="float:right;border:0;background:#111;color:#fff;border-radius:20px;padding:4px 10px">🌙</button></div>
+<div class="topbar"><span style="color:#111">DAN</span> KABO <span style="color:#7db4ff">MART</span> - ADD PRODUCT </div>
 <div class="head"><div><b style="font-size:18px">Machines & Engines</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
@@ -179,7 +179,6 @@ textarea{height:70px}
 let lastPanel='machines';
 let cropper=null, cropTarget='main', cropExtraRow=null;
 function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
-function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dkm_dark',document.body.classList.contains('dark')?'1':'0');}
 if(localStorage.getItem('dkm_dark')=='1')document.body.classList.add('dark');
 function addColor(c){let i=document.querySelector('[name="color"]');let v=i.value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.includes(c))v.push(c);i.value=v.join(', ');}
 function matchedFields(code){

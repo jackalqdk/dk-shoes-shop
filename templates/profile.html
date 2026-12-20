@@ -90,7 +90,7 @@ body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 <a href="/account">←</a>
 <div class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
 <a href="/account" class="bell">🔔<i></i></a>
-<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+
 </div>
 <form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><button type="submit">Search</button></form>
 </header>
@@ -277,8 +277,6 @@ function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.se
 function copySavedAddress(){navigator.clipboard.writeText(document.getElementById('savedLocationText').innerText);alert('Copied');}
 function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;let city=feeForText(g);if(city&&!stateSel.value){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';}else{updateDeliveryFee();}}
 function buildAddress(){let type=document.getElementById('deliveryAddrType').value;localStorage.setItem('dkm_addr_type',type);if(type==='pickup'){let old=document.getElementById('savedLocationText').innerText||'';document.getElementById('finalAddress').value=(old&&!old.includes('No address'))?old:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn=document.getElementById('fullNameInput').value.trim();let ph=document.getElementById('addrPhoneInput').value.trim();let landmark=document.getElementById('googleAddress').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;document.getElementById('finalAddress').value=[landmark,lga,st].filter(Boolean).join(', ');document.getElementById('addrNameHidden').value=fn;document.getElementById('addrPhoneHidden').value=ph;return true;}
-function toggleDark(){let on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
-if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 (function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup=saved.includes('Amana Plaza')||localStorage.getItem('dkm_addr_type')==='pickup';let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
 if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}

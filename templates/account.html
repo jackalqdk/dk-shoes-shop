@@ -104,7 +104,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <a href="javascript:history.back()">←</a>
 <a href="{{ url_for('home') }}" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
 <a href="{{ url_for('orders') }}" class="bell">🔔<i></i></a>
-<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
+
 </div>
 <form class="search" action="{{ url_for('shop') }}" method="GET"><input type="text" name="q" placeholder="Search products on Dan Kabo Mart..."><button type="submit">Search</button></form>
 </header>
@@ -210,8 +210,6 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <a href="/account" class="active"><span>👤</span>Account</a>
 </nav>
 <script>
-function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
-if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 function toggleHelp(){
   var b=document.getElementById('helpBox');

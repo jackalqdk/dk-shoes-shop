@@ -37,11 +37,11 @@ textarea{height:70px}
 .lock b{color:#e65100}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
-.row2{display:flex;gap:10px}.row2>div{flex:1}
+.row2{display:flex;gap:10px}.row2>div{flex:1}.hint{font-size:11px;color:#888}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{border:1px solid #f68b1e;background:#fff;border-radius:20px;padding:6px 10px;cursor:pointer}body.dark{background:#121212;color:#eee}body.dark .card,body.dark .white-box,body.dark .list,body.dark .head,body.dark .bottom{background:#1e1e1e;color:#eee}body.dark .row{color:#eee}body.dark input,body.dark textarea,body.dark select{background:#2a2a2a;color:#eee}
 </style>
 </head>
 <body>
-<div class="topbar">DAN KABO MART - ADD PRODUCT</div>
+<div class="topbar"><span style="color:#111">DAN</span> KABO <span style="color:#7db4ff">MART</span> - ADD PRODUCT <button type="button" onclick="toggleDark()" style="float:right;border:0;background:#111;color:#fff;border-radius:20px;padding:4px 10px">🌙</button></div>
 <div class="head"><div><b style="font-size:18px">Mobiles & Computers</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
@@ -191,10 +191,15 @@ textarea{height:70px}
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
 <div class="row2"><div><label>Color</label><input name="color" placeholder="e.g. Black, Blue, Gold"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="UK Used">UK Used</option><option value="Fairly Used">Fairly Used</option></select></div></div>
-<div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Warranty</label><input name="warranty" placeholder="e.g. 1 Year / 6 Months / No Warranty"></div></div>
-<label>RAM / Storage / Battery</label><input name="ram_storage" placeholder="e.g. 128GB / 8GB RAM / 5000mAh">
+<div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Warranty</label><input id="warrantyBox" placeholder="e.g. 1 Year / 6 Months / No Warranty"></div></div>
+<label>RAM / Storage / Battery</label><input id="ramBox" placeholder="e.g. 128GB / 8GB RAM / 5000mAh">
 
-<label>Size / Storage</label><input name="size" placeholder="e.g. 128GB / 8GB RAM / 10000mAh / New / UK Used">
+<label>🧵 Material / Build</label><input name="material" placeholder="e.g. Glass back / Plastic / Metal">
+<div class="row2"><div><label>🚚 Shipment Fee (₦) *</label><input name="shipment_fee" type="number" min="0" step="0.01" value="0" required><div class="hint">0 = Free</div></div><div><label>⏰ Shipment Time *</label><input name="shipping_time" required placeholder="e.g. 1-2 days"></div></div>
+<div class="row2"><div><label>👤 Fits / Model</label><input name="fits_model" id="fitsBox"></div><div><label>⚡ Flash End (optional)</label><input name="flash_end" type="datetime-local"></div></div>
+<label>📋 Full Details / Highlights</label><textarea id="fullDetails" placeholder="One per line: camera, battery health, SIM, inside pack"></textarea><div class="hint">Joins Description, shows in Product Details.</div>
+<label>🎨 Colour quick tap</label><div class="chips" id="colorChips"></div>
+<label>Size / Storage - customer will select this</label><input name="size" placeholder="e.g. 64GB, 128GB, 256GB"><div class="hint">Separate choices with comma. Do not put New/UK Used here, Condition already shows it.</div>
 <label>Main Image *</label>
 <div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
 <img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
@@ -263,17 +268,46 @@ textarea{height:70px}
   </div>
 </div>
 
-<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/shop">🛍️ Shop</a><a href="/account">Account</a></nav>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 <script>
 let lastPanel='mobiles';
 let cropper=null, cropTarget='main', cropExtraRow=null;
 function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dkm_dark',document.body.classList.contains('dark')?'1':'0');}
+if(localStorage.getItem('dkm_dark')=='1')document.body.classList.add('dark');
+function addColor(c){let i=document.querySelector('[name="color"]');let v=i.value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.includes(c))v.push(c);i.value=v.join(', ');}
+function matchedFields(code){
+let f=document.getElementById('fitsBox'),s=document.querySelector('[name="size"]'),m=document.querySelector('[name="material"]'),r=document.getElementById('ramBox');
+if(code.includes('Phones-Android')||code.includes('Phones-iPhone')){f.placeholder='Exact model e.g. A15 / 12 Pro Max';s.placeholder='64GB, 128GB, 256GB';r.placeholder='128GB / 8GB RAM / 5000mAh';m.placeholder='Glass / Plastic / Metal frame';}
+else if(code.includes('Phones-Cell')){f.placeholder='Model e.g. Nokia 105';s.placeholder='Single SIM, Dual SIM';r.placeholder='Battery mAh / Torch';m.placeholder='Plastic body';}
+else if(code.includes('Tablets')){f.placeholder='Model / Kids age';s.placeholder='32GB, 64GB, 128GB';r.placeholder='64GB / 4GB RAM / Screen inch';m.placeholder='Metal / Plastic + cover';}
+else if(code.includes('Charger')){f.placeholder='Type C / iPhone / Micro USB phone';s.placeholder='1m, 2m / 25W, 65W';r.placeholder='Watts / Fast charge';m.placeholder='Braided cable / Plastic';}
+else if(code.includes('Earphone')){f.placeholder='Android / iPhone / Bluetooth';s.placeholder='Wired, Wireless';r.placeholder='Battery hours / Bluetooth version';m.placeholder='Silicone / Plastic';}
+else if(code.includes('Cover')){f.placeholder='Exact phone model it fits';s.placeholder='Cover, Glass, Lens';r.placeholder='No RAM - write protection type';m.placeholder='Silicon / Leather / Tempered glass';}
+else if(code.includes('PowerBank')){f.placeholder='Phone / Laptop charging';s.placeholder='10000mAh, 20000mAh, 30000mAh';r.placeholder='mAh / 22.5W fast';m.placeholder='Plastic / Metal body';}
+else if(code.includes('Computers-Computers')){f.placeholder='Model e.g. HP EliteBook 840';s.placeholder='256GB SSD, 512GB SSD, 1TB';r.placeholder='Core i5 / 16GB RAM / 512GB SSD';m.placeholder='Metal / Plastic, screen inch';}
+else if(code.includes('Computers-Parts')){f.placeholder='Laptop model it fits';s.placeholder='8GB, 16GB / 256GB, 512GB';r.placeholder='DDR4 / SSD type / Battery cells';m.placeholder='Part type';}
+else if(code.includes('Printers')){f.placeholder='Printer model / Paper size';s.placeholder='A4 / Ink, Toner';r.placeholder='Print speed / WiFi';m.placeholder='Inkjet / Laser';}
+else{f.placeholder='Exact model it fits';}
+document.getElementById('colorChips').innerHTML=['Black','White','Blue','Gold','Silver','Grey','Green','Purple','Red'].map(c=>'<button type="button" onclick="addColor(this.textContent)">'+c+'</button>').join('');
+}
 function confirmPublish(){
 var name=document.querySelector('[name="name"]').value;
 var code=document.getElementById('addCode').textContent;
 if(!name){alert('Add Product Name first');return;}
+var pr=parseFloat(document.querySelector('[name="price"]').value)||0,old=parseFloat(document.querySelector('[name="old_price"]').value)||0;
+if(pr<=0){alert('Add correct Price');return;}
+if(old>0&&old<=pr){alert('Old Price must be higher than Price, or 0');return;}
+if(!document.getElementById('mainImageInput').files.length){alert('Add Main Image first');return;}
+var desc=document.querySelector('[name="description"]'),extra=[];
+var ram=document.getElementById('ramBox').value.trim(),war=document.getElementById('warrantyBox').value.trim();
+if(ram)extra.push('RAM / Storage / Battery: '+ram);
+if(war)extra.push('Warranty: '+war);
+var fd=document.getElementById('fullDetails').value.trim();
+if(fd)extra.push('Full Details:\n'+fd);
+extra.forEach(function(x){if(!desc.value.includes(x))desc.value=(desc.value.trim()?desc.value.trim()+'\n\n':'')+x;});
 if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
 document.getElementById('addForm').submit();
 }
@@ -390,7 +424,7 @@ function showAdd(code,label){
   document.getElementById('addCode').textContent=code;
   document.getElementById('addTitle').textContent='Add - '+label;
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('panel-add').classList.add('active');
+  matchedFields(code);document.getElementById('panel-add').classList.add('active');
   window.scrollTo({top:0});
 }
 </script>

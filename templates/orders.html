@@ -60,6 +60,19 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;color:#333;padding
 .size-badge{display:inline-block;background:#111;color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:15px;margin-left:6px}
 .prod-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:center}
 .prod-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.rate-btn{margin-left:auto;background:#f68b1e;color:#fff;border:0;border-radius:18px;padding:7px 13px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(246,139,30,.45);animation:ratePulse 1.2s infinite}
+@keyframes ratePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.reviewed-badge{margin-left:auto;background:#e8f5e9;color:#0a8a3a;border-radius:18px;padding:6px 11px;font-size:11px;font-weight:900;white-space:nowrap}
+.rate-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:flex-end;justify-content:center}
+.rate-modal.open{display:flex}
+.rate-box{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px;text-align:center}
+.rate-stars button{background:none;border:0;font-size:38px;color:#ddd;cursor:pointer;padding:2px}
+.rate-stars button.on{color:#f68b1e}
+.rate-chip{border:1.5px solid #f68b1e;background:#fff8f0;color:#111;border-radius:18px;padding:7px 11px;font-size:12px;font-weight:700;margin:3px;cursor:pointer}
+.rate-box textarea{width:100%;border:1.5px solid #eee;border-radius:12px;padding:11px;font-family:Arial;font-size:13px;margin-top:10px}
+.rate-submit{width:100%;background:#f68b1e;color:#fff;border:0;border-radius:24px;padding:13px;font-size:14px;font-weight:900;margin-top:10px;cursor:pointer}
+body.dark-mode .rate-box{background:#1c1c1c;color:#fff}
+body.dark-mode .rate-box textarea{background:#2a2a2a;color:#fff;border-color:#333}
 .empty-orders{background:#fff;padding:30px;border-radius:14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
@@ -168,7 +181,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 {% elif img %}<img src="{{ url_for('static', filename='images/' + img) }}">{% endif %}
 </a>
 <div style="flex:1">
-<a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none;color:inherit"><div style="font-size:13px;font-weight:700">{{ item.product.name }} ›</div></a>
+<div style="display:flex;align-items:flex-start;gap:8px"><a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none;color:inherit;flex:1"><div style="font-size:13px;font-weight:700">{{ item.product.name }} ›</div></a>{% if cur == 3 %}{% if my_reviews.get(order.id|string + '_' + item.product.id|string) %}<span class="reviewed-badge">✓ Reviewed {{ my_reviews.get(order.id|string + '_' + item.product.id|string).rating }}★</span>{% else %}<button type="button" class="rate-btn" data-order="{{ order.id }}" data-product="{{ item.product.id }}" data-name="{{ item.product.name|e }}" onclick="openRate(event,this)">⭐ Rate</button>{% endif %}{% endif %}</div>
 <div style="font-size:11px;color:#888;margin:3px 0">{{ item.product.description or '' }}</div>
 <div style="font-size:12px">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b>₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}{% if item.color %} <span class="size-badge">Color: {{ item.color }}</span>{% endif %}</div>
 <div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
@@ -193,6 +206,25 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 {% endif %}
 </main>
 
+<div class="rate-modal" id="rateModal" onclick="if(event.target===this)closeRate()">
+<div class="rate-box">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">⭐ Rate this product</b><button type="button" onclick="closeRate()" style="border:0;background:#f1f1f2;width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer">✕</button></div>
+<p id="rateName" style="font-size:13px;color:#888;margin:6px 0"></p>
+<form id="rateForm" method="POST">
+<input type="hidden" name="rating" id="rateValue" value="0">
+<div class="rate-stars" id="rateStars"></div>
+<p id="rateWord" style="font-size:12px;font-weight:800;color:#f68b1e;margin:2px">Tap the stars</p>
+<div>
+<button type="button" class="rate-chip" onclick="setComment('Very good quality 👍')">Very good quality 👍</button>
+<button type="button" class="rate-chip" onclick="setComment('Fast delivery 🚚')">Fast delivery 🚚</button>
+<button type="button" class="rate-chip" onclick="setComment('Exactly as shown ✅')">Exactly as shown ✅</button>
+<button type="button" class="rate-chip" onclick="setComment('I will buy again 🛍')">I will buy again 🛍</button>
+</div>
+<textarea name="comment" id="rateComment" rows="3" maxlength="500" placeholder="Write your comment..."></textarea>
+<button type="submit" class="rate-submit">Post Review ⭐</button>
+</form>
+</div>
+</div>
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <nav class="bottom-nav">
 <a href="/"><span>🏠</span>Home</a>
@@ -209,6 +241,12 @@ function toggleDark(){var on=document.body.classList.toggle('dark-mode');localSt
 if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 window.addEventListener('load',function(){var openId="{{ open_id or '' }}";if(openId){var el=document.getElementById('details-'+openId);if(el){el.classList.add('open');var btn=el.closest('.order-card').querySelector('.view-btn');if(btn)btn.textContent='Hide Details ▲';el.scrollIntoView({behavior:'smooth'});}}});
+var rateWords=['Tap the stars','😞 Bad','😐 Fair','🙂 Good','😊 Very good','🤩 Excellent!'];
+function openRate(e,btn){e.stopPropagation();document.getElementById('rateName').textContent=btn.dataset.name;document.getElementById('rateForm').action='/orders/'+btn.dataset.order+'/product/'+btn.dataset.product+'/review';setStars(0);document.getElementById('rateComment').value='';document.getElementById('rateModal').classList.add('open');}
+function closeRate(){document.getElementById('rateModal').classList.remove('open');}
+function setStars(n){document.getElementById('rateValue').value=n;document.getElementById('rateWord').textContent=rateWords[n];var box=document.getElementById('rateStars');box.innerHTML='';for(var i=1;i<=5;i++){(function(i){var b=document.createElement('button');b.type='button';b.textContent='★';if(i<=n)b.className='on';b.onclick=function(){setStars(i);};box.appendChild(b);})(i);}}
+function setComment(t){document.getElementById('rateComment').value=t;}
+document.getElementById('rateForm').addEventListener('submit',function(e){if(document.getElementById('rateValue').value==='0'){e.preventDefault();alert('Please tap the stars first ⭐');}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
 </script>
 </body>

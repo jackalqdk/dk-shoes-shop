@@ -107,8 +107,53 @@ google = oauth.register(
     client_kwargs={"scope": "openid email profile"}
 )
 
+@app.route("/orders/<int:order_id>/product/<int:product_id>/review", methods=["POST"])
+def add_order_review(order_id, product_id):
+    user = current_user()
+    if not user:
+        return redirect(url_for("login"))
+    order = db.session.get(Order, order_id)
+    if not order or (order.user_id != user.id and not is_admin()):
+        return redirect(url_for("orders"))
+    if (order.status or "").strip().lower() not in ["delivered", "picked up", "pickedup"]:
+        flash("You can rate this product after delivery or pickup.")
+        return redirect(url_for("orders", open=order_id))
+    import ast
+    try:
+        items = ast.literal_eval(order.items) if order.items else {}
+    except Exception:
+        items = {}
+    if str(product_id) not in [str(k) for k in items.keys()]:
+        return redirect(url_for("orders", open=order_id))
+    try:
+        rating = int(request.form.get("rating", 0))
+    except Exception:
+        rating = 0
+    comment = request.form.get("comment", "").strip()[:500]
+    if rating < 1 or rating > 5:
+        flash("Please tap the stars first.")
+        return redirect(url_for("orders", open=order_id))
+    existing = Review.query.filter_by(user_id=user.id, product_id=product_id, order_id=order_id).first()
+    if existing:
+        flash("You already rated this product for this order.")
+        return redirect(url_for("orders", open=order_id))
+    legacy = Review.query.filter_by(user_id=user.id, product_id=product_id, order_id=None).first()
+    if legacy:
+        legacy.rating = rating; legacy.comment = comment; legacy.order_id = order_id
+    else:
+        db.session.add(Review(user_id=user.id, product_id=product_id, order_id=order_id, rating=rating, comment=comment))
+    db.session.commit()
+    flash("Thank you! Your review is now showing on the product.")
+    return redirect(url_for("orders", open=order_id))
+
 with app.app_context():
     db.create_all()
+    try:
+        from sqlalchemy import text as _t
+        db.session.execute(_t("ALTER TABLE reviews ADD COLUMN order_id INTEGER"))
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
 
 def current_user():
     user_id = session.get("user_id")
@@ -1181,7 +1226,10 @@ def orders():
         except:
             pass
         order_products[o.id] = plist
-    return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products, open_id=request.args.get("open", ""))
+    my_reviews = {}
+    for r in Review.query.filter_by(user_id=user.id).all():
+        if r.order_id: my_reviews[str(r.order_id) + "_" + str(r.product_id)] = r
+    return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products, my_reviews=my_reviews, open_id=request.args.get("open", ""))
 
 @app.route("/admin/add", methods=["GET", "POST"])
 def admin_add_old():

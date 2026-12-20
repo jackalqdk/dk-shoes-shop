@@ -250,11 +250,11 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 <div class="hidden-reviews" id="hiddenReviews">
 {% if reviews %}{% for r in reviews %}
 <div class="review">
-{% set _pic = r.profile_pic or r.user_pic or r.avatar or r.image or r.photo %}
-{% set _name = r.user_name or r.name or r.username or r.customer_name or 'Customer' %}
+{% set _pic = r.user.profile_pic if r.user else '' %}
+{% set _name = r.user.name if r.user and r.user.name else 'Customer' %}
 {% if _pic %}<img src="{{ img_url(_pic) }}" class="review-pic" alt="{{ _name }}" onerror="this.style.display='none'">{% else %}<div class="review-initial">{{ _name[0]|upper }}</div>{% endif %}
 <div class="review-body">
-<div class="review-top"><span class="review-name">{{ _name }}</span><span class="rating-stars" style="font-size:12px">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</span>{% if r.created_at %}<span class="review-date">{{ r.created_at }}</span>{% endif %}</div>
+<div class="review-top"><span class="review-name">{{ _name }}</span>{% if r.order_id %}<span style="background:#e8f5e9;color:#0a8a3a;font-size:10px;font-weight:800;padding:2px 7px;border-radius:12px">✓ Verified Purchase</span>{% endif %}<span class="rating-stars" style="font-size:12px">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</span>{% if r.created_at %}<span class="review-date">{{ r.created_at.strftime('%d %b %Y') }}</span>{% endif %}</div>
 {% if r.comment %}<div class="review-comment">{{ r.comment }}</div>{% endif %}
 </div>
 </div>

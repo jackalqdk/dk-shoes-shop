@@ -308,8 +308,8 @@ textarea{height:70px}
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
 <label>?? Material / Ingredients / Build</label><input name="material" placeholder="e.g. Leather / Cotton / Plastic / Ingredients"><div class="row2"><div><label>Color / Shade</label><input name="color" placeholder="e.g. Pink, Brown, Clear"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
-<div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Expiry Date</label><input name="expiry" type="date"></div></div>
-<label>Dosage / Pack Size</label><input name="dosage" placeholder="e.g. 1000mg / 20 Tablets / 100ml / 250ml">
+<div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Expiry Date</label><input id="expiryBox" type="date"></div></div>
+<label>Dosage / Pack Size</label><input id="dosageBox" placeholder="e.g. 1000mg / 20 Tablets / 100ml / 250ml">
 <div class="row2"><div><label>🚚 Shipment Fee (₦) *</label><input name="shipment_fee" type="number" min="0" step="0.01" value="0" required><div class="hint">0 = Free</div></div><div><label>⏰ Shipment Time *</label><input name="shipping_time" required placeholder="e.g. 2-3 days"></div></div>
 
 <div class="row2"><div><label>👤 Fits / Model / For Who</label><input name="fits_model" id="fitsBox"></div><div><label>⚡ Flash End (optional)</label><input name="flash_end" type="datetime-local"></div></div>
@@ -395,7 +395,7 @@ function toggleDark(){document.body.classList.toggle('dark');localStorage.setIte
 if(localStorage.getItem('dkm_dark')=='1')document.body.classList.add('dark');
 function addColor(c){let i=document.querySelector('[name="color"]');let v=i.value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.includes(c))v.push(c);i.value=v.join(', ');}
 function matchedFields(code){
-let f=document.getElementById('fitsBox'),s=document.querySelector('[name="size"]'),d=document.querySelector('[name="dosage"]'),n=document.querySelector('[name="name"]');
+let f=document.getElementById('fitsBox'),s=document.querySelector('[name="size"]'),d=document.querySelector('[id="dosageBox"]'),n=document.querySelector('[name="name"]');
 if(code.includes('Medicines')){f.placeholder='Adult / Children age';s.placeholder='Tablets / Syrup / Capsules';d.placeholder='500mg, 20 tablets / 100ml';}
 else if(code.includes('Herbal-Drinks')){f.placeholder='Adult / Men / Women';s.placeholder='Small / Big bottle';d.placeholder='250ml / 500ml / 1L';}
 else if(code.includes('Herbal-Oils')||code.includes('Traditional')){f.placeholder='Men / Women / Body / Hair';s.placeholder='Oil / Powder / Soap';d.placeholder='100ml / 200g';}
@@ -424,16 +424,18 @@ var pr=parseFloat(document.querySelector('[name="price"]').value)||0,old=parseFl
 if(pr<=0){alert('Add correct Price');return;}
 if(old>0&&old<=pr){alert('Old Price must be higher than Price, or 0');return;}
 if(!document.getElementById('mainImageInput').files.length){alert('Add Main Image first');return;}
-var exp=document.querySelector('[name="expiry"]').value;
+var exp=document.querySelector('[id="expiryBox"]').value;
 if(exp&&new Date(exp)<new Date(new Date().toDateString())){alert('Expiry Date already passed, check it');return;}
 var desc=document.querySelector('[name="description"]'),extra=[];
-var cond=document.querySelector('[name="condition"]').value,dos=document.querySelector('[name="dosage"]').value.trim();
+var cond=document.querySelector('[name="condition"]').value,dos=document.querySelector('[id="dosageBox"]').value.trim();
 
 if(dos)extra.push('Dosage / Pack Size: '+dos);
 if(exp)extra.push('Expiry Date: '+exp);
 var fd=document.getElementById('fullDetails').value.trim();
 if(fd)extra.push('Full Details:\n'+fd);
 extra.forEach(function(x){if(!desc.value.includes(x))desc.value=(desc.value.trim()?desc.value.trim()+'\n\n':'')+x;});
+var _d=document.querySelector('[name="description"]'),_v=document.getElementById('dosageBox');if(_v&&_v.value.trim()&&!_d.value.includes('Dosage:'))_d.value=(_d.value.trim()?_d.value.trim()+'\n\n':'')+'Dosage: '+_v.value.trim();
+var _d=document.querySelector('[name="description"]'),_v=document.getElementById('expiryBox');if(_v&&_v.value.trim()&&!_d.value.includes('Expiry:'))_d.value=(_d.value.trim()?_d.value.trim()+'\n\n':'')+'Expiry: '+_v.value.trim();
 if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
 document.getElementById('addForm').submit();
 }

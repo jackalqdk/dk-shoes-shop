@@ -186,7 +186,7 @@ textarea{height:70px}
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
 <label>?? Material / Ingredients / Build</label><input name="material" placeholder="e.g. Leather / Cotton / Plastic / Ingredients"><div class="row2"><div><label>Color</label><input name="color" placeholder="e.g. Black, White"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
-<div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Storage / Edition</label><input name="storage" placeholder="e.g. Disc / Digital, 1TB, Slim"></div></div>
+<div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Storage / Edition</label><input id="storageBox" placeholder="e.g. Disc / Digital, 1TB, Slim"></div></div>
 <div class="row2"><div><label>🚚 Shipment Fee (₦) *</label><input name="shipment_fee" type="number" min="0" step="0.01" value="0" required><div class="hint">0 = Free</div></div><div><label>⏰ Shipment Time *</label><input name="shipping_time" required placeholder="e.g. 2-3 days"></div></div>
 
 <div class="row2"><div><label>👤 Fits / Model / For Who</label><input name="fits_model" id="fitsBox"></div><div><label>⚡ Flash End (optional)</label><input name="flash_end" type="datetime-local"></div></div>
@@ -272,7 +272,7 @@ function toggleDark(){document.body.classList.toggle('dark');localStorage.setIte
 if(localStorage.getItem('dkm_dark')=='1')document.body.classList.add('dark');
 function addColor(c){let i=document.querySelector('[name="color"]');let v=i.value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.includes(c))v.push(c);i.value=v.join(', ');}
 function matchedFields(code){
-let f=document.getElementById('fitsBox'),s=document.querySelector('[name="size"]'),st=document.querySelector('[name="storage"]'),n=document.querySelector('[name="name"]');
+let f=document.getElementById('fitsBox'),s=document.querySelector('[name="size"]'),st=document.querySelector('[id="storageBox"]'),n=document.querySelector('[name="name"]');
 if(code.includes('Consoles')&&!code.includes('Controller')&&!code.includes('Games')){f.placeholder='Home / Game shop';s.placeholder='Disc / Digital, Slim / Pro';st.placeholder='825GB / 1TB / 500GB';n.placeholder='e.g. PS5 Console Disc';}
 else if(code.includes('Controller')){f.placeholder='PS5 / PS4 / PC model';s.placeholder='Wireless / Wired';st.placeholder='Original / Copy';}
 else if(code.includes('Games')){f.placeholder='PS5 / PS4 / Switch';s.placeholder='Disc / Cartridge';st.placeholder='New sealed / Used';}
@@ -296,12 +296,13 @@ if(pr<=0){alert('Add correct Price');return;}
 if(old>0&&old<=pr){alert('Old Price must be higher than Price, or 0');return;}
 if(!document.getElementById('mainImageInput').files.length){alert('Add Main Image first');return;}
 var desc=document.querySelector('[name="description"]'),extra=[];
-var cond=document.querySelector('[name="condition"]').value,stor=document.querySelector('[name="storage"]').value.trim();
+var cond=document.querySelector('[name="condition"]').value,stor=document.querySelector('[id="storageBox"]').value.trim();
 
 if(stor)extra.push('Storage / Edition: '+stor);
 var fd=document.getElementById('fullDetails').value.trim();
 if(fd)extra.push('Full Details:\n'+fd);
 extra.forEach(function(x){if(!desc.value.includes(x))desc.value=(desc.value.trim()?desc.value.trim()+'\n\n':'')+x;});
+var _d=document.querySelector('[name="description"]'),_v=document.getElementById('storageBox');if(_v&&_v.value.trim()&&!_d.value.includes('Storage:'))_d.value=(_d.value.trim()?_d.value.trim()+'\n\n':'')+'Storage: '+_v.value.trim();
 if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
 document.getElementById('addForm').submit();
 }

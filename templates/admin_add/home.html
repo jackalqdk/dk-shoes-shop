@@ -37,11 +37,11 @@ textarea{height:70px}
 .lock b{color:#e65100}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
-.row2{display:flex;gap:10px}.row2>div{flex:1}
+.row2{display:flex;gap:10px}.row2>div{flex:1}.hint{font-size:11px;color:#888}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{border:1px solid #f68b1e;background:#fff;border-radius:20px;padding:6px 10px;cursor:pointer}body.dark{background:#121212;color:#eee}body.dark .card,body.dark .white-box,body.dark .list,body.dark .head,body.dark .bottom{background:#1e1e1e;color:#eee}body.dark .row{color:#eee}body.dark input,body.dark textarea,body.dark select{background:#2a2a2a;color:#eee}
 </style>
 </head>
 <body>
-<div class="topbar">DAN KABO MART - ADD PRODUCT</div>
+<div class="topbar"><span style="color:#111">DAN</span> KABO <span style="color:#7db4ff">MART</span> - ADD PRODUCT <button type="button" onclick="toggleDark()" style="float:right;border:0;background:#111;color:#fff;border-radius:20px;padding:4px 10px">🌙</button></div>
 <div class="head"><div><b style="font-size:18px">Home & Kitchen</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
@@ -332,7 +332,12 @@ textarea{height:70px}
 <div class="row2"><div><label>Color</label><input name="color" placeholder="e.g. Brown, White, Black"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
 <div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Material / Dimensions</label><input name="material" placeholder="e.g. Wooden / 6x6 / 5pcs"></div></div>
 
-<label>Size / Spec</label><input name="size" placeholder="e.g. 5pcs / Double / Wooden">
+<div class="row2"><div><label>🚚 Shipment Fee (₦) *</label><input name="shipment_fee" type="number" min="0" step="0.01" value="0" required><div class="hint">0 = Free</div></div><div><label>⏰ Shipment Time *</label><input name="shipping_time" required placeholder="e.g. 2-3 days"></div></div>
+<div class="row2"><div><label>👤 Fits / Model / For Where</label><input name="fits_model" id="fitsBox"></div><div><label>⚡ Flash End (optional)</label><input name="flash_end" type="datetime-local"></div></div>
+<label>🛡️ Warranty (appliances only)</label><input id="warrantyBox" placeholder="e.g. 1 year / No warranty">
+<label>📋 Full Details / Highlights</label><textarea id="fullDetails" placeholder="One per line: dimensions, inside pack, power, how to use"></textarea><div class="hint">Joins Description, shows in Product Details.</div>
+<label>🎨 Colour quick tap</label><div class="chips" id="colorChips"></div>
+<label>Size / Spec - customer will select this</label><input name="size" placeholder="e.g. 5pcs / Double / Wooden"><div class="hint">Separate choices with comma: Single, Double, 6x6</div>
 <label>Main Image *</label>
 <div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
 <img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
@@ -401,17 +406,49 @@ textarea{height:70px}
   </div>
 </div>
 
-<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/shop">🛍️ Shop</a><a href="/account">Account</a></nav>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 <script>
 let lastPanel='home';
 let cropper=null, cropTarget='main', cropExtraRow=null;
 function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dkm_dark',document.body.classList.contains('dark')?'1':'0');}
+if(localStorage.getItem('dkm_dark')=='1')document.body.classList.add('dark');
+function addColor(c){let i=document.querySelector('[name="color"]');let v=i.value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.includes(c))v.push(c);i.value=v.join(', ');}
+function matchedFields(code){
+let f=document.getElementById('fitsBox'),s=document.querySelector('[name="size"]'),m=document.querySelector('[name="material"]');
+if(code.includes('Bedroom-Bed')){f.placeholder='Single / Double bed';s.placeholder='Single, Double, 6x6, 4x6';m.placeholder='Wood / Metal / Foam, thickness';}
+else if(code.includes('Wardrobe')){f.placeholder='Bedroom / Clothes / Shoes';s.placeholder='2 Door, 3 Door, 4 Door';m.placeholder='Wood / Metal / Plastic';}
+else if(code.includes('Curtains')){f.placeholder='Window / Door, room';s.placeholder='Small, Medium, Big, Pair';m.placeholder='Cotton / Velvet / Lace';}
+else if(code.includes('Cookware')){f.placeholder='Gas / Electric stove';s.placeholder='Small, Medium, Big, Set';m.placeholder='Aluminium / Non-stick / Steel';}
+else if(code.includes('Utensils')){f.placeholder='Kitchen / Dining';s.placeholder='6pcs, 12pcs, 24pcs';m.placeholder='Steel / Ceramic / Glass / Plastic';}
+else if(code.includes('Appliances')){f.placeholder='Model number, home use';s.placeholder='Litres / Burners / Watts';m.placeholder='Power: 1000W, Gas/Electric';}
+else if(code.includes('Living-Sofa')){f.placeholder='Living room';s.placeholder='1 Seater, 2 Seater, 3 Seater, Set';m.placeholder='Leather / Fabric / Wood frame';}
+else if(code.includes('Tables')){f.placeholder='Living / Dining / TV size';s.placeholder='Small, Medium, Big';m.placeholder='Wood / Glass / Metal';}
+else if(code.includes('Decor')||code.includes('Lighting')){f.placeholder='Wall / Ceiling / Room';s.placeholder='Small, Medium, Big';m.placeholder='Watts / Battery / Solar';}
+else if(code.includes('Bathroom')){f.placeholder='Bathroom / Toilet';s.placeholder='Small, Medium, Big';m.placeholder='Plastic / Ceramic / Steel';}
+else if(code.includes('Backyards')){f.placeholder='Garden / Outdoor';s.placeholder='Small, Medium, Big';m.placeholder='Wood / Metal / Plastic';}
+else if(code.includes('Roof')||code.includes('Repair')){f.placeholder='Roof / Floor / House size';s.placeholder='Per sheet, Per bag, Per carton';m.placeholder='Zinc gauge / Tile size / Paint litres';}
+else if(code.includes('Cleaning')||code.includes('Detergents')||code.includes('Pest')){f.placeholder='Home / Kitchen / Bathroom';s.placeholder='500ml, 1L, 2kg, Pack';m.placeholder='Liquid / Powder / Spray';}
+else if(code.includes('Laundry')){f.placeholder='Home laundry';s.placeholder='kg capacity / Manual, Automatic';m.placeholder='Power watts / Plastic, Steel';}
+else{f.placeholder='Room / Where it fits';s.placeholder='Small, Medium, Big';}
+document.getElementById('colorChips').innerHTML=['White','Black','Brown','Grey','Cream','Blue','Red','Gold','Silver','Multi'].map(c=>'<button type="button" onclick="addColor(this.textContent)">'+c+'</button>').join('');
+}
 function confirmPublish(){
 var name=document.querySelector('[name="name"]').value;
 var code=document.getElementById('addCode').textContent;
 if(!name){alert('Add Product Name first');return;}
+var pr=parseFloat(document.querySelector('[name="price"]').value)||0,old=parseFloat(document.querySelector('[name="old_price"]').value)||0;
+if(pr<=0){alert('Add correct Price');return;}
+if(old>0&&old<=pr){alert('Old Price must be higher than Price, or 0');return;}
+if(!document.getElementById('mainImageInput').files.length){alert('Add Main Image first');return;}
+var desc=document.querySelector('[name="description"]'),extra=[];
+var war=document.getElementById('warrantyBox').value.trim();
+if(war)extra.push('Warranty: '+war);
+var fd=document.getElementById('fullDetails').value.trim();
+if(fd)extra.push('Full Details:\n'+fd);
+extra.forEach(function(x){if(!desc.value.includes(x))desc.value=(desc.value.trim()?desc.value.trim()+'\n\n':'')+x;});
 if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
 document.getElementById('addForm').submit();
 }
@@ -528,7 +565,7 @@ function showAdd(code,label){
   document.getElementById('addCode').textContent=code;
   document.getElementById('addTitle').textContent='Add - '+label;
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('panel-add').classList.add('active');
+  matchedFields(code);document.getElementById('panel-add').classList.add('active');
   window.scrollTo({top:0});
 }
 </script>

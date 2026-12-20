@@ -37,11 +37,11 @@ textarea{height:70px}
 .lock b{color:#e65100}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
-.row2{display:flex;gap:10px}.row2>div{flex:1}
+.row2{display:flex;gap:10px}.row2>div{flex:1}.hint{font-size:11px;color:#888}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{border:1px solid #f68b1e;background:#fff;border-radius:20px;padding:6px 10px;cursor:pointer}body.dark{background:#121212;color:#eee}body.dark .card,body.dark .white-box,body.dark .list,body.dark .head,body.dark .bottom{background:#1e1e1e;color:#eee}body.dark .row{color:#eee}body.dark input,body.dark textarea,body.dark select{background:#2a2a2a;color:#eee}
 </style>
 </head>
 <body>
-<div class="topbar">DAN KABO MART - ADD PRODUCT</div>
+<div class="topbar"><span style="color:#111">DAN</span> KABO <span style="color:#7db4ff">MART</span> - ADD PRODUCT <button type="button" onclick="toggleDark()" style="float:right;border:0;background:#111;color:#fff;border-radius:20px;padding:4px 10px">🌙</button></div>
 <div class="head"><div><b style="font-size:18px">Electronics & Appliances</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
@@ -267,7 +267,11 @@ textarea{height:70px}
 <div class="row2"><div><label>Color</label><input name="color" placeholder="e.g. Black, Silver, White"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
 <div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Warranty</label><select name="warranty"><option value="">No Warranty</option><option>6 Months</option><option>1 Year</option><option>2 Years</option></select></div></div>
 <label>Power / Watt / Size</label><input name="size" placeholder="e.g. 43 Inch / 1.5HP / 2KVA / 200W / New / UK Used">
-<label>Delivery Time</label><input name="delivery_time" placeholder="e.g. 2-3 days / Same day in Kano">
+<div class="row2"><div><label>🚚 Shipment Fee (₦) *</label><input name="shipment_fee" type="number" min="0" step="0.01" value="0" required><div class="hint">0 = Free</div></div><div><label>⏰ Shipment Time *</label><input name="shipping_time" required placeholder="e.g. 2-3 days"></div></div>
+<label>📦 Delivery Time</label><input name="delivery_time" placeholder="e.g. Same day in Kano">
+<div class="row2"><div><label>👤 Fits / Model / For Who</label><input name="fits_model" id="fitsBox"></div><div><label>⚡ Flash End (optional)</label><input name="flash_end" type="datetime-local"></div></div>
+<label>📋 Full Details / Highlights</label><textarea id="fullDetails" placeholder="One per line: e.g. 4K, Bluetooth, Remote inside"></textarea><div class="hint">Joins Description, shows in Product Details.</div>
+<label>🎨 Colour quick tap</label><div class="chips" id="colorChips"></div>
 <label>Main Image *</label>
 <div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
 <img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
@@ -336,17 +340,55 @@ textarea{height:70px}
   </div>
 </div>
 
-<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/shop">🛍️ Shop</a><a href="/account">Account</a></nav>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 <script>
 let lastPanel='electronics';
 let cropper=null, cropTarget='main', cropExtraRow=null;
 function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dkm_dark',document.body.classList.contains('dark')?'1':'0');}
+if(localStorage.getItem('dkm_dark')=='1')document.body.classList.add('dark');
+function addColor(c){let i=document.querySelector('[name="color"]');let v=i.value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.includes(c))v.push(c);i.value=v.join(', ');}
+function matchedFields(code){
+let f=document.getElementById('fitsBox'),s=document.querySelector('[name="size"]'),n=document.querySelector('[name="name"]');
+if(code.includes('TV-Smart')||code.includes('TV-LED')){f.placeholder='Home / Shop / Office';s.placeholder='43 Inch, 4K, Smart';n.placeholder='e.g. Smart TV 43 Inch';}
+else if(code.includes('Mount')){f.placeholder='Fits 32-65 Inch TV';s.placeholder='Fixed / Tilting';}
+else if(code.includes('Remote')){f.placeholder='TV brand / Decoder / AC model';s.placeholder='Universal / Original';}
+else if(code.includes('Antenna')){f.placeholder='Decoder / Free TV';s.placeholder='Outdoor / Dish 60cm';}
+else if(code.includes('Cables')){f.placeholder='TV / Phone / Decoder';s.placeholder='HDMI 1.5m / 3m';}
+else if(code.includes('Sockets')||code.includes('Switches')){f.placeholder='Home / Office wall';s.placeholder='13A, Double, USB';}
+else if(code.includes('Bulbs')){f.placeholder='Room / Shop';s.placeholder='9W / 15W, White';}
+else if(code.includes('Fans')){f.placeholder='Room / Parlour';s.placeholder='16 Inch, Rechargeable';}
+else if(code.includes('Solar')){f.placeholder='Home / Shop backup';s.placeholder='200W Panel / 30A Controller';}
+else if(code.includes('Fridge')){f.placeholder='Home / Shop';s.placeholder='150L / 200L, Double Door';}
+else if(code.includes('AC-')){f.placeholder='Room size e.g. Parlour';s.placeholder='1.5HP, Inverter';}
+else if(code.includes('Inverter')){f.placeholder='TV + Fan + Light load';s.placeholder='2KVA / 24V';}
+else if(code.includes('Battery')){f.placeholder='Inverter / Car model';s.placeholder='200Ah / 12V';}
+else if(code.includes('Blender')){f.placeholder='Home kitchen';s.placeholder='500W, 1.5L, 2 in 1';}
+else if(code.includes('Microwave')){f.placeholder='Home kitchen';s.placeholder='20L, 700W';}
+else if(code.includes('Kettle')){f.placeholder='Home / Office';s.placeholder='1.7L, 2200W';}
+else if(code.includes('Rice')){f.placeholder='Family size';s.placeholder='1.8L / 2.8L';}
+else if(code.includes('Gas')){f.placeholder='Home kitchen';s.placeholder='4 Burner, With Oven';}
+else if(code.includes('Toaster')){f.placeholder='Home kitchen';s.placeholder='2 Slice, 800W';}
+else{f.placeholder='Home / Shop / Office';}
+document.getElementById('colorChips').innerHTML=['Black','White','Silver','Grey','Blue','Red','Gold','Cream','Multi'].map(c=>'<button type="button" onclick="addColor(this.textContent)">'+c+'</button>').join('');
+}
 function confirmPublish(){
 var name=document.querySelector('[name="name"]').value;
 var code=document.getElementById('addCode').textContent;
 if(!name){alert('Add Product Name first');return;}
+var pr=parseFloat(document.querySelector('[name="price"]').value)||0,old=parseFloat(document.querySelector('[name="old_price"]').value)||0;
+if(pr<=0){alert('Add correct Price');return;}
+if(old>0&&old<=pr){alert('Old Price must be higher than Price, or 0');return;}
+if(!document.getElementById('mainImageInput').files.length){alert('Add Main Image first');return;}
+var desc=document.querySelector('[name="description"]'),extra=[];
+var cond=document.querySelector('[name="condition"]').value,war=document.querySelector('[name="warranty"]').value;
+if(cond)extra.push('Condition: '+cond);
+if(war)extra.push('Warranty: '+war);
+var fd=document.getElementById('fullDetails').value.trim();
+if(fd)extra.push('Full Details:\n'+fd);
+extra.forEach(function(x){if(!desc.value.includes(x))desc.value=(desc.value.trim()?desc.value.trim()+'\n\n':'')+x;});
 if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
 document.getElementById('addForm').submit();
 }
@@ -466,7 +508,7 @@ function showAdd(code,label){
   document.getElementById('addCode').textContent=code;
   document.getElementById('addTitle').textContent='Add - '+label;
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('panel-add').classList.add('active');
+  matchedFields(code);document.getElementById('panel-add').classList.add('active');
   window.scrollTo({top:0});
 }
 </script>

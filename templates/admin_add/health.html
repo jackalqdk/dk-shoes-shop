@@ -307,11 +307,11 @@ textarea{height:70px}
 <label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="5000">
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
-<div class="row2"><div><label>Color / Shade</label><input name="color" placeholder="e.g. Pink, Brown, Clear"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
+<label>?? Material / Ingredients / Build</label><input name="material" placeholder="e.g. Leather / Cotton / Plastic / Ingredients"><div class="row2"><div><label>Color / Shade</label><input name="color" placeholder="e.g. Pink, Brown, Clear"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
 <div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Expiry Date</label><input name="expiry" type="date"></div></div>
 <label>Dosage / Pack Size</label><input name="dosage" placeholder="e.g. 1000mg / 20 Tablets / 100ml / 250ml">
 <div class="row2"><div><label>🚚 Shipment Fee (₦) *</label><input name="shipment_fee" type="number" min="0" step="0.01" value="0" required><div class="hint">0 = Free</div></div><div><label>⏰ Shipment Time *</label><input name="shipping_time" required placeholder="e.g. 2-3 days"></div></div>
-<label>📦 Delivery Time</label><input name="delivery_time" placeholder="e.g. Same day in Kano">
+
 <div class="row2"><div><label>👤 Fits / Model / For Who</label><input name="fits_model" id="fitsBox"></div><div><label>⚡ Flash End (optional)</label><input name="flash_end" type="datetime-local"></div></div>
 <label>📋 Full Details / Highlights</label><textarea id="fullDetails" placeholder="One per line: how to use, ingredients, inside pack"></textarea><div class="hint">Joins Description, shows in Product Details.</div>
 <label>🎨 Colour / Shade quick tap</label><div class="chips" id="colorChips"></div>
@@ -428,7 +428,7 @@ var exp=document.querySelector('[name="expiry"]').value;
 if(exp&&new Date(exp)<new Date(new Date().toDateString())){alert('Expiry Date already passed, check it');return;}
 var desc=document.querySelector('[name="description"]'),extra=[];
 var cond=document.querySelector('[name="condition"]').value,dos=document.querySelector('[name="dosage"]').value.trim();
-if(cond)extra.push('Condition: '+cond);
+
 if(dos)extra.push('Dosage / Pack Size: '+dos);
 if(exp)extra.push('Expiry Date: '+exp);
 var fd=document.getElementById('fullDetails').value.trim();

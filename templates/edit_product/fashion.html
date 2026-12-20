@@ -68,6 +68,7 @@ body.dark-mode #mainPreviewBox{background:#1c1c1c!important;border-color:#333!im
 .edit-row .info span{font-size:12px;color:#777}
 .edit-btn{background:#f68b1e;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer}
 .del-btn{background:#fff;color:#e00;border:1px solid #e00;padding:8px 10px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer}
+.chip{display:inline-block;padding:6px 10px;margin:4px 4px 0 0;border:1px solid #ddd;border-radius:20px;font-size:12px;cursor:pointer;background:#fff;color:#222}
 </style>
 </head>
 <body>
@@ -523,13 +524,13 @@ body.dark-mode #mainPreviewBox{background:#1c1c1c!important;border-color:#333!im
 <input type="hidden" name="filter_data" id="filterData">
 <input type="hidden" name="text_data" id="textData">
 <label>Product Name *</label><input name="name" id="e_name" required>
-<label>Description</label><textarea name="description" id="e_desc"></textarea>
+<label>Description / Full Details</label><textarea name="description" id="e_desc"></textarea>
 <label>Price (N) *</label><input name="price" id="e_price" type="number" step="0.01" required>
 <label>Old Price (N) - optional</label><input name="old_price" id="e_old" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" id="e_brand">
-<div class="row2"><div><label>Color</label><input name="color" id="e_color"></div><div><label>Condition</label><select name="condition" id="e_cond"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
+<div class="row2"><div><label>Color</label><input name="color" id="e_color" placeholder="Tap colour below or type"><div><span class="chip" onclick="tapColor(this)">Black</span><span class="chip" onclick="tapColor(this)">White</span><span class="chip" onclick="tapColor(this)">Blue</span><span class="chip" onclick="tapColor(this)">Red</span><span class="chip" onclick="tapColor(this)">Green</span><span class="chip" onclick="tapColor(this)">Yellow</span><span class="chip" onclick="tapColor(this)">Pink</span><span class="chip" onclick="tapColor(this)">Brown</span><span class="chip" onclick="tapColor(this)">Grey</span><span class="chip" onclick="tapColor(this)">Gold</span><span class="chip" onclick="tapColor(this)">Silver</span><span class="chip" onclick="tapColor(this)">Purple</span><span class="chip" onclick="tapColor(this)">Orange</span></div></div><div><label>Condition</label><select name="condition" id="e_cond"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
 <div class="row2"><div><label>Stock / Quantity</label><input name="stock" id="e_stock" type="number" min="0" value="1"></div><div><label>Material / Fabric</label><input name="material" id="e_mat"></div></div>
-<label>Delivery Time</label><input name="delivery_time" id="e_del">
+<label>Fits Model / For</label><input name="fits_model" id="e_fits" placeholder="e.g. Men / Women / Kids"><div class="row2"><div><label>Shipment Fee (N)</label><input name="shipment_fee" id="e_shipfee" type="number" min="0" step="0.01" placeholder="0 = Free"></div><div><label>Shipping Time</label><input name="shipping_time" id="e_shiptime" placeholder="e.g. 1-2 days"></div></div><label>Flash End - only Flash products</label><input name="flash_end" id="e_flashend" type="datetime-local">
 <label>Sizes - tick all that apply</label>
 <div class="sizes" id="sizeBox"></div>
 <label>Or type size manually</label><input name="size" id="e_size">
@@ -733,7 +734,7 @@ function openEdit(i){
   document.getElementById('e_cond').value=p.condition||'New';
   document.getElementById('e_stock').value=(p.stock===undefined||p.stock===null)?1:p.stock;
   document.getElementById('e_mat').value=p.material||'';
-  document.getElementById('e_del').value=p.delivery_time||'';
+  document.getElementById('e_fits').value=p.fits_model||'';document.getElementById('e_shipfee').value=(p.shipment_fee===undefined||p.shipment_fee===null)?0:p.shipment_fee;document.getElementById('e_shiptime').value=p.shipping_time||p.delivery_time||'';document.getElementById('e_flashend').value=(p.flash_end||'').replace(' ','T').slice(0,16);
   document.getElementById('e_size').value=p.size||'';
   // sizes ticked
   let saved=(p.size||'').split(',').map(s=>s.trim());
@@ -761,10 +762,10 @@ function openEdit(i){
   document.getElementById('cropData').value='';document.getElementById('filterData').value='';document.getElementById('textData').value='';
   showCat('edit');
 }
-function confirmSave(){
+function confirmSave(){if(!validateEdit())return;
   if(confirm('Save changes for:\n\n'+document.getElementById('e_name').value+'\nTo: '+currentCode+'\n\nPress OK to Save.')){ document.getElementById('editForm').submit(); }
 }
-function confirmSaveNext(){
+function confirmSaveNext(){if(!validateEdit())return;
   if(confirm('Save this one and open next product in same list?')){ document.getElementById('editForm').action=document.getElementById('editForm').action+'?next=1'; document.getElementById('editForm').submit(); }
 }
 function previewMain(input){ if(input.files && input.files[0]){ document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='0'; var r=new FileReader(); r.onload=function(e){ document.getElementById('mainPreview').src=e.target.result; openCropMain(); }; r.readAsDataURL(input.files[0]); } }
@@ -779,6 +780,8 @@ function openCrop(src){ if(!src) return; document.getElementById('cropImg').cros
 function closeCrop(){ document.getElementById('cropModal').style.display='none'; if(cropper) cropper.destroy(); }
 function updateTextPreview(){ let p=document.getElementById('textPreview'); p.textContent=document.getElementById('imgText').value; p.style.color=document.getElementById('imgTextColor').value; p.style.fontSize=document.getElementById('imgTextSize').value+'px'; let pos=document.getElementById('imgTextPos').value; p.style.top=pos=='top'?'12px':'auto'; p.style.bottom=pos=='bottom'?'12px':'auto'; if(pos=='center'){p.style.top='45%';p.style.bottom='auto';} p.style.background=document.getElementById('imgTextBg').checked?'rgba(0,0,0,.6)':'transparent'; }
 function applyFilter(){ let b=document.getElementById('fBright').value,c=document.getElementById('fContrast').value,s=document.getElementById('fSat').value,blur=document.getElementById('fBlur').value,gray=document.getElementById('fGray').checked?'grayscale(100%)':''; document.getElementById('cropImg').style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${blur}px) ${gray}`; if(cropTarget=='main') document.getElementById('filterData').value=JSON.stringify({brightness:b,contrast:c,saturate:s,blur:blur,gray:gray?1:0,sharp:document.getElementById('fSharp').checked?1:0}); }
+function tapColor(el){var b=document.getElementById('e_color');var v=el.textContent;var a=b.value.split(',').map(x=>x.trim()).filter(x=>x);if(a.includes(v))a=a.filter(x=>x!=v);else a.push(v);b.value=a.join(', ');}
+function validateEdit(){var pr=parseFloat(document.getElementById('e_price').value),op=parseFloat(document.getElementById('e_old').value||0);if(!document.getElementById('e_name').value.trim()){alert('Add Product Name first');return false;}if(!pr||pr<=0){alert('Add correct Price');return false;}if(op&&op<=pr){alert('Old Price must be higher than Price, or put 0');return false;}return true;}
 function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');document.getElementById('darkBtn').textContent=on?'☀️':'🌙';}
 if(document.body.classList.contains('dark-mode'))document.getElementById('darkBtn').textContent='☀️';
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});

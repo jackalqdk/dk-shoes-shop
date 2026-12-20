@@ -40,11 +40,11 @@ textarea{height:70px}
 .sizes input{width:auto}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
-.row2{display:flex;gap:10px}.row2>div{flex:1}
+.row2{display:flex;gap:10px}.row2>div{flex:1}.hint{font-size:11px;color:#888}.disc{color:#0a7a2f;font-weight:900;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{border:1px solid #f68b1e;background:#fff;border-radius:20px;padding:6px 10px;cursor:pointer}body.dark{background:#121212;color:#eee}body.dark .card,body.dark .white-box,body.dark .list,body.dark .head,body.dark .bottom{background:#1e1e1e;color:#eee}body.dark .row{color:#eee}body.dark input,body.dark textarea,body.dark select{background:#2a2a2a;color:#eee}
 </style>
 </head>
 <body>
-<div class="topbar">DAN KABO MART - ADD PRODUCT</div>
+<div class="topbar"><span style="color:#111">DAN</span> KABO <span style="color:#7db4ff">MART</span> - ADD PRODUCT <button type="button" onclick="toggleDark()" style="float:right;border:0;background:#111;color:#fff;border-radius:20px;padding:4px 10px">??</button></div>
 <div class="head"><div><b style="font-size:18px">Fashion & Beauty</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
@@ -471,7 +471,11 @@ textarea{height:70px}
 <label>Brand</label><input name="brand" placeholder="Brand name">
 <div class="row2"><div><label>Color</label><input name="color" placeholder="e.g. Black, White, Blue"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="Used">Used</option><option value="UK Used">UK Used</option></select></div></div>
 <div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Material / Fabric</label><input name="material" placeholder="e.g. Leather, Cotton, Lace"></div></div>
-<label>Delivery Time</label><input name="delivery_time" placeholder="e.g. 2-3 days / Same day in Kano">
+<div class="row2"><div><label>?? Shipment Fee (?) *</label><input name="shipment_fee" type="number" min="0" step="0.01" value="0" required><div class="hint">0 = Free</div></div><div><label>? Shipment Time *</label><input name="shipping_time" required placeholder="e.g. 2-3 days"></div></div>
+<label>?? Delivery Time</label><input name="delivery_time" placeholder="e.g. Same day in Kano">
+<div class="row2"><div><label>?? Fits / Model / For Who</label><input name="fits_model" id="fitsBox"></div><div><label>? Flash End (optional)</label><input name="flash_end" type="datetime-local"></div></div>
+<label>?? Full Details / Highlights</label><textarea id="fullDetails" placeholder="One per line"></textarea><div class="hint">Joins Description, shows in Product Details.</div>
+<label>?? Colour quick tap</label><div class="chips" id="colorChips"></div>
 <label>Sizes - tick all that apply</label>
 <div class="sizes" id="sizeBox"></div>
 <label>Or type size manually</label><input name="size" placeholder="e.g. 42 or L or 3 Yards">
@@ -543,17 +547,39 @@ textarea{height:70px}
   </div>
 </div>
 
-<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/shop">??? Shop</a><a href="/account">Account</a></nav>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 <script>
 let lastPanel='fashion';
 let cropper=null, cropTarget='main', cropExtraRow=null;
 function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dkm_dark',document.body.classList.contains('dark')?'1':'0');}
+if(localStorage.getItem('dkm_dark')=='1')document.body.classList.add('dark');
+function addColor(c){let i=document.querySelector('[name="color"]');let v=i.value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.includes(c))v.push(c);i.value=v.join(', ');}
+function matchedFields(code){
+let f=document.getElementById('fitsBox'),m=document.querySelector('[name="material"]'),s=document.querySelector('[name="size"]');
+if(code.includes('Shoes')){f.placeholder='Men / Women / Kids';m.placeholder='Leather, Rubber sole';s.placeholder='Tick sizes or type 42';}
+else if(code.includes('Textiles')){f.placeholder='Men / Women';m.placeholder='Lace, Shadda, Ankara';s.placeholder='3 Yards / 5 Yards';}
+else if(code.includes('Clothing')){f.placeholder='Men, Slim fit';m.placeholder='Cotton, Senator';s.placeholder='Tick S-XXL';}
+else if(code.includes('Caps')){f.placeholder='Men, Adult';m.placeholder='Embroidery';s.placeholder='22 / 23 / Free Size';}
+else if(code.includes('Perfumes')){f.placeholder='Men / Women / Unisex';m.placeholder='Oud, Musk';s.placeholder='3ml / 6ml / 100ml';}
+else if(code.includes('Watches')){f.placeholder='Men / Women';m.placeholder='Leather / Metal strap';s.placeholder='40mm / Adjustable';}
+else if(code.includes('Babys')||code.includes('Kids')){f.placeholder='Baby Boy 0-6M';m.placeholder='Soft cotton';s.placeholder='Tick age size';}
+else if(code.includes('Bags')){f.placeholder='Men / Women';m.placeholder='Leather, PU';s.placeholder='Large / 15 inch';}
+else{f.placeholder='Men / Women / Unisex';}
+document.getElementById('colorChips').innerHTML=['Black','White','Blue','Red','Brown','Gold','Silver','Green','Pink','Grey','Cream','Multi'].map(c=>'<button type="button" onclick="addColor(this.textContent)">'+c+'</button>').join('');
+}
 function confirmPublish(){
 var name=document.querySelector('[name="name"]').value;
 var code=document.getElementById('addCode').textContent;
 if(!name){alert('Add Product Name first');return;}
+var pr=parseFloat(document.querySelector('[name="price"]').value)||0,old=parseFloat(document.querySelector('[name="old_price"]').value)||0;
+if(pr<=0){alert('Add correct Price');return;}
+if(old>0&&old<=pr){alert('Old Price must be higher than Price, or 0');return;}
+if(!document.getElementById('mainImageInput').files.length){alert('Add Main Image first');return;}
+var fd=document.getElementById('fullDetails').value.trim(),desc=document.querySelector('[name="description"]');
+if(fd&&!desc.value.includes(fd))desc.value=(desc.value.trim()?desc.value.trim()+'\n\n':'')+'Full Details:\n'+fd;
 if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
 document.getElementById('addForm').submit();
 }
@@ -678,7 +704,7 @@ function showAdd(code,label){
   else sizes=['One Size','S','M','L','XL'];
   document.getElementById('sizeBox').innerHTML=sizes.map(s=>'<label><input type="checkbox" name="sizes" value="'+s+'"> '+s+'</label>').join('');
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('panel-add').classList.add('active');
+  matchedFields(code);document.getElementById('panel-add').classList.add('active');
   window.scrollTo({top:0});
 }
 </script>

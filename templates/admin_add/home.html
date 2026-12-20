@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Add Product - Home | DAN KABO MART</title>
 <style>
@@ -41,7 +44,7 @@ textarea{height:70px}
 </style>
 </head>
 <body>
-<div class="topbar"><span style="color:#111">DAN</span> KABO <span style="color:#7db4ff">MART</span> - ADD PRODUCT </div>
+<div class="topbar"><span style="color:#f68b1e">DAN KABO MART</span> - ADD PRODUCT</div>
 <div class="head"><div><b style="font-size:18px">Home & Kitchen</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 

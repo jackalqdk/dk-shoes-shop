@@ -1,9 +1,11 @@
-const CACHE_NAME = 'DK-SHOP-v1';
+const CACHE_NAME = 'DKM-v2';
 const urlsToCache = [
   '/',
   '/shop',
   '/static/css/style.css',
-  '/static/manifest.json'
+  '/static/manifest.json',
+  '/static/images/logo.png',
+  '/static/images/icon-192.png'
 ];
 
 self.addEventListener('install', event => {

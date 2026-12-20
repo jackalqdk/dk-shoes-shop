@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Us | Dan Kabo Mart</title>
@@ -81,7 +83,7 @@ body.dark-mode .footer-links a{color:#ccc}
 <header class="header">
 <div class="header-top">
 <a href="javascript:history.back()">←</a>
-<a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<span></span>
 <a href="/account" class="bell">🔔<i></i></a>
 
 </div>
@@ -89,7 +91,7 @@ body.dark-mode .footer-links a{color:#ccc}
 </header>
 
 <div class="container">
-<div class="hero"><span class="launch">SINCE 2022</span><h1>DAN <span class="kabo">KABO</span> MART</h1><p>Trusted store in Kano since 2022, now online for customers across Nigeria.</p><a href="/shop" class="btn">🛍️ Shop Now</a></div>
+<div style="text-align:center"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="DAN KABO MART" style="width:170px;max-width:60vw;height:auto;display:block;margin:0 auto"></div><div class="hero"><span class="launch">SINCE 2022</span><h1>DAN <span class="kabo">KABO</span> MART</h1><p>Trusted store in Kano since 2022, now online for customers across Nigeria.</p><a href="/shop" class="btn">🛍️ Shop Now</a></div>
 
 <div class="card"><h2 class="orange">📖 ABOUT OUR STORY</h2><p><b>DAN KABO MART - DAN KABO SHOES Nig. Ltd.</b></p><p>Established in Kano in <b>2022</b>, Dan Kabo Mart began as a store built on trust, quality, and fair prices.</p><p>Now Dan Kabo Mart is also online, serving customers in Kano and across Nigeria, with the same shop you can visit at Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano.</p></div>
 

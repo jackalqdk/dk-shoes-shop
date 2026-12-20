@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Add Product - Flash Sales | DAN KABO MART</title>
 <style>
@@ -43,7 +46,7 @@ body.dark{background:#121212;color:#eee}body.dark .head,body.dark .white-box,bod
 </style>
 </head>
 <body>
-<div class="topbar">DAN KABO MART - ADD PRODUCT</div>
+<div class="topbar"><span style="color:#f68b1e">DAN KABO MART</span> - ADD PRODUCT</div>
 <div class="head"><div><b style="font-size:18px">Flash Sales</b><div style="font-size:11px;color:#888">Add to Flash only</div></div><a href="/admin">← Admin</a></div>
 <div class="wrap">
 

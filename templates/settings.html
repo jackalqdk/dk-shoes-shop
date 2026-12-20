@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Settings | Dan Kabo Mart</title>
@@ -64,7 +66,7 @@ body.dark-mode .btn-red{background:#2a1414;border-color:#5c2222}
 <header class="header">
 <div class="header-top">
 <a href="javascript:history.back()">←</a>
-<a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<a href="/" class="logo" style="color:#f68b1e;text-decoration:none">DAN KABO MART</a>
 <a href="/account" class="bell">🔔<i></i></a>
 <button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
 </div>

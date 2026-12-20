@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login | Dan Kabo Mart</title>
@@ -82,7 +83,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <header class="header">
 <div class="header-top">
 <a href="javascript:history.back()">←</a>
-<a href="/" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<span></span>
 <a href="/account" class="bell">🔔<i></i></a>
 
 </div>
@@ -90,7 +91,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 </header>
 
 <main class="login-box">
-<div class="brand"><div class="logo-big"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div></div>
+<div style="text-align:center"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="DAN KABO MART" style="width:170px;max-width:60vw;height:auto;display:block;margin:0 auto"></div>
 <h1>👋 Welcome Back</h1>
 <p class="subtitle">Sign in to continue shopping - Since 2022</p>
 {% with messages = get_flashed_messages(with_categories=true) %}

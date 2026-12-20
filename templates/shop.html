@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop | Dan Kabo Mart</title>
@@ -15,7 +17,7 @@ body{background:#f1f1f2;padding-bottom:80px}
 .topbar .kabo{color:white}
 .topbar .shop{color:#0a1a3a}
 .header{background:white;padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.logo{color:#f68b1e;font-size:22px;font-weight:900;text-decoration:none;line-height:.9;white-space:nowrap}
+.logo{color:#f68b1e;font-size:17px;font-weight:900;text-decoration:none;line-height:.9;white-space:nowrap}
 .logo span{display:block}
 .search{flex:1;display:flex;background:#f1f1f2;border-radius:20px;overflow:hidden;max-width:500px;margin:0 auto}
 .search input{flex:1;border:none;background:transparent;padding:10px 12px;outline:none;font-size:13px;min-width:0}
@@ -87,9 +89,9 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
+<div class="topbar">DAN KABO MART</div>
 <header class="header">
-<a href="{{ url_for('home') }}" class="logo">DK <span>SHOES</span></a>
+<a href="/" class="logo" style="color:#f68b1e;text-decoration:none">DAN KABO MART</a>
 <form action="{{ url_for('shop') }}" method="GET" class="search">
 <input type="search" name="q" placeholder="Search sneakers, brands..." value="{{ search or '' }}">
 <button type="submit">🔍</button>

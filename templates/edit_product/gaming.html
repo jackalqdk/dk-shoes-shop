@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -54,7 +57,7 @@ textarea{height:70px}
 </style>
 </head>
 <body>
-<header style="background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><a href="/admin" style="color:#333;font-size:22px;font-weight:900;text-decoration:none">&#8592;</a><a href="/" style="font-size:17px;font-weight:900;letter-spacing:.5px;text-decoration:none"><span style="color:#000">DAN</span> <span style="color:#f68b1e">KABO</span> <span style="color:#2456c8">MART</span></a><a href="/admin/orders" style="font-size:20px;text-decoration:none">&#128276;</a></div><form action="/shop" method="GET" style="display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px"><input type="text" name="q" placeholder="Search products on Dan Kabo Mart..." style="border:none;outline:none;background:transparent;flex:1;font-size:13px;width:auto;padding:0"><button type="submit" style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer;width:auto">Search</button></form></header>
+<header style="background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><a href="/admin" style="color:#333;font-size:22px;font-weight:900;text-decoration:none">&#8592;</a><a href="/" style="font-size:17px;font-weight:900;letter-spacing:.5px;text-decoration:none;color:#f68b1e">DAN KABO MART</a><a href="/admin/orders" style="font-size:20px;text-decoration:none">&#128276;</a></div><form action="/shop" method="GET" style="display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px"><input type="text" name="q" placeholder="Search products on Dan Kabo Mart..." style="border:none;outline:none;background:transparent;flex:1;font-size:13px;width:auto;padding:0"><button type="submit" style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer;width:auto">Search</button></form></header>
 <div class="head"><div><b style="font-size:18px">&#127918; Gaming &amp; Sports</b><div style="font-size:11px;color:#888">Edit only products in this category</div></div><a href="/admin">← Admin</a></div>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <div class="wrap">

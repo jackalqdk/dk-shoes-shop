@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DK SHOP - Quality Products in Nigeria</title>
+<title>DAN KABO MART - Quality You Can Trust</title>
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <style>
@@ -13,7 +15,7 @@ body{background:#f1f1f2;padding-bottom:70px}
 .topbar .kabo{color:white}
 .topbar .shop{color:#0a1a3a}
 .header{background:white;padding:10px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 1px 5px rgba(0,0,0,.1)}
-.logo{font-size:20px;font-weight:900;color:#f68b1e;text-decoration:none;white-space:nowrap}
+.logo{font-size:17px;font-weight:900;color:#f68b1e;text-decoration:none;white-space:nowrap}
 .logo span{color:#000}
 .search{flex:0 1 420px;display:flex;background:#f1f1f2;border-radius:20px;overflow:hidden;margin:0 auto}
 .search input{flex:1;border:none;background:transparent;padding:9px 12px;outline:none;font-size:13px;min-width:0}
@@ -104,9 +106,9 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<div class="topbar"><span class="kabo">KABO</span> <span class="shop">SHOP</span></div>
+<div class="topbar">DAN KABO MART</div>
 <header class="header">
-<a href="/" class="logo">DK <span>SHOP</span></a>
+<a href="/" class="logo" style="color:#f68b1e;text-decoration:none">DAN KABO MART</a>
 <form class="search" action="/shop" method="GET">
 <input type="text" name="q" placeholder="Search shoes, bags, accessories...">
 <button type="submit">Search</button>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Account | Dan Kabo Mart</title>
@@ -102,7 +103,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <header class="header">
 <div class="header-top">
 <a href="javascript:history.back()">←</a>
-<a href="{{ url_for('home') }}" class="logo"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></a>
+<div class="logo">Account</div>
 <a href="{{ url_for('orders') }}" class="bell">🔔<i></i></a>
 
 </div>
@@ -189,7 +190,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 
 {% else %}
 <div class="account-box">
-<div class="logo-big"><span class="dan">DAN</span> <span class="kabo">KABO</span> <span class="mart">MART</span></div>
+<div class="logo-big" style="color:#f68b1e">DAN KABO MART</div>
 <h2>Welcome to Dan Kabo Mart</h2>
 <p>Login or create an account to see your orders, wishlist and delivery address.</p>
 <a href="{{ url_for('login') }}" class="big-btn"><b>🔐 Login</b><span>Sign in to your account</span></a>

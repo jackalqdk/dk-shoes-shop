@@ -38,11 +38,13 @@ textarea{height:70px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:7px 0 8px}
 .bottom a{flex:1;text-align:center;font-size:11px;color:#555;text-decoration:none}
 .row2{display:flex;gap:10px}.row2>div{flex:1}
+body.dark{background:#121212;color:#eee}body.dark .head,body.dark .white-box,body.dark .card,body.dark .list,body.dark .bottom{background:#1e1e1e;color:#eee}body.dark .row,body.dark .item{color:#eee;border-color:#333}body.dark input,body.dark textarea,body.dark select{background:#2a2a2a;color:#eee;border-color:#444}body.dark .lock{background:#332211}
+.chip{display:inline-block;padding:6px 10px;margin:4px 4px 0 0;border:1px solid #ddd;border-radius:20px;font-size:12px;cursor:pointer;background:#fff;color:#222}
 </style>
 </head>
 <body>
 <div class="topbar">DAN KABO MART - ADD PRODUCT</div>
-<div class="head"><div><b style="font-size:18px">Vehicles & Automobiles</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="/admin">← Admin</a></div>
+<div class="head"><div><b style="font-size:18px">Vehicles & Automobiles</b><div style="font-size:11px;color:#888">Add to its own site only</div></div><a href="#" onclick="toggleDark();return false;" style="margin-right:10px">🌙 Dark</a><a href="/admin">← Admin</a></div>
 <div class="wrap">
 
 <!-- ========== MAIN AUTO ========== -->
@@ -194,10 +196,10 @@ textarea{height:70px}
 <label>Price (N) *</label><input name="price" type="number" step="0.01" required placeholder="15000">
 <label>Old Price (N) - optional</label><input name="old_price" type="number" step="0.01" value="0">
 <label>Brand</label><input name="brand" placeholder="Brand name">
-<div class="row2"><div><label>Color</label><input name="color" placeholder="e.g. Black, Silver"></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="UK Used">UK Used</option><option value="Fairly Used">Fairly Used</option></select></div></div>
+<div class="row2"><div><label>Color</label><input name="color" id="colorBox" placeholder="Tap colour below or type"><div><span class="chip" onclick="tapColor(this)">Black</span><span class="chip" onclick="tapColor(this)">White</span><span class="chip" onclick="tapColor(this)">Silver</span><span class="chip" onclick="tapColor(this)">Grey</span><span class="chip" onclick="tapColor(this)">Blue</span><span class="chip" onclick="tapColor(this)">Red</span><span class="chip" onclick="tapColor(this)">Green</span><span class="chip" onclick="tapColor(this)">Gold</span><span class="chip" onclick="tapColor(this)">Brown</span><span class="chip" onclick="tapColor(this)">Wine</span><span class="chip" onclick="tapColor(this)">Ash</span></div></div><div><label>Condition</label><select name="condition"><option value="New">New</option><option value="UK Used">UK Used</option><option value="Fairly Used">Fairly Used</option></select></div></div>
 <div class="row2"><div><label>Stock / Quantity</label><input name="stock" type="number" min="1" value="1"></div><div><label>Fits / Model</label><input name="fits_model" placeholder="e.g. Toyota Corolla 2015 / Front"></div></div>
 
-<label>Size / Spec</label><input name="size" placeholder="e.g. Front / Set / Model">
+<label>Size / Spec</label><input name="size" placeholder="e.g. Front / Set / Model"><div class="row2"><div><label>Year</label><input id="yearBox" placeholder="e.g. 2015"></div><div><label>Transmission</label><select id="transBox"><option value="">Select</option><option>Automatic</option><option>Manual</option></select></div></div><div class="row2"><div><label>Fuel</label><select id="fuelBox"><option value="">Select</option><option>Petrol</option><option>Diesel</option><option>Electric</option></select></div><div><label>Mileage</label><input id="mileBox" placeholder="e.g. 120,000 km"></div></div><label>Material</label><input name="material" placeholder="e.g. Metal / Plastic / Leather / Rubber"><div class="row2"><div><label>Shipment Fee (N)</label><input name="shipment_fee" type="number" min="0" step="0.01" placeholder="Leave blank = Free"></div><div><label>Shipping Time</label><input name="shipping_time" placeholder="e.g. 1-2 days"></div></div><label>Flash Sale End (only if Flash)</label><input name="flash_end" type="datetime-local"><label>Full Details</label><textarea id="fullDetails" placeholder="Write full details here - it will show in Product Details"></textarea>
 <label>Main Image *</label>
 <div id="mainPreviewBox" style="display:none;margin-bottom:6px;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center">
 <img id="mainPreview" src="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:0 auto">
@@ -266,17 +268,21 @@ textarea{height:70px}
   </div>
 </div>
 
-<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a></nav>
+<nav class="bottom"><a href="/">Home</a><a href="/categories">Categories</a><a href="/cart">Cart</a><a href="/shop">Shop</a><a href="/account">Account</a></nav>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 <script>
 let lastPanel='auto';
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dkm_dark',document.body.classList.contains('dark')?'1':'0');}
+if(localStorage.getItem('dkm_dark')=='1')document.body.classList.add('dark');
+function tapColor(el){var b=document.getElementById('colorBox');var v=el.textContent;var a=b.value.split(',').map(x=>x.trim()).filter(x=>x);if(a.includes(v))a=a.filter(x=>x!=v);else a.push(v);b.value=a.join(', ');}
 let cropper=null, cropTarget='main', cropExtraRow=null;
 function showCat(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');lastPanel=id;window.scrollTo({top:0});}
 function confirmPublish(){
 var name=document.querySelector('[name="name"]').value;
 var code=document.getElementById('addCode').textContent;
 if(!name){alert('Add Product Name first');return;}
+var _d=document.querySelector('[name="description"]');[['yearBox','Year'],['transBox','Transmission'],['fuelBox','Fuel'],['mileBox','Mileage']].forEach(function(x){var v=document.getElementById(x[0]).value.trim();if(v&&!_d.value.includes(x[1]+':'))_d.value=(_d.value.trim()?_d.value.trim()+'\n\n':'')+x[1]+': '+v;});var _f=document.getElementById('fullDetails');if(_f.value.trim()&&!_d.value.includes(_f.value.trim()))_d.value=(_d.value.trim()?_d.value.trim()+'\n\n':'')+_f.value.trim();var _pr=parseFloat(document.querySelector('[name="price"]').value),_op=parseFloat(document.querySelector('[name="old_price"]').value||0);if(!_pr||_pr<=0){alert('Add correct Price');return;}if(_op&&_op<=_pr){alert('Old Price must be higher than Price, or leave 0');return;}if(!document.getElementById('mainImageInput').files.length){alert('Add Main Image first');return;}
 if(confirm('Publish this product?\n\n' + name + '\nTo: ' + code + '\n\nPress OK to Publish, Cancel to go back and edit.')){
 document.getElementById('addForm').submit();
 }

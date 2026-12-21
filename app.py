@@ -34,6 +34,15 @@ def cimg(url, width=600):
         return u.replace("/upload/", f"/upload/f_auto,q_auto,w_{width},c_limit/", 1)
     return u
 DELIVERY_FEES={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"FCT - Abuja":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000}
+@app.after_request
+def security_headers(r):
+    r.headers.setdefault("X-Content-Type-Options", "nosniff")
+    r.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    r.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    r.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    r.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+    return r
+
 @app.route("/sw.js")
 def service_worker():
     r = app.send_static_file("sw.js")
@@ -53,19 +62,20 @@ def get_delivery_fee(state_name, addr_type):
         return 0
     return DELIVERY_FEES.get(state_name, 6500)
 import os
-app.secret_key = os.environ.get("SECRET_KEY", "change-this-to-a-long-random-secret-12345")
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dk-shoes-secret-key-2024")
+app.secret_key = os.environ.get("SECRET_KEY") or uuid.uuid4().hex
+app.config["SECRET_KEY"] = app.secret_key
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 app.config["SESSION_PERMANENT"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get("COOKIE_SECURE", "1") == "1"
 # --- EMAIL FOR PASSWORD RESET ---
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME') # abdulqadirmuhammadumar420@gmail.com
 app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD') # Gmail App Password - NOT normal password!
 app.config['MAIL_DEFAULT_SENDER'] = os.environ.get('MAIL_USERNAME')
-serializer = URLSafeTimedSerializer(os.environ.get("SECRET_KEY", "dk-shoes-secret-key-2024"))
+serializer = URLSafeTimedSerializer(app.secret_key)
 
 def send_reset_email(to_email, reset_link):
     try:

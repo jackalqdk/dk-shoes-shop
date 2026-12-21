@@ -174,7 +174,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 </div>
 <div class="action-row">
 <a href="tel:{{ order.phone }}" class="act-call">📞 Call Customer</a>
-<a href="https://wa.me/{{ order.phone|replace(' ','')|replace('+','')|replace('080','23480',1) if order.phone else '' }}?text=Hello%20{{ order.customer_name|urlencode }}%2C%20this%20is%20Dan%20Kabo%20Mart%20about%20your%20Order%20%23{{ order.id }}" target="_blank" class="act-wa">💬 WhatsApp</a>
+<a href="https://wa.me/{{ ('234' + (order.phone|replace(' ','')|replace('-',''))[1:]) if order.phone and (order.phone|replace(' ','')|replace('-','')).startswith('0') else (order.phone|replace(' ','')|replace('+','')|replace('-','') if order.phone else '') }}?text=Hello%20{{ order.customer_name|urlencode }}%2C%20this%20is%20Dan%20Kabo%20Mart%20about%20your%20Order%20%23{{ order.id }}" target="_blank" class="act-wa">💬 WhatsApp</a>
 <button type="button" class="act-copy" onclick="copyAddress(this)">📋 Copy Address</button>
 </div>
 <form class="status-form" method="POST" action="/admin/orders/{{ order.id }}/status">

@@ -145,7 +145,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <a href="/admin/orders?customer={{ c.id }}" class="act-orders">🧾 View Orders</a>
 {% if c.phone %}
 <a href="tel:{{ c.phone }}" class="act-call">📞 Call</a>
-<a href="https://wa.me/{{ c.phone|replace(' ','')|replace('+','') }}?text=Hello%20{{ c.name|urlencode }}%2C%20this%20is%20Dan%20Kabo%20Mart" target="_blank" class="act-wa">💬 WhatsApp</a>
+<a href="https://wa.me/{{ ('234' + (c.phone|replace(' ','')|replace('-',''))[1:]) if c.phone and (c.phone|replace(' ','')|replace('-','')).startswith('0') else (c.phone|replace(' ','')|replace('+','')|replace('-','') if c.phone else '') }}?text=Hello%20{{ c.name|urlencode }}%2C%20this%20is%20Dan%20Kabo%20Mart" target="_blank" class="act-wa">💬 WhatsApp</a>
 {% endif %}
 <button type="button" class="act-copy" onclick="copyEmail(this)">📋 Copy Email</button>
 </div>

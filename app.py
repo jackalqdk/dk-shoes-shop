@@ -98,6 +98,7 @@ else:
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["ADMIN_EMAIL"] = os.environ.get("ADMIN_EMAIL", "").strip().lower()
 app.config["UPLOAD_FOLDER"] = os.path.join(app.root_path, "static", "images")
+app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024
 
 PAYSTACK_SECRET_KEY = os.environ.get('PAYSTACK_SECRET_KEY', '')
 PAYSTACK_PUBLIC_KEY = os.environ.get('PAYSTACK_PUBLIC_KEY', '')
@@ -235,14 +236,40 @@ def save_image(image):
     extension = image.filename.rsplit(".", 1)[1].lower()
     if extension not in ALLOWED_EXTENSIONS:
         return None
+    filename = secure_filename(f"{uuid.uuid4().hex}.{extension}")
+    try:
+        import time, hashlib
+        cfg = cloudinary.config()
+        if cfg.cloud_name and cfg.api_key and cfg.api_secret:
+            try:
+                image.stream.seek(0)
+            except Exception:
+                pass
+            timestamp = str(int(time.time()))
+            params = {"folder": "dkm-products", "public_id": filename.rsplit(".", 1)[0], "timestamp": timestamp}
+            to_sign = "&".join(f"{k}={params[k]}" for k in sorted(params)) + cfg.api_secret
+            params["signature"] = hashlib.sha1(to_sign.encode()).hexdigest()
+            params["api_key"] = cfg.api_key
+            r = requests.post(
+                f"https://api.cloudinary.com/v1_1/{cfg.cloud_name}/image/upload",
+                data=params,
+                files={"file": (filename, image.stream, image.mimetype or "application/octet-stream")},
+                timeout=30,
+            )
+            data = r.json()
+            if data.get("secure_url"):
+                return data["secure_url"]
+            print("CLOUDINARY UPLOAD FAILED:", data.get("error"))
+    except Exception as e:
+        print("CLOUDINARY UPLOAD ERROR:", e)
     try:
         image.stream.seek(0)
     except Exception:
         pass
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
-    filename = secure_filename(f"{uuid.uuid4().hex}.{extension}")
     image.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
     return "/static/images/" + filename
+
 
 def is_fetch():
     return request.headers.get("X-Requested-With") == "XMLHttpRequest" or "application/json" in (request.headers.get("Accept") or "")

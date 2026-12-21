@@ -4,9 +4,7 @@ Authlib
 python-dotenv
 SQLAlchemy
 Werkzeug
-gunicorn
 itsdangerous
 requests
-Pillow
 psycopg2-binary==2.9.9
 cloudinary==1.40.0

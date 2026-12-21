@@ -1550,11 +1550,6 @@ def google_callback():
         flash("Google sign-in failed. Please try again.")
         return redirect(url_for("login"))
 
-@app.route("/login/apple")
-def apple_login():
-    flash("Apple sign-in has not been configured yet.")
-    return redirect(url_for("login"))
-
 @app.route("/product/<int:product_id>")
 def product_detail(product_id):
     product = Product.query.get_or_404(product_id)

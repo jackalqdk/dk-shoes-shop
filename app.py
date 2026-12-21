@@ -27,6 +27,12 @@ from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 from models import db, Product, User, Order, Wishlist, Review, ProductImage
 
 app = Flask(__name__)
+@app.template_filter("cimg")
+def cimg(url, width=600):
+    u = str(url or "")
+    if "res.cloudinary.com" in u and "/upload/" in u and "/upload/f_auto" not in u:
+        return u.replace("/upload/", f"/upload/f_auto,q_auto,w_{width},c_limit/", 1)
+    return u
 DELIVERY_FEES={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"FCT - Abuja":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000}
 @app.context_processor
 def inject_cart_count():

@@ -178,7 +178,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()">
 {% set img = item.product.image %}
 {% if not img and item.product.extra_images %}{% set img = item.product.extra_images[0].image if item.product.extra_images[0].image is defined else item.product.extra_images[0] %}{% endif %}
-{% if img and (img.startswith('http') or img.startswith('/static/')) %}<img src="{{ img }}">
+{% if img and (img.startswith('http') or img.startswith('/static/')) %}<img src="{{ img|cimg(400) }}">
 {% elif img %}<img src="{{ url_for('static', filename='images/' + img) }}">{% endif %}
 </a>
 <div style="flex:1">

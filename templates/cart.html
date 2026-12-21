@@ -108,7 +108,7 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 {%- set u = (u.url if u.url is defined and u.url else u.image_url if u.image_url is defined and u.image_url else u.filename if u.filename is defined and u.filename else u.image if u.image is defined and u.image else u.path if u.path is defined and u.path else u) -%}
 {%- set u = u|string if u else '' -%}
 {%- if not u or 'ProductImage' in u -%}https://via.placeholder.com/140
-{%- elif u.startswith('http') or u.startswith('//') -%}{{u}}
+{%- elif u.startswith('http') or u.startswith('//') -%}{{u|cimg(800)}}
 {%- elif u.startswith('/static/') -%}{{u}}
 {%- elif u.startswith('static/') -%}/{{u}}
 {%- elif u.startswith('images/') -%}/static/{{u}}

@@ -104,7 +104,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <div class="hero-track" id="heroTrack">
 {% for product in products[:3] %}
 <a href="{{ url_for('product_detail', product_id=product.id) }}">
-{% if product.image and product.image.startswith('http') %}<img loading="lazy" decoding="async" src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image and product.image.startswith('/static/') %}<img loading="lazy" decoding="async" src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image %}<img loading="lazy" decoding="async" src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">{% else %}<img loading="lazy" decoding="async" src="https://via.placeholder.com/800x300?text=DAN+KABO+MART" alt="Dan Kabo Mart">{% endif %}
+{% if product.image and product.image.startswith('http') %}<img loading="lazy" decoding="async" src="{{ product.image|cimg(600) }}" alt="{{ product.name }}">{% elif product.image and product.image.startswith('/static/') %}<img loading="lazy" decoding="async" src="{{ product.image|cimg(600) }}" alt="{{ product.name }}">{% elif product.image %}<img loading="lazy" decoding="async" src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">{% else %}<img loading="lazy" decoding="async" src="https://via.placeholder.com/800x300?text=DAN+KABO+MART" alt="Dan Kabo Mart">{% endif %}
 <div class="hero-text"><span>🔥 NEW ARRIVALS</span><b>{{ product.name }}</b><span>₦{{ "{:,.0f}".format(product.price|float) }}</span><br><span class="hero-btn">Shop Now →</span></div>
 </a>
 {% endfor %}
@@ -175,9 +175,9 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <div class="slider-track">
 <a href="{{ url_for('product_detail', product_id=product.id) }}" style="display:contents;">
 {% if product.image and product.image.startswith('http') %}
-<img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+<img src="{{ product.image|cimg(600) }}" alt="{{ product.name }}" loading="lazy">
 {% elif product.image and product.image.startswith('/static/') %}
-<img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+<img src="{{ product.image|cimg(600) }}" alt="{{ product.name }}" loading="lazy">
 {% elif product.image %}
 <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" loading="lazy">
 {% else %}
@@ -186,7 +186,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 </a>
 {% if product.extra_images %}
 {% for img in product.extra_images %}
-<a href="{{ url_for('product_detail', product_id=product.id) }}" style="display:contents;">{% if img.image_url.startswith('http') %}<img src="{{ img.image_url }}" alt="{{ product.name }}" loading="lazy">{% elif img.image_url.startswith('/static/') %}<img src="{{ img.image_url }}" alt="{{ product.name }}" loading="lazy">{% else %}<img src="{{ url_for('static', filename='images/' + img.image_url) }}" alt="{{ product.name }}" loading="lazy">{% endif %}</a>
+<a href="{{ url_for('product_detail', product_id=product.id) }}" style="display:contents;">{% if img.image_url.startswith('http') %}<img src="{{ img.image_url|cimg(600) }}" alt="{{ product.name }}" loading="lazy">{% elif img.image_url.startswith('/static/') %}<img src="{{ img.image_url|cimg(600) }}" alt="{{ product.name }}" loading="lazy">{% else %}<img src="{{ url_for('static', filename='images/' + img.image_url) }}" alt="{{ product.name }}" loading="lazy">{% endif %}</a>
 {% endfor %}
 {% endif %}
 </div>

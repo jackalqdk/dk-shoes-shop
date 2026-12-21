@@ -219,9 +219,9 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <div class="img-wrap">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
 {% if item.product.image and item.product.image.startswith('http') %}
-<img src="{{ item.product.image }}" alt="{{ item.product.name }}">
+<img src="{{ item.product.image|cimg(600) }}" alt="{{ item.product.name }}">
 {% elif item.product.image and item.product.image.startswith('/static/') %}
-<img src="{{ item.product.image }}" alt="{{ item.product.name }}">
+<img src="{{ item.product.image|cimg(600) }}" alt="{{ item.product.name }}">
 {% elif item.product.image %}
 <img src="{{ url_for('static', filename='images/' + item.product.image) }}" alt="{{ item.product.name }}">
 {% else %}

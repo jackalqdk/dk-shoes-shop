@@ -966,7 +966,12 @@ def paystack_callback():
     try:
         r = requests.get(f'https://api.paystack.co/transaction/verify/{reference}', headers=headers, timeout=10)
         data = r.json()
-        if data.get('status') and data.get('data', {}).get('status') == 'success':
+        _paid = data.get('data', {}) or {}
+        _expected_kobo = int(float(session.get('cart_total') or 0) * 100)
+        if reference != session.get('paystack_ref'):
+            flash('Payment reference does not match this checkout!', 'danger')
+            return redirect(url_for('checkout'))
+        if data.get('status') and _paid.get('status') == 'success' and int(_paid.get('amount') or 0) == _expected_kobo and _paid.get('currency') == 'NGN':
             name = session.get('delivery_name', 'Customer')
             phone = session.get('delivery_phone', '')
             address = session.get('delivery_address', '')
@@ -997,6 +1002,7 @@ def paystack_callback():
             session.pop('cart_shipment', None)
             session.pop('cart_address', None)
             session.pop('cart_total', None)
+            session.pop('paystack_ref', None)
             session.modified = True
             flash(f"Payment successful! Ref: {reference}", 'success')
             return redirect(url_for("orders", open=order.id))

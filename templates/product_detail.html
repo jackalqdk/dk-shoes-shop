@@ -6,6 +6,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>{{ product.name }} | Dan Kabo Mart</title>
+<meta name="description" content="{{ (product.description or product.name)|striptags|truncate(150, True)|e }} Price: ?{{ '{:,.0f}'.format(product.price or 0) }} at DAN KABO MART, Kano.">
+<link rel="canonical" href="https://dankabomart420.pythonanywhere.com/product/{{ product.id }}">
+<meta property="og:title" content="{{ product.name|e }} | DAN KABO MART">
+<meta property="og:description" content="?{{ '{:,.0f}'.format(product.price or 0) }} - {{ (product.description or product.name)|striptags|truncate(120, True)|e }}">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://dankabomart420.pythonanywhere.com/product/{{ product.id }}">
+<meta property="og:image" content="{{ product.image if product.image and product.image.startswith('http') else 'https://dankabomart420.pythonanywhere.com/static/images/logo.png' }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
 <style>

@@ -280,7 +280,7 @@ function closeRate(){document.getElementById('rateModal').classList.remove('open
 function setStars(n){document.getElementById('rateValue').value=n;document.getElementById('rateWord').textContent=rateWords[n];var box=document.getElementById('rateStars');box.innerHTML='';for(var i=1;i<=5;i++){(function(i){var b=document.createElement('button');b.type='button';b.textContent='★';if(i<=n)b.className='on';b.onclick=function(){setStars(i);};box.appendChild(b);})(i);}}
 function setComment(t){document.getElementById('rateComment').value=t;}
 document.getElementById('rateForm').addEventListener('submit',function(e){if(document.getElementById('rateValue').value==='0'){e.preventDefault();alert('Please tap the stars first ⭐');}});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
 </body>
 </html>

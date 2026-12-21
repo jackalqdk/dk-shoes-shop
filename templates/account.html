@@ -257,7 +257,7 @@ function shareShop(){
   if(navigator.share){navigator.share({title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:link});}
   else{navigator.clipboard.writeText(link);alert('Shop link copied: '+link);}
 }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
 </body>
 </html>

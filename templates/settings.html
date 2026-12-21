@@ -226,7 +226,7 @@ function deleteAccount(){
   if(!confirm('Request delete your account? We will confirm with you on WhatsApp before deleting.'))return;
   window.location.href='https://wa.me/2349072488838?text='+encodeURIComponent('Hello Dan Kabo Mart, I want to request delete my account. My email / phone is: ');
 }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
 </body>
 </html>

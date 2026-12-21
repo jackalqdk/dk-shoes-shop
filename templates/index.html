@@ -326,7 +326,7 @@ function updateCountdown(){
   if(total>0) total--;
 }
 setInterval(updateCountdown, 1000); updateCountdown();
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/static/sw.js'); }
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }
 </script>
 </body>
 </html>

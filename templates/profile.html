@@ -319,7 +319,7 @@ if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('goo
 let box=document.getElementById('savedDeliveryFeeBox');
 if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';box.style.display='block';}
 else{let city=feeForText(saved);if(city){document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();box.style.display='block';}}})();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
 </body>
 </html>

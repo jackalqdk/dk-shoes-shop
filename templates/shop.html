@@ -324,7 +324,7 @@ document.querySelectorAll('[data-slider]').forEach(function(slider){
   track.addEventListener('touchend', function(e){ var dx = e.changedTouches[0].clientX - startX; if(dx < -30) go((idx+1)%imgs.length); if(dx > 30) go((idx-1+imgs.length)%imgs.length); }, {passive:true});
 });
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/static/sw.js');
+  navigator.serviceWorker.register('/sw.js');
 }
 </script>
 </body>

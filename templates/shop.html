@@ -104,12 +104,12 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <div class="hero-track" id="heroTrack">
 {% for product in products[:3] %}
 <a href="{{ url_for('product_detail', product_id=product.id) }}">
-{% if product.image and product.image.startswith('http') %}<img src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image and product.image.startswith('/static/') %}<img src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image %}<img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">{% else %}<img src="https://via.placeholder.com/800x300?text=DAN+KABO+MART" alt="Dan Kabo Mart">{% endif %}
+{% if product.image and product.image.startswith('http') %}<img loading="lazy" decoding="async" src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image and product.image.startswith('/static/') %}<img loading="lazy" decoding="async" src="{{ product.image }}" alt="{{ product.name }}">{% elif product.image %}<img loading="lazy" decoding="async" src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">{% else %}<img loading="lazy" decoding="async" src="https://via.placeholder.com/800x300?text=DAN+KABO+MART" alt="Dan Kabo Mart">{% endif %}
 <div class="hero-text"><span>🔥 NEW ARRIVALS</span><b>{{ product.name }}</b><span>₦{{ "{:,.0f}".format(product.price|float) }}</span><br><span class="hero-btn">Shop Now →</span></div>
 </a>
 {% endfor %}
 {% if not products %}
-<a href="/shop"><img src="https://via.placeholder.com/800x300?text=NEW+ARRIVALS+DAN+KABO+MART" alt="New Arrivals"><div class="hero-text"><span>🔥 NEW ARRIVALS</span><b>Quality Footwear</b><br><span class="hero-btn">Shop Now →</span></div></a>
+<a href="/shop"><img loading="lazy" decoding="async" src="https://via.placeholder.com/800x300?text=NEW+ARRIVALS+DAN+KABO+MART" alt="New Arrivals"><div class="hero-text"><span>🔥 NEW ARRIVALS</span><b>Quality Footwear</b><br><span class="hero-btn">Shop Now →</span></div></a>
 {% endif %}
 </div>
 <div class="hero-dots" id="heroDots"></div>
@@ -123,7 +123,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
   ('Perfumes','💐','perfumes'),('Skin Care','🧴','skin-care'),('Jewelry','💎','jewelry'),('All Products','🛍️','')
 ] %}
 <a class="cat-box" href="/shop?category={{ cat[2] }}&q={{ cat[2] if cat[2] else '' }}">
-<img src="https://via.placeholder.com/200x140?text={{ cat[0] }}" alt="{{ cat[0] }}">
+<img loading="lazy" decoding="async" src="https://via.placeholder.com/200x140?text={{ cat[0] }}" alt="{{ cat[0] }}">
 <b>{{ cat[0] }}</b><small>Shop Now ›</small>
 </a>
 {% endfor %}
@@ -181,7 +181,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 {% elif product.image %}
 <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" loading="lazy">
 {% else %}
-<img src="https://via.placeholder.com/300" alt="{{ product.name }}">
+<img loading="lazy" decoding="async" src="https://via.placeholder.com/300" alt="{{ product.name }}">
 {% endif %}
 </a>
 {% if product.extra_images %}

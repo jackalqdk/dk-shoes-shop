@@ -225,6 +225,23 @@ def health():
 def google_verify():
     return "google-site-verification: googledc57c5c4d08a9272.html"
 
+@app.route('/robots.txt')
+def robots_txt():
+    body = "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /cart\nDisallow: /checkout\nDisallow: /orders\nSitemap: https://dankabomart420.pythonanywhere.com/sitemap.xml\n"
+    return app.response_class(body, mimetype="text/plain")
+
+@app.route('/sitemap.xml')
+def sitemap_xml():
+    base = "https://dankabomart420.pythonanywhere.com"
+    urls = ["/", "/shop", "/categories", "/about", "/contact", "/privacy", "/terms"]
+    try:
+        urls += [f"/product/{p.id}" for p in Product.query.order_by(Product.id).all()]
+    except Exception:
+        pass
+    items = "".join(f"<url><loc>{base}{u}</loc></url>" for u in urls)
+    body = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>'
+    return app.response_class(body, mimetype="application/xml")
+
 def password_reset_serializer():
     return URLSafeTimedSerializer(app.config["SECRET_KEY"])
 

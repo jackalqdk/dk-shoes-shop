@@ -228,5 +228,5 @@ function deleteAccount(){
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
-</body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
 </html>

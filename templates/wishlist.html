@@ -471,5 +471,5 @@ function confirmVariant(goCart){
   p.then(function(){_vGrid={};_vSaved[_vId]={};try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}closeVariant();if(goCart){window.location.href='/cart';}else{location.reload();}}).catch(function(){alert('Could not add, try again');});
 }
 </script>
-</body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
 </html>

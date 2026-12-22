@@ -282,5 +282,5 @@ function setComment(t){document.getElementById('rateComment').value=t;}
 document.getElementById('rateForm').addEventListener('submit',function(e){if(document.getElementById('rateValue').value==='0'){e.preventDefault();alert('Please tap the stars first ⭐');}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
-</body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
 </html>

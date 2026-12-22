@@ -358,5 +358,5 @@ if(_vFromCart){syncVariantData(_vId);buildCart();}
 else{var badge=document.getElementById('cartBadge');var cur=parseInt(badge.textContent||'0',10)||0;badge.textContent=cur+t;badge.style.display='flex';}});}
 buildCart();
 </script>
-</body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
 </html>

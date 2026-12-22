@@ -198,5 +198,5 @@ if(a)a.classList.add('active');}})();</script>
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
-</body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
 </html>

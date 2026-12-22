@@ -321,5 +321,5 @@ if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';
 else{let city=feeForText(saved);if(city){document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();box.style.display='block';}}})();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
-</body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
 </html>

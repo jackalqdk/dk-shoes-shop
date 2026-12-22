@@ -567,5 +567,5 @@ document.getElementById('wishForm').addEventListener('submit',function(e){e.prev
 function shareProduct(){var u=window.location.href;if(navigator.share){navigator.share({title:PNAME+" - Dan Kabo Mart",url:u});}else{navigator.clipboard.writeText(u);alert("Link copied!");}}
 renderSingleAddr();
 </script>
-</body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
 </html>

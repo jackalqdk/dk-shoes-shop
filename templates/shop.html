@@ -351,5 +351,5 @@ inp.addEventListener('input',function(){
 document.addEventListener('click',function(e){if(!form.contains(e.target))box.style.display='none';});
 })();
 </script>
-</body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
 </html>

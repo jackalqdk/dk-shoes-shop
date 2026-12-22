@@ -520,7 +520,9 @@ def shop():
     query = Product.query
 
     if search:
-        query = query.filter(db.or_(Product.name.ilike(f"%{search}%"), Product.description.ilike(f"%{search}%")))
+        for _w in search.split():
+            _like = f"%{_w}%"
+            query = query.filter(db.or_(Product.name.ilike(_like), Product.description.ilike(_like), Product.brand.ilike(_like), Product.category.ilike(_like), Product.subcategory.ilike(_like)))
 
     if category:
         cat = category.strip()

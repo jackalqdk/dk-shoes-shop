@@ -1488,6 +1488,30 @@ def admin():
     low_stock = len([p for p in products if p.stock is not None and 0 < p.stock <= 3])
     return render_template("admin.html", products=products, orders=orders, customers=customers, sales_total=sales_total, today_sales=today_sales, today_orders=len(_today_orders), pending_count=pending_count, delivered_count=delivered_count, low_stock=low_stock)
 
+
+@app.route("/admin/duplicate/<int:product_id>", methods=["POST"])
+def admin_duplicate(product_id):
+    if not is_admin():
+        return "Access denied", 403
+    p = db.session.get(Product, product_id)
+    if not p:
+        return "Not found", 404
+    data = {}
+    for c in Product.__table__.columns:
+        if c.name not in ("id", "created_at"):
+            data[c.name] = getattr(p, c.name)
+    data["name"] = (p.name or "Product") + " Copy"
+    newp = Product(**data)
+    db.session.add(newp)
+    db.session.commit()
+    try:
+        for e in (p.extra_images or []):
+            db.session.add(ProductImage(product_id=newp.id, image_url=e.image_url))
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+    return {"ok": True, "id": newp.id, "name": newp.name}
+
 @app.route("/admin/edit/<int:product_id>", methods=["GET", "POST"])
 def edit_product(product_id):
     # Old route removed - new Edit lives in /admin/edit-products hub

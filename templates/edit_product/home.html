@@ -346,6 +346,7 @@ textarea{height:70px}
 <div id="photoBox"></div>
 <button type="button" onclick="addPhoto()" style="width:100%;padding:10px;margin-top:4px;background:#fff;color:#f68b1e;border:2px dashed #f68b1e;border-radius:8px;font-weight:800;cursor:pointer">+ Add Another Photo</button>
 <button class="btn" type="button" onclick="confirmSave()">Save Changes</button>
+<button class="btn2" type="button" onclick="duplicateProduct()">Duplicate Product</button>
 <button class="btn2" type="button" onclick="confirmSaveNext()">Save & Edit Next</button>
 <button class="btn2" type="button" onclick="showCat(currentListPanel);showEditList(currentCode,currentLabel)" style="border-color:#999;color:#555">← Back to List</button>
 </form>
@@ -567,5 +568,6 @@ if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}
 window.addEventListener('load',function(){try{var s=JSON.parse(sessionStorage.getItem('dkm_edit_home')||'null');if(!s||!s.panel)return;if(s.panel=='editlist'&&s.code){showEditList(s.code,s.label);}else if(s.panel!='edit'&&document.getElementById('panel-'+s.panel)){showCat(s.panel);}}catch(e){}});
 </script>
+<script>function duplicateProduct(){var a=document.getElementById('editForm').action;var id=a.split('/').pop().split('?')[0];if(!id||isNaN(id)){alert('Open a product first');return;}if(!confirm('Duplicate this product?'))return;fetch('/admin/duplicate/'+id,{method:'POST'}).then(function(r){return r.json()}).then(function(d){alert('Duplicated: '+d.name);location.reload();}).catch(function(){alert('Duplicate failed');});}</script>
 </body>
 </html>

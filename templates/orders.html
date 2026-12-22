@@ -61,9 +61,9 @@ body{background:#f1f1f2;margin:0;font-family:Arial,sans-serif;color:#333;padding
 .size-badge{display:inline-block;background:#111;color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:15px;margin-left:6px}
 .prod-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:center}
 .prod-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
-.rate-btn{margin-left:0;flex-shrink:0;background:#f68b1e;color:#fff;border:0;border-radius:18px;padding:7px 13px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(246,139,30,.45);animation:ratePulse 1.2s infinite}
+.rate-btn{margin-left:auto;flex-shrink:0;background:#f68b1e;color:#fff;border:0;border-radius:18px;padding:7px 13px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(246,139,30,.45);animation:ratePulse 1.2s infinite}
 @keyframes ratePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.reviewed-badge{margin-left:0;flex-shrink:0;background:#e8f5e9;color:#0a8a3a;border-radius:18px;padding:6px 11px;font-size:11px;font-weight:900;white-space:nowrap}
+.reviewed-badge{margin-left:auto;flex-shrink:0;background:#e8f5e9;color:#0a8a3a;border-radius:18px;padding:6px 11px;font-size:11px;font-weight:900;white-space:nowrap}
 .rate-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:flex-end;justify-content:center}
 .rate-modal.open{display:flex}
 .rate-box{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px;text-align:center}
@@ -182,7 +182,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 {% elif img %}<img src="{{ url_for('static', filename='images/' + img) }}">{% endif %}
 </a>
 <div style="flex:1">
-<div style="display:flex;align-items:flex-start;gap:8px">{% if cur == 3 %}{% if my_reviews.get(order.id|string + '_' + item.product.id|string) %}<span class="reviewed-badge">✓ Reviewed {{ my_reviews.get(order.id|string + '_' + item.product.id|string).rating }}★</span>{% else %}<button type="button" class="rate-btn" data-order="{{ order.id }}" data-product="{{ item.product.id }}" data-name="{{ item.product.name|e }}" onclick="openRate(event,this)">⭐ Rate</button>{% endif %}{% endif %}<a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none;color:inherit;flex:1"><div style="font-size:13px;font-weight:700">{{ item.product.name }} ›</div></a></div>
+<div style="display:flex;align-items:flex-start;gap:8px"><a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none;color:inherit;flex:1"><div style="font-size:13px;font-weight:700">{{ item.product.name }} ›</div></a>{% if cur == 3 %}{% if my_reviews.get(order.id|string + '_' + item.product.id|string) %}<span class="reviewed-badge">✓ Reviewed {{ my_reviews.get(order.id|string + '_' + item.product.id|string).rating }}★</span>{% else %}<button type="button" class="rate-btn" data-order="{{ order.id }}" data-product="{{ item.product.id }}" data-name="{{ item.product.name|e }}" onclick="openRate(event,this)">⭐ Rate</button>{% endif %}{% endif %}</div>
 <div style="font-size:11px;color:#888;margin:3px 0">{{ item.product.description or '' }}</div>
 <div style="font-size:12px">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b>₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}{% if item.color %} <span class="size-badge">Color: {{ item.color }}</span>{% endif %}</div>
 <div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
@@ -213,7 +213,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <p id="rateName" style="font-size:13px;color:#888;margin:6px 0"></p>
 <form id="rateForm" method="POST">
 <input type="hidden" name="rating" id="rateValue" value="0">
-<div class="rate-stars" id="rateStars"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="rate-stars" id="rateStars"></div><button type="submit" class="rate-submit" style="width:auto;flex-shrink:0;padding:10px 16px;margin:0">Post ?</button></div>
 <p id="rateWord" style="font-size:12px;font-weight:800;color:#f68b1e;margin:2px">Tap the stars</p>
 <div>
 <button type="button" class="rate-chip" onclick="setComment('Very good quality 👍')">Very good quality 👍</button>

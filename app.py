@@ -482,6 +482,19 @@ def home():
         wishlist_ids = {w.product_id for w in Wishlist.query.filter_by(user_id=session["user_id"]).all()}
     return render_template("index.html", products=products, wishlist_ids=wishlist_ids)
 
+
+@app.route("/api/search-suggest")
+def search_suggest():
+    q = request.args.get("q", "").strip()
+    if len(q) < 2:
+        return jsonify([])
+    like = "%" + q + "%"
+    items = Product.query.filter(
+        db.or_(Product.name.ilike(like), Product.brand.ilike(like),
+               Product.category.ilike(like), Product.subcategory.ilike(like))
+    ).order_by(Product.id.desc()).limit(8).all()
+    return jsonify([{"id": p.id, "name": p.name, "price": p.price, "image": p.image or ""} for p in items])
+
 @app.route("/shop")
 def shop():
     search = request.args.get("q", "").strip()

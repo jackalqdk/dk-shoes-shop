@@ -328,5 +328,29 @@ function updateCountdown(){
 setInterval(updateCountdown, 1000); updateCountdown();
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }
 </script>
+<script>
+(function(){
+var inp=document.querySelector('form.search input[name="q"]');if(!inp)return;
+var box=document.createElement('div');
+box.style.cssText='position:absolute;left:0;right:0;top:100%;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:999;overflow:hidden;display:none';
+var form=inp.closest('form');form.style.position='relative';form.appendChild(box);
+var t;
+inp.addEventListener('input',function(){
+ clearTimeout(t);var q=inp.value.trim();
+ if(q.length<2){box.style.display='none';return;}
+ t=setTimeout(function(){
+  fetch('/api/search-suggest?q='+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(items){
+   if(!items.length){box.innerHTML='<div style="padding:12px;font-size:13px;color:#888">No product found</div>';box.style.display='block';return;}
+   box.innerHTML=items.map(function(p){
+    var img=p.image?'<img src="'+p.image+'" style="width:38px;height:38px;object-fit:cover;border-radius:6px">':'';
+    return '<a href="/product/'+p.id+'" style="display:flex;gap:10px;align-items:center;padding:9px 12px;text-decoration:none;color:#222;border-bottom:1px solid #f2f2f2">'+img+'<span style="flex:1;font-size:13px;font-weight:700">'+p.name+'</span><b style="color:#f68b1e;font-size:12px">NGN '+Number(p.price||0).toLocaleString()+'</b></a>';
+   }).join('');
+   box.style.display='block';
+  }).catch(function(){box.style.display='none';});
+ },250);
+});
+document.addEventListener('click',function(e){if(!form.contains(e.target))box.style.display='none';});
+})();
+</script>
 </body>
 </html>

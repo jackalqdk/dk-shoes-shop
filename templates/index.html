@@ -355,5 +355,16 @@ inp.addEventListener('input',function(){
 document.addEventListener('click',function(e){if(!form.contains(e.target))box.style.display='none';});
 })();
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><div id="installBanner" style="display:none;position:fixed;left:10px;right:10px;bottom:76px;z-index:999;background:#fff;border:1px solid #eee;box-shadow:0 4px 20px rgba(0,0,0,.18);border-radius:14px;padding:12px;align-items:center;gap:10px"><img src="/static/images/icon-192.png" style="width:44px;height:44px;border-radius:10px"><div style="flex:1;font-size:13px"><b>Install DAN KABO MART</b><br><span id="installText" style="color:#666">Fast shopping, like an app</span></div><button id="installBtn" style="background:#f68b1e;color:#fff;border:0;padding:10px 14px;border-radius:9px;font-weight:800">Install</button><button id="installClose" style="background:none;border:0;font-size:18px;color:#999">x</button></div>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
+(function(){var deferred=null,box=document.getElementById('installBanner');
+if(localStorage.getItem('dkm_install_hide') && Date.now()-+localStorage.getItem('dkm_install_hide')<7*864e5)return;
+if(window.matchMedia('(display-mode: standalone)').matches)return;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;box.style.display='flex';});
+if(/iphone|ipad/i.test(navigator.userAgent)){document.getElementById('installText').textContent='Tap Share, then Add to Home Screen';document.getElementById('installBtn').style.display='none';box.style.display='flex';}
+document.getElementById('installBtn').onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){box.style.display='none';});}};
+document.getElementById('installClose').onclick=function(){box.style.display='none';localStorage.setItem('dkm_install_hide',Date.now());};
+})();
+</script></body>
 </html>

@@ -108,6 +108,14 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <a href="/admin/edit-products" class="btn-manage">✏️<br>Edit Products</a>
 </div>
 
+<button type="button" onclick="copyAllPhones(this)" style="width:100%;background:#25d366;color:white;border:0;padding:13px;border-radius:10px;font-weight:800;font-size:14px;margin:10px 0;cursor:pointer">?? Copy All Customer Numbers (for WhatsApp Broadcast)</button>
+<script>
+function copyAllPhones(btn){
+ var nums=[...document.querySelectorAll('.cust')].map(e=>e.dataset.phone.trim()).filter(Boolean);
+ if(!nums.length){alert('No customer phone number yet');return;}
+ navigator.clipboard.writeText(nums.join('\n')).then(()=>{btn.textContent='? Copied '+nums.length+' numbers! Paste in WhatsApp Broadcast';setTimeout(()=>btn.textContent='?? Copy All Customer Numbers (for WhatsApp Broadcast)',3000);});
+}
+</script>
 <div class="filter-box">
 <input type="text" id="searchBox" placeholder="🔍 Search name / email / phone / address...">
 <select id="sortBox">
@@ -120,7 +128,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 
 <div id="custList">
 {% for c in customers %}
-<div class="cust" data-search="{{ (c.name ~ ' ' ~ c.email ~ ' ' ~ (c.phone or '') ~ ' ' ~ (c.address or ''))|lower }}" data-name="{{ c.name|lower }}" data-orders="{{ c.orders_count|default(0) }}" data-spent="{{ c.total_spent|default(0) }}" data-joined="{{ c.created_at.timestamp() if c.created_at and c.created_at.timestamp is defined else 0 }}">
+<div class="cust" data-phone="{{ c.phone or '' }}" data-search="{{ (c.name ~ ' ' ~ c.email ~ ' ' ~ (c.phone or '') ~ ' ' ~ (c.address or ''))|lower }}" data-name="{{ c.name|lower }}" data-orders="{{ c.orders_count|default(0) }}" data-spent="{{ c.total_spent|default(0) }}" data-joined="{{ c.created_at.timestamp() if c.created_at and c.created_at.timestamp is defined else 0 }}">
 <div class="cust-top">
 <div class="avatar">
 {% if c.profile_pic %}

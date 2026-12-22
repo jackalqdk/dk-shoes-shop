@@ -203,6 +203,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <span class="price">₦{{ "{:,.0f}".format(product.price|float) }}</span>
 {% if product.old_price %}<span class="old-price">₦{{ "{:,.0f}".format(product.old_price|float) }}</span>{% endif %}
 </div>
+{% if product.stock is not none and product.stock != '' and product.stock|int > 0 and product.stock|int <= 5 %}<div style="color:#e63946;font-size:11px;font-weight:800;margin-top:3px">Only {{ product.stock }} left</div>{% endif %}
 <div class="btn-row">
 <button type="button" class="add-btn" data-add-url="{{ url_for('add_to_cart', product_id=product.id) }}" onclick="addToCart(this)">Add to Cart</button>
 {% if product.id in wishlist_ids %}

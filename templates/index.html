@@ -191,6 +191,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
 <div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
+{% if p.stock is not none and p.stock != '' and p.stock|int > 0 and p.stock|int <= 5 %}<div style="color:#e63946;font-size:11px;font-weight:800">Only {{ p.stock }} left</div>{% endif %}
 </a>
 <div class="card-btns">
 <a href="{{ url_for('add_to_cart', product_id=p.id) }}" class="add-btn">Add to Cart</a>
@@ -211,6 +212,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
 <div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
+{% if p.stock is not none and p.stock != '' and p.stock|int > 0 and p.stock|int <= 5 %}<div style="color:#e63946;font-size:11px;font-weight:800">Only {{ p.stock }} left</div>{% endif %}
 </a>
 <div class="card-btns"><a href="{{ url_for('add_to_cart', product_id=p.id) }}" class="add-btn">Add to Cart</a>{% if p.id in wishlist_ids %}<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn" style="color:#f68b1e;">🧡</button></form>{% else %}<form method="POST" action="{{ url_for('add_to_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn">🤍</button></form>{% endif %}</div>
 </div>
@@ -228,6 +230,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
 <div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
+{% if p.stock is not none and p.stock != '' and p.stock|int > 0 and p.stock|int <= 5 %}<div style="color:#e63946;font-size:11px;font-weight:800">Only {{ p.stock }} left</div>{% endif %}
 </a>
 <div class="card-btns"><a href="{{ url_for('add_to_cart', product_id=p.id) }}" class="add-btn">Add to Cart</a>{% if p.id in wishlist_ids %}<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn" style="color:#f68b1e;">🧡</button></form>{% else %}<form method="POST" action="{{ url_for('add_to_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn">🤍</button></form>{% endif %}</div>
 </div>

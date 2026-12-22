@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search | DAN KABO MART</title><meta name="theme-color" content="#f68b1e">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f1f2;color:#222}
+.top{background:#fff;padding:10px;display:flex;gap:8px;align-items:center;position:sticky;top:0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.back{font-size:22px;text-decoration:none;color:#222;font-weight:900;padding:2px 6px}
+form{flex:1;display:flex;background:#f1f1f2;border-radius:20px;padding:9px 12px;gap:8px;align-items:center}
+form input{flex:1;border:0;outline:0;background:transparent;font-size:14px;min-width:0}
+form button{border:0;background:none;color:#f68b1e;font-weight:800;cursor:pointer}
+.wrap{max-width:700px;margin:auto;padding:12px 10px 40px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+h2{font-size:15px}.clear{border:0;background:none;color:#e63946;font-weight:800;font-size:12px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#f6f6f6;border:1px solid #eee;border-radius:999px;padding:8px 12px;font-size:13px;text-decoration:none;color:#333;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid #f2f2f2;text-decoration:none;color:#222;cursor:pointer}
+.row img{width:42px;height:42px;object-fit:cover;border-radius:7px;background:#eee}
+.row span{flex:1;font-size:13px;font-weight:700}.row b{color:#f68b1e;font-size:12px}
+.mut{color:#999;font-size:13px}
+body.dark{background:#111;color:#fff}body.dark .top,body.dark .card{background:#1c1c1c;color:#fff}
+body.dark form{background:#2a2a2a}body.dark form input{color:#fff}
+body.dark .chip{background:#2a2a2a;color:#fff;border-color:#333}body.dark .row{color:#fff;border-color:#2a2a2a}
+</style></head><body>
+<script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark');</script>
+<div class="top"><a class="back" href="javascript:history.back()">&#8592;</a>
+<form id="sf" action="/shop" method="GET"><span>&#128269;</span>
+<input id="q" name="q" type="search" placeholder="Search on DAN KABO MART" autocomplete="off" autofocus>
+<button type="submit">Search</button></form></div>
+<div class="wrap">
+<div class="card" id="sugCard" style="display:none"><div class="head"><h2>Suggestions</h2></div><div id="sug"></div></div>
+<div class="card"><div class="head"><h2>&#128339; Search History</h2><button class="clear" id="clearBtn" type="button">Clear</button></div><div id="hist"></div></div>
+<div class="card"><div class="head"><h2>&#128293; Popular Searches</h2></div><div class="chips" id="pop"></div></div>
+<div class="card"><div class="head"><h2>Browse Categories</h2></div><div class="chips">
+<a class="chip" href="/categories">Fashion &amp; Beauty</a><a class="chip" href="/categories">Mobiles</a>
+<a class="chip" href="/categories">Gaming</a><a class="chip" href="/categories">Electronics</a>
+<a class="chip" href="/categories">Home &amp; Kitchen</a><a class="chip" href="/shop">All Products</a>
+</div></div></div>
+<script>
+var KEY='dkm_search_history';
+function hist(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(q){q=(q||'').trim();if(!q)return;var h=hist().filter(function(x){return x.toLowerCase()!=q.toLowerCase()});h.unshift(q);localStorage.setItem(KEY,JSON.stringify(h.slice(0,10)));}
+function go(q){save(q);location.href='/shop?q='+encodeURIComponent(q);}
+function drawHist(){var h=hist(),box=document.getElementById('hist');
+if(!h.length){box.innerHTML='<p class="mut">No search history yet</p>';return;}
+box.innerHTML=h.map(function(q){return '<div class="row" data-q="'+q+'"><span>&#128339; '+q+'</span><b>&#8599;</b></div>'}).join('');
+box.querySelectorAll('.row').forEach(function(r){r.onclick=function(){go(r.dataset.q)}});}
+document.getElementById('clearBtn').onclick=function(){localStorage.removeItem(KEY);drawHist();};
+var pops=['Sandals','Sneakers','Slippers','Boots','Caps','Smart Watch','Shirt','Suit','Yadi','Canvas Shoes'];
+document.getElementById('pop').innerHTML=pops.map(function(q){return '<span class="chip" data-q="'+q+'">'+q+'</span>'}).join('');
+document.querySelectorAll('#pop .chip').forEach(function(c){c.onclick=function(){go(c.dataset.q)}});
+document.getElementById('sf').addEventListener('submit',function(){save(document.getElementById('q').value);});
+var inp=document.getElementById('q'),t;
+inp.addEventListener('input',function(){clearTimeout(t);var q=inp.value.trim(),card=document.getElementById('sugCard'),box=document.getElementById('sug');
+if(q.length<2){card.style.display='none';return;}
+t=setTimeout(function(){fetch('/api/search-suggest?q='+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(items){
+card.style.display='block';
+box.innerHTML='<div class="row" id="allRow"><span>&#128269; Search for '+q+'</span><b>&#8599;</b></div>'+(items.length?items.map(function(p){
+return '<a class="row" href="/product/'+p.id+'"><img src="'+(p.image||'')+'"><span>'+p.name+'</span><b>NGN '+Number(p.price||0).toLocaleString()+'</b></a>';}).join(''):'<p class="mut">No product found</p>');
+document.getElementById('allRow').onclick=function(){go(q)};
+}).catch(function(){card.style.display='none';});},250);});
+drawHist();
+</script></body></html>

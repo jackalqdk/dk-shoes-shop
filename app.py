@@ -483,6 +483,11 @@ def home():
     return render_template("index.html", products=products, wishlist_ids=wishlist_ids)
 
 
+
+@app.route('/search')
+def search_page():
+    return render_template('search.html')
+
 @app.route("/api/search-suggest")
 def search_suggest():
     q = request.args.get("q", "").strip()

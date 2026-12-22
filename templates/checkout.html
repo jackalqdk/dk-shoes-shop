@@ -190,7 +190,7 @@ var a=dObj(r[0]),b=dObj(r[1]),dates;
 if(r[0]===r[1])dates=dateOf(r[1]);
 else if(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear())dates=a.getDate()+' - '+b.getDate()+' '+b.toLocaleDateString('en-GB',{month:'short',year:'numeric'});
 else dates=dateOf(r[0])+' - '+dateOf(r[1]);
-return days+'<br>'+dates;}
+return days+'<br><b style="color:green">Get it '+dates+'</b>';}
 var GROUPS={},ORDER=[];
 document.querySelectorAll('#variantData .v-row').forEach(function(el){var d=el.dataset,id=d.id;
 if(!GROUPS[id]){GROUPS[id]={id:+id,name:d.name,desc:d.desc,img:d.img,price:+d.price,stock:d.stock,fee:+d.fee,feePosted:d.feePosted==='1',timeText:d.timeText,timeDays:+d.timeDays,variants:[]};ORDER.push(id);}

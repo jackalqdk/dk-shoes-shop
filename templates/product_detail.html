@@ -402,7 +402,7 @@ function fmtNow(){var d=new Date();var days=["Sun","Mon","Tue","Wed","Thu","Fri"
 function ord(n){if(n>3&&n<21)return n+"th";switch(n%10){case 1:return n+"st";case 2:return n+"nd";case 3:return n+"rd";default:return n+"th";}}
 function fmtDateAdd(days){var d=new Date();d.setDate(d.getDate()+days);var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return ord(d.getDate())+" "+months[d.getMonth()]+" "+d.getFullYear();}
 function parseShipRange(){var m=(SHIP_TIME||"").match(/(\d+)\s*-\s*(\d+)/);if(m)return [parseInt(m[1],10),parseInt(m[2],10)];var s=(SHIP_TIME||"").match(/(\d+)/);if(s)return [parseInt(s[1],10),parseInt(s[1],10)];return null;}
-function shipRangeText(){var r=parseShipRange();if(!r)return SHIP_TIME||"—";return r[0]+" - "+r[1]+" days ("+fmtDateAdd(r[0])+" - "+fmtDateAdd(r[1])+")";}
+function shipRangeText(){var r=parseShipRange();if(!r)return SHIP_TIME||"—";return r[0]+" - "+r[1]+" days (Get it "+fmtDateAdd(r[0])+" - "+fmtDateAdd(r[1])+")";}
 function money(n){return '₦'+Number(n||0).toLocaleString();}
 function feeText(f){ if(f===null||f===undefined) return ""; if(f>0) return money(f); return "Free"; }
 function totals(){var prod=PRICE*Math.max(1,_vTotal());var del=(_curDeliveryFee===null?0:_curDeliveryFee);var grand=prod+SHIP_FEE+del;return {prod:prod,ship:SHIP_FEE,del:_curDeliveryFee,grand:grand};}

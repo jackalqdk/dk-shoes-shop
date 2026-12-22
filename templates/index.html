@@ -128,7 +128,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <b style="font-size:14px;">Notifications</b>
 <p>🔥 New Arrivals - Up to 30% OFF!</p>
 <p>📦 Your order is on the way!</p>
-<p>💰 Flash Sales ends in 2 hours!</p>
+<p>💰 Flash Sales ends tonight 12am! ??</p>
 <p style="border:none;text-align:center;"><a href="/orders" style="color:#f68b1e;font-weight:700;text-decoration:none;">View All Orders →</a></p>
 </div>
 <div class="menu-box" id="menuBox">
@@ -181,7 +181,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 </div>
 </div>
 <div class="section" style="background:#fff;">
-<div class="section-head"><h2>⚡ Flash Sales <span id="countdown" class="countdown">24h : 57m : 07s</span></h2><a href="/shop">See All →</a></div>
+<div class="section-head"><h2>⚡ Flash Sales <span id="countdown" class="countdown">--h : --m : --s</span></h2><a href="/shop">See All →</a></div>
 <div class="grid2">
 {% for p in products[:8] %}
 <div class="card">
@@ -321,7 +321,7 @@ let catSlider = document.getElementById('catSlider');
 if(catSlider){
   setInterval(()=>{ if(catSlider.scrollLeft + catSlider.clientWidth >= catSlider.scrollWidth - 5){ catSlider.scrollTo({left:0, behavior:'smooth'}); } else { catSlider.scrollBy({left:130, behavior:'smooth'}); } }, 3000);
 }
-let total = 2*3600 + 57*60 + 7;
+let _end=new Date(); _end.setHours(24,0,0,0); let total=Math.max(0,Math.floor((_end-new Date())/1000));
 function updateCountdown(){
   let h = Math.floor(total/3600); let m = Math.floor((total%3600)/60); let s = total%60;
   let el = document.getElementById('countdown');

@@ -1017,6 +1017,11 @@ def checkout():
         session['delivery_addr_type'] = delivery_type
         session['delivery_address_choice'] = address
         session['payment_method'] = "paystack"
+        _coupon = (request.form.get('coupon_code') or '').strip().upper()
+        _discount = int(round(total * 0.10)) if _coupon == 'DKM10' else 0
+        grand_total = max(0, grand_total - _discount)
+        session['coupon_code'] = _coupon if _discount else ''
+        session['coupon_discount'] = _discount
         session['cart_total'] = grand_total
         session['shipment_total'] = shipment_total
         # DIRECT TO PAYSTACK - NO payment.html

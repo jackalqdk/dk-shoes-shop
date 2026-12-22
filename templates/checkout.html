@@ -107,6 +107,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 <div class="summary-row"><span><b>Delivery:</b></span><span id="sumDelivery" style="text-align:right"></span></div>
 <div class="summary-row"><span><b>Shipment:</b></span><span id="sumShip" style="text-align:right"></span></div>
 <div class="summary-row"><span><b>Time:</b></span><span id="sumTime" style="text-align:right"></span></div>
+<div style="display:flex;gap:8px;margin:10px 0 4px"><input id="couponCode" name="coupon_code" placeholder="Coupon code e.g. DKM10" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:13px;text-transform:uppercase"><button type="button" onclick="applyCoupon()" style="background:#f68b1e;color:#fff;border:0;padding:0 16px;border-radius:8px;font-weight:700">Apply</button></div><div id="couponMsg" style="font-size:12px;margin-bottom:6px"></div><div class="summary-row" id="couponRow" style="display:none;color:green"><span><b>Coupon DKM10</b></span><span id="sumCoupon"></span></div>
 <div class="summary-row total"><span>Subtotal</span><span id="sumGrand">₦0</span></div>
 </div>
 
@@ -229,7 +230,8 @@ var fees={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"
 var addrEl=document.getElementById('addrType'),addr=addrEl.value,addrText=addrEl.dataset.address||'',deliveryFee=0,deliveryKnown=false;
 if(addr==='owner'){var clean=addrText.toLowerCase().replace(/nigeria/g,'');
 Object.keys(fees).forEach(function(s){if(!deliveryKnown&&clean.indexOf(s.toLowerCase())>-1){deliveryFee=fees[s];deliveryKnown=true;}});}
-var grand=total+feeTotal+deliveryFee;
+var grand0=total+feeTotal+deliveryFee,grand=grand0;
+function applyCoupon(){var c=document.getElementById('couponCode').value.trim().toUpperCase(),d=c==='DKM10'?Math.round(total*0.10):0;grand=grand0-d;document.getElementById('couponRow').style.display=d?'flex':'none';document.getElementById('sumCoupon').textContent='-'+fmt(d);document.getElementById('sumGrand').textContent=fmt(grand);var b=document.getElementById('confirmBtn');if(!hasOOS)b.textContent='Confirm - '+fmt(grand);var m=document.getElementById('couponMsg');m.textContent=d?'Coupon applied: 10% off products':(c?'Invalid coupon code':'');m.style.color=d?'green':'red';}
 document.getElementById('prodCount').textContent=qty;
 document.getElementById('sumProducts').textContent=fmt(total);
 document.getElementById('sumDelivery').innerHTML=addr!=='owner'?'<span class="free">Free</span>':(deliveryKnown?fmt(deliveryFee):'');

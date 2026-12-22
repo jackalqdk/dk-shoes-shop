@@ -695,7 +695,7 @@ def shop():
         except:
             pass
 
-    if not category and not subcategory and not search:
+    if not category and not subcategory and not search and 'sort' not in request.args:
         query = query.order_by(db.func.random())
     elif sort == "high":
         query = query.order_by(Product.price.desc())

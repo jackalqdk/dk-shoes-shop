@@ -567,15 +567,8 @@ document.getElementById('wishForm').addEventListener('submit',function(e){e.prev
 async function shareProduct(){
   var descEl=document.querySelector('.desc');var desc=descEl?descEl.textContent.trim():'';
   var sizes=[],colors=[];Object.keys(_vGrid).forEach(function(k){var q=k.split('||');if(q[0]&&colors.indexOf(q[0])<0)colors.push(q[0]);if(q[1]&&sizes.indexOf(q[1])<0)sizes.push(q[1]);});
-  var txt=PNAME+"
-Price: "+money(PRICE)+(PBRAND?"
-Brand: "+PBRAND:"")+(desc?"
-Details: "+desc:"")+(colors.length?"
-Colours: "+colors.join(', '):"")+(sizes.length?"
-Sizes: "+sizes.join(', '):"")+"
-Selected: "+selectedLines().join(' | ')+"
-Buy here: "+window.location.href+"
-DAN KABO MART - Quality You Can Trust";
+  var _nl=String.fromCharCode(10);
+  var txt=[PNAME,"Price: "+money(PRICE),PBRAND?"Brand: "+PBRAND:"",desc?"Details: "+desc:"",colors.length?"Colours: "+colors.join(', '):"",sizes.length?"Sizes: "+sizes.join(', '):"","Selected: "+selectedLines().join(' | '),"Buy here: "+window.location.href,"DAN KABO MART - Quality You Can Trust"].filter(Boolean).join(_nl);
   if(!confirm("Share this product with its real image, price, details, size and colour?"))return;
   try{
     var imgUrl=slides[cur]||PIMG;

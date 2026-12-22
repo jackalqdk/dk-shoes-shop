@@ -1796,6 +1796,17 @@ with app.app_context():
         pass
 
 # ===== ADMIN - CUSTOMERS LIST =====
+
+@app.route('/track', methods=['GET','POST'])
+def track_order():
+    phone=(request.values.get('phone') or '').strip()
+    orders=[]
+    if phone:
+        digits=''.join(ch for ch in phone if ch.isdigit())[-10:]
+        if len(digits)>=7:
+            orders=[o for o in Order.query.order_by(Order.id.desc()).all() if ''.join(ch for ch in str(getattr(o,'phone','') or '') if ch.isdigit()).endswith(digits)]
+    return render_template('track.html', phone=phone, orders=orders)
+
 @app.route('/admin/customers')
 def admin_customers():
     if not is_admin():

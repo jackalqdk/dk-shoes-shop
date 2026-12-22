@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Track Order | DAN KABO MART</title></head>
+<body style="font-family:Arial;margin:0;background:#f5f5f5;padding:14px">
+<a href="/" style="text-decoration:none;color:#333;font-size:22px">?</a>
+<h2 style="text-align:center">?? Track Your Order</h2>
+<p style="text-align:center;color:#777;font-size:13px">Enter the phone number you used to order</p>
+<form method="POST" style="display:flex;gap:8px;max-width:500px;margin:14px auto">
+<input name="phone" value="{{ phone }}" inputmode="tel" placeholder="e.g. 0907 248 8838" style="flex:1;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px">
+<button style="background:#f68b1e;color:white;border:0;padding:0 20px;border-radius:10px;font-weight:800">Track</button>
+</form>
+<div style="max-width:500px;margin:auto">
+{% if phone and not orders %}<div style="background:white;padding:20px;border-radius:10px;text-align:center">? No order found for this number.<br><small>Check the number and try again.</small></div>{% endif %}
+{% for o in orders %}
+<div style="background:white;padding:14px;border-radius:10px;margin:10px 0">
+<div style="display:flex;justify-content:space-between"><b>Order #{{ o.id }}</b><b style="color:#f68b1e">?{{ "{:,.0f}".format(o.total or 0) }}</b></div>
+<div style="margin:10px 0;font-size:14px">
+{% set st=(o.status or 'Pending')|lower %}
+?? Pending {% if 'process' in st or 'ship' in st or 'deliver' in st or 'pick' in st %}? ? Processing{% endif %}
+{% if 'ship' in st or 'deliver' in st %}? ?? Shipped{% endif %}
+{% if 'deliver' in st %}? ? Delivered{% endif %}
+{% if 'pick' in st %}? ?? Ready to Pickup{% endif %}
+{% if 'cancel' in st %}? Cancelled{% endif %}
+</div>
+<div style="background:#fff3e6;color:#b35c00;padding:8px;border-radius:8px;font-weight:800;text-align:center">{{ o.status or 'Pending' }}</div>
+{% if o.created_at %}<small style="color:#888">?? {{ o.created_at.strftime('%d %b %Y, %I:%M %p') if o.created_at.strftime is defined else o.created_at }}</small>{% endif %}
+</div>
+{% endfor %}
+<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%2C%20I%20want%20to%20track%20my%20order" style="display:block;background:#25d366;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:800;margin:14px 0">?? Ask on WhatsApp</a>
+</div></body></html>

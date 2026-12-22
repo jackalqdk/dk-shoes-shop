@@ -187,6 +187,14 @@ with app.app_context():
     except Exception:
         db.session.rollback()
 
+with app.app_context():
+    try:
+        from sqlalchemy import text as _t2
+        db.session.execute(_t2("ALTER TABLE wishlist ADD COLUMN saved_price FLOAT"))
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
 def current_user():
     user_id = session.get("user_id")
     if not user_id:
@@ -448,7 +456,7 @@ def add_to_wishlist(product_id):
         return redirect(url_for("shop"))
     exists = Wishlist.query.filter_by(user_id=user.id, product_id=product_id).first()
     if not exists:
-        db.session.add(Wishlist(user_id=user.id, product_id=product_id))
+        db.session.add(Wishlist(user_id=user.id, product_id=product_id, saved_price=product.price))
         db.session.commit()
         added = True
     else:

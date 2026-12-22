@@ -58,6 +58,7 @@ class Wishlist(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
     product_id = db.Column(db.Integer, db.ForeignKey("product.id"), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    saved_price = db.Column(db.Float, nullable=True)
 
     user = db.relationship('User', backref='wishlist_items')
     product = db.relationship('Product')

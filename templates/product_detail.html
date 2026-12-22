@@ -564,7 +564,32 @@ function addSelected(){
   p.then(function(){_vGrid={};_vSaved[PID]={};try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}_vBuildTable();_vRefresh();var vb=document.getElementById('viewCartBtn');if(vb)vb.style.display='block';var ab=document.getElementById('addCartBtn');if(ab)ab.textContent='Add More';updateDelivery();}).catch(function(){alert('Could not add, try again');});
 }
 document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';var hw=document.querySelector('.head-wish');if(hw){hw.classList.toggle('on',on);hw.textContent=on?'♥':'♡';}});});
-function shareProduct(){var u=window.location.href;if(navigator.share){navigator.share({title:PNAME+" - Dan Kabo Mart",url:u});}else{navigator.clipboard.writeText(u);alert("Link copied!");}}
+async function shareProduct(){
+  var descEl=document.querySelector('.desc');var desc=descEl?descEl.textContent.trim():'';
+  var sizes=[],colors=[];Object.keys(_vGrid).forEach(function(k){var q=k.split('||');if(q[0]&&colors.indexOf(q[0])<0)colors.push(q[0]);if(q[1]&&sizes.indexOf(q[1])<0)sizes.push(q[1]);});
+  var txt=PNAME+"
+Price: "+money(PRICE)+(PBRAND?"
+Brand: "+PBRAND:"")+(desc?"
+Details: "+desc:"")+(colors.length?"
+Colours: "+colors.join(', '):"")+(sizes.length?"
+Sizes: "+sizes.join(', '):"")+"
+Selected: "+selectedLines().join(' | ')+"
+Buy here: "+window.location.href+"
+DAN KABO MART - Quality You Can Trust";
+  if(!confirm("Share this product with its real image, price, details, size and colour?"))return;
+  try{
+    var imgUrl=slides[cur]||PIMG;
+    var res=await fetch(imgUrl);var blob=await res.blob();
+    var ext=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+    var file=new File([blob],PNAME.replace(/[^a-z0-9]+/gi,'-')+'.'+ext,{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:PNAME,text:txt,files:[file]});return;}
+    throw new Error('no file share');
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    if(navigator.share){navigator.share({title:PNAME,text:txt,url:window.location.href});}
+    else{navigator.clipboard.writeText(txt);alert("Product details copied! Paste it anywhere.");}
+  }
+}
 renderSingleAddr();
 </script>
 <script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>

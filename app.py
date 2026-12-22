@@ -182,6 +182,7 @@ with app.app_context():
     try:
         from sqlalchemy import text as _t
         db.session.execute(_t("ALTER TABLE reviews ADD COLUMN order_id INTEGER"))
+        db.session.execute(_t('ALTER TABLE "order" ADD COLUMN created_at TIMESTAMP'))
         db.session.commit()
     except Exception:
         db.session.rollback()
@@ -1474,7 +1475,18 @@ def admin():
         return redirect(url_for("admin"))
 
     products = Product.query.order_by(Product.id.desc()).all()
-    return render_template("admin.html", products=products)
+    orders = Order.query.order_by(Order.id.desc()).all()
+    customers = User.query.all()
+    from datetime import datetime as _dt
+    _today = (_dt.utcnow() + timedelta(hours=1)).date()
+    _live = [o for o in orders if (o.status or "").lower() != "cancelled"]
+    sales_total = sum(o.total or 0 for o in _live)
+    _today_orders = [o for o in _live if o.created_at and (o.created_at + timedelta(hours=1)).date() == _today]
+    today_sales = sum(o.total or 0 for o in _today_orders)
+    pending_count = len([o for o in orders if (o.status or "").lower() == "pending"])
+    delivered_count = len([o for o in orders if (o.status or "").lower() in ("delivered","picked up","picked-up")])
+    low_stock = len([p for p in products if p.stock is not None and 0 < p.stock <= 3])
+    return render_template("admin.html", products=products, orders=orders, customers=customers, sales_total=sales_total, today_sales=today_sales, today_orders=len(_today_orders), pending_count=pending_count, delivered_count=delivered_count, low_stock=low_stock)
 
 @app.route("/admin/edit/<int:product_id>", methods=["GET", "POST"])
 def edit_product(product_id):

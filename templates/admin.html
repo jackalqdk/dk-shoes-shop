@@ -100,6 +100,14 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <div class="stat"><b>{{ customers|length if customers is defined and customers else (users|length if users is defined and users else 0) }}</b><span>👥 Customers</span></div>
 </div>
 
+<div class="stats">
+<div class="stat"><b style="font-size:16px">?{{ "{:,.0f}".format(today_sales or 0) }}</b><span>?? Today Sales ({{ today_orders or 0 }})</span></div>
+<div class="stat"><b style="font-size:16px">?{{ "{:,.0f}".format(sales_total or 0) }}</b><span>?? Total Sales</span></div>
+<div class="stat"><b>{{ pending_count or 0 }}</b><span>? Pending Orders</span></div>
+<div class="stat"><b>{{ delivered_count or 0 }}</b><span>? Delivered</span></div>
+<div class="stat"><b>{{ low_stock or 0 }}</b><span>?? Low Stock</span></div>
+<div class="stat"><b>{{ orders|length if orders else 0 }}</b><span>?? All Orders</span></div>
+</div>
 <div class="top-btns">
 <a href="/admin/orders" class="btn-orders">🧾<br>Manage<br>Orders</a>
 <a href="/admin/edit-products" class="btn-manage">✏️<br>Edit<br>Products ({{ products|length if products is defined and products else 0 }})</a>

@@ -231,7 +231,7 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 {% endif %}
 </div>
 {% if product.stock is not none and product.stock != '' and product.stock|int <= 0 %}
-<div style="margin:12px 0"><button type="button" class="soldout-btn" style="width:100%" disabled>SOLD OUT</button></div>
+<div style="margin:12px 0"><button type="button" class="soldout-btn" style="width:100%" disabled>SOLD OUT</button><a href="https://wa.me/2349072488838?text={{ ('Hello DAN KABO MART, please notify me when ' ~ product.name ~ ' is back in stock. Product: https://dankabomart420.pythonanywhere.com/product/' ~ product.id)|urlencode }}" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:8px">Notify Me on WhatsApp</a></div>
 {% else %}
 <div id="vTableWrap">
 <div class="sec-title">Select Colour &amp; Size:</div>

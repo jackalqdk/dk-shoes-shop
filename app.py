@@ -1509,7 +1509,8 @@ def admin():
     pending_count = len([o for o in orders if (o.status or "").lower() == "pending"])
     delivered_count = len([o for o in orders if (o.status or "").lower() in ("delivered","picked up","picked-up")])
     low_stock = len([p for p in products if p.stock is not None and 0 < p.stock <= 3])
-    return render_template("admin.html", products=products, orders=orders, customers=customers, sales_total=sales_total, today_sales=today_sales, today_orders=len(_today_orders), pending_count=pending_count, delivered_count=delivered_count, low_stock=low_stock)
+    low_stock_items = sorted([p for p in products if p.stock is not None and str(p.stock) != '' and int(p.stock) <= 5], key=lambda p: int(p.stock))
+    return render_template("admin.html", products=products, orders=orders, customers=customers, sales_total=sales_total, today_sales=today_sales, today_orders=len(_today_orders), pending_count=pending_count, delivered_count=delivered_count, low_stock=low_stock, low_stock_items=low_stock_items)
 
 
 @app.route("/admin/duplicate/<int:product_id>", methods=["POST"])

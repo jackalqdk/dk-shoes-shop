@@ -114,6 +114,9 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <a href="/admin/customers" class="btn-customers">👥<br>Customers<br>Details</a>
 </div>
 
+<section class="card"><h2 style="color:#e63946">Low Stock Products ({{ low_stock_items|length if low_stock_items else 0 }})</h2>
+{% if low_stock_items %}{% for p in low_stock_items %}<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee;font-size:13px"><span><b>{{ p.name }}</b><br><span style="color:{% if p.stock|int <= 0 %}red{% else %}#e67e22{% endif %};font-weight:800">{% if p.stock|int <= 0 %}OUT OF STOCK{% else %}Only {{ p.stock }} left{% endif %}</span></span><span style="white-space:nowrap"><a href="/product/{{ p.id }}">View</a> &nbsp;<a href="/admin/edit-products" style="color:#f68b1e;font-weight:700">Edit Stock</a></span></div>{% endfor %}{% else %}<p style="font-size:13px;color:green">All products stock is good.</p>{% endif %}</section>
+
 <section class="card">
 <h2>➕ Add Product - Choose Category</h2>
 <div class="cat-grid">

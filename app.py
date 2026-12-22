@@ -1343,6 +1343,28 @@ def orders():
         if r.order_id: my_reviews[str(r.order_id) + "_" + str(r.product_id)] = r
     return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products, my_reviews=my_reviews, open_id=request.args.get("open", ""))
 
+
+@app.route("/order/<int:order_id>/receipt")
+def order_receipt(order_id):
+    user=current_user()
+    if not user: return redirect(url_for("login"))
+    o=db.session.get(Order, order_id)
+    if not o or (o.user_id!=user.id and not is_admin()): return "Order not found",404
+    import ast
+    items=[]
+    try:
+        d=ast.literal_eval(o.items) if o.items else {}
+        if isinstance(d,dict):
+            for pid,qty in d.items():
+                prod=db.session.get(Product,int(pid))
+                if not prod: continue
+                q=qty.get("qty",1) if isinstance(qty,dict) else qty
+                items.append({"name":prod.name,"qty":int(q),"price":prod.price,"subtotal":prod.price*int(q),
+                              "size":qty.get("size","") if isinstance(qty,dict) else "",
+                              "color":qty.get("color","") if isinstance(qty,dict) else ""})
+    except Exception: pass
+    return render_template("receipt.html", o=o, items=items)
+
 @app.route("/admin/add", methods=["GET", "POST"])
 def admin_add_old():
     if request.method == "POST":

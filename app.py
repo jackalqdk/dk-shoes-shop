@@ -250,6 +250,38 @@ def _dkm_float(resp):
 <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg></a></div>
 </body>'''
                 resp.set_data(html.replace("</body>",w,1))
+
+            if "</body>" in html and "dkm-dots" not in html and 'id="menuBox"' not in html:
+                try:
+                    _u=current_user(); _nc=Notification.query.filter_by(user_id=_u.id,is_read=False).count() if _u else 0
+                except Exception:
+                    _nc=0
+                _badge=f'<span style="background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px">{_nc}</span>' if _nc else ''
+                menu=f"""<div id="dkm-dots" style="position:fixed;top:8px;right:8px;z-index:960">
+<button onclick="event.stopPropagation();var m=document.getElementById('dkmMenu');m.style.display=m.style.display=='block'?'none':'block'" style="background:#fff;border:1px solid #eee;width:40px;height:40px;border-radius:50%;font-size:24px;font-weight:900;color:#333;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);line-height:1">&#8942;</button>
+<div id="dkmMenu" style="display:none;position:absolute;right:0;top:46px;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);width:220px;padding:8px;font-family:Arial">
+<a href="/notifications" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px;border-radius:9px">&#128276; Notifications {_badge}</a>
+<a href="/track" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128230; Track Order</a>
+<a href="/orders" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128230; My Orders</a>
+<a href="/wishlist" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#10084; Wishlist</a>
+<a href="/account" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128100; My Account</a>
+<a href="#" onclick="toggleDarkMenu(event)" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#127769; Dark Mode <span id="darkState" style="float:right;font-weight:800;color:#f68b1e"></span></a>
+<a href="/settings" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#9881; Settings</a>
+<a href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128172; Help WhatsApp</a>
+<a href="/about" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#8505; About</a>
+<a href="/terms" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128196; Terms</a>
+<a href="/privacy" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128737; Privacy</a>
+</div></div>
+<script>
+function darkLabel(){{var e=document.getElementById('darkState');if(e)e.textContent=localStorage.getItem('dkm_dark')==='1'?'ON':'OFF';}}
+function toggleDarkMenu(e){{e.preventDefault();e.stopPropagation();var on=localStorage.getItem('dkm_dark')==='1';
+if(on){{localStorage.setItem('dkm_dark','0');document.body.classList.remove('dark-mode');}}
+else{{localStorage.setItem('dkm_dark','1');document.body.classList.add('dark-mode');}}darkLabel();}}
+darkLabel();
+document.addEventListener('click',function(){{var m=document.getElementById('dkmMenu');if(m)m.style.display='none';}});
+</script>
+</body>"""
+                html=html.replace("</body>",menu,1); resp.set_data(html)
     except Exception:
         pass
     return resp

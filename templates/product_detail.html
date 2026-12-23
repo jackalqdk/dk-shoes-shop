@@ -213,6 +213,52 @@ body.dark-mode{background:#111 !important}
 body.dark-mode .main-wrap,body.dark-mode .box,body.dark-mode .reviews,body.dark-mode .seller-box,body.dark-mode .car-card,body.dark-mode .more-box{background:#1c1c1c !important}
 body.dark-mode .price-row{background:#3a2a1a}
 </style>
+<style id="dkm-prod-ios">
+*{ -webkit-tap-highlight-color:transparent }
+html{scroll-behavior:smooth}
+body{background:#f2f2f7 !important;font-family:-apple-system,Arial,sans-serif}
+.header{background:rgba(255,255,255,.94) !important;backdrop-filter:blur(14px);box-shadow:none !important;border-bottom:1px solid #e5e5ea;padding:10px 12px !important}
+.search{background:#e9e9ee !important;border-radius:12px !important}
+.container{max-width:560px;margin:0 auto;padding:12px 12px 96px !important}
+.main-wrap{background:#fff;border-radius:20px !important;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.thumbs{gap:9px;margin:11px 2px}
+.thumb{width:58px;height:58px;border-radius:14px !important;border:2px solid transparent;transition:all .18s}
+.thumb:active{transform:scale(.95)}
+.thumb.active{border-color:#f68b1e}
+.prod-name{font-size:17px;font-weight:700;line-height:1.4}
+.desc{font-size:13px;color:#8e8e93;line-height:1.55}
+.price-row{background:#fff3e6;border-radius:16px !important;padding:14px 16px !important}
+.price{font-size:24px !important}
+.sec-title{font-size:14px;font-weight:700}
+.v-color-chip{border-radius:22px !important;padding:10px 16px !important;border:1.5px solid #e5e5ea !important;background:#fff;transition:all .18s}
+.v-color-chip:active{transform:scale(.96)}
+.v-color-chip.on{border-color:#f68b1e !important;background:#fff3e6 !important}
+.v-size-card{border-radius:14px !important;border:1.5px solid #e5e5ea !important;background:#fff;transition:all .18s}
+.v-size-card:active{transform:scale(.96)}
+.v-size-card.picked{border-color:#f68b1e !important;background:#fff3e6 !important}
+.v-size-qty button{border-radius:50% !important;width:30px;height:30px}
+.box,.reviews{background:#fff !important;border-radius:18px !important;padding:16px !important;margin:12px 0 !important;box-shadow:0 1px 6px rgba(0,0,0,.04);border:0 !important;font-size:13px;line-height:1.65}
+.seller-box{background:#fff;border-radius:18px !important;padding:15px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.car-card{background:#fff;border-radius:16px !important;padding:9px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.more-box{background:#fff;border-radius:16px !important;padding:14px}
+.mini-icon{border-radius:50% !important;background:#fff;border:1px solid #eee;transition:transform .15s}
+.mini-icon:active{transform:scale(.92)}
+.sticky{background:rgba(255,255,255,.95) !important;backdrop-filter:blur(14px);box-shadow:0 -1px 0 #e5e5ea !important;padding:11px 12px !important;gap:10px}
+.add-cart{background:#f68b1e !important;border-radius:14px !important;padding:15px !important;font-weight:800;transition:transform .15s}
+.buy-now{background:#16213e !important;border-radius:14px !important;padding:15px !important;font-weight:800;transition:transform .15s}
+.add-cart:active,.buy-now:active{transform:scale(.97)}
+select,input{border-radius:12px !important}
+body.dark-mode{background:#000 !important;color:#fff !important}
+body.dark-mode .header{background:rgba(18,18,20,.94) !important;border-bottom-color:#2c2c2e}
+body.dark-mode .search{background:#1c1c1e !important}
+body.dark-mode .main-wrap,body.dark-mode .box,body.dark-mode .reviews,body.dark-mode .seller-box,body.dark-mode .car-card,body.dark-mode .more-box{background:#1c1c1e !important;color:#fff !important;box-shadow:none}
+body.dark-mode .price-row{background:rgba(246,139,30,.16)}
+body.dark-mode .v-color-chip,body.dark-mode .v-size-card{background:#1c1c1e !important;color:#fff;border-color:#2c2c2e !important}
+body.dark-mode .v-color-chip.on,body.dark-mode .v-size-card.picked{background:rgba(246,139,30,.18) !important;border-color:#f68b1e !important}
+body.dark-mode .sticky{background:rgba(18,18,20,.95) !important;box-shadow:0 -1px 0 #2c2c2e !important}
+body.dark-mode .prod-name,body.dark-mode .sec-title{color:#fff !important}
+body.dark-mode .desc{color:#aeaeb2 !important}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1'){document.body.classList.add('dark-mode');}</script>
@@ -667,6 +713,12 @@ renderSingleAddr();
  var left=document.querySelector('.rate-left');
  if(left){var wb=left.querySelector('#wishForm');}
 })();
+</script>
+<script>
+document.querySelectorAll('button,b,.sec-title').forEach(function(e){
+ if(e.children.length===0)e.textContent=e.textContent.replace(/^[^A-Za-z0-9]+/,'').trim();});
+var si=document.querySelector('.search input');
+if(si)si.placeholder='Search on DAN KABO MART';
 </script>
 </body>
 </html>

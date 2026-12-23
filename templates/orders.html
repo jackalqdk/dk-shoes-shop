@@ -156,6 +156,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <p style="font-size:12px;margin:6px 0"><a href="/shop" class="orange" style="font-weight:700;text-decoration:none">↻ Buy Again ›</a></p>
 {% elif is_pickup %}
 <p class="delivery-caption pickup">🛍️ Ready to Pickup - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - FREE - Code: Order #{{ order.id }}</p>
+<div style="text-align:center;margin:8px 0" onclick="event.stopPropagation()"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=8&data={{ ('DKM-PICKUP Order #' ~ order.id ~ ' Phone: ' ~ (order.phone or ''))|urlencode }}" alt="Pickup QR" style="width:130px;height:130px;border:2px solid #f68b1e;border-radius:12px;background:white"><div style="font-size:11px;font-weight:800;color:#b35c00">Show this QR at pickup station</div></div>
 {% else %}
 <p class="delivery-caption">🚚 Out for Delivery</p>
 {% endif %}

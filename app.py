@@ -1403,6 +1403,14 @@ def admin_questions():
     return render_template("admin_questions.html", questions=qs,
         unanswered=len([q for q in qs if not q.answer]))
 
+
+@app.route("/admin/scan")
+def admin_scan():
+    if not is_admin():
+        if not current_user(): return redirect(url_for("login"))
+        return "Access denied: administrators only.",403
+    return render_template("admin_scan.html")
+
 @app.route("/order/<int:order_id>/receipt")
 def order_receipt(order_id):
     user=current_user()

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scan Pickup QR | Admin</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script></head>
+<body style="font-family:Arial;background:#f5f5f5;margin:0;padding:14px">
+<a href="/admin" style="text-decoration:none;color:#333;font-size:22px">&larr;</a>
+<h2 style="text-align:center">Scan Pickup QR</h2>
+<p style="text-align:center;color:#777;font-size:13px">Point camera at customer QR code</p>
+<div id="reader" style="max-width:420px;margin:auto;background:white;border-radius:14px;overflow:hidden"></div>
+<div id="result" style="max-width:420px;margin:14px auto"></div>
+<script>
+function onScan(txt){
+  document.getElementById('result').innerHTML='<div style="background:#e8f5e9;border:2px solid #0a8a3a;padding:16px;border-radius:12px;text-align:center"><b style="font-size:17px">'+txt+'</b><br><br><a href="/admin/orders" style="background:#f68b1e;color:white;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:800">Open Orders to Mark Picked Up</a></div>';
+  if(navigator.vibrate)navigator.vibrate(200);
+}
+new Html5QrcodeScanner("reader",{fps:10,qrbox:240}).render(onScan,function(){});
+</script></body></html>

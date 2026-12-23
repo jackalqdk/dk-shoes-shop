@@ -159,6 +159,38 @@ body.dark-mode .summary-top,body.dark-mode .cart-group,body.dark-mode .h-card,bo
 body.dark-mode .price-row{color:#fff !important}
 body.dark-mode .item-name{color:#fff}
 </style>
+<style id="dkm-cart4">
+body{background:#f4f4f6 !important;font-family:Arial,sans-serif}
+.container{max-width:900px !important;background:#fff;padding:0 !important}
+#myCartTitle{font-size:19px !important;font-weight:800;padding:16px 16px 6px !important;margin:0 !important}
+.summary-top{margin:0 0 2px !important;border-radius:0 !important;box-shadow:none !important;border-bottom:8px solid #f4f4f6;padding:14px 16px !important}
+.summary-top h2{font-size:15px !important}
+.cart-group{background:#fff !important;border-radius:0 !important;box-shadow:none !important;border-bottom:1px solid #eee;margin:0 !important;padding:16px !important;display:flex;gap:12px;align-items:flex-start}
+.img-wrap{width:76px !important;height:76px !important;margin-right:0 !important}
+.left-col{flex:1;min-width:0}
+.item-name{font-size:14px !important;font-weight:400 !important;color:#333;line-height:1.4}
+.item-desc{display:none}
+.variant-lines{margin:4px 0 0 !important}
+.variant-lines p{font-size:13px !important;font-weight:400 !important;color:#555}
+.stock{font-size:12px;color:#0a8a3a !important}
+.price-row{margin:0 !important}
+.right-col{display:block !important;width:118px !important;flex-shrink:0;text-align:right;border:0 !important;padding:0 !important}
+.right-col small{display:none}
+.price-row{color:#111 !important;font-size:17px !important;font-weight:700}
+.price-row .old,.old-price{color:#999 !important;text-decoration:line-through;font-size:13px;font-weight:400;display:block;margin:4px 0 0}
+.disc{color:#f68b1e !important;background:none !important;font-size:12px;padding:0;margin-left:4px}
+.qty-row{border-top:0 !important;padding-top:10px !important;margin-top:10px;display:flex;gap:0;align-items:center}
+.remove-box{order:0;margin:0 !important;width:auto !important;height:36px;border:0 !important;background:none !important;color:#f68b1e !important;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;padding:0 !important;border-radius:0 !important}
+.qty-box{width:36px !important;height:36px !important;border-radius:6px !important;border:0 !important;background:#f68b1e !important;color:#fff !important;font-size:20px;font-weight:800;margin-left:auto}
+.qty-box:first-of-type{margin-left:auto}
+.qty-num{border:0 !important;min-width:36px;height:36px;font-weight:700}
+.checkout-bar{bottom:70px !important;background:#fff;padding:10px 12px !important;gap:10px;box-shadow:0 -2px 12px rgba(0,0,0,.09);border-top:1px solid #eee}
+.checkout-btn{border-radius:8px !important;padding:14px 4px !important}
+.contact-btn{border-radius:8px !important;padding:14px 4px !important}
+.row-sec{padding:0 12px}
+.empty{background:#fff;border-radius:0;padding:40px 16px;text-align:center}
+body.dark-mode .container,body.dark-mode .cart-group,body.dark-mode .summary-top{background:#1c1c1c !important}
+</style>
 </head><body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 {% macro img_url(u) -%}
@@ -441,6 +473,27 @@ buildCart();
     if(b.dataset.trash)return; b.dataset.trash=1;
     b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e61601" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>';
     b.title='Remove';});
+ }
+ fix(); setInterval(fix,600);
+})();
+</script>
+<script>
+(function(){
+ function fix(){
+  var sum=document.querySelector('.summary-top'), main=document.getElementById('cartMain'), groups=document.getElementById('cartGroups');
+  if(sum&&main&&main.firstElementChild!==sum)main.insertBefore(sum,main.firstChild);
+  document.querySelectorAll('.cart-group').forEach(function(g){
+    var pr=g.querySelector('.price-row'), rc=g.querySelector('.right-col'), lc=g.querySelector('.left-col');
+    if(pr&&rc&&pr.parentNode!==rc)rc.insertBefore(pr,rc.firstChild);
+    var q=g.querySelector('.qty-row'); if(q&&lc&&q.parentNode!==lc)lc.appendChild(q);
+  });
+  document.querySelectorAll('.remove-box').forEach(function(b){
+    if(b.dataset.trash2)return; b.dataset.trash2=1;
+    b.innerHTML=[STRIPPED 194 bytes];
+    b.title='Remove';});
+  var rows=document.querySelectorAll('#variantData .v-row'), n=0;
+  rows.forEach(function(r){n+=parseInt(r.dataset.qty||1)||1;});
+  var t=document.getElementById('myCartTitle'); if(t)t.textContent='Cart ('+n+')';
  }
  fix(); setInterval(fix,600);
 })();

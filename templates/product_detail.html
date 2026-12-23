@@ -311,6 +311,20 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 {% if product.stock is not none and product.stock != '' and product.stock|int > 0 %}
 {% if product.stock|int <= 5 %}<div style="display:inline-block;background:#fff0f0;color:#e63946;border:1px solid #ffc9c9;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;margin:8px 0 0">?? Hurry! Only {{ product.stock }} left</div><div style="height:7px;background:#ffe1e1;border-radius:99px;margin-top:6px;max-width:220px"><div style="height:100%;width:{{ product.stock|int*20 }}%;background:#e63946;border-radius:99px"></div></div>{% else %}<div style="font-size:12px;color:#333;margin:8px 0 0"><b>Units Left:</b> {{ product.stock }}</div>{% endif %}
 {% endif %}
+<!--dkm-rating-moved--><div class="rating-row">
+<div class="rate-left">
+<form id="wishForm" method="POST" action="/add-to-wishlist/{{ product.id }}" style="margin:0"><button type="submit" id="wishBtn" class="mini-icon {% if in_wishlist %}on{% endif %}" title="Wishlist">{% if in_wishlist %}♥{% else %}♡{% endif %}</button></form>
+<button type="button" class="mini-icon" onclick="shareProduct()" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
+</div>
+<div class="rate-right">
+{% if reviews %}
+<span class="rating-stars">{% for i in range(avg_rating|round|int) %}★{% endfor %}{% for i in range(5 - (avg_rating|round|int)) %}☆{% endfor %}</span>
+<span class="rating-count">({{ reviews|length }})</span>
+{% else %}
+<span class="rating-stars" style="color:#999;font-size:12px">Not yet rated</span>
+{% endif %}
+</div>
+</div>
 <div class="price-row">
 <span class="price">₦{{ "{:,.0f}".format(product.price) }}</span>
 {% if product.old_price and product.old_price > product.price %}
@@ -333,20 +347,6 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 <p class="err" id="vPickErr">Tap + on at least one size / colour first!</p>
 <div class="v-selected" id="vSelected"><b>Selected:</b> <span id="vSelectedTxt"></span></div>
 {% endif %}
-<div class="rating-row">
-<div class="rate-left">
-<form id="wishForm" method="POST" action="/add-to-wishlist/{{ product.id }}" style="margin:0"><button type="submit" id="wishBtn" class="mini-icon {% if in_wishlist %}on{% endif %}" title="Wishlist">{% if in_wishlist %}♥{% else %}♡{% endif %}</button></form>
-<button type="button" class="mini-icon" onclick="shareProduct()" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
-</div>
-<div class="rate-right">
-{% if reviews %}
-<span class="rating-stars">{% for i in range(avg_rating|round|int) %}★{% endfor %}{% for i in range(5 - (avg_rating|round|int)) %}☆{% endfor %}</span>
-<span class="rating-count">({{ reviews|length }})</span>
-{% else %}
-<span class="rating-stars" style="color:#999;font-size:12px">Not yet rated</span>
-{% endif %}
-</div>
-</div>
 <div class="reviews" id="deliveryChecker"><b style="font-size:13px">?? Check Delivery Fee</b>
 <select onchange="document.getElementById('feeOut').textContent=this.value?('Delivery to '+this.options[this.selectedIndex].text+': ?'+Number(this.value).toLocaleString()):''" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:8px">
 <option value="">Select your state...</option><option value="0">Kano - Pickup Station (FREE)</option>
@@ -549,7 +549,7 @@ function _vSimple(d){_vSimpleQty=Math.max(1,_vSimpleQty+d);var el=document.getEl
 function _vBuildTable(){
   var box=document.getElementById('vTableBox');if(!box)return;box.innerHTML='';
   var scroll=document.getElementById('vColorScroll');scroll.innerHTML='';
-  var map={black:'#111',white:'#fff',red:'#e53935',blue:'#1e88e5',green:'#43a047',yellow:'#fdd835',pink:'#ec407a',brown:'#6d4c41',grey:'#9e9e9e',gray:'#9e9e9e',orange:'#f68b1e',purple:'#8e24aa',beige:'#d7ccc8',navy:'#0a1a3a'};
+  var map={black:'#111',white:'#fff',red:'#e53935',blue:'#1e88e5',green:'#43a047',yellow:'#fdd835',pink:'#ec407a',brown:'#6d4c41',grey:'#9e9e9e',gray:'#9e9e9e',orange:'#f68b1e',purple:'#8e24aa',beige:'#d7ccc8',ash:'#b8b8b8',cream:'#f5eeda',gold:'#d4af37',silver:'#c0c0c0',navy:'#0a1a3a'};
   function money2(n){return '₦'+Number(n).toLocaleString();}
   function makeCard(cl,sz){
     var card=document.createElement('div');card.className='v-size-card';
@@ -566,16 +566,20 @@ function _vBuildTable(){
     q.appendChild(minus);q.appendChild(cnt);q.appendChild(plus);card.appendChild(name);card.appendChild(pr);card.appendChild(q);return card;
   }
   if(_vHasSize&&_vHasColor){
+    if(!window._vActiveColor||_vColorList.indexOf(window._vActiveColor)<0)window._vActiveColor=_vColorList[0];
     _vColorList.forEach(function(col){
-      var chip=document.createElement('button');chip.type='button';chip.className='v-color-chip';chip.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col;
-      chip.onclick=function(){var s=document.getElementById('v-sec-'+col.replace(/[^a-z0-9]/gi,''));if(s)s.scrollIntoView({behavior:'smooth',block:'start'});};
+      var chip=document.createElement('button');chip.type='button';chip.className='v-color-chip'+(col===window._vActiveColor?' on':'');
+      var sel=0;_vSizeList.forEach(function(sz){sel+=_vGrid[_vGridKey(col,sz)]||0;});
+      chip.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col+(sel>0?' ('+sel+')':'');
+      chip.onclick=function(){window._vActiveColor=col;_vBuildTable();};
       scroll.appendChild(chip);
-      var sec=document.createElement('div');sec.className='v-color-sec';sec.id='v-sec-'+col.replace(/[^a-z0-9]/gi,'');
-      var head=document.createElement('div');head.className='v-color-head';head.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col+' - Sizes';
-      var row=document.createElement('div');row.className='v-size-scroll';
-      _vSizeList.forEach(function(s){row.appendChild(makeCard(col,s));});
-      sec.appendChild(head);sec.appendChild(row);box.appendChild(sec);
     });
+    var col=window._vActiveColor;
+    var sec=document.createElement('div');sec.className='v-color-sec';
+    var head=document.createElement('div');head.className='v-color-head';head.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col+' - Sizes';
+    var row=document.createElement('div');row.className='v-size-scroll';
+    _vSizeList.forEach(function(sz){row.appendChild(makeCard(col,sz));});
+    sec.appendChild(head);sec.appendChild(row);box.appendChild(sec);
   } else if(_vHasSize){
     scroll.style.display='none';var sec=document.createElement('div');sec.className='v-color-sec';var row=document.createElement('div');row.className='v-size-scroll';_vSizeList.forEach(function(s){row.appendChild(makeCard('',s));});sec.appendChild(row);box.appendChild(sec);
   } else if(_vHasColor){
@@ -637,40 +641,21 @@ function buyNowWhatsApp(){
   if(STOCK_NUM===0){alert('This product is out of stock.');return;}
   var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
   if(!keys.length){var e=document.getElementById('vPickErr');if(e)e.style.display='block';return;}
-  if(_vHasSize&&_vHasColor){var hasS=false,hasC=false;keys.forEach(function(k){var p=k.split('||');if(p[1])hasS=true;if(p[0])hasC=true;});if(!hasS){document.getElementById('sizeError').style.display='block';return;}if(!hasC){document.getElementById('colorError').style.display='block';return;}}
-  else if(_vHasSize){var hasS2=false;keys.forEach(function(k){if(k.split('||')[1])hasS2=true;});if(!hasS2){document.getElementById('sizeError').style.display='block';return;}}
-  else if(_vHasColor){var hasC2=false;keys.forEach(function(k){if(k.split('||')[0])hasC2=true;});if(!hasC2){document.getElementById('colorError').style.display='block';return;}}
-  var t=totals();var img=slides[cur]||PIMG;
-  var msg="Hello Dan Kabo Mart, I want to order DIRECT (Buy Now)\n\n";
-  msg+="Product: "+PNAME+"\n";
-  if(PBRAND)msg+="Brand: "+PBRAND+"\n";
-  msg+="Image: "+img+"\n";
-  msg+="Link: "+window.location.href+"\n";
-  msg+="Selected:\n"+selectedLines().join("\n")+"\n";
-  msg+="Unit Price: "+money(PRICE)+"\n";
-  msg+="Products Total: "+money(t.prod)+"\n";
-  if(SHIP_FEE>0)msg+="Shipment Fee: "+money(SHIP_FEE)+"\n";
-  var df=feeText(_curDeliveryFee);if(df)msg+="Delivery Fee: "+df+"\n";
-  msg+="Grand Total: "+money(t.grand)+"\n";
-  msg+="Order Date: "+fmtNow()+"\n";
-  msg+="Shipment / Delivery: "+shipRangeText()+"\n";
-  msg+="Address: "+_curAddrTxt+"\n";
-  msg+="Address Type: "+(addrType==='pickup'?'Pickup Station':'My Address')+"\n";
-  msg+="Please confirm my order.";
-  window.open("https://wa.me/2349072488838?text="+encodeURIComponent(msg),"_blank");
-}
-function _vPostOne(sz,cl,qty){
-  var fd=new FormData();fd.append('quantity',String(qty));fd.append('size',sz||'');fd.append('color',cl||'');fd.append('shipment_fee',SHIP_FEE);fd.append('delivery_fee',_curDeliveryFee===null?0:_curDeliveryFee);fd.append('shipping_time',shipRangeText());fd.append('addr_type',addrType);fd.append('delivery_address',_curAddrTxt);
-  return fetch('/add-to-cart/'+PID,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();});
-}
-function addSelected(){
-  if(STOCK_NUM===0){alert('This product is out of stock.');return;}
-  var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
-  if(!keys.length){var e=document.getElementById('vPickErr');if(e)e.style.display='block';return;}
   if(_vHasSize&&_vHasColor){
-    var hasS=false,hasC=false;keys.forEach(function(k){var p=k.split('||');if(p[1])hasS=true;if(p[0])hasC=true;});
-    if(!hasS){document.getElementById('sizeError').style.display='block';return;}
-    if(!hasC){document.getElementById('colorError').style.display='block';return;}
+    if(!window._vActiveColor||_vColorList.indexOf(window._vActiveColor)<0)window._vActiveColor=_vColorList[0];
+    _vColorList.forEach(function(col){
+      var chip=document.createElement('button');chip.type='button';chip.className='v-color-chip'+(col===window._vActiveColor?' on':'');
+      var sel=0;_vSizeList.forEach(function(sz){sel+=_vGrid[_vGridKey(col,sz)]||0;});
+      chip.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col+(sel>0?' ('+sel+')':'');
+      chip.onclick=function(){window._vActiveColor=col;_vBuildTable();};
+      scroll.appendChild(chip);
+    });
+    var col=window._vActiveColor;
+    var sec=document.createElement('div');sec.className='v-color-sec';
+    var head=document.createElement('div');head.className='v-color-head';head.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col+' - Sizes';
+    var row=document.createElement('div');row.className='v-size-scroll';
+    _vSizeList.forEach(function(sz){row.appendChild(makeCard(col,sz));});
+    sec.appendChild(head);sec.appendChild(row);box.appendChild(sec);
   } else if(_vHasSize){var hasS2=false;keys.forEach(function(k){if(k.split('||')[1])hasS2=true;});if(!hasS2){document.getElementById('sizeError').style.display='block';return;}}
   else if(_vHasColor){var hasC2=false;keys.forEach(function(k){if(k.split('||')[0])hasC2=true;});if(!hasC2){document.getElementById('colorError').style.display='block';return;}}
   _vSaved[PID]=JSON.parse(JSON.stringify(_vGrid));
@@ -715,10 +700,43 @@ renderSingleAddr();
 })();
 </script>
 <script>
-document.querySelectorAll('button,b,.sec-title').forEach(function(e){
- if(e.children.length===0)e.textContent=e.textContent.replace(/^[^A-Za-z0-9]+/,'').trim();});
+
 var si=document.querySelector('.search input');
 if(si)si.placeholder='Search on DAN KABO MART';
+</script>
+<style id="dkm-prod-fix">
+#viewCartBtn{display:none !important}
+.rating-row{display:flex !important;justify-content:space-between;align-items:center;margin:10px 2px 4px}
+.rate-left{display:flex;gap:9px;align-items:center}
+#wishBtn,.mini-icon{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #e5e5ea;box-shadow:0 1px 5px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:20px;color:#333;cursor:pointer}
+#wishBtn.on{color:#f68b1e}
+.mini-icon svg{width:19px;height:19px}
+.rating-stars{color:#f68b1e;font-size:16px;letter-spacing:1px}
+.v-size-scroll{display:flex !important;flex-wrap:nowrap;overflow-x:auto;gap:9px;padding:4px 2px 8px;scrollbar-width:none}
+.v-size-scroll::-webkit-scrollbar{display:none}
+.v-size-card{min-width:104px;flex:0 0 auto;text-align:center;padding:11px 8px}
+.v-size-qty{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.v-size-qty button{width:32px;height:32px;border-radius:50% !important;border:1.5px solid #f68b1e !important;background:#fff3e6 !important;color:#e67a12 !important;font-size:19px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.v-size-qty button:active{transform:scale(.92)}
+.v-size-qty span{font-size:15px;font-weight:800;min-width:16px;color:#222}
+.qty-mini{display:flex;align-items:center;gap:12px}
+.qty-mini button{width:34px;height:34px;border-radius:50%;border:1.5px solid #f68b1e;background:#fff3e6;color:#e67a12;font-size:19px;font-weight:800}
+body.dark-mode #wishBtn,body.dark-mode .mini-icon{background:#1c1c1e;border-color:#2c2c2e;color:#fff}
+body.dark-mode .v-size-qty span{color:#fff}
+body.dark-mode .v-size-qty button{background:rgba(246,139,30,.18) !important;color:#ffb266 !important}
+</style>
+<script>
+function shipRangeText(){
+ var r=(typeof parseShipRange==='function')?parseShipRange():null;
+ var a=r?r[0]:3,b=r?r[1]:5; if(!a||!b){a=3;b=5;}
+ var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var d1=new Date();d1.setDate(d1.getDate()+a);
+ var d2=new Date();d2.setDate(d2.getDate()+b);
+ var dates=(d1.getMonth()===d2.getMonth())?(d1.getDate()+' - '+d2.getDate()+' '+mon[d2.getMonth()]+' '+d2.getFullYear()):(d1.getDate()+' '+mon[d1.getMonth()]+' - '+d2.getDate()+' '+mon[d2.getMonth()]+' '+d2.getFullYear());
+ return a+' - '+b+' days ('+dates+')';
+}
+['shipRangeText','shipRangeText2'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=shipRangeText();});
+var vc=document.getElementById('viewCartBtn');if(vc)vc.remove();
 </script>
 </body>
 </html>

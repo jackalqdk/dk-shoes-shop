@@ -251,16 +251,16 @@ def _dkm_float(resp):
 </body>'''
                 resp.set_data(html.replace("</body>",w,1))
 
-            if "</body>" in html and "dkm-dots" not in html and 'id="menuBox"' not in html:
+
+
+            if "</body>" in html and "dkm-bell2dots" not in html:
                 try:
                     _u=current_user(); _nc=Notification.query.filter_by(user_id=_u.id,is_read=False).count() if _u else 0
                 except Exception:
                     _nc=0
                 _badge=f'<span style="background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px">{_nc}</span>' if _nc else ''
-                menu=f"""<div id="dkm-dots" style="position:fixed;top:8px;right:8px;z-index:960">
-<button onclick="event.stopPropagation();var m=document.getElementById('dkmMenu');m.style.display=m.style.display=='block'?'none':'block'" style="background:#fff;border:1px solid #eee;width:40px;height:40px;border-radius:50%;font-size:24px;font-weight:900;color:#333;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);line-height:1">&#8942;</button>
-<div id="dkmMenu" style="display:none;position:absolute;right:0;top:46px;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);width:220px;padding:8px;font-family:Arial">
-<a href="/notifications" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px;border-radius:9px">&#128276; Notifications {_badge}</a>
+                menu=f"""<div id="dkmMenu" style="display:none;position:fixed;right:10px;top:56px;z-index:970;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);width:220px;padding:8px;font-family:Arial">
+<a href="/notifications" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128276; Notifications {_badge}</a>
 <a href="/track" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128230; Track Order</a>
 <a href="/orders" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128230; My Orders</a>
 <a href="/wishlist" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#10084; Wishlist</a>
@@ -271,13 +271,19 @@ def _dkm_float(resp):
 <a href="/about" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#8505; About</a>
 <a href="/terms" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128196; Terms</a>
 <a href="/privacy" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128737; Privacy</a>
-</div></div>
-<script>
+</div>
+<script id="dkm-bell2dots">
 function darkLabel(){{var e=document.getElementById('darkState');if(e)e.textContent=localStorage.getItem('dkm_dark')==='1'?'ON':'OFF';}}
 function toggleDarkMenu(e){{e.preventDefault();e.stopPropagation();var on=localStorage.getItem('dkm_dark')==='1';
 if(on){{localStorage.setItem('dkm_dark','0');document.body.classList.remove('dark-mode');}}
 else{{localStorage.setItem('dkm_dark','1');document.body.classList.add('dark-mode');}}darkLabel();}}
 darkLabel();
+document.querySelectorAll('.bell').forEach(function(b){{
+  var btn=document.createElement('button');btn.type='button';btn.innerHTML='&#8942;';
+  btn.style.cssText='background:none;border:0;font-size:26px;font-weight:900;color:#333;cursor:pointer;padding:2px 8px;line-height:1';
+  btn.onclick=function(e){{e.stopPropagation();var m=document.getElementById('dkmMenu');m.style.display=m.style.display=='block'?'none':'block';}};
+  b.parentNode.replaceChild(btn,b);
+}});
 document.addEventListener('click',function(){{var m=document.getElementById('dkmMenu');if(m)m.style.display='none';}});
 </script>
 </body>"""

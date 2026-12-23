@@ -110,6 +110,52 @@ body.dark-mode .card-name,body.dark-mode .section-head,body.dark-mode .hero-text
 body.dark-mode .card-detail,body.dark-mode .card-ranks{color:#bbb!important}
 body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 </style>
+<style id="dkm-home2">
+body{background:#f4f4f6 !important;font-family:Arial,sans-serif}
+.topbar{display:none !important}
+.header{background:#fff !important;padding:10px 12px !important;gap:10px;box-shadow:0 1px 6px rgba(0,0,0,.05);position:sticky;top:0;z-index:50}
+.logo{font-size:15px !important;font-weight:900;white-space:nowrap;line-height:1.1}
+.logo small{display:block;font-size:8px;color:#f68b1e;font-weight:700;letter-spacing:.4px}
+.search{flex:1;background:#f1f1f3 !important;border-radius:22px !important;padding:0 14px;display:flex;align-items:center}
+.search input{background:transparent !important;border:0 !important;outline:0;width:100%;padding:11px 0;font-size:13px}
+.flash-strip{margin:10px 10px 0;background:linear-gradient(90deg,#f68b1e,#ff9a3d);color:#fff;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.flash-strip b{font-size:17px}.flash-strip small{display:block;font-size:11px;opacity:.95}
+.flash-strip a{background:#fff;color:#f68b1e;padding:8px 14px;border-radius:18px;text-decoration:none;font-weight:800;font-size:12px}
+.hero-wrap{margin:10px;border-radius:16px;overflow:hidden;height:170px !important;position:relative}
+.hero,.hero-slide{height:170px !important;width:100%;object-fit:cover}
+.cat-slider-wrap{background:#fff;margin:10px;border-radius:16px;padding:14px 12px}
+.cat-slider-wrap h2{font-size:15px;margin:0 0 12px}
+.cat-slider{display:flex;gap:14px;overflow-x:auto;padding-bottom:4px}
+.cat-box{text-decoration:none;color:#333;text-align:center;flex-shrink:0;width:62px}
+.cat-box-img{width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 5px;border:2px solid #ffe3c7;background:#fff7ef}
+.cat-box-img img{width:100%;height:100%;object-fit:cover}
+.cat-box p{font-size:11px;margin:0}
+.section{background:#fff !important;margin:10px;border-radius:16px;padding:14px 12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-head h2{font-size:15px;margin:0}
+.section-head a{color:#f68b1e;text-decoration:none;font-size:12px;font-weight:700}
+.countdown{background:#e61601;color:#fff;font-size:11px;padding:3px 8px;border-radius:7px;margin-left:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border:1px solid #f0f0f0;border-radius:14px;overflow:hidden;padding-bottom:10px;position:relative}
+.card-img-wrap{aspect-ratio:1/1;background:#fafafa}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.card-name{font-size:13px;font-weight:600;color:#222;padding:8px 10px 2px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.card-detail{display:none}
+.card-ranks{color:#f68b1e;font-size:11px;padding:0 10px}
+.card-ranks span{color:#999}
+.card-price{color:#f68b1e;font-size:16px;font-weight:800;padding:4px 10px 0}
+.old-p{color:#aaa;text-decoration:line-through;font-size:12px;padding:0 10px}
+.disc-b{position:absolute;top:8px;left:8px;background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;z-index:2}
+.card-btns{display:flex;gap:8px;padding:8px 10px 0;align-items:center}
+.add-btn{flex:1;background:#f68b1e;color:#fff;text-align:center;padding:10px;border-radius:10px;text-decoration:none;font-weight:800;font-size:12px}
+.heart-btn{width:38px;height:38px;border-radius:50%;border:1px solid #eee;background:#fff;font-size:16px;cursor:pointer}
+.deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px}
+.deal-box{border-radius:14px;overflow:hidden;position:relative;height:120px;display:block}
+.deal-box img{width:100%;height:100%;object-fit:cover}
+.footer{text-align:center;font-size:12px;color:#888;padding:16px}
+body.dark-mode .cat-slider-wrap,body.dark-mode .section,body.dark-mode .card{background:#1c1c1c !important}
+body.dark-mode .card-name{color:#fff}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
@@ -191,7 +237,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <div class="card-name">{{ p.name }}</div>
 <div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
-<div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
+<div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>{% if p.old_price and p.old_price > p.price %}<span class="old-p">&#8358;{{ "{:,.0f}".format(p.old_price) }}</span><span class="disc-b">-{{ ((p.old_price-p.price)/p.old_price*100)|int }}%</span>{% endif %}
 {% if p.stock is not none and p.stock != '' and p.stock|int > 0 and p.stock|int <= 5 %}<div style="color:#e63946;font-size:11px;font-weight:800">Only {{ p.stock }} left</div>{% endif %}
 </a>
 <div class="card-btns">
@@ -212,7 +258,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <div class="card-name">{{ p.name }}</div>
 <div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
-<div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
+<div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>{% if p.old_price and p.old_price > p.price %}<span class="old-p">&#8358;{{ "{:,.0f}".format(p.old_price) }}</span><span class="disc-b">-{{ ((p.old_price-p.price)/p.old_price*100)|int }}%</span>{% endif %}
 {% if p.stock is not none and p.stock != '' and p.stock|int > 0 and p.stock|int <= 5 %}<div style="color:#e63946;font-size:11px;font-weight:800">Only {{ p.stock }} left</div>{% endif %}
 </a>
 <div class="card-btns"><a href="{{ url_for('add_to_cart', product_id=p.id) }}" class="add-btn">Add to Cart</a>{% if p.id in wishlist_ids %}<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn" style="color:#f68b1e;">🧡</button></form>{% else %}<form method="POST" action="{{ url_for('add_to_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn">🤍</button></form>{% endif %}</div>
@@ -230,7 +276,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 <div class="card-name">{{ p.name }}</div>
 <div class="card-detail">{{ p.description or "Quality product from Dan Kabo Mart." }}</div>
 <div class="card-ranks">★★★★★ <span>(4.8)</span></div>
-<div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>
+<div class="card-price">₦{{ "{:,.0f}".format(p.price) }}</div>{% if p.old_price and p.old_price > p.price %}<span class="old-p">&#8358;{{ "{:,.0f}".format(p.old_price) }}</span><span class="disc-b">-{{ ((p.old_price-p.price)/p.old_price*100)|int }}%</span>{% endif %}
 {% if p.stock is not none and p.stock != '' and p.stock|int > 0 and p.stock|int <= 5 %}<div style="color:#e63946;font-size:11px;font-weight:800">Only {{ p.stock }} left</div>{% endif %}
 </a>
 <div class="card-btns"><a href="{{ url_for('add_to_cart', product_id=p.id) }}" class="add-btn">Add to Cart</a>{% if p.id in wishlist_ids %}<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn" style="color:#f68b1e;">🧡</button></form>{% else %}<form method="POST" action="{{ url_for('add_to_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn">🤍</button></form>{% endif %}</div>
@@ -367,5 +413,16 @@ if(/iphone|ipad/i.test(navigator.userAgent)){document.getElementById('installTex
 document.getElementById('installBtn').onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){box.style.display='none';});}};
 document.getElementById('installClose').onclick=function(){box.style.display='none';localStorage.setItem('dkm_install_hide',Date.now());};
 })();
-</script></body>
+</script><script>
+(function(){
+ var logo=document.querySelector('.logo');
+ if(logo)logo.innerHTML='<span style="color:#111">DAN</span> <span style="color:#f68b1e">KABO</span> <span style="color:#1e50c8">MART</span><small>Quality You Can Trust</small>';
+ var hero=document.querySelector('.hero-wrap');
+ if(hero&&!document.querySelector('.flash-strip')){
+   var d=document.createElement('div');d.className='flash-strip';
+   d.innerHTML='<div><b>Flash Sales</b><small>Up to 50% OFF - Ends Tonight</small></div><a href="/shop">Shop Now</a>';
+   hero.parentNode.insertBefore(d,hero);}
+})();
+</script>
+</body>
 </html>

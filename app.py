@@ -24,7 +24,7 @@ from itsdangerous import URLSafeTimedSerializer
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
-from models import db, Product, User, Order, Wishlist, Review, ProductImage, ProductQuestion
+from models import db, Product, User, Order, Wishlist, Review, ProductImage, ProductQuestion, Banner
 
 app = Flask(__name__)
 @app.template_filter("cimg")
@@ -234,6 +234,26 @@ try:
             state.statement = state.statement.options(_wlc(Product, lambda cls: cls.is_deleted.isnot(True), include_aliases=True))
 except Exception as _e:
     print("hide deleted filter", _e)
+
+with app.app_context():
+    try: db.create_all()
+    except Exception: pass
+
+@app.after_request
+def _dkm_float(resp):
+    try:
+        if resp.content_type and "text/html" in resp.content_type:
+            html=resp.get_data(as_text=True)
+            if "</body>" in html and "dkm-float" not in html:
+                w='''<div id="dkm-float" style="position:fixed;right:14px;bottom:150px;z-index:950;display:flex;flex-direction:column;gap:10px">
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top" style="width:44px;height:44px;border-radius:50%;border:0;background:#16213e;color:#fff;font-size:20px;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer">&#8593;</button>
+<a href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank" title="Chat on WhatsApp" style="width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg></a></div>
+</body>'''
+                resp.set_data(html.replace("</body>",w,1))
+    except Exception:
+        pass
+    return resp
 
 def current_user():
     user_id = session.get("user_id")
@@ -528,7 +548,7 @@ def home():
     wishlist_ids = set()
     if session.get("user_id"):
         wishlist_ids = {w.product_id for w in Wishlist.query.filter_by(user_id=session["user_id"]).all()}
-    return render_template("index.html", products=products, wishlist_ids=wishlist_ids)
+    return render_template("index.html", products=products, wishlist_ids=wishlist_ids, banners=Banner.query.order_by(Banner.id.desc()).all())
 
 
 
@@ -1705,6 +1725,27 @@ def delete_forever(product_id):
         ProductQuestion.query.filter_by(product_id=product_id).delete()
         db.session.delete(prod); db.session.commit(); flash("Deleted forever.")
     return redirect(url_for("admin_trash"))
+
+
+@app.route("/admin/banners", methods=["GET","POST"])
+def admin_banners():
+    if not is_admin():
+        if not current_user(): return redirect(url_for("login"))
+        return "Access denied: administrators only.",403
+    if request.method=="POST":
+        img=(request.form.get("image") or "").strip()
+        if img:
+            db.session.add(Banner(image=img,title=(request.form.get("title") or "").strip(),link=(request.form.get("link") or "/shop").strip()))
+            db.session.commit(); flash("Banner added!")
+        return redirect(url_for("admin_banners"))
+    return render_template("admin_banners.html", banners=Banner.query.order_by(Banner.id.desc()).all())
+
+@app.route("/admin/banners/<int:bid>/delete", methods=["POST"])
+def delete_banner(bid):
+    if not is_admin(): return "Access denied",403
+    b=db.session.get(Banner,bid)
+    if b: db.session.delete(b); db.session.commit(); flash("Banner deleted.")
+    return redirect(url_for("admin_banners"))
 
 @app.route("/admin/orders")
 def admin_orders():

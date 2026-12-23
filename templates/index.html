@@ -189,6 +189,9 @@ body.dark-mode .card-name{color:#fff}
 </div>
 </header>
 {% if cart_count|default(0) %}<a href="/cart" style="display:block;max-width:1200px;margin:10px auto 0;background:#fff3e6;color:#b35c00;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px">?? You left {{ cart_count }} item(s) in your cart - tap to finish order ?</a>{% endif %}
+{% if banners %}<div id="bannerSlider" style="margin:10px;border-radius:16px;overflow:hidden;position:relative;height:170px;background:#fff">
+{% for b in banners %}<a href="{{ b.link or '/shop' }}" class="bslide" style="display:{% if loop.first %}block{% else %}none{% endif %};height:170px"><img src="{{ b.image }}" style="width:100%;height:170px;object-fit:cover">{% if b.title %}<span style="position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 12px;border-radius:14px;font-weight:800;font-size:13px">{{ b.title }}</span>{% endif %}</a>{% endfor %}
+</div><script>(function(){var sl=document.querySelectorAll('#bannerSlider .bslide'),i=0;if(sl.length>1)setInterval(function(){sl[i].style.display='none';i=(i+1)%sl.length;sl[i].style.display='block';},4000);})();</script>{% endif %}
 <div class="hero-wrap">
 <div class="hero" id="heroBox">
 {% if products %}

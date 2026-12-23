@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banners | Admin</title></head>
+<body style="font-family:Arial;background:#f5f5f5;margin:0;padding:14px">
+<a href="/admin" style="text-decoration:none;color:#333;font-size:22px">&larr;</a>
+<h2 style="text-align:center">Home Banner Slider</h2>
+<div style="max-width:560px;margin:auto;background:white;border-radius:14px;padding:16px">
+<form method="POST">
+<label style="font-size:13px;font-weight:700">Banner image link (Cloudinary)</label>
+<input name="image" required placeholder="https://res.cloudinary.com/..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px;box-sizing:border-box">
+<label style="font-size:13px;font-weight:700">Title (optional)</label>
+<input name="title" placeholder="Flash Sales Friday" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px;box-sizing:border-box">
+<label style="font-size:13px;font-weight:700">Tap opens link</label>
+<input name="link" value="/shop" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px;box-sizing:border-box">
+<button style="width:100%;background:#f68b1e;color:white;border:0;padding:13px;border-radius:10px;font-weight:800">Add Banner</button>
+</form></div>
+<div style="max-width:560px;margin:14px auto">
+{% for b in banners %}
+<div style="background:white;border-radius:12px;padding:10px;margin:10px 0">
+<img src="{{ b.image }}" style="width:100%;height:130px;object-fit:cover;border-radius:10px">
+<b>{{ b.title or 'Banner' }}</b> <small style="color:#888">{{ b.link }}</small>
+<form method="POST" action="/admin/banners/{{ b.id }}/delete" onsubmit="return confirm('Delete banner?')"><button style="width:100%;background:#e61601;color:white;border:0;padding:10px;border-radius:9px;font-weight:800;margin-top:8px">Delete</button></form>
+</div>{% else %}<p style="text-align:center;color:#777">No banner yet. Add first above.</p>{% endfor %}
+</div></body></html>

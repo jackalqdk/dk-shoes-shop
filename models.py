@@ -98,3 +98,11 @@ class ProductQuestion(db.Model):
     created_at=db.Column(db.DateTime,default=datetime.utcnow)
     user=db.relationship('User',backref='questions')
     product=db.relationship('Product',backref='questions')
+
+class Banner(db.Model):
+    __tablename__='banners'
+    id=db.Column(db.Integer,primary_key=True)
+    image=db.Column(db.String(500),nullable=False)
+    title=db.Column(db.String(200),default="")
+    link=db.Column(db.String(300),default="/shop")
+    created_at=db.Column(db.DateTime,default=datetime.utcnow)

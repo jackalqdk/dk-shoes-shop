@@ -24,7 +24,7 @@ from itsdangerous import URLSafeTimedSerializer
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
-from models import db, Product, User, Order, Wishlist, Review, ProductImage, ProductQuestion, Banner
+from models import db, Product, User, Order, Wishlist, Review, ProductImage, ProductQuestion, Banner, Notification
 
 app = Flask(__name__)
 @app.template_filter("cimg")
@@ -253,6 +253,20 @@ def _dkm_float(resp):
     except Exception:
         pass
     return resp
+
+@app.context_processor
+def _inject_notif():
+    try:
+        u=current_user()
+        if u: return {"notif_count": Notification.query.filter_by(user_id=u.id,is_read=False).count()}
+    except Exception: pass
+    return {"notif_count": 0}
+
+def notify(user_id,title,message="",link="/orders"):
+    try:
+        db.session.add(Notification(user_id=user_id,title=title,message=message,link=link)); db.session.commit()
+    except Exception:
+        db.session.rollback()
 
 def current_user():
     user_id = session.get("user_id")
@@ -1745,6 +1759,33 @@ def delete_banner(bid):
     b=db.session.get(Banner,bid)
     if b: db.session.delete(b); db.session.commit(); flash("Banner deleted.")
     return redirect(url_for("admin_banners"))
+
+
+@app.route("/notifications")
+def notifications_page():
+    u=current_user()
+    if not u: return redirect(url_for("login"))
+    if Notification.query.filter_by(user_id=u.id).count()==0:
+        notify(u.id,"Welcome to DAN KABO MART","Quality You Can Trust. Shop new arrivals now.","/shop")
+        notify(u.id,"Flash Sales","Flash Sales ends tonight 12am!","/shop")
+    items=Notification.query.filter_by(user_id=u.id).order_by(Notification.id.desc()).all()
+    return render_template("notifications.html", items=items)
+
+@app.route("/notifications/read-all", methods=["POST"])
+def notifications_read_all():
+    u=current_user()
+    if u:
+        Notification.query.filter_by(user_id=u.id,is_read=False).update({"is_read":True}); db.session.commit()
+    return redirect(url_for("notifications_page"))
+
+@app.route("/notifications/<int:nid>/open")
+def notification_open(nid):
+    u=current_user()
+    if not u: return redirect(url_for("login"))
+    n=db.session.get(Notification,nid)
+    if n and n.user_id==u.id:
+        n.is_read=True; db.session.commit(); return redirect(n.link or "/orders")
+    return redirect(url_for("notifications_page"))
 
 @app.route("/admin/orders")
 def admin_orders():

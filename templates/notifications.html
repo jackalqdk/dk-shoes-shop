@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notifications | DAN KABO MART</title></head>
+<body style="font-family:Arial;background:#f4f4f6;margin:0;padding:14px">
+<a href="javascript:history.back()" style="text-decoration:none;color:#333;font-size:22px">&larr;</a>
+<h2 style="text-align:center;margin:6px 0">Notifications</h2>
+<div style="max-width:560px;margin:auto">
+<form method="POST" action="/notifications/read-all" style="text-align:right;margin-bottom:10px"><button style="background:#fff;border:1px solid #eee;padding:8px 14px;border-radius:16px;font-weight:700;color:#f68b1e">Mark all read</button></form>
+{% for n in items %}
+<a href="/notifications/{{ n.id }}/open" style="display:block;background:{% if n.is_read %}#fff{% else %}#fff3e6{% endif %};border-radius:14px;padding:14px;margin:9px 0;text-decoration:none;color:#222;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+<b style="font-size:14px">{{ n.title }}</b>{% if not n.is_read %} <span style="background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px">NEW</span>{% endif %}
+<div style="font-size:13px;color:#666;margin-top:4px;line-height:1.5">{{ n.message }}</div>
+<small style="color:#aaa">{{ n.created_at.strftime('%d %b %Y, %I:%M %p') if n.created_at else '' }}</small></a>
+{% else %}<div style="background:#fff;border-radius:14px;padding:30px;text-align:center;color:#777">No notifications yet.</div>{% endfor %}
+</div></body></html>

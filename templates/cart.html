@@ -102,6 +102,40 @@ body.dark-mode .qty-num{background:#333;color:#fff}
 body.dark-mode .v-size-card,body.dark-mode .v-color-chip{background:#2a2a2a;color:#fff;border-color:#444}
 body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 </style>
+<style id="dkm-cart2">
+body{background:#f4f4f6 !important;font-family:Arial,sans-serif}
+.header{background:#fff !important;padding:10px 12px !important;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.back{font-size:22px;color:#222;text-decoration:none}
+.search{background:#f1f1f3 !important;border-radius:22px !important;padding:0 14px !important;display:flex;align-items:center}
+.search input{padding:11px 0 !important;font-size:13px !important}
+.container{max-width:560px;margin:10px auto;padding:0 10px 80px !important}
+.summary-top{background:#fff;border-radius:16px !important;padding:16px !important;box-shadow:0 1px 5px rgba(0,0,0,.04);margin:12px 0}
+.summary-top h2{font-size:16px !important;margin:0 0 6px}
+.summary-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:10px;color:#444}
+.summary-row.total{border-top:1px dashed #ddd;padding-top:11px;font-weight:800;color:#111;font-size:15px}
+#sumGrand{color:#f68b1e;font-size:17px}
+.cart-group{background:#fff;border-radius:16px !important;box-shadow:0 1px 5px rgba(0,0,0,.04);margin-bottom:10px;padding:12px !important;display:flex;gap:10px}
+.img-wrap{width:84px !important;height:84px !important}
+.img-wrap img{border-radius:12px !important}
+.item-name{font-size:14px !important;font-weight:700 !important;line-height:1.35}
+.item-desc{font-size:11px;color:#999}
+.price-row{color:#f68b1e;font-size:16px;font-weight:800}
+.disc{background:#e61601 !important;border-radius:6px}
+.qty-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.qty-box{width:32px !important;height:32px !important;border-radius:50% !important;border:1.5px solid #f68b1e !important;color:#f68b1e !important;background:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.qty-num{min-width:36px;height:32px;border:0 !important;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.remove-box{border:1px solid #ffc9c9 !important;color:#e61601 !important;background:#fff5f5 !important;border-radius:18px !important;padding:0 13px;height:32px;font-size:12px;font-weight:700;cursor:pointer;margin-left:auto}
+.right-col{width:104px;border-left:1px solid #f3f3f3;padding-left:10px}
+.row-sec{margin:16px 0 4px}.row-head h3{font-size:15px}
+.h-card{min-width:140px;max-width:140px;background:#fff;border-radius:14px !important;padding:8px;box-shadow:0 1px 5px rgba(0,0,0,.04)}
+.h-card .img-wrap{width:100% !important;height:110px !important}
+.h-add{border-radius:10px !important;padding:10px}
+.checkout-bar{bottom:70px !important;background:#fff;padding:10px 12px !important;gap:10px;box-shadow:0 -2px 12px rgba(0,0,0,.09)}
+.contact-btn{border-radius:12px !important;padding:14px 4px !important;border:1px solid #e5e5e5 !important;font-weight:800}
+.checkout-btn{border-radius:12px !important;padding:14px 4px !important;font-weight:800;font-size:14px !important;background:#f68b1e !important}
+.empty{background:#fff;border-radius:16px;padding:40px 16px;text-align:center}
+body.dark-mode .summary-top,body.dark-mode .cart-group,body.dark-mode .h-card,body.dark-mode .empty{background:#1c1c1c !important}
+</style>
 </head><body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 {% macro img_url(u) -%}
@@ -358,5 +392,17 @@ if(_vFromCart){syncVariantData(_vId);buildCart();}
 else{var badge=document.getElementById('cartBadge');var cur=parseInt(badge.textContent||'0',10)||0;badge.textContent=cur+t;badge.style.display='flex';}});}
 buildCart();
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>
+(function(){
+ var sum=document.querySelector('.summary-top'), groups=document.getElementById('cartGroups');
+ if(sum){var h=sum.querySelector('h2'); if(h)h.textContent='Order Summary';}
+ if(sum&&groups&&groups.parentNode)groups.parentNode.insertBefore(sum,groups.nextSibling);
+ var cont=document.querySelector('.container');
+ if(cont&&groups&&!document.getElementById('myCartTitle')){
+   var t=document.createElement('h2');t.id='myCartTitle';t.textContent='My Cart';
+   t.style.cssText='font-size:19px;margin:6px 2px 12px';
+   cont.insertBefore(t,cont.firstChild);}
+})();
+</script>
+</body>
 </html>

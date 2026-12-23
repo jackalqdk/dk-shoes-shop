@@ -647,7 +647,7 @@ function buyNowWhatsApp(){
   var jobs=[];keys.forEach(function(k){var p=k.split('||');jobs.push([p[1]||'',p[0]||'',_vGrid[k]]);});
   var p=Promise.resolve();
   jobs.forEach(function(j){p=p.then(function(){return _vPostOne(j[0],j[1],j[2]);});});
-  p.then(function(){_vGrid={};_vSaved[PID]={};try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}_vBuildTable();_vRefresh();var vb=document.getElementById('viewCartBtn');if(vb)vb.style.display='block';var ab=document.getElementById('addCartBtn');if(ab)ab.textContent='Add More';updateDelivery();}).catch(function(){alert('Could not add, try again');});
+  p.then(function(){_vGrid={};_vSaved[PID]={};try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}_vBuildTable();_vRefresh();var vb=document.getElementById('viewCartBtn');if(vb)vb.style.display='block';var ab=document.getElementById('addCartBtn');if(ab)ab.textContent='Added to Cart';updateDelivery();}).catch(function(){alert('Could not add, try again');});
 }
 document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';var hw=document.querySelector('.head-wish');if(hw){hw.classList.toggle('on',on);hw.textContent=on?'♥':'♡';}});});
 async function shareProduct(){
@@ -730,6 +730,26 @@ var vc=document.getElementById('viewCartBtn');if(vc)vc.remove();
  if(wf&&rl&&wf.parentNode!==rl)rl.insertBefore(wf,rl.firstChild);
  ['wishBtn'].forEach(function(id){var b=document.getElementById(id);if(b){b.addEventListener('click',function(e){e.stopPropagation();},true);}});
  if(rr)rr.addEventListener('click',function(e){e.stopPropagation();},true);
+})();
+</script>
+<style id="dkm-wish-fix">
+#wishForm{position:static !important;margin:0 !important;display:block !important}
+#wishBtn{display:flex !important;visibility:visible !important;opacity:1 !important}
+</style>
+<script>
+function _vPostOne(sz,cl,qty){
+ var fd=new FormData();
+ fd.append('quantity',String(qty));
+ fd.append('size',sz||''); fd.append('color',cl||''); fd.append('colour',cl||'');
+ return fetch('/add-to-cart/'+PID,{method:'POST',body:fd,headers:{'X-Requested-With':'XMLHttpRequest'}})
+ .then(function(r){if(!r.ok)throw new Error('add failed');return r;});
+}
+function addSelected(){ buyNowWhatsApp(); }
+(function(){
+ var wf=document.getElementById('wishForm'),rl=document.querySelector('.rate-left');
+ if(wf&&rl)rl.insertBefore(wf,rl.firstChild);
+ var rr=document.querySelector('.rating-row'),pr=document.querySelector('.price-row');
+ if(rr&&pr)pr.parentNode.insertBefore(rr,pr);
 })();
 </script>
 </body>

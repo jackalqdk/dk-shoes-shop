@@ -95,3 +95,4 @@ class ProductQuestion(db.Model):
     answer=db.Column(db.Text)
     created_at=db.Column(db.DateTime,default=datetime.utcnow)
     user=db.relationship('User',backref='questions')
+    product=db.relationship('Product',backref='questions')

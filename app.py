@@ -1363,7 +1363,17 @@ def answer_question(qid):
     item=db.session.get(ProductQuestion,qid)
     if item:
         item.answer=(request.form.get("answer") or "").strip()[:500]; db.session.commit()
-    return redirect(url_for("product_detail",product_id=item.product_id if item else 0))
+    return redirect(request.referrer or url_for("product_detail",product_id=item.product_id if item else 0))
+
+
+@app.route("/admin/questions")
+def admin_questions():
+    if not is_admin():
+        if not current_user(): return redirect(url_for("login"))
+        return "Access denied: administrators only.",403
+    qs=ProductQuestion.query.order_by(ProductQuestion.answer.isnot(None),ProductQuestion.id.desc()).all()
+    return render_template("admin_questions.html", questions=qs,
+        unanswered=len([q for q in qs if not q.answer]))
 
 @app.route("/order/<int:order_id>/receipt")
 def order_receipt(order_id):
@@ -1561,7 +1571,7 @@ def admin():
     delivered_count = len([o for o in orders if (o.status or "").lower() in ("delivered","picked up","picked-up")])
     low_stock = len([p for p in products if p.stock is not None and 0 < p.stock <= 3])
     low_stock_items = sorted([p for p in products if p.stock is not None and str(p.stock) != '' and int(p.stock) <= 5], key=lambda p: int(p.stock))
-    return render_template("admin.html", products=products, orders=orders, customers=customers, sales_total=sales_total, today_sales=today_sales, today_orders=len(_today_orders), pending_count=pending_count, delivered_count=delivered_count, low_stock=low_stock, low_stock_items=low_stock_items)
+    return render_template("admin.html", products=products, orders=orders, customers=customers, sales_total=sales_total, today_sales=today_sales, today_orders=len(_today_orders), pending_count=pending_count, delivered_count=delivered_count, low_stock=low_stock, low_stock_items=low_stock_items, unanswered_q=ProductQuestion.query.filter(db.or_(ProductQuestion.answer==None,ProductQuestion.answer=='')).count())
 
 
 @app.route("/admin/duplicate/<int:product_id>", methods=["POST"])

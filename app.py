@@ -108,6 +108,29 @@ WhatsApp: 0907 248 8838
     except Exception as e:
         print("EMAIL ERROR:", e)
         return False
+
+def send_admin_email(subject, body):
+    def _send():
+        try:
+            to = app.config.get("ADMIN_EMAIL") or app.config.get("MAIL_USERNAME")
+            if not to or not app.config.get("MAIL_USERNAME") or not app.config.get("MAIL_PASSWORD"):
+                print("ADMIN EMAIL skipped: mail not set"); return
+            msg = MIMEText(body)
+            msg['Subject'] = subject
+            msg['From'] = app.config['MAIL_USERNAME']
+            msg['To'] = to
+            server = smtplib.SMTP('smtp.gmail.com', 587, timeout=20)
+            server.starttls()
+            server.login(app.config['MAIL_USERNAME'], str(app.config.get('MAIL_PASSWORD') or '').replace(' ','').strip())
+            server.send_message(msg); server.quit()
+            print("ADMIN EMAIL SENT:", subject)
+        except Exception as e:
+            print("ADMIN EMAIL ERROR:", e)
+    try:
+        import threading; threading.Thread(target=_send, daemon=True).start()
+    except Exception:
+        _send()
+
 database_url = os.environ.get("DATABASE_URL")
 if database_url:
     if database_url.startswith("postgres://"):
@@ -1097,6 +1120,8 @@ def paystack_callback():
                 except Exception:
                     pass
             db.session.commit()
+            send_admin_email(f"?? New Order #{order.id} - ?{grand_total:,.0f} - DAN KABO MART",
+                f"New paid order!\n\nOrder: #{order.id}\nCustomer: {name}\nPhone: {phone}\nAddress: {address}\nTotal: ?{grand_total:,.0f}\nPayment: Paystack - Paid\n\nOpen admin: https://dankabomart420.pythonanywhere.com/admin/orders")
             session['cart'] = {}
             session.pop('cart_sizes', None)
             session.pop('cart_colors', None)
@@ -1176,6 +1201,9 @@ def login():
             session["delivery_address_choice"] = saved_addr_choice
             session["recently_viewed"] = saved_recent
             session.modified = True
+            if app.config.get("ADMIN_EMAIL") and user.email.lower() == app.config["ADMIN_EMAIL"].lower():
+                send_admin_email("?? Admin Login - DAN KABO MART",
+                    f"Admin account just logged in.\n\nEmail: {user.email}\nTime: {__import__('datetime').datetime.now().strftime('%d %b %Y, %I:%M %p')}\nIP: {request.remote_addr}\n\nIf this was not you, change your password immediately.")
             flash("Login successful.")
             return redirect('/privacy?popup=1')
         flash("Incorrect email or password.")

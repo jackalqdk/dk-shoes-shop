@@ -221,7 +221,7 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 </div>
 {% endif %}
 {% if product.stock is not none and product.stock != '' and product.stock|int > 0 %}
-{% if product.stock|int <= 5 %}<div style="display:inline-block;background:#fff0f0;color:#e63946;border:1px solid #ffc9c9;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;margin:8px 0 0">Only {{ product.stock }} left - order soon</div>{% else %}<div style="font-size:12px;color:#333;margin:8px 0 0"><b>Units Left:</b> {{ product.stock }}</div>{% endif %}
+{% if product.stock|int <= 5 %}<div style="display:inline-block;background:#fff0f0;color:#e63946;border:1px solid #ffc9c9;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;margin:8px 0 0">?? Hurry! Only {{ product.stock }} left</div><div style="height:7px;background:#ffe1e1;border-radius:99px;margin-top:6px;max-width:220px"><div style="height:100%;width:{{ product.stock|int*20 }}%;background:#e63946;border-radius:99px"></div></div>{% else %}<div style="font-size:12px;color:#333;margin:8px 0 0"><b>Units Left:</b> {{ product.stock }}</div>{% endif %}
 {% endif %}
 <div class="price-row">
 <span class="price">₦{{ "{:,.0f}".format(product.price) }}</span>
@@ -234,7 +234,8 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 <div style="margin:12px 0"><button type="button" class="soldout-btn" style="width:100%" disabled>SOLD OUT</button><a href="https://wa.me/2349072488838?text={{ ('Hello DAN KABO MART, please notify me when ' ~ product.name ~ ' is back in stock. Product: https://dankabomart420.pythonanywhere.com/product/' ~ product.id)|urlencode }}" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:8px">Notify Me on WhatsApp</a></div>
 {% else %}
 <div id="vTableWrap">
-<div class="sec-title">Select Colour &amp; Size:</div>
+<div class="sec-title">Select Colour &amp; Size: <button type="button" onclick="document.getElementById('sizeGuide').style.display='flex'" style="float:right;background:#fff3e6;color:#b35c00;border:0;padding:5px 10px;border-radius:12px;font-weight:800;font-size:11px">?? Size Guide</button></div>
+<div id="sizeGuide" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:16px"><div style="background:white;border-radius:14px;padding:18px;width:100%;max-width:340px"><b>?? Shoe Size Guide</b><table style="width:100%;margin-top:10px;font-size:13px;border-collapse:collapse"><tr style="background:#fff3e6"><th style="padding:7px">Size</th><th>Foot (cm)</th></tr>{% for sz,cm in [(40,'25.0'),(41,'25.7'),(42,'26.0'),(43,'26.7'),(44,'27.1'),(45,'27.8'),(46,'28.3')] %}<tr style="border-bottom:1px solid #eee;text-align:center"><td style="padding:7px"><b>{{ sz }}</b></td><td>{{ cm }} cm</td></tr>{% endfor %}</table><p style="font-size:11px;color:#777">Measure foot heel to toe. Between sizes? Take bigger size.</p><button onclick="document.getElementById('sizeGuide').style.display='none'" style="width:100%;background:#f68b1e;color:white;border:0;padding:11px;border-radius:10px;font-weight:800">Close</button></div></div>
 <div id="vColorScroll" class="v-color-scroll"></div>
 <div class="v-list" id="vTableBox"></div>
 <div id="vSimpleWrap" style="display:none"><div class="qty-mini" style="margin-top:8px"><button type="button" onclick="_vSimple(-1)">-</button><span id="vSimpleQty">1</span><button type="button" onclick="_vSimple(1)">+</button></div></div>
@@ -258,6 +259,18 @@ body.dark-mode .edit-addr-btn{background:#fff !important;color:#111 !important}
 {% endif %}
 </div>
 </div>
+<div class="reviews" id="deliveryChecker"><b style="font-size:13px">?? Check Delivery Fee</b>
+<select onchange="document.getElementById('feeOut').textContent=this.value?('Delivery to '+this.options[this.selectedIndex].text+': ?'+Number(this.value).toLocaleString()):''" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:8px">
+<option value="">Select your state...</option><option value="0">Kano - Pickup Station (FREE)</option>
+{% for st,fee in delivery_fees.items() %}<option value="{{ fee }}">{{ st }}</option>{% endfor %}</select>
+<p id="feeOut" style="font-weight:800;color:#b35c00;font-size:13px;margin:8px 0 0"></p></div>
+<div class="reviews"><b style="font-size:13px">?? Questions &amp; Answers</b>
+{% for q in questions %}<div style="border-top:1px solid #eee;padding:9px 0"><div style="font-size:13px"><b>Q:</b> {{ q.question }} <small style="color:#999">- {{ q.user.name if q.user else 'Customer' }}</small></div>
+{% if q.answer %}<div style="font-size:13px;color:#0a8a3a;margin-top:4px"><b>A:</b> {{ q.answer }} <small>- DAN KABO MART</small></div>
+{% elif is_admin %}<form method="POST" action="/question/{{ q.id }}/answer" style="display:flex;gap:6px;margin-top:6px"><input name="answer" placeholder="Write answer..." style="flex:1;padding:9px;border:1px solid #ddd;border-radius:8px"><button style="background:#0a8a3a;color:white;border:0;padding:0 14px;border-radius:8px;font-weight:800">Answer</button></form>
+{% else %}<small style="color:#999">Waiting for answer...</small>{% endif %}</div>
+{% else %}<p style="font-size:12px;color:#777">No question yet. Ask first!</p>{% endfor %}
+<form method="POST" action="/product/{{ product.id }}/ask" style="display:flex;gap:6px;margin-top:8px"><input name="question" maxlength="300" placeholder="Ask about this product..." style="flex:1;padding:11px;border:1px solid #ddd;border-radius:10px"><button style="background:#f68b1e;color:white;border:0;padding:0 16px;border-radius:10px;font-weight:800">Ask</button></form></div>
 <div class="reviews">
 <button type="button" class="show-reviews" onclick="toggleReviews(this)">Show reviews</button>
 <div class="hidden-reviews" id="hiddenReviews">

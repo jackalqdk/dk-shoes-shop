@@ -142,6 +142,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e!important}
 </div>
 </div>
 </header>
+{% if cart_count|default(0) %}<a href="/cart" style="display:block;max-width:1200px;margin:10px auto 0;background:#fff3e6;color:#b35c00;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px">?? You left {{ cart_count }} item(s) in your cart - tap to finish order ?</a>{% endif %}
 <div class="hero-wrap">
 <div class="hero" id="heroBox">
 {% if products %}

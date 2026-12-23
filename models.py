@@ -86,3 +86,12 @@ class ProductImage(db.Model):
     product_id = db.Column(db.Integer, db.ForeignKey('product.id'), nullable=False)
     image_url = db.Column(db.String(500), nullable=False)
     product = db.relationship('Product', backref='extra_images')
+class ProductQuestion(db.Model):
+    __tablename__='product_questions'
+    id=db.Column(db.Integer,primary_key=True)
+    user_id=db.Column(db.Integer,db.ForeignKey("user.id"),nullable=False)
+    product_id=db.Column(db.Integer,db.ForeignKey("product.id"),nullable=False)
+    question=db.Column(db.Text,nullable=False)
+    answer=db.Column(db.Text)
+    created_at=db.Column(db.DateTime,default=datetime.utcnow)
+    user=db.relationship('User',backref='questions')

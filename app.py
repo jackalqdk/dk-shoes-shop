@@ -24,7 +24,7 @@ from itsdangerous import URLSafeTimedSerializer
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
-from models import db, Product, User, Order, Wishlist, Review, ProductImage
+from models import db, Product, User, Order, Wishlist, Review, ProductImage, ProductQuestion
 
 app = Flask(__name__)
 @app.template_filter("cimg")
@@ -1346,6 +1346,25 @@ def orders():
     return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products, my_reviews=my_reviews, open_id=request.args.get("open", ""))
 
 
+
+@app.route("/product/<int:product_id>/ask", methods=["POST"])
+def ask_question(product_id):
+    user=current_user()
+    if not user: return redirect(url_for("login"))
+    q=(request.form.get("question") or "").strip()[:300]
+    if q:
+        db.session.add(ProductQuestion(user_id=user.id,product_id=product_id,question=q)); db.session.commit()
+        flash("Question sent! We will answer soon.")
+    return redirect(url_for("product_detail",product_id=product_id))
+
+@app.route("/question/<int:qid>/answer", methods=["POST"])
+def answer_question(qid):
+    if not is_admin(): return "Access denied",403
+    item=db.session.get(ProductQuestion,qid)
+    if item:
+        item.answer=(request.form.get("answer") or "").strip()[:500]; db.session.commit()
+    return redirect(url_for("product_detail",product_id=item.product_id if item else 0))
+
 @app.route("/order/<int:order_id>/receipt")
 def order_receipt(order_id):
     user=current_user()
@@ -1725,7 +1744,8 @@ def product_detail(product_id):
     session["delivery_addr_type"] = "owner" if _owner_addr and "Zoo Road" not in _owner_addr and "Amana Plaza" not in _owner_addr else "pickup"
     if session["delivery_addr_type"] == "owner":
         session["delivery_address_choice"] = _owner_addr
-    return render_template("product_detail.html", product=product, reviews=reviews, avg_rating=avg_rating, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=_u, cart_qty=_cart_qty, delivery_addr_type=session["delivery_addr_type"], delivery_address_choice=session.get("delivery_address_choice", ""), owner_address=_owner_addr)
+    questions=ProductQuestion.query.filter_by(product_id=product_id).order_by(ProductQuestion.id.desc()).all()
+    return render_template("product_detail.html", questions=questions, delivery_fees=DELIVERY_FEES, product=product, reviews=reviews, avg_rating=avg_rating, in_wishlist=in_wishlist, related=related, reviewed_products=reviewed_products, seller_stats=seller_stats, user=_u, cart_qty=_cart_qty, delivery_addr_type=session["delivery_addr_type"], delivery_address_choice=session.get("delivery_address_choice", ""), owner_address=_owner_addr)
 
 @app.route("/product/<int:product_id>/review", methods=["POST"])
 def add_review(product_id):

@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trash | Admin</title></head>
+<body style="font-family:Arial;background:#f5f5f5;margin:0;padding:14px">
+<a href="/admin" style="text-decoration:none;color:#333;font-size:22px">&larr;</a>
+<h2 style="text-align:center">Trash ({{ items|length }})</h2>
+<p style="text-align:center;color:#777;font-size:13px">Deleted products stay here. Restore or delete forever.</p>
+<div style="max-width:600px;margin:auto">
+{% for p in items %}
+<div style="background:white;border-radius:12px;padding:12px;margin:10px 0;display:flex;gap:10px;align-items:center">
+{% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" style="width:54px;height:54px;object-fit:cover;border-radius:8px">{% endif %}
+<div style="flex:1"><b>{{ p.name }}</b><br><small style="color:#888">&#8358;{{ "{:,.0f}".format(p.price) }}{% if p.deleted_at %} - deleted {{ p.deleted_at.strftime('%d %b %Y') }}{% endif %}</small></div>
+</div>
+<div style="display:flex;gap:8px;max-width:600px;margin:-4px auto 12px">
+<form method="POST" action="/admin/trash/{{ p.id }}/restore" style="flex:1"><button style="width:100%;background:#0a8a3a;color:white;border:0;padding:11px;border-radius:10px;font-weight:800">Restore</button></form>
+<form method="POST" action="/admin/trash/{{ p.id }}/delete-forever" style="flex:1" onsubmit="return confirm('Delete forever? Cannot undo!')"><button style="width:100%;background:#e61601;color:white;border:0;padding:11px;border-radius:10px;font-weight:800">Delete Forever</button></form>
+</div>
+{% else %}<div style="background:white;padding:24px;border-radius:12px;text-align:center">Trash is empty.</div>{% endfor %}
+</div></body></html>

@@ -218,6 +218,23 @@ with app.app_context():
     except Exception:
         db.session.rollback()
 
+with app.app_context():
+    for _sql in ["ALTER TABLE product ADD COLUMN is_deleted BOOLEAN DEFAULT 0","ALTER TABLE product ADD COLUMN deleted_at TIMESTAMP"]:
+        try:
+            from sqlalchemy import text as _t3
+            db.session.execute(_t3(_sql)); db.session.commit()
+        except Exception:
+            db.session.rollback()
+try:
+    from sqlalchemy import event as _ev
+    from sqlalchemy.orm import with_loader_criteria as _wlc
+    @_ev.listens_for(db.session, "do_orm_execute")
+    def _hide_deleted(state):
+        if state.is_select and not state.execution_options.get("include_deleted"):
+            state.statement = state.statement.options(_wlc(Product, lambda cls: cls.is_deleted.isnot(True), include_aliases=True))
+except Exception as _e:
+    print("hide deleted filter", _e)
+
 def current_user():
     user_id = session.get("user_id")
     if not user_id:
@@ -1649,17 +1666,45 @@ def delete_product(product_id):
         flash("Product not found.")
         return redirect(url_for("admin"))
     try:
-        Review.query.filter_by(product_id=product_id).delete()
-        Wishlist.query.filter_by(product_id=product_id).delete()
-        ProductImage.query.filter_by(product_id=product_id).delete()
-        db.session.delete(product)
+        from datetime import datetime as _dt2
+        product.is_deleted = True
+        product.deleted_at = _dt2.utcnow()
         db.session.commit()
-        flash("Product deleted successfully!")
+        flash("Moved to Trash. Restore anytime in Admin > Trash.")
     except Exception as e:
         db.session.rollback()
         print(f"Delete error: {e}")
         flash(f"Could not delete: {str(e)}")
     return redirect(url_for("admin"))
+
+
+@app.route("/admin/trash")
+def admin_trash():
+    if not is_admin():
+        if not current_user(): return redirect(url_for("login"))
+        return "Access denied: administrators only.",403
+    items=db.session.execute(db.select(Product).where(Product.is_deleted==True).order_by(Product.deleted_at.desc()).execution_options(include_deleted=True)).scalars().all()
+    return render_template("admin_trash.html", items=items)
+
+@app.route("/admin/trash/<int:product_id>/restore", methods=["POST"])
+def restore_product(product_id):
+    if not is_admin(): return "Access denied",403
+    prod=db.session.execute(db.select(Product).where(Product.id==product_id).execution_options(include_deleted=True)).scalar_one_or_none()
+    if prod:
+        prod.is_deleted=False; prod.deleted_at=None; db.session.commit(); flash("Product restored!")
+    return redirect(url_for("admin_trash"))
+
+@app.route("/admin/trash/<int:product_id>/delete-forever", methods=["POST"])
+def delete_forever(product_id):
+    if not is_admin(): return "Access denied",403
+    prod=db.session.execute(db.select(Product).where(Product.id==product_id).execution_options(include_deleted=True)).scalar_one_or_none()
+    if prod:
+        Review.query.filter_by(product_id=product_id).delete()
+        Wishlist.query.filter_by(product_id=product_id).delete()
+        ProductImage.query.filter_by(product_id=product_id).delete()
+        ProductQuestion.query.filter_by(product_id=product_id).delete()
+        db.session.delete(prod); db.session.commit(); flash("Deleted forever.")
+    return redirect(url_for("admin_trash"))
 
 @app.route("/admin/orders")
 def admin_orders():

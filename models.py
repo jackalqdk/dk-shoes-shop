@@ -21,6 +21,8 @@ class Product(db.Model):
     stock = db.Column(db.Integer, default=1)
     fits_model = db.Column(db.String(200))
     flash_end = db.Column(db.String(50))
+    is_deleted = db.Column(db.Boolean, default=False)
+    deleted_at = db.Column(db.DateTime, nullable=True)
     shipment_fee = db.Column(db.Float, default=0)
     shipping_time = db.Column(db.String(100), default="")
     crop_data = db.Column(db.Text)

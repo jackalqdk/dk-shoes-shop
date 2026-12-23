@@ -569,5 +569,18 @@ if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.
 window.addEventListener('load',function(){try{var s=JSON.parse(sessionStorage.getItem('dkm_edit_home')||'null');if(!s||!s.panel)return;if(s.panel=='editlist'&&s.code){showEditList(s.code,s.label);}else if(s.panel!='edit'&&document.getElementById('panel-'+s.panel)){showCat(s.panel);}}catch(e){}});
 </script>
 <script>function duplicateProduct(){var a=document.getElementById('editForm').action;var id=a.split('/').pop().split('?')[0];if(!id||isNaN(id)){alert('Open a product first');return;}if(!confirm('Duplicate this product?'))return;fetch('/admin/duplicate/'+id,{method:'POST'}).then(function(r){return r.json()}).then(function(d){alert('Duplicated: '+d.name);location.reload();}).catch(function(){alert('Duplicate failed');});}</script>
+<script>
+(function(){if(document.getElementById('copyLinkBtn'))return;
+var btns=[].slice.call(document.querySelectorAll('button,a'));
+var dup=btns.filter(function(b){return /duplicate/i.test(b.textContent||'');})[0];
+var b=document.createElement('button');b.type='button';b.id='copyLinkBtn';b.textContent='Copy Product Link';
+b.style.cssText='background:#25d366;color:white;border:0;padding:11px 16px;border-radius:10px;font-weight:800;margin:6px 0;cursor:pointer';
+b.onclick=function(){var f=document.getElementById('editForm');var id=f?f.action.split('/').pop().split('?')[0]:'';
+ if(!id||isNaN(id)){alert('Open a product first');return;}
+ var link='https://dankabomart420.pythonanywhere.com/product/'+id;
+ navigator.clipboard.writeText(link).then(function(){b.textContent='Copied! Paste in WhatsApp';setTimeout(function(){b.textContent='Copy Product Link';},2500);});};
+if(dup&&dup.parentNode)dup.parentNode.insertBefore(b,dup.nextSibling);else document.body.appendChild(b);
+})();
+</script>
 </body>
 </html>

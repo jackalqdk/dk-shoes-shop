@@ -640,23 +640,7 @@ function selectedLines(){
 function buyNowWhatsApp(){
   if(STOCK_NUM===0){alert('This product is out of stock.');return;}
   var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
-  if(!keys.length){var e=document.getElementById('vPickErr');if(e)e.style.display='block';return;}
-  if(_vHasSize&&_vHasColor){
-    if(!window._vActiveColor||_vColorList.indexOf(window._vActiveColor)<0)window._vActiveColor=_vColorList[0];
-    _vColorList.forEach(function(col){
-      var chip=document.createElement('button');chip.type='button';chip.className='v-color-chip'+(col===window._vActiveColor?' on':'');
-      var sel=0;_vSizeList.forEach(function(sz){sel+=_vGrid[_vGridKey(col,sz)]||0;});
-      chip.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col+(sel>0?' ('+sel+')':'');
-      chip.onclick=function(){window._vActiveColor=col;_vBuildTable();};
-      scroll.appendChild(chip);
-    });
-    var col=window._vActiveColor;
-    var sec=document.createElement('div');sec.className='v-color-sec';
-    var head=document.createElement('div');head.className='v-color-head';head.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col+' - Sizes';
-    var row=document.createElement('div');row.className='v-size-scroll';
-    _vSizeList.forEach(function(sz){row.appendChild(makeCard(col,sz));});
-    sec.appendChild(head);sec.appendChild(row);box.appendChild(sec);
-  } else if(_vHasSize){var hasS2=false;keys.forEach(function(k){if(k.split('||')[1])hasS2=true;});if(!hasS2){document.getElementById('sizeError').style.display='block';return;}}
+  if(!keys.length){var e=document.getElementById('vPickErr');if(e)e.style.display='block';return;}if(_vHasSize&&_vHasColor){var okSC=false;keys.forEach(function(k){var q=k.split('||');if(q[0]&&q[1])okSC=true;});if(!okSC){document.getElementById('vPickErr').style.display='block';return;}} else if(_vHasSize){var hasS2=false;keys.forEach(function(k){if(k.split('||')[1])hasS2=true;});if(!hasS2){document.getElementById('sizeError').style.display='block';return;}}
   else if(_vHasColor){var hasC2=false;keys.forEach(function(k){if(k.split('||')[0])hasC2=true;});if(!hasC2){document.getElementById('colorError').style.display='block';return;}}
   _vSaved[PID]=JSON.parse(JSON.stringify(_vGrid));
   try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}
@@ -690,11 +674,11 @@ renderSingleAddr();
 <script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>
 (function(){
  var mw=document.querySelector('.main-wrap'), wf=document.getElementById('wishForm');
- if(mw&&wf)mw.appendChild(wf);
+ 
  var badge=document.querySelector('.main-wrap .badge'), disc=document.querySelector('.discount');
  if(badge){ if(disc)badge.textContent=disc.textContent.trim(); }
  var rr=document.querySelector('.rating-row'), pn=document.querySelector('.prod-name');
- if(rr&&pn&&pn.parentNode)pn.parentNode.insertBefore(rr,pn.nextSibling);
+ var pr=document.querySelector('.price-row'); if(rr&&pr&&pr.parentNode)pr.parentNode.insertBefore(rr,pr); var rl=document.querySelector('.rate-left'); if(rl&&wf)rl.insertBefore(wf,rl.firstChild);
  var left=document.querySelector('.rate-left');
  if(left){var wb=left.querySelector('#wishForm');}
 })();
@@ -737,6 +721,16 @@ function shipRangeText(){
 }
 ['shipRangeText','shipRangeText2'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=shipRangeText();});
 var vc=document.getElementById('viewCartBtn');if(vc)vc.remove();
+</script>
+<script>
+(function(){
+ var rr=document.querySelector('.rating-row'),pr=document.querySelector('.price-row');
+ if(rr&&pr)pr.parentNode.insertBefore(rr,pr);
+ var wf=document.getElementById('wishForm'),rl=document.querySelector('.rate-left');
+ if(wf&&rl&&wf.parentNode!==rl)rl.insertBefore(wf,rl.firstChild);
+ ['wishBtn'].forEach(function(id){var b=document.getElementById(id);if(b){b.addEventListener('click',function(e){e.stopPropagation();},true);}});
+ if(rr)rr.addEventListener('click',function(e){e.stopPropagation();},true);
+})();
 </script>
 </body>
 </html>

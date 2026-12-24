@@ -216,14 +216,12 @@ if(r[1]>lastRange[1]||(r[1]===lastRange[1]&&r[0]>lastRange[0]))lastRange=r;
 var desc=g.desc||g.name,short=desc.length>80?desc.slice(0,80)+'...':desc;
 var prodTotal=q*g.price,ship=g.feePosted?g.fee:0;
 var box=document.createElement('div');box.className='prod-item';
-box.innerHTML='<div class="prod-left">'
-+'<div class="img-wrap"><img src="'+esc(g.img)+'" onerror="this.src=\'https://via.placeholder.com/80\'">'+(oos?'<div class="oos-badge">OUT OF STOCK</div>':'')+'</div>'
-+'<p class="item-name">'+esc(g.name)+'</p><p class="item-desc">'+esc(short)+'</p>'
-+'<div class="variant-lines">'+variantLines(g)+'</div>'
-+'<p class="price-line">'+fmt(g.price)+' x '+q+' = '+fmt(prodTotal)+'</p>'
-+(ship?'<p class="price-line">+ Shipment '+fmt(ship)+'</p>':'')
-+'<p class="count-row">Count: '+q+'</p></div>'
-+'<div class="prod-right"><div class="price-row" style="margin-top:8px">Total:<br>'+fmt(prodTotal+ship)+'</div></div>';
+box.innerHTML='<div class="dkm-top">'
++'<div class="dkm-img"><img src="'+esc(g.img)+'" onerror="this.src=\'https://via.placeholder.com/80\'">'+(oos?'<div class="oos-badge">OUT OF STOCK</div>':'')+'</div>'
++'<div class="dkm-info"><p class="item-name">'+esc(g.name)+'</p>'
++'<div class="variant-lines">'+variantLines(g)+'</div></div></div>'
++'<div class="dkm-bottom"><span class="dkm-price">'+fmt(prodTotal+ship)+'</span>'
++'<span class="dkm-count">Count: '+q+'</span></div>';
 wrap.appendChild(box);});
 var fees={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"Abuja":5000,"FCT":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000};
 var addrEl=document.getElementById('addrType'),addr=addrEl.value,addrText=addrEl.dataset.address||'',deliveryFee=0,deliveryKnown=false;
@@ -279,6 +277,24 @@ body.dark-mode .prod-right{border-left-color:#2c2c2e !important}
 .price-line,.price-row{color:#f68b1e !important}
 .summary-row span:last-child{color:#111 !important;font-weight:700}
 .summary-row .free{color:#0a8a3a !important}
+body.dark-mode .summary-row span:last-child{color:#fff !important}
+body.dark-mode .summary-row .free{color:#30d158 !important}
+</style>
+<style id="dkm-checkout-cartitem">
+.prod-item{display:block !important;padding:4px 0 12px}
+.dkm-top{display:flex;gap:12px;align-items:flex-start}
+.dkm-img{width:94px;height:94px;flex:0 0 94px;border-radius:14px;overflow:hidden;background:#f7f7f9;position:relative}
+.dkm-img img{width:100%;height:100%;object-fit:cover}
+.dkm-info{flex:1;min-width:0}
+.dkm-info .variant-lines{margin:6px 0 0 !important}
+.dkm-info .variant-lines p{font-size:12.5px;font-weight:400;margin:3px 0}
+.dkm-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f2f2f7;padding-top:11px;margin-top:12px}
+.dkm-price{color:#f68b1e;font-weight:800;font-size:16px}
+.dkm-count{background:#f2f2f7;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:700;color:#555}
+.summary-row span:last-child{color:#111 !important;font-weight:700}
+.summary-row .free{color:#0a8a3a !important}
+body.dark-mode .dkm-bottom{border-top-color:#2c2c2e}
+body.dark-mode .dkm-count{background:#2c2c2e;color:#fff}
 body.dark-mode .summary-row span:last-child{color:#fff !important}
 body.dark-mode .summary-row .free{color:#30d158 !important}
 </style>

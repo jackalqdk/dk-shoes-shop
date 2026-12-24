@@ -95,7 +95,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 <input type="hidden" name="delivery_fee" id="deliveryFeeInput" value="0">
 <input type="hidden" id="addrType" value="{{'owner' if _is_owner else 'pickup'}}" data-address="{{_addr_text}}">
 
-<div class="card">
+<div class="card" style="display:none">
 <div class="card-head"><h3>Delivery Address</h3><a href="/profile" class="edit-btn">Edit Address</a></div>
 <div class="addr-show">
 {% if _is_owner %}<b>My Address</b><br>{{_addr_text if _addr_text else 'No address saved'}}
@@ -104,9 +104,10 @@ body.dark-mode .bottom-nav a{color:#bbb}
 
 <div class="card"><h3>Order Summary</h3>
 <div class="summary-row"><span><b>Total products price</b></span><span id="sumProducts">₦0</span></div>
-<div class="summary-row"><span><b>Delivery:</b></span><span id="sumDelivery" style="text-align:right"></span></div>
+<div class="summary-row"><span><b>Delivery price</b></span><span id="sumDelivery" style="text-align:right"></span></div>
 <div class="summary-row" style="display:none"><span><b>Shipment:</b></span><span id="sumShip" style="text-align:right"></span></div>
-<div class="summary-row"><span><b>Time:</b></span><span id="sumTime" style="text-align:right"></span></div>
+<div class="summary-row"><span><b>Address</b></span><span style="text-align:right">{% if _is_owner %}<b>My Address</b><br>{{_addr_text if _addr_text else 'No address saved'}}{% else %}<b>My Pickup Station</b><br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% endif %}</span></div>
+<div class="summary-row"><span><b>Delivery time</b></span><span id="sumTime" style="text-align:right"></span></div>
 <div style="display:flex;gap:8px;margin:10px 0 4px"><input id="couponCode" name="coupon_code" placeholder="Coupon code" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:13px;text-transform:uppercase"><button type="button" onclick="applyCoupon()" style="background:#f68b1e;color:#fff;border:0;padding:0 16px;border-radius:8px;font-weight:700">Apply</button></div><div id="couponMsg" style="font-size:12px;margin-bottom:6px"></div><div class="summary-row" id="couponRow" style="display:none;color:green"><span><b>Coupon</b></span><span id="sumCoupon"></span></div>
 <div class="summary-row total"><span>Subtotal</span><span id="sumGrand">₦0</span></div>
 </div>
@@ -227,7 +228,7 @@ box.innerHTML='<div class="dkm-top">'
 +'<p class="item-desc">'+esc(desc)+'</p>'
 +(_det?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button><div class="full-desc dkm-det">'+_det+'</div>':'')
 +'<div class="variant-lines">'+variantLines(g)+'</div></div></div>'
-+'<div class="dkm-bottom"><span class="dkm-price">'+fmt(g.price)+' x '+q+(ship?' + '+fmt(ship)+' shipment':'')+' = '+fmt(prodTotal+ship)+'</span></div>';
++'<div class="dkm-bottom"><span class="dkm-price">'+fmt(prodTotal+ship)+'</span></div>';
 wrap.appendChild(box);});
 var fees={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"Abuja":5000,"FCT":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000};
 var addrEl=document.getElementById('addrType'),addr=addrEl.value,addrText=addrEl.dataset.address||'',deliveryFee=0,deliveryKnown=false;
@@ -309,5 +310,12 @@ body.dark-mode .summary-row .free{color:#30d158 !important}
 .dkm-det{display:none;font-size:12px;line-height:1.7;color:rgb(85,85,85);margin-top:7px}
 .dkm-price{font-size:14px}
 body.dark-mode .dkm-det{color:rgb(174,174,178)}
+</style>
+<style id="dkm-checkout-final">
+.dkm-top{align-items:stretch !important}
+.dkm-img{height:auto !important;min-height:130px;align-self:stretch}
+.dkm-img img{height:100% !important}
+.pay-option{padding:10px 12px !important}
+.phone-btn svg{display:block !important}
 </style>
 </body></html>

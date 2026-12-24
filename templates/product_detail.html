@@ -766,7 +766,7 @@ function addSelected(){
  var pr=Promise.resolve();
  jobs.forEach(function(j){pr=pr.then(function(){return _vPostOne(j[0],j[1],j[2]);});});
  pr.then(function(){
-   _vGrid={};_vSaved[PID]={};
+   _vSaved[PID]=JSON.parse(JSON.stringify(_vGrid));
    try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}
    _vBuildTable();_vRefresh();updateDelivery();
    if(btn)btn.textContent='Added to Cart';
@@ -823,6 +823,17 @@ async function shareProduct(){
    setTimeout(showAdded,1800);
  });
  showAdded();
+})();
+</script>
+<style id="dkm-size-noprice">.v-size-price{display:none !important}</style>
+<script>
+(function(){
+ fetch('/api/wishlist-check/'+PID).then(function(r){return r.json();}).then(function(j){
+   var b=document.getElementById('wishBtn'); if(!b)return;
+   b.classList.toggle('on',!!j.in_wishlist);
+   b.textContent=j.in_wishlist?'\u2665':'\u2661';
+ }).catch(function(){});
+ _vBuildTable(); _vRefresh();
 })();
 </script>
 </body>

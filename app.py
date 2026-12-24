@@ -553,6 +553,12 @@ def wishlist_page():
         ratings[it.product.id] = round(sum(r.rating for r in rs) / len(rs), 1) if rs else 0
     return render_template("wishlist.html", items=items, ratings=ratings)
 
+@app.route("/api/wishlist-check/<int:product_id>")
+def wishlist_check(product_id):
+    u=current_user()
+    if not u: return {"in_wishlist":False}
+    return {"in_wishlist": Wishlist.query.filter_by(user_id=u.id,product_id=product_id).first() is not None}
+
 @app.route("/add-to-wishlist/<int:product_id>", methods=["GET", "POST"])
 def add_to_wishlist(product_id):
     user = current_user()

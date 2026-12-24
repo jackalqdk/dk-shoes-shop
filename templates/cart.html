@@ -158,7 +158,7 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 <p>{{p.name}}</p><b>₦{{"{:,.0f}".format(p.price|int)}}</b>{% if p.old_price and p.old_price>p.price %} <span class="disc">-{{((p.old_price-p.price)/p.old_price*100)|int}}%</span>{% endif %}</div>
 {% endfor %}</div></div>{% endif %}
 </div>
-<div class="checkout-bar" id="checkoutBar" {% if not products %}style="display:none"{% endif %}><a class="contact-btn" href="/contact">Contact</a><a class="checkout-btn" href="/checkout">Checkout • <span id="checkoutTotal">₦{{"{:,.0f}".format(grand_total|int)}}</span></a></div>
+<div class="checkout-bar" id="checkoutBar" {% if not products %}style="display:none"{% endif %}><a class="contact-btn" href="/contact" title="Contact"[STRIPPED 14 bytes]"0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></a><a class="checkout-btn" href="/checkout">Checkout • <span id="checkoutTotal">₦{{"{:,.0f}".format(grand_total|int)}}</span></a></div>
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <style>/*DKM_FOOTER*/
 body{padding-bottom:86px!important}
@@ -250,15 +250,17 @@ box.innerHTML='<div class="left-col">'
 +'<div class="img-wrap"><a href="/product/'+id+'"><img src="'+esc(g.img)+'" onerror="this.src=\'https://via.placeholder.com/80\'"></a>'+(oos?'<div class="oos-badge">OUT OF STOCK</div>':'')+'</div>'
 +'<a class="name-link" href="/product/'+id+'"><p class="item-name">'+esc(g.name)+'</p></a>'
 +'<p class="item-desc">'+esc(short)+'</p>'
-+(desc.length>80?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More ▾</button><p class="full-desc">'+esc(desc)+'</p>':'')
++(desc.length>80?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button><p class="full-desc">'+esc(desc)+'</p>':'')
 +(g.stock!==''&&+g.stock>0&&+g.stock<=5?'<p class="stock">Only '+g.stock+' left</p>':'')
 +'<div class="variant-lines">'+variantLines(g)+'</div>'
-+'<div class="price-row">'+fmt(q*g.price+(g.feePosted?g.fee:0))+'</div>'
-+'<div class="qty-row"><button type="button" class="remove-box" onclick="removeProduct('+id+')">Remove</button>'
++'</div>'
++'<div class="right-col"><small class="deliv">Shipment</small><small><b>'+shipmentText(g)+'</b></small></div>'
++'<div class="dkm-bottom-row"><div class="dkm-price-group"><span class="dkm-price">'+fmt(q*g.price+(g.feePosted?g.fee:0))+'</span>'
++((g.old&&+g.old>+g.price)?'<span class="dkm-old">'+fmt(q*+g.old)+'</span><span class="dkm-disc">-'+Math.round((+g.old-+g.price)/+g.old*100)+'%</span>':'')
++'</div><button type="button" class="dkm-trash" title="Remove" onclick="removeProduct('+id+')"[STRIPPED 14 bytes]"0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M10 11v6M14 11v6"/></svg></button>'
 +(oos?'<button type="button" class="soldout-btn" disabled>SOLD OUT</button>'
-:'<button type="button" class="qty-box" onclick="openCartVariant('+id+')">-</button><span class="qty-num" onclick="openCartVariant('+id+')">'+q+'</span><button type="button" class="qty-box" onclick="openCartVariant('+id+')">+</button>')
-+'</div></div>'
-+'<div class="right-col"><small class="deliv">Shipment</small><small><b>'+shipmentText(g)+'</b></small></div>';
+:'<div class="dkm-qty-pill"><button type="button" onclick="openCartVariant('+id+')">-</button><span onclick="openCartVariant('+id+')">'+q+'</span><button type="button" onclick="openCartVariant('+id+')">+</button></div>')
++'</div>';
 wrap.appendChild(box);});
 recalc();}
 function recalc(){var total=0,qty=0,feeTotal=0,addr=(document.getElementById('addrType')||{}).value||'pickup';
@@ -488,5 +490,25 @@ body.dark-mode .dkm-bottom-row{border-top-color:#2c2c2e}
  if(groups)new MutationObserver(function(){setTimeout(fix,0);}).observe(groups,{childList:true});
 })();
 </script>
+<style id="dkm-cart-exact">
+.cart-group{display:flex !important;flex-wrap:wrap;gap:10px}
+.left-col{flex:1;min-width:0}
+.left-col .img-wrap{float:left;width:94px;height:94px;border-radius:14px;overflow:hidden;margin-right:12px;position:relative;background:#f7f7f9}
+.left-col .img-wrap img{width:100%;height:100%;object-fit:cover}
+.right-col{width:118px;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:3px}
+.dkm-bottom-row{flex:0 0 100%;display:flex;align-items:center;gap:16px;border-top:1px solid #f2f2f7;padding-top:11px}
+.dkm-price-group{display:flex;align-items:center;gap:8px;flex:1;flex-wrap:wrap}
+.dkm-price{color:#f68b1e;font-weight:800;font-size:16px}
+.dkm-trash{background:transparent;border:0;color:#ff3b30;padding:4px;cursor:pointer}
+.dkm-trash svg{width:21px;height:21px;display:block}
+.dkm-qty-pill{display:flex;align-items:center;gap:10px;background:#f2f2f7;border-radius:22px;padding:4px 8px}
+.dkm-qty-pill button{width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:#e67a12;font-size:17px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
+.dkm-qty-pill span{font-weight:800;min-width:14px;text-align:center;cursor:pointer}
+.checkout-bar .contact-btn{flex:0 0 25% !important;display:flex !important;align-items:center;justify-content:center}
+.checkout-bar .contact-btn svg{width:23px;height:23px}
+body.dark-mode .dkm-bottom-row{border-top-color:#2c2c2e}
+body.dark-mode .dkm-qty-pill{background:#2c2c2e}
+body.dark-mode .dkm-qty-pill button{background:#1c1c1e;color:#ffb266}
+</style>
 </body>
 </html>

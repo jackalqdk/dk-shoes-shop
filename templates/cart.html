@@ -248,8 +248,7 @@ var box=document.createElement('div');box.className='cart-group';box.dataset.id=
 var desc=g.desc||g.name,short=desc.length>80?desc.slice(0,80)+'...':desc;
 var _by={},_ord=[];
 g.variants.forEach(function(v){var c=v.color||'';if(!(c in _by)){_by[c]=[];_ord.push(c);}for(var i=0;i<v.qty;i++)if(v.size)_by[c].push(v.size);});
-var _vhtml=_ord.map(function(c){var sz=_by[c];
- return (c?'<p class="dkm-var">Colour '+esc(c)+'</p>':'')+(sz.length?'<p class="dkm-var">Size '+esc(sz.join(', '))+'</p>':'');}).join('');
+var _vhtml=_ord.map(function(c){var sz=_by[c];return c?'<p class="dkm-var">'+esc(c)+' : '+esc(sz.join(', '))+'</p>':(sz.length?'<p class="dkm-var">'+esc(sz.join(', '))+'</p>':'');}).join('');
 var _det='';
 if(g.brand)_det+='<div><b>Brand:</b> '+esc(g.brand)+'</div>';
 if(g.condition)_det+='<div><b>Condition:</b> '+esc(g.condition)+'</div>';
@@ -264,9 +263,9 @@ box.innerHTML='<div class="dkm-top">'
 +(_det?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button><div class="full-desc dkm-det">'+_det+'</div>':'')
 +(g.stock!==''&&+g.stock>0&&+g.stock<=5?'<p class="stock">Only '+g.stock+' left</p>':'')
 +_vhtml+'</div>'
-+'<div class="dkm-ship"><small>Shipment</small><b>'+shipmentText(g)+'</b></div></div>'
++'</div>'
 +'<div class="dkm-bottom"><div class="dkm-prices"><span class="dkm-price">'+fmt(q*g.price+(g.feePosted?g.fee:0))+'</span>'
-+(g.old>g.price?'<span class="dkm-old">'+fmt(q*g.old)+'</span><span class="dkm-disc">-'+Math.round((g.old-g.price)/g.old*100)+'%</span>':'')
++(g.old>g.price?'<span class="dkm-oldcol"><span class="dkm-disc">-'+Math.round((g.old-g.price)/g.old*100)+'%</span><span class="dkm-old">'+fmt(q*g.old)+'</span></span>':'')
 +'</div><button type="button" class="dkm-trash" title="Remove" onclick="removeProduct('+id+')">'+_trash+'</button>'
 +(oos?'<button type="button" class="soldout-btn" disabled>SOLD OUT</button>'
 :'<div class="dkm-qty"><button type="button" onclick="openCartVariant('+id+')">-</button><span onclick="openCartVariant('+id+')">'+q+'</span><button type="button" onclick="openCartVariant('+id+')">+</button></div>')
@@ -552,6 +551,13 @@ body.dark-mode .dkm-det{color:#aeaeb2}
 body.dark-mode .dkm-bottom{border-top-color:#2c2c2e}
 body.dark-mode .dkm-qty{background:#2c2c2e}
 body.dark-mode .dkm-qty button{background:#1c1c1e;color:#ffb266}
+</style>
+<style id="dkm-cart-exact3">
+.dkm-ship{display:none !important}
+.dkm-info{flex:1;min-width:0}
+.dkm-info .item-desc{width:100%}
+.dkm-oldcol{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2}
+.checkout-bar .contact-btn svg{width:23px;height:23px}
 </style>
 </body>
 </html>

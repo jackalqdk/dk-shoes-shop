@@ -728,8 +728,6 @@ var vc=document.getElementById('viewCartBtn');if(vc)vc.remove();
  if(rr&&pr)pr.parentNode.insertBefore(rr,pr);
  var wf=document.getElementById('wishForm'),rl=document.querySelector('.rate-left');
  if(wf&&rl&&wf.parentNode!==rl)rl.insertBefore(wf,rl.firstChild);
- ['wishBtn'].forEach(function(id){var b=document.getElementById(id);if(b){b.addEventListener('click',function(e){e.stopPropagation();},true);}});
- if(rr)rr.addEventListener('click',function(e){e.stopPropagation();},true);
 })();
 </script>
 <style id="dkm-wish-fix">

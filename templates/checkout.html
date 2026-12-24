@@ -105,7 +105,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 <div class="card"><h3>Order Summary</h3>
 <div class="summary-row"><span><b>Total products price</b></span><span id="sumProducts">₦0</span></div>
 <div class="summary-row"><span><b>Delivery:</b></span><span id="sumDelivery" style="text-align:right"></span></div>
-<div class="summary-row"><span><b>Shipment:</b></span><span id="sumShip" style="text-align:right"></span></div>
+<div class="summary-row" style="display:none"><span><b>Shipment:</b></span><span id="sumShip" style="text-align:right"></span></div>
 <div class="summary-row"><span><b>Time:</b></span><span id="sumTime" style="text-align:right"></span></div>
 <div style="display:flex;gap:8px;margin:10px 0 4px"><input id="couponCode" name="coupon_code" placeholder="Coupon code" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:13px;text-transform:uppercase"><button type="button" onclick="applyCoupon()" style="background:#f68b1e;color:#fff;border:0;padding:0 16px;border-radius:8px;font-weight:700">Apply</button></div><div id="couponMsg" style="font-size:12px;margin-bottom:6px"></div><div class="summary-row" id="couponRow" style="display:none;color:green"><span><b>Coupon</b></span><span id="sumCoupon"></span></div>
 <div class="summary-row total"><span>Subtotal</span><span id="sumGrand">₦0</span></div>
@@ -124,7 +124,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 {% for item in products %}{% if item.product %}
 {% set _p = item.product %}
 {% set _img = _p.image if _p.image else (_p.extra_images[0] if _p.extra_images is defined and _p.extra_images else (_p.images[0] if _p.images is defined and _p.images else '')) %}
-<span class="v-row" data-id="{{_p.id}}" data-name="{{_p.name}}" data-desc="{{(_p.description or '')|truncate(200)}}" data-img="{{img_url(_img)}}" data-price="{{_p.price|int}}" data-stock="{{_p.stock if _p.stock is not none else ''}}" data-size="{{item.size or ''}}" data-color="{{item.color or ''}}" data-qty="{{item.quantity}}" data-fee="{{item.shipment_fee|int if item.shipment_fee else _p.shipment_fee|int if _p.shipment_fee else 0}}" data-fee-posted="{{1 if item.shipment_fee or _p.shipment_fee else 0}}" data-time-days="{{item.shipping_days or 0}}" data-time-text="{{item.shipping_time or _p.shipping_time or ''}}"></span>
+<span class="v-row" data-id="{{_p.id}}" data-name="{{_p.name}}" data-desc="{{(_p.description or '')|truncate(200)}}" data-img="{{img_url(_img)}}" data-price="{{_p.price|int}}" data-stock="{{_p.stock if _p.stock is not none else ''}}" data-size="{{item.size or ''}}" data-color="{{item.color or ''}}" data-qty="{{item.quantity}}" data-fee="{{item.shipment_fee|int if item.shipment_fee else _p.shipment_fee|int if _p.shipment_fee else 0}}" data-fee-posted="{{1 if item.shipment_fee or _p.shipment_fee else 0}}" data-time-days="{{item.shipping_days or 0}}" data-time-text="{{item.shipping_time or _p.shipping_time or ''}}" data-brand="{{_p.brand or ''}}" data-condition="{{_p.condition or ''}}" data-material="{{_p.material or ''}}" data-fits="{{_p.fits_model or ''}}"></span>
 {% endif %}{% endfor %}
 </div></div>
 </form></div>
@@ -193,7 +193,7 @@ else dates=dateOf(r[0])+' - '+dateOf(r[1]);
 return days+'<br><b style="color:green">Get it '+dates+'</b>';}
 var GROUPS={},ORDER=[];
 document.querySelectorAll('#variantData .v-row').forEach(function(el){var d=el.dataset,id=d.id;
-if(!GROUPS[id]){GROUPS[id]={id:+id,name:d.name,desc:d.desc,img:d.img,price:+d.price,stock:d.stock,fee:+d.fee,feePosted:d.feePosted==='1',timeText:d.timeText,timeDays:+d.timeDays,variants:[]};ORDER.push(id);}
+if(!GROUPS[id]){GROUPS[id]={id:+id,name:d.name,desc:d.desc,img:d.img,price:+d.price,stock:d.stock,fee:+d.fee,feePosted:d.feePosted==='1',timeText:d.timeText,timeDays:+d.timeDays,brand:d.brand,condition:d.condition,material:d.material,fits:d.fits,variants:[]};ORDER.push(id);}
 if(!GROUPS[id].img||GROUPS[id].img.indexOf('placeholder')>-1)GROUPS[id].img=d.img;
 var c=(d.color||'').trim(),s=(d.size||'').trim(),q=+d.qty||0,old=null;
 GROUPS[id].variants.forEach(function(v){if(v.color.toLowerCase()===c.toLowerCase()&&v.size.toLowerCase()===s.toLowerCase())old=v;});
@@ -216,12 +216,18 @@ if(r[1]>lastRange[1]||(r[1]===lastRange[1]&&r[0]>lastRange[0]))lastRange=r;
 var desc=g.desc||g.name,short=desc.length>80?desc.slice(0,80)+'...':desc;
 var prodTotal=q*g.price,ship=g.feePosted?g.fee:0;
 var box=document.createElement('div');box.className='prod-item';
+var _det='';
+if(g.brand)_det+='<div><b>Brand:</b> '+esc(g.brand)+'</div>';
+if(g.condition)_det+='<div><b>Condition:</b> '+esc(g.condition)+'</div>';
+if(g.material)_det+='<div><b>Material:</b> '+esc(g.material)+'</div>';
+if(g.fits)_det+='<div><b>Fits / Model:</b> '+esc(g.fits)+'</div>';
 box.innerHTML='<div class="dkm-top">'
 +'<div class="dkm-img"><img src="'+esc(g.img)+'" onerror="this.src=\'https://via.placeholder.com/80\'">'+(oos?'<div class="oos-badge">OUT OF STOCK</div>':'')+'</div>'
 +'<div class="dkm-info"><p class="item-name">'+esc(g.name)+'</p>'
++'<p class="item-desc">'+esc(desc)+'</p>'
++(_det?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button><div class="full-desc dkm-det">'+_det+'</div>':'')
 +'<div class="variant-lines">'+variantLines(g)+'</div></div></div>'
-+'<div class="dkm-bottom"><span class="dkm-price">'+fmt(prodTotal+ship)+'</span>'
-+'<span class="dkm-count">Count: '+q+'</span></div>';
++'<div class="dkm-bottom"><span class="dkm-price">'+fmt(g.price)+' x '+q+(ship?' + '+fmt(ship)+' shipment':'')+' = '+fmt(prodTotal+ship)+'</span></div>';
 wrap.appendChild(box);});
 var fees={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"Abuja":5000,"FCT":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000};
 var addrEl=document.getElementById('addrType'),addr=addrEl.value,addrText=addrEl.dataset.address||'',deliveryFee=0,deliveryKnown=false;
@@ -297,5 +303,11 @@ body.dark-mode .dkm-bottom{border-top-color:#2c2c2e}
 body.dark-mode .dkm-count{background:#2c2c2e;color:#fff}
 body.dark-mode .summary-row span:last-child{color:#fff !important}
 body.dark-mode .summary-row .free{color:#30d158 !important}
+</style>
+<style id="dkm-checkout-desc">
+.dkm-info .item-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:rgb(142,142,147);line-height:1.45;margin:5px 0}
+.dkm-det{display:none;font-size:12px;line-height:1.7;color:rgb(85,85,85);margin-top:7px}
+.dkm-price{font-size:14px}
+body.dark-mode .dkm-det{color:rgb(174,174,178)}
 </style>
 </body></html>

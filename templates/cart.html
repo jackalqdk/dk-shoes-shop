@@ -440,5 +440,53 @@ body.dark-mode .contact-btn{background:#1c1c1e !important;color:#fff !important;
  if(groups)new MutationObserver(fix).observe(groups,{childList:true});
 })();
 </script>
+<style id="dkm-cart-fix2">
+.cart-group{flex-wrap:wrap}
+.item-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dkm-bottom-row{flex:0 0 100%;order:3;display:flex;align-items:center;gap:14px;border-top:1px solid #f2f2f7;padding-top:11px;margin-top:4px}
+.dkm-price-group{display:flex;align-items:center;gap:8px;flex:1;min-width:0;flex-wrap:wrap}
+.dkm-price-group .price-row{color:#f68b1e;font-weight:800;font-size:16px}
+.dkm-old{color:#aeaeb2;text-decoration:line-through;font-size:13px}
+.dkm-disc{background:#fff3e6;color:#e67a12;font-size:11px;font-weight:800;border-radius:8px;padding:3px 7px}
+.dkm-bottom-row .remove-box{margin:0 !important}
+.dkm-bottom-row .qty-pill{margin:0 !important}
+.right-col{justify-content:flex-start}
+.checkout-bar .contact-btn{flex:0 0 25% !important;display:flex;align-items:center;justify-content:center;padding:13px 0 !important}
+.checkout-bar .contact-btn svg{width:23px;height:23px}
+.checkout-bar .checkout-btn{flex:1 !important}
+body.dark-mode .dkm-bottom-row{border-top-color:#2c2c2e}
+</style>
+<script>
+(function(){
+ var contact=document.querySelector('.contact-btn');
+ if(contact)contact.innerHTML=[STRIPPED 210 bytes];
+ function fmt(n){return '\u20a6'+Number(n).toLocaleString();}
+ function fix(){
+  document.querySelectorAll('.cart-group').forEach(function(box){
+   if(box.dataset.dkm2)return; box.dataset.dkm2='1';
+   var price=box.querySelector('.price-row'),trash=box.querySelector('.remove-box'),pill=box.querySelector('.qty-pill');
+   if(!price)return;
+   var row=document.createElement('div');row.className='dkm-bottom-row';
+   var pg=document.createElement('div');pg.className='dkm-price-group';
+   pg.appendChild(price);
+   var src=document.querySelector('#variantData .v-row[data-id="'+box.dataset.id+'"]');
+   if(src&&+src.dataset.old>+src.dataset.price){
+     var q=parseInt((box.querySelector('.qty-num')||{}).textContent)||1;
+     var old=document.createElement('span');old.className='dkm-old';old.textContent=fmt(+src.dataset.old*q);
+     var disc=document.createElement('span');disc.className='dkm-disc';
+     disc.textContent='-'+Math.round((+src.dataset.old-+src.dataset.price)/+src.dataset.old*100)+'%';
+     pg.appendChild(old);pg.appendChild(disc);
+   }
+   row.appendChild(pg);
+   if(trash)row.appendChild(trash);
+   if(pill)row.appendChild(pill);
+   box.appendChild(row);
+  });
+ }
+ fix();
+ var groups=document.getElementById('cartGroups');
+ if(groups)new MutationObserver(function(){setTimeout(fix,0);}).observe(groups,{childList:true});
+})();
+</script>
 </body>
 </html>

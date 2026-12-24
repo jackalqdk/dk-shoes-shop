@@ -126,7 +126,7 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 {% if products %}
 <div class="summary-top"><h2 style="display:flex;justify-content:space-between;align-items:center">Cart <span style="font-size:15px;font-weight:700">Order Summary</span></h2>
 <div class="summary-row"><span><b>Total products price</b></span><span id="sumProducts">₦{{"{:,.0f}".format(total|int)}}</span></div>
-<div class="summary-row"><span><b>Shipment fee</b></span><span id="sumShip" style="text-align:right"></span></div>
+<div class="summary-row" style="display:none"><span><b>Shipment fee</b></span><span id="sumShip" style="text-align:right"></span></div>
 <div class="summary-row"><span><b>Delivery fee</b></span><span id="sumDelivery" style="text-align:right"></span></div>
 <div class="summary-row"><span><b>Address:</b></span><span id="addrText" style="text-align:right">{% if _is_owner and _addr_text %}{{_addr_text}}{% elif _is_owner %}My Address{% else %}My Pickup Station<br><small>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</small>{% endif %} <a href="/profile" style="color:#f68b1e;font-weight:800;text-decoration:none">Edit</a></span></div>
 <div class="summary-row total"><span>Subtotal</span><span id="sumGrand">₦{{"{:,.0f}".format(grand_total|int)}}</span></div>
@@ -248,25 +248,25 @@ var box=document.createElement('div');box.className='cart-group';box.dataset.id=
 var desc=g.desc||g.name,short=desc.length>80?desc.slice(0,80)+'...':desc;
 var _by={},_ord=[];
 g.variants.forEach(function(v){var c=v.color||'';if(!(c in _by)){_by[c]=[];_ord.push(c);}for(var i=0;i<v.qty;i++)if(v.size)_by[c].push(v.size);});
-var _vhtml=_ord.map(function(c){var sz=_by[c];return c?'<p class="dkm-var">'+esc(c)+' : '+esc(sz.join(', '))+'</p>':(sz.length?'<p class="dkm-var">'+esc(sz.join(', '))+'</p>':'');}).join('');
+var _vhtml=_ord.map(function(c){var sz=_by[c];
+return c?'<p class="dkm-var">'+esc(c)+' : '+esc(sz.join(', '))+'</p>':(sz.length?'<p class="dkm-var">'+esc(sz.join(', '))+'</p>':'');}).join('');
 var _det='';
 if(g.brand)_det+='<div><b>Brand:</b> '+esc(g.brand)+'</div>';
 if(g.condition)_det+='<div><b>Condition:</b> '+esc(g.condition)+'</div>';
 if(g.material)_det+='<div><b>Material:</b> '+esc(g.material)+'</div>';
 if(g.fits)_det+='<div><b>Fits / Model:</b> '+esc(g.fits)+'</div>';
-
 var _trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M10 11v6M14 11v6"/></svg>';
+var _ship=g.feePosted?g.fee:0;
 box.innerHTML='<div class="dkm-top">'
 +'<div class="dkm-img"><a href="/product/'+id+'"><img src="'+esc(g.img)+'" onerror="this.src=\'https://via.placeholder.com/80\'"></a>'+(oos?'<div class="oos-badge">OUT OF STOCK</div>':'')+'</div>'
 +'<div class="dkm-info"><a class="name-link" href="/product/'+id+'"><p class="item-name">'+esc(g.name)+'</p></a>'
 +'<p class="item-desc">'+esc(desc)+'</p>'
 +(_det?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button><div class="full-desc dkm-det">'+_det+'</div>':'')
-+(g.stock!==''&&+g.stock>0&&+g.stock<=5?'<p class="stock">Only '+g.stock+' left</p>':'')
-+_vhtml+'</div>'
-+'</div>'
-+'<div class="dkm-bottom"><div class="dkm-prices"><span class="dkm-price">'+fmt(q*g.price+(g.feePosted?g.fee:0))+'</span>'
-+(g.old>g.price?'<span class="dkm-oldcol"><span class="dkm-disc">-'+Math.round((g.old-g.price)/g.old*100)+'%</span><span class="dkm-old">'+fmt(q*g.old)+'</span></span>':'')
-+'</div><button type="button" class="dkm-trash" title="Remove" onclick="removeProduct('+id+')">'+_trash+'</button>'
++'<div class="dkm-varship"><div>'+_vhtml+'</div>'
++(shipmentText(g)?'<div class="dkm-shiptime"><small>Shipment</small><b>'+shipmentText(g)+'</b></div>':'')
++'</div></div></div>'
++'<div class="dkm-bottom"><div class="dkm-prices"><span class="dkm-price">'+fmt(g.price)+' x '+q+(_ship?' + '+fmt(_ship)+' shipment':'')+' = '+fmt(q*g.price+_ship)+'</span></div>'
++'<button type="button" class="dkm-trash" title="Remove" onclick="removeProduct('+id+')">'+_trash+'</button>'
 +(oos?'<button type="button" class="soldout-btn" disabled>SOLD OUT</button>'
 :'<div class="dkm-qty"><button type="button" onclick="openCartVariant('+id+')">-</button><span onclick="openCartVariant('+id+')">'+q+'</span><button type="button" onclick="openCartVariant('+id+')">+</button></div>')
 +'</div>';
@@ -563,6 +563,17 @@ body.dark-mode .dkm-qty button{background:#1c1c1e;color:#ffb266}
 .checkout-bar .contact-btn{flex:0 0 25% !important;display:flex !important;align-items:center !important;justify-content:center !important;color:#333 !important}
 .checkout-bar .contact-btn svg{display:block !important;width:24px !important;height:24px !important}
 body.dark-mode .checkout-bar .contact-btn svg{stroke:#fff}
+</style>
+<style id="dkm-cart-longimg">
+.dkm-top{align-items:stretch !important}
+.dkm-img{height:auto !important;min-height:150px;align-self:stretch}
+.dkm-img a{display:block;height:100%}
+.dkm-img img{height:100% !important}
+.dkm-varship{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-top:4px}
+.dkm-shiptime{text-align:right;display:flex;flex-direction:column;gap:2px;flex:0 0 108px}
+.dkm-shiptime small{color:rgb(142,142,147);font-size:11px}
+.dkm-shiptime b{font-size:11.5px;line-height:1.4}
+.dkm-price{font-size:13.5px}
 </style>
 </body>
 </html>

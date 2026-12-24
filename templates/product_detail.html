@@ -834,5 +834,70 @@ async function shareProduct(){
  _vBuildTable(); _vRefresh();
 })();
 </script>
+<style id="dkm-heart-share-stars">
+.rate-left{gap:18px !important;align-items:center}
+#wishBtn,.rate-left .mini-icon{width:auto !important;height:auto !important;background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:2px !important}
+#wishBtn{font-size:27px !important;color:#c7c7cc !important;line-height:1}
+#wishBtn.on{color:#f68b1e !important}
+.rate-left .mini-icon{color:#f68b1e !important}
+.rate-left .mini-icon svg{width:25px;height:25px}
+.rating-stars{font-size:19px !important;letter-spacing:2px}
+.rating-stars .st-on{color:#f5a623}
+.rating-stars .st-off{color:#d8d8dc}
+.rating-count{color:#1a73e8 !important;font-size:13px;font-weight:600}
+.thumbs{display:none !important}
+#dkmViewer{display:none;position:fixed;inset:0;background:#000;z-index:9999;flex-direction:column}
+#dkmViewer.open{display:flex}
+#dkmViewerTop{display:flex;justify-content:space-between;align-items:center;padding:16px;color:#fff;font-size:15px}
+#dkmViewerClose{background:transparent;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0 4px}
+#dkmViewerImgWrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#dkmViewerImg{max-width:100%;max-height:100%;object-fit:contain}
+#dkmViewerThumbs{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none}
+#dkmViewerThumbs::-webkit-scrollbar{display:none}
+#dkmViewerThumbs img{width:56px;height:56px;object-fit:cover;border-radius:6px;flex:0 0 auto;opacity:.55;border:2px solid transparent}
+#dkmViewerThumbs img.on{opacity:1;border-color:#fff}
+</style>
+<div id="dkmViewer">
+ <div id="dkmViewerTop"><span id="dkmViewerCount">1/1</span><button type="button" id="dkmViewerClose">&times;</button></div>
+ <div id="dkmViewerImgWrap"><img id="dkmViewerImg" alt=""></div>
+ <div id="dkmViewerThumbs"></div>
+</div>
+<script>
+(function(){
+ // stars: filled orange, empty grey
+ document.querySelectorAll('.rating-stars').forEach(function(el){
+   if(el.dataset.done)return; el.dataset.done='1';
+   el.innerHTML=el.textContent.trim().split('').map(function(c){
+     return '<span class="'+(c==='\u2605'?'st-on':'st-off')+'">'+c+'</span>';
+   }).join('');
+ });
+ // image viewer like first image
+ var viewer=document.getElementById('dkmViewer'),vimg=document.getElementById('dkmViewerImg'),
+     vcount=document.getElementById('dkmViewerCount'),vthumbs=document.getElementById('dkmViewerThumbs'),idx=0;
+ function list(){return (typeof slides!=='undefined'&&slides.length)?slides:[PIMG];}
+ function show(i){
+   var a=list(); idx=(i+a.length)%a.length;
+   vimg.src=a[idx]; vcount.textContent=(idx+1)+'/'+a.length;
+   vthumbs.querySelectorAll('img').forEach(function(t,j){t.classList.toggle('on',j===idx);});
+ }
+ function openV(){
+   var a=list(); vthumbs.innerHTML='';
+   a.forEach(function(src,j){
+     var t=document.createElement('img'); t.src=src;
+     t.onclick=function(){show(j);}; vthumbs.appendChild(t);
+   });
+   viewer.classList.add('open'); show(typeof cur!=='undefined'?cur:0);
+ }
+ document.getElementById('dkmViewerClose').onclick=function(){viewer.classList.remove('open');};
+ var startX=0;
+ vimg.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;},{passive:true});
+ vimg.addEventListener('touchend',function(e){
+   var d=e.changedTouches[0].clientX-startX;
+   if(d<-40)show(idx+1); else if(d>40)show(idx-1);
+ },{passive:true});
+ var main=document.querySelector('.main-wrap img')||document.querySelector('.main-img');
+ if(main)main.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openV();},true);
+})();
+</script>
 </body>
 </html>

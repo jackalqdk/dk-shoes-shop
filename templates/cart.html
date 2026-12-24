@@ -134,7 +134,7 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 <div id="cartGroups"></div>
 <div id="variantData" style="display:none">
 {% for item in products %}
-<span class="v-row" data-id="{{item.product.id}}" data-name="{{item.product.name}}" data-desc="{{(item.product.description or '')|truncate(200)}}" data-img="{{img_url(item.product.image)}}" data-price="{{item.product.price|int}}" data-old="{{item.product.old_price|int if item.product.old_price else 0}}" data-all-size="{{item.product.size or ''}}" data-all-color="{{item.product.color or ''}}" data-stock="{{item.product.stock if item.product.stock is not none else ''}}" data-size="{{item.size or ''}}" data-color="{{item.color or ''}}" data-qty="{{item.quantity}}" data-fee="{{item.shipment_fee|int if item.shipment_fee else item.product.shipment_fee|int if item.product.shipment_fee else 0}}" data-fee-posted="{{1 if item.shipment_fee or item.product.shipment_fee else 0}}" data-time-days="{{item.shipping_days or 0}}" data-time-text="{{item.shipping_time or item.product.shipping_time or ''}}"></span>
+<span class="v-row" data-id="{{item.product.id}}" data-name="{{item.product.name}}" data-desc="{{(item.product.description or '')|truncate(200)}}" data-img="{{img_url(item.product.image)}}" data-price="{{item.product.price|int}}" data-old="{{item.product.old_price|int if item.product.old_price else 0}}" data-all-size="{{item.product.size or ''}}" data-all-color="{{item.product.color or ''}}" data-stock="{{item.product.stock if item.product.stock is not none else ''}}" data-size="{{item.size or ''}}" data-color="{{item.color or ''}}" data-qty="{{item.quantity}}" data-fee="{{item.shipment_fee|int if item.shipment_fee else item.product.shipment_fee|int if item.product.shipment_fee else 0}}" data-fee-posted="{{1 if item.shipment_fee or item.product.shipment_fee else 0}}" data-time-days="{{item.shipping_days or 0}}" data-time-text="{{item.shipping_time or item.product.shipping_time or ''}}" data-brand="{{item.product.brand or ''}}" data-condition="{{item.product.condition or ''}}" data-material="{{item.product.material or ''}}" data-fits="{{item.product.fits_model or ''}}"></span>
 {% endfor %}
 </div>
 {% endif %}
@@ -229,7 +229,7 @@ return days+'<br>'+dates;}
 var GROUPS={},ORDER=[];
 function readGroups(){GROUPS={};ORDER=[];
 document.querySelectorAll('#variantData .v-row').forEach(function(el){var d=el.dataset,id=d.id;
-if(!GROUPS[id]){GROUPS[id]={id:+id,name:d.name,desc:d.desc,img:d.img,price:+d.price,old:+d.old,allSize:d.allSize,allColor:d.allColor,stock:d.stock,fee:+d.fee,feePosted:d.feePosted==='1',timeText:d.timeText,timeDays:+d.timeDays,variants:[]};ORDER.push(id);}
+if(!GROUPS[id]){GROUPS[id]={id:+id,name:d.name,desc:d.desc,img:d.img,price:+d.price,old:+d.old,allSize:d.allSize,allColor:d.allColor,stock:d.stock,fee:+d.fee,feePosted:d.feePosted==='1',timeText:d.timeText,timeDays:+d.timeDays,brand:d.brand,condition:d.condition,material:d.material,fits:d.fits,variants:[]};ORDER.push(id);}
 var _c=(d.color||'').trim(),_s=(d.size||'').trim(),_q=+d.qty||0,_old=null;
 GROUPS[id].variants.forEach(function(v){if(v.color.toLowerCase()===_c.toLowerCase()&&v.size.toLowerCase()===_s.toLowerCase())_old=v;});
 if(_old)_old.qty+=_q;else GROUPS[id].variants.push({color:_c,size:_s,qty:_q});});}
@@ -246,20 +246,30 @@ function buildCart(){readGroups();var wrap=document.getElementById('cartGroups')
 ORDER.forEach(function(id){var g=GROUPS[id],q=groupQty(g),oos=g.stock!==''&&+g.stock<=0;
 var box=document.createElement('div');box.className='cart-group';box.dataset.id=id;
 var desc=g.desc||g.name,short=desc.length>80?desc.slice(0,80)+'...':desc;
-box.innerHTML='<div class="left-col">'
-+'<div class="img-wrap"><a href="/product/'+id+'"><img src="'+esc(g.img)+'" onerror="this.src=\'https://via.placeholder.com/80\'"></a>'+(oos?'<div class="oos-badge">OUT OF STOCK</div>':'')+'</div>'
-+'<a class="name-link" href="/product/'+id+'"><p class="item-name">'+esc(g.name)+'</p></a>'
-+'<p class="item-desc">'+esc(short)+'</p>'
-+(desc.length>80?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button><p class="full-desc">'+esc(desc)+'</p>':'')
+var _by={},_ord=[];
+g.variants.forEach(function(v){var c=v.color||'';if(!(c in _by)){_by[c]=[];_ord.push(c);}for(var i=0;i<v.qty;i++)if(v.size)_by[c].push(v.size);});
+var _vhtml=_ord.map(function(c){var sz=_by[c];
+ return (c?'<p class="dkm-var">Colour '+esc(c)+'</p>':'')+(sz.length?'<p class="dkm-var">Size '+esc(sz.join(', '))+'</p>':'');}).join('');
+var _det='';
+if(g.brand)_det+='<div><b>Brand:</b> '+esc(g.brand)+'</div>';
+if(g.condition)_det+='<div><b>Condition:</b> '+esc(g.condition)+'</div>';
+if(g.material)_det+='<div><b>Material:</b> '+esc(g.material)+'</div>';
+if(g.fits)_det+='<div><b>Fits / Model:</b> '+esc(g.fits)+'</div>';
+if(desc)_det+='<div>'+esc(desc)+'</div>';
+var _trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M10 11v6M14 11v6"/></svg>';
+box.innerHTML='<div class="dkm-top">'
++'<div class="dkm-img"><a href="/product/'+id+'"><img src="'+esc(g.img)+'" onerror="this.src=\'https://via.placeholder.com/80\'"></a>'+(oos?'<div class="oos-badge">OUT OF STOCK</div>':'')+'</div>'
++'<div class="dkm-info"><a class="name-link" href="/product/'+id+'"><p class="item-name">'+esc(g.name)+'</p></a>'
++'<p class="item-desc">'+esc(desc)+'</p>'
++(_det?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button><div class="full-desc dkm-det">'+_det+'</div>':'')
 +(g.stock!==''&&+g.stock>0&&+g.stock<=5?'<p class="stock">Only '+g.stock+' left</p>':'')
-+'<div class="variant-lines">'+variantLines(g)+'</div>'
-+'</div>'
-+'<div class="right-col"><small class="deliv">Shipment</small><small><b>'+shipmentText(g)+'</b></small></div>'
-+'<div class="dkm-bottom-row"><div class="dkm-price-group"><span class="dkm-price">'+fmt(q*g.price+(g.feePosted?g.fee:0))+'</span>'
-+((g.old&&+g.old>+g.price)?'<span class="dkm-old">'+fmt(q*+g.old)+'</span><span class="dkm-disc">-'+Math.round((+g.old-+g.price)/+g.old*100)+'%</span>':'')
-+'</div><button type="button" class="dkm-trash" title="Remove" onclick="removeProduct('+id+')"[STRIPPED 14 bytes]"0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M10 11v6M14 11v6"/></svg></button>'
++_vhtml+'</div>'
++'<div class="dkm-ship"><small>Shipment</small><b>'+shipmentText(g)+'</b></div></div>'
++'<div class="dkm-bottom"><div class="dkm-prices"><span class="dkm-price">'+fmt(q*g.price+(g.feePosted?g.fee:0))+'</span>'
++(g.old>g.price?'<span class="dkm-old">'+fmt(q*g.old)+'</span><span class="dkm-disc">-'+Math.round((g.old-g.price)/g.old*100)+'%</span>':'')
++'</div><button type="button" class="dkm-trash" title="Remove" onclick="removeProduct('+id+')">'+_trash+'</button>'
 +(oos?'<button type="button" class="soldout-btn" disabled>SOLD OUT</button>'
-:'<div class="dkm-qty-pill"><button type="button" onclick="openCartVariant('+id+')">-</button><span onclick="openCartVariant('+id+')">'+q+'</span><button type="button" onclick="openCartVariant('+id+')">+</button></div>')
+:'<div class="dkm-qty"><button type="button" onclick="openCartVariant('+id+')">-</button><span onclick="openCartVariant('+id+')">'+q+'</span><button type="button" onclick="openCartVariant('+id+')">+</button></div>')
 +'</div>';
 wrap.appendChild(box);});
 recalc();}

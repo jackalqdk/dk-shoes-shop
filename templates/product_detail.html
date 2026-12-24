@@ -752,5 +752,38 @@ function addSelected(){ buyNowWhatsApp(); }
  if(rr&&pr)pr.parentNode.insertBefore(rr,pr);
 })();
 </script>
+<script id="dkm-buynow-fix">
+function _vValidate(){
+ if(STOCK_NUM===0){alert('This product is out of stock.');return null;}
+ var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
+ if(!keys.length){var e=document.getElementById('vPickErr');if(e){e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'center'});}return null;}
+ return keys;
+}
+function addSelected(){
+ var keys=_vValidate(); if(!keys)return;
+ var btn=document.getElementById('addCartBtn'); if(btn)btn.textContent='Adding...';
+ var jobs=keys.map(function(k){var q=k.split('||');return [q[1]||'',q[0]||'',_vGrid[k]];});
+ var pr=Promise.resolve();
+ jobs.forEach(function(j){pr=pr.then(function(){return _vPostOne(j[0],j[1],j[2]);});});
+ pr.then(function(){
+   _vGrid={};_vSaved[PID]={};
+   try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}
+   _vBuildTable();_vRefresh();updateDelivery();
+   if(btn)btn.textContent='Added to Cart';
+ }).catch(function(){alert('Could not add, try again');_vRefresh();});
+}
+function buyNowWhatsApp(){
+ var keys=_vValidate(); if(!keys)return;
+ var t=totals();
+ var msg='Hello DAN KABO MART, I want to buy now:'+'\n\n'+PNAME+'\n'+selectedLines().join('\n')
+  +'\nProducts Total: '+money(t.products||t.subtotal||PRICE*_vTotal())
+  +'\nDelivery Fee: '+((t.delivery||0)>0?money(t.delivery):'Free')
+  +'\nGrand Total: '+money(t.grand)
+  +'\nShipment / Delivery: '+shipRangeText()
+  +'\nAddress: '+(_curAddrTxt||'Pickup Station - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano')
+  +'\nProduct: '+window.location.href;
+ window.open('https://wa.me/2349072488838?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
 </body>
 </html>

@@ -219,12 +219,11 @@ var box=document.createElement('div');box.className='prod-item';
 box.innerHTML='<div class="prod-left">'
 +'<div class="img-wrap"><img src="'+esc(g.img)+'" onerror="this.src=\'https://via.placeholder.com/80\'">'+(oos?'<div class="oos-badge">OUT OF STOCK</div>':'')+'</div>'
 +'<p class="item-name">'+esc(g.name)+'</p><p class="item-desc">'+esc(short)+'</p>'
-+(desc.length>80?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More ▾</button><p class="full-desc">'+esc(desc)+'</p>':'')
 +'<div class="variant-lines">'+variantLines(g)+'</div>'
 +'<p class="price-line">'+fmt(g.price)+' x '+q+' = '+fmt(prodTotal)+'</p>'
 +(ship?'<p class="price-line">+ Shipment '+fmt(ship)+'</p>':'')
 +'<p class="count-row">Count: '+q+'</p></div>'
-+'<div class="prod-right"><small class="deliv">Shipment</small><small><b>'+timeText(r)+'</b></small><div class="price-row" style="margin-top:8px">Total:<br>'+fmt(prodTotal+ship)+'</div></div>';
++'<div class="prod-right"><div class="price-row" style="margin-top:8px">Total:<br>'+fmt(prodTotal+ship)+'</div></div>';
 wrap.appendChild(box);});
 var fees={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"Abuja":5000,"FCT":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000};
 var addrEl=document.getElementById('addrType'),addr=addrEl.value,addrText=addrEl.dataset.address||'',deliveryFee=0,deliveryKnown=false;
@@ -275,5 +274,12 @@ body.dark-mode .search,body.dark-mode #couponCode{background:#2c2c2e !important;
 body.dark-mode .pay-option{background:#2c2c2e !important}
 body.dark-mode .summary-row.total{border-top-color:#2c2c2e !important}
 body.dark-mode .prod-right{border-left-color:#2c2c2e !important}
+</style>
+<style id="dkm-checkout-fix2">
+.price-line,.price-row{color:#f68b1e !important}
+.summary-row span:last-child{color:#111 !important;font-weight:700}
+.summary-row .free{color:#0a8a3a !important}
+body.dark-mode .summary-row span:last-child{color:#fff !important}
+body.dark-mode .summary-row .free{color:#30d158 !important}
 </style>
 </body></html>

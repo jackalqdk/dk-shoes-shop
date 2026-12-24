@@ -124,7 +124,7 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 <input type="hidden" id="addrType" value="{{'owner' if _is_owner else 'pickup'}}" data-address="{{_addr_text}}">
 <div id="cartMain">
 {% if products %}
-<div class="summary-top"><h2>Cart</h2>
+<div class="summary-top"><h2 style="display:flex;justify-content:space-between;align-items:center">Cart <span style="font-size:15px;font-weight:700">Order Summary</span></h2>
 <div class="summary-row"><span><b>Total products price</b></span><span id="sumProducts">₦{{"{:,.0f}".format(total|int)}}</span></div>
 <div class="summary-row"><span><b>Shipment fee</b></span><span id="sumShip" style="text-align:right"></span></div>
 <div class="summary-row"><span><b>Delivery fee</b></span><span id="sumDelivery" style="text-align:right"></span></div>
@@ -158,7 +158,7 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 <p>{{p.name}}</p><b>₦{{"{:,.0f}".format(p.price|int)}}</b>{% if p.old_price and p.old_price>p.price %} <span class="disc">-{{((p.old_price-p.price)/p.old_price*100)|int}}%</span>{% endif %}</div>
 {% endfor %}</div></div>{% endif %}
 </div>
-<div class="checkout-bar" id="checkoutBar" {% if not products %}style="display:none"{% endif %}><a class="contact-btn" href="/contact" title="Contact"[STRIPPED 14 bytes]"0 0 24 24" width="24" height="24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></a><a class="checkout-btn" href="/checkout">Checkout • <span id="checkoutTotal">₦{{"{:,.0f}".format(grand_total|int)}}</span></a></div>
+<div class="checkout-bar" id="checkoutBar" {% if not products %}style="display:none"{% endif %}><a class="contact-btn" href="/contact" title="Contact" style="flex:0 0 25% !important;display:flex !important;align-items:center;justify-content:center;background:#fff;color:#333"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block !important;width:24px;height:24px"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></a><a class="checkout-btn" href="/checkout">Checkout • <span id="checkoutTotal">₦{{"{:,.0f}".format(grand_total|int)}}</span></a></div>
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <style>/*DKM_FOOTER*/
 body{padding-bottom:86px!important}

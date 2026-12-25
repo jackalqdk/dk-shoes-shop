@@ -158,31 +158,39 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 .steps .icn svg{width:23px;height:23px}.steps b{font-size:11px;color:#fff}
 .avatar{width:60px;height:60px;flex-shrink:0}
 </style>
+<style>/*ACC3*/
+.prof,.addr,.ord{min-height:148px;padding:22px 18px}
+.prof .in,.addr .in{min-height:104px}
+.prof h3,.addr h3,.ord h3{font-size:18px;margin-bottom:6px}
+.prof p,.addr p{font-size:14px;line-height:1.7}
+.chev{margin-left:auto}
+.steps{position:relative;margin-top:20px}
+.steps:before{content:"";position:absolute;top:23px;left:13%;right:13%;height:3px;border-radius:99px;background:rgba(255,255,255,.55)}
+.steps>div{position:relative;z-index:1}
+.steps>div:nth-child(1) .icn{color:#f68b1e}.steps>div:nth-child(2) .icn{color:#7b3fe4}
+.steps>div:nth-child(3) .icn{color:#00838f}.steps>div:nth-child(4) .icn{color:#159947}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header">
-<div class="header-top">
-<a href="javascript:history.back()">←</a>
-<div class="logo"></div>
-<a href="{{ url_for('orders') }}" class="bell">🔔<i></i></a>
-
-</div>
-<form class="search" action="{{ url_for('shop') }}" method="GET"><input type="text" name="q" placeholder="Search products on Dan Kabo Mart..."><button type="submit">Search</button></form>
-</header>
+<header class="header"><div class="header-top">
+<a href="javascript:history.back()">&#8592;</a>
+<form class="search" action="{{ url_for('shop') }}" method="GET" style="flex:1;margin:0"><input type="text" name="q" placeholder="Search products..."><button type="submit">Search</button></form>
+<a href="{{ url_for('orders') }}" style="font-size:24px;font-weight:900;padding:0 4px">&#8942;</a>
+</div></header>
 
 <div class="container">
 {% if user %}
 <a class="box prof" href="{{ url_for('profile') }}"><div class="in">
 <div class="avatar">{% if user.profile_pic %}<img src="{% if user.profile_pic.startswith('http') %}{{ user.profile_pic }}{% elif user.profile_pic.startswith('/static/') %}{{ user.profile_pic }}{% else %}{{ url_for('static', filename='images/' + user.profile_pic) }}{% endif %}" alt="">{% else %}<span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span>{% endif %}</div>
 <div><h3>{{ user.name }}</h3><p>{{ user.email }}</p><p>{% if user.phone %}{{ user.phone }}{% else %}Add your phone number{% endif %}</p></div>
-<span class="edit">Edit [STRIPPED 13 bytes]"0 0 24 24" fill="currentColor"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/></svg></span></div></a>
+</div></a>
 <a class="box addr" href="{{ url_for('profile') }}"><div class="in"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
 <div><h3>My Address</h3><p>{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>0907 248 8838{% elif user.address %}{{ user.address }}{% else %}Add your delivery address{% endif %}</p></div>
-<span class="edit">Edit [STRIPPED 13 bytes]"0 0 24 24" fill="currentColor"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/></svg></span></div></a>
+</div></a>
 <a class="box ord" href="{{ url_for('orders') }}"><div class="in"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><h3>My Orders</h3><p>{{ orders|length if orders is defined else 0 }} Orders</p></div><span class="chev">&#8250;</span></div>
 <div class="steps" style="--x:1"><div><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Pending</b></div><div><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span><b>Processing</b></div><div><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><b>Shipped</b></div><div><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><b>Delivered</b></div></div>
-<p style="text-align:center;margin-top:10px">Tap to see all your orders</p></a>
+</a>
 <div class="two">
 <a class="about" href="/about"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>About Us<i>&#8250;</i></a>
 <a class="contact" href="/contact"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>Contact<i>&#8250;</i></a>

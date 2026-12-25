@@ -248,9 +248,9 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}" style="text-decoration:none;color:#333"><p class="item-name">{{ item.product.name }}</p></a>
 <p class="item-desc">{{ (item.product.description or item.product.name)[:80] }}{% if item.product.description and item.product.description|length > 80 %}...{% endif %}</p>
 {% if item.product.description and item.product.description|length > 80 %}
-<p class="full-desc">{{ item.product.description }}</p>
+<p class="full-desc">{% if item.product.brand %}Brand: {{ item.product.brand }}<br>{% endif %}{% if item.product.condition %}Condition: {{ item.product.condition }}<br>{% endif %}{% if item.product.material %}Material: {{ item.product.material }}<br>{% endif %}{% if item.product.size %}Size: {{ item.product.size }}<br>{% endif %}{% if item.product.color %}Colour: {{ item.product.color }}<br>{% endif %}{% if item.product.stock is not none %}Stock: {{ item.product.stock }} units{% endif %}</p>
 {% endif %}
-<p class="ranks">{% if r and r > 0 %}{% for i in range(r|round|int) %}★{% endfor %}{% for i in range(5 - (r|round|int)) %}☆{% endfor %} <span>({{ r }})</span>{% else %}<span style="color:#999">Not yet rated</span>{% endif %}{% if item.product.description and item.product.description|length > 80 %}<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button>{% endif %}</p>
+<p class="ranks">{% if r and r > 0 %}{% for i in range(r|round|int) %}★{% endfor %}{% for i in range(5 - (r|round|int)) %}☆{% endfor %} <span>({{ r }})</span>{% else %}<span style="color:#999">Not yet rated</span>{% endif %}<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button></p>
 <div class="price-row">
 <span class="cur-price">₦{{ "{:,.0f}".format(item.product.price) }}</span>
 {% if item.product.old_price and item.product.old_price > item.product.price %}
@@ -264,10 +264,8 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 {% if is_out %}
 <button type="button" class="soldout-btn" disabled>SOLD OUT</button>
 {% elif item.product.size or item.product.color %}
-{% if cart_qty > 0 %}<span class="in-cart-badge">In Cart: {{ cart_qty }}</span>{% endif %}
-<button type="button" class="add-cart-btn" onclick="openWishVariant({{ item.product.id }}, this)">{% if cart_qty > 0 %}Add More{% else %}Add to Cart{% endif %}</button>
+{% if cart_qty > 0 %}<span class="simple-qty"><button type="button" class="s-minus on" onclick="openWishVariant({{ item.product.id }}, this)">-</button><span>{{ cart_qty }}</span><button type="button" onclick="openWishVariant({{ item.product.id }}, this)">+</button></span>{% else %}<button type="button" class="add-cart-btn" onclick="openWishVariant({{ item.product.id }}, this)">Add to Cart</button>{% endif %}
 {% else %}
-{% if cart_qty > 0 %}<span class="in-cart-badge">In Cart: {{ cart_qty }}</span>{% endif %}
 <span class="simple-qty{% if cart_qty == 0 %} sq-empty{% endif %}" id="sq-{{ item.product.id }}" data-fee="{{ item.product.shipment_fee or 0 }}" data-time="{{ item.product.shipping_time or item.product.delivery_time or '' }}" data-stock="{{ item.product.stock if item.product.stock is not none else '' }}">
 {% if cart_qty > 0 %}
 <button type="button" class="s-minus on" onclick="simpleMinus({{ item.product.id }},this)">-</button><span>{{ cart_qty }}</span><button type="button" onclick="simplePlus({{ item.product.id }},this)">+</button>
@@ -343,8 +341,8 @@ function openWishVariant(id, btn){
   openVariant(id, item.dataset.name||'', item.dataset.desc||'', item.dataset.img||'', Number(item.dataset.price||0), Number(item.dataset.old||0), item.dataset.size||'', item.dataset.color||'', item.dataset.stock||'', item.dataset.fee||'0', item.dataset.time||'');
 }
 function openVariantFromWish(id){ openWishVariant(id, null); }
-function simplePlus(id,btn){var box=document.getElementById('sq-'+id);var fee=box.dataset.fee||'0',time=box.dataset.time||'',stock=box.dataset.stock||'';var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(stock!==''&&cur+1>Number(stock)){alert('Only '+stock+' left in stock.');return;}var fd=new FormData();fd.append('quantity','1');fd.append('shipment_fee',fee);fd.append('shipping_time',time);fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){alert(j.message||'Could not add');return;}if(cur===0){box.classList.remove('sq-empty');box.innerHTML='<button type="button" class="s-minus on" onclick="simpleMinus('+id+',this)">-</button><span>1</span><button type="button" onclick="simplePlus('+id+',this)">+</button>';}else{numEl.textContent=cur+1;}var item=document.getElementById('wish-'+id);if(item){var old=item.querySelector('.in-cart-badge');if(old)old.remove();var b=document.createElement('span');b.className='in-cart-badge';b.textContent='In Cart: '+(cur+1);item.appendChild(b);}});}
-function simpleMinus(id,btn){var box=document.getElementById('sq-'+id);var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(cur<=0)return;var url=cur===1?'/remove-from-cart/'+id:'/decrease-cart/'+id;var fd=new FormData();fd.append('quantity','1');fetch(url,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(){if(cur===1){box.classList.add('sq-empty');box.innerHTML='<button type="button" class="add-cart-btn" onclick="simplePlus('+id+',this)">Add to Cart</button>';var it=document.getElementById('wish-'+id);var ob=it?it.querySelector('.in-cart-badge'):null;if(ob)ob.remove();}else{numEl.textContent=cur-1;var it2=document.getElementById('wish-'+id);var ob2=it2?it2.querySelector('.in-cart-badge'):null;if(ob2)ob2.textContent='In Cart: '+(cur-1);}});}
+function simplePlus(id,btn){var box=document.getElementById('sq-'+id);var fee=box.dataset.fee||'0',time=box.dataset.time||'',stock=box.dataset.stock||'';var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(stock!==''&&cur+1>Number(stock)){alert('Only '+stock+' left in stock.');return;}var fd=new FormData();fd.append('quantity','1');fd.append('shipment_fee',fee);fd.append('shipping_time',time);fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){alert(j.message||'Could not add');return;}if(cur===0){box.classList.remove('sq-empty');box.innerHTML='<button type="button" class="s-minus on" onclick="simpleMinus('+id+',this)">-</button><span>1</span><button type="button" onclick="simplePlus('+id+',this)">+</button>';}else{numEl.textContent=cur+1;}var item=document.getElementById('wish-'+id);if(item){}});}
+function simpleMinus(id,btn){var box=document.getElementById('sq-'+id);var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(cur<=0)return;var url=cur===1?'/remove-from-cart/'+id:'/decrease-cart/'+id;var fd=new FormData();fd.append('quantity','1');fetch(url,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(){if(cur===1){box.classList.add('sq-empty');box.innerHTML='<button type="button" class="add-cart-btn" onclick="simplePlus('+id+',this)">Add to Cart</button>';var it=document.getElementById('wish-'+id);}else{numEl.textContent=cur-1;var it2=document.getElementById('wish-'+id);}});}
 function toggleDesc(btn){
 var full = btn.closest('.wishlist-item').querySelector('.full-desc');
 if(!full) return;
@@ -403,25 +401,25 @@ function _vBuildTable(){
     function sync(){var v=_vGrid[_vGridKey(cl,sz)]||0;cnt.textContent=v;minus.classList.toggle('on',v>0);card.classList.toggle('picked',v>0);}
     plus.onclick=function(){if(_vStockNum>=0&&_vTotal()>=_vStockNum){alert('Only '+_vStockNum+' left in stock.');return;}_vSetGrid(cl,sz,(_vGrid[_vGridKey(cl,sz)]||0)+1);sync();};
     minus.onclick=function(){var c=_vGrid[_vGridKey(cl,sz)]||0;if(c>0){_vSetGrid(cl,sz,c-1);sync();}};
-    q.appendChild(minus);q.appendChild(cnt);q.appendChild(plus);card.appendChild(name);card.appendChild(pr);card.appendChild(q);return card;
+    q.appendChild(minus);q.appendChild(cnt);q.appendChild(plus);card.appendChild(name);card.appendChild(q);return card;
   }
   if(_vHasSize&&_vHasColor){
     _vColorList.forEach(function(col){
       var chip=document.createElement('button');chip.type='button';chip.className='v-color-chip';chip.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col;
-      chip.onclick=function(){document.getElementById('v-sec-'+col.replace(/[^a-z0-9]/gi,'')).scrollIntoView({behavior:'smooth',block:'start'});};
+      chip.onclick=function(){scroll.querySelectorAll('.v-color-chip').forEach(function(c){c.classList.remove('on');});chip.classList.add('on');box.querySelectorAll('.v-color-sec').forEach(function(x){x.style.display='none';});document.getElementById('v-sec-'+col.replace(/[^a-z0-9]/gi,'')).style.display='block';};
       scroll.appendChild(chip);
       var sec=document.createElement('div');sec.className='v-color-sec';sec.id='v-sec-'+col.replace(/[^a-z0-9]/gi,'');
       var head=document.createElement('div');head.className='v-color-head';head.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col+' - Sizes';
       var row=document.createElement('div');row.className='v-size-scroll';
       _vSizeList.forEach(function(s){row.appendChild(makeCard(col,s));});
-      sec.appendChild(head);sec.appendChild(row);box.appendChild(sec);
+      sec.appendChild(head);sec.appendChild(row);sec.style.display='none';box.appendChild(sec);
     });
   } else if(_vHasSize){
     scroll.style.display='none';var sec=document.createElement('div');sec.className='v-color-sec';var row=document.createElement('div');row.className='v-size-scroll';_vSizeList.forEach(function(s){row.appendChild(makeCard('',s));});sec.appendChild(row);box.appendChild(sec);
   } else if(_vHasColor){
     scroll.style.display='none';var row=document.createElement('div');row.className='v-size-scroll';_vColorList.forEach(function(col){var c=makeCard(col,'');var nm=c.querySelector('.v-size-name');nm.textContent=col;row.appendChild(c);});box.appendChild(row);
   } else { scroll.style.display='none'; }
-  if(_vHasSize&&_vHasColor)scroll.style.display='flex';
+  if(_vHasSize&&_vHasColor){scroll.style.display='flex';var fc=scroll.querySelector('.v-color-chip');if(fc)fc.click();}
 }
 function _vMakeRow(label,hex,price,oldP,isColor){
   var row=document.createElement('div');row.className='v-row';

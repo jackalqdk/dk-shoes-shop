@@ -206,6 +206,12 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.documentElement.classList.a
 .remove-link,.add-cart-btn,.soldout-btn{padding:9px 6px}
 body.dark-mode .wishlist-item{background:#1c1c1c}
 </style>
+<style>
+.action-row .remove-link{flex:1 !important;display:flex;align-items:center;justify-content:center;padding:9px 0}
+.action-row .add-cart-btn,.action-row .simple-qty,.action-row .soldout-btn{flex:3 !important}
+.action-row .simple-qty{display:flex}
+.action-row .simple-qty span{flex:1;display:flex;align-items:center;justify-content:center}
+</style>
 </head>
 <body>
 <script>
@@ -260,7 +266,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 </div>
 {% if is_out %}<p class="out-stock">Out of stock</p>{% endif %}
 <div class="action-row">
-<button type="button" class="remove-link" onclick="removeWish({{ item.product.id }}, this)">Remove</button>
+<button type="button" class="remove-link" onclick="removeWish({{ item.product.id }}, this)" aria-label="Remove"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/></svg></button>
 {% if is_out %}
 <button type="button" class="soldout-btn" disabled>SOLD OUT</button>
 {% elif item.product.size or item.product.color %}

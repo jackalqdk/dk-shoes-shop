@@ -170,7 +170,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <p><b class="blue">📍 Address:</b> {{ order.address }}</p>
 <p><b class="orange">💳 Payment:</b> {{ order.payment_method or 'Paystack' }}</p>
 <div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
-<div class="fee-line"><span class="orange">📦 Shipment</span><b>{% if order.shipment_fee %}₦{{ "{:,.0f}".format(order.shipment_fee) }}{% else %}—{% endif %}</b></div>
+<div class="fee-line"><span class="orange">📦 Shipment</span><b>{% if order_products[order.id][0].shipment_fee %}₦{{ "{:,.0f}".format(order_products[order.id][0].shipment_fee) }}{% else %}—{% endif %}</b></div>
 <div class="fee-line"><span>🕒 Time</span><b>{% if order.shipping_time %}{{ order.shipping_time }}{% elif order_products[order.id] and order_products[order.id][0].shipping_time %}{{ order_products[order.id][0].shipping_time }}{% else %}—{% endif %}</b></div>
 <div class="total-line"><span>Total</span><span>₦{{ "{:,.0f}".format(order.total) }}</span></div>
 <p><b>Order Products:</b></p>
@@ -187,7 +187,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <div style="font-size:11px;color:#888;margin:3px 0">{{ item.product.description or '' }}</div>
 <div style="font-size:12px">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b>₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}{% if item.color %} <span class="size-badge">Color: {{ item.color }}</span>{% endif %}</div>
 <div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
-<div class="fee-line"><span class="orange">📦 Shipment</span><b>{% if item.shipment_fee %}₦{{ "{:,.0f}".format(item.shipment_fee) }}{% elif order.shipment_fee %}₦{{ "{:,.0f}".format(order.shipment_fee) }}{% else %}—{% endif %}</b></div>
+<div class="fee-line"><span class="orange">📦 Shipment</span><b>{% if item.shipment_fee %}₦{{ "{:,.0f}".format(item.shipment_fee) }}{% elif order_products[order.id][0].shipment_fee %}₦{{ "{:,.0f}".format(order_products[order.id][0].shipment_fee) }}{% else %}—{% endif %}</b></div>
 <div class="fee-line"><span>🕒 Time</span><b>{{ item.shipping_time or order.shipping_time or '—' }}</b></div>
 </div>
 </div>

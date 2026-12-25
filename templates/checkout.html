@@ -115,7 +115,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 <div class="card"><h3>Payment Method</h3>
 <div class="pay-option">
 <div class="pay-logo"><i></i><b>paystack</b></div>
-<div><b>Paystack</b><small>Pay with Card, Bank Transfer, USSD, Bank Account — all inside Paystack. Fast &amp; secure.</small></div>
+<div><b>Paystack</b></div>
 </div></div>
 
 <div class="card"><h3>Products (<span id="prodCount">0</span>)</h3>
@@ -133,7 +133,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 <div class="fixed-bar">
 <a href="/cart" class="modify-btn">Modify Cart</a>
 <button type="submit" form="checkoutForm" class="place-btn" id="confirmBtn">Confirm • ₦0</button>
-<a href="tel:+2349072488838" class="phone-btn" title="Call"[STRIPPED 14 bytes]"0 0 24 24" width="21" height="21" fill="none" stroke="#e67a12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg></a>
+<a href="tel:+2349072488838" class="phone-btn" title="Contact" style="display:flex !important;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgb(255,255,255);border:1px solid rgb(230,230,230);flex:0 0 46px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="rgb(20,20,20)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block !important"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg></a>
 </div>
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <style>/*DKM_FOOTER*/
@@ -227,8 +227,7 @@ box.innerHTML='<div class="dkm-top">'
 +'<div class="dkm-info"><p class="item-name">'+esc(g.name)+'</p>'
 +'<p class="item-desc">'+esc(desc)+'</p>'
 +(_det?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button><div class="full-desc dkm-det">'+_det+'</div>':'')
-+'<div class="dkm-varprice"><div class="variant-lines">'+variantLines(g)+'</div>'
-+'<span class="dkm-price">'+fmt(prodTotal+ship)+'</span></div></div></div>';
++'<div class="dkm-varprice"><div class="variant-lines">'+variantLines(g)+'</div><span class="dkm-price">'+fmt(prodTotal+ship)+'</span></div></div></div>';
 wrap.appendChild(box);});
 var fees={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"Abuja":5000,"FCT":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000};
 var addrEl=document.getElementById('addrType'),addr=addrEl.value,addrText=addrEl.dataset.address||'',deliveryFee=0,deliveryKnown=false;
@@ -327,5 +326,11 @@ body.dark-mode .dkm-det{color:rgb(174,174,178)}
 .pay-option{padding:9px 12px !important}
 .pay-option small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .phone-btn svg{display:block !important}
+</style>
+<style id="dkm-checkout-fix3">
+.dkm-info{display:flex;flex-direction:column}
+.dkm-varprice{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.dkm-varprice .variant-lines{margin:0 !important}
+.pay-option{padding:10px 12px !important}
 </style>
 </body></html>

@@ -167,11 +167,14 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 </div>
 
 <div class="order-details" id="details-{{ order.id }}" onclick="event.stopPropagation()">
+<div style="height:1px;background:#eee;margin:8px 0"></div>
 <p><b class="blue">📍 Address:</b> {{ order.address }}</p>
+<div style="height:1px;background:#eee;margin:8px 0"></div>
 <p><b class="orange">💳 Payment:</b> {{ order.payment_method or 'Paystack' }}</p>
 <div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
 <div class="fee-line"><span class="orange">📦 Shipment</span><b>{% if order_products[order.id][0].shipment_fee %}₦{{ "{:,.0f}".format(order_products[order.id][0].shipment_fee) }}{% else %}—{% endif %}</b></div>
 <div class="fee-line"><span>🕒 Time</span><b>{% if order.shipping_time %}{{ order.shipping_time }}{% elif order_products[order.id] and order_products[order.id][0].shipping_time %}{{ order_products[order.id][0].shipping_time }}{% else %}—{% endif %}</b></div>
+<div style="height:1px;background:#eee;margin:8px 0"></div>
 <div class="total-line"><span>Total</span><span>₦{{ "{:,.0f}".format(order.total) }}</span></div>
 <p><b>Order Products:</b></p>
 {% for item in order_products[order.id] %}

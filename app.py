@@ -879,7 +879,8 @@ def cart():
         matched_items = []
     _u2 = current_user()
     _owner_addr2 = (getattr(_u2, "address", "") or "").strip() if _u2 else ""
-    session["delivery_addr_type"] = "owner" if _owner_addr2 and "Zoo Road" not in _owner_addr2 and "Amana Plaza" not in _owner_addr2 else "pickup"
+    _st = session.get("delivery_addr_type")
+    session["delivery_addr_type"] = _st if _st in ("pickup", "owner") and (_st == "pickup" or _owner_addr2) else ("owner" if _owner_addr2 and "Zoo Road" not in _owner_addr2 and "Amana Plaza" not in _owner_addr2 else "pickup")
     if session["delivery_addr_type"] == "owner":
         session["delivery_address_choice"] = _owner_addr2
     return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session["delivery_addr_type"], delivery_address_choice=session.get("delivery_address_choice", ""), wishlist_items=wishlist_items, recent_items=recent_items, matched_items=matched_items, owner_address=_owner_addr2)
@@ -1101,7 +1102,8 @@ def checkout():
         return redirect(url_for("shop"))
     _u = current_user()
     _owner_addr = (getattr(_u, "address", "") or "").strip() if _u else ""
-    delivery_type = "owner" if _owner_addr and "Zoo Road" not in _owner_addr and "Amana Plaza" not in _owner_addr else "pickup"
+    _st = session.get("delivery_addr_type")
+    delivery_type = _st if _st in ("pickup", "owner") and (_st == "pickup" or _owner_addr) else ("owner" if _owner_addr and "Zoo Road" not in _owner_addr and "Amana Plaza" not in _owner_addr else "pickup")
     session["delivery_addr_type"] = delivery_type
     if delivery_type == "owner":
         session["delivery_address_choice"] = _owner_addr
@@ -1388,7 +1390,14 @@ def profile():
             user.name = name
             if email: user.email = email
             if hasattr(user, 'phone'): user.phone = phone
-            if hasattr(user, 'address'): user.address = address
+            _at = request.form.get("delivery_addr_type", "").strip()
+            if _at == "pickup":
+                session["delivery_addr_type"] = "pickup"
+            elif _at == "owner":
+                session["delivery_addr_type"] = "owner"
+                if address and hasattr(user, 'address'): user.address = address
+            elif address and hasattr(user, 'address'):
+                user.address = address
             if new_password:
                 user.password = generate_password_hash(new_password)
             try:

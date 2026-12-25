@@ -199,7 +199,7 @@ body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 <p class="small" style="text-align:center;font-weight:800">or add your self</p>
 <label>Area / Landmark Address</label>
 <div class="google-box">
-<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste Google Maps address here, or write area / landmark yourself e.g Sabon Gari, No 12 opposite Central Mosque" oninput="checkGoogleAddr()"></textarea>
+<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste Google Maps address here, or write area / landmark yourself e.g Sabon Gari, No 12 opposite Central Mosque" oninput="checkGoogleAddr()">{{ user.address if user.address and 'Zoo Road' not in user.address else '' }}</textarea>
 <button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
 </div>
 </div>

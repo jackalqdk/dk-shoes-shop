@@ -479,7 +479,7 @@ if(addrType!=='pickup' && addrType!=='owner'){addrType='pickup';}
 var PIMG=document.getElementById('mainImage')?document.getElementById('mainImage').src:'';
 var STOCK_NUM={% if product.stock is not none and product.stock != '' %}{{ product.stock|int }}{% else %}-1{% endif %};
 var PROFILE_FEE={% if user and (user.delivery_fee is defined and user.delivery_fee) %}{{ user.delivery_fee }}{% elif user and (user.address_fee is defined and user.address_fee) %}{{ user.address_fee }}{% elif user and (user.fee is defined and user.fee) %}{{ user.fee }}{% else %}null{% endif %};
-var FEE_MAP={"kano":1500,"katsina":2500,"kaduna":4000,"lagos":7000,"abuja":5000};
+var FEE_MAP={};{% for _k,_v in delivery_fees.items() %}FEE_MAP[{{ _k|lower|tojson }}]={{ _v }};{% endfor %}if(FEE_MAP["fct - abuja"])FEE_MAP["abuja"]=FEE_MAP["fct - abuja"];
 var USER_NAME={{ (user.name or '')|tojson if user else '""' }};
 var USER_PHONE={{ (user.phone or '')|tojson if user else '""' }};
 var USER_ADDR={{ (user.address or '')|tojson if user else '""' }};
@@ -505,7 +505,7 @@ function fmtDateAdd(days){var d=new Date();d.setDate(d.getDate()+days);var month
 function parseShipRange(){var m=(SHIP_TIME||"").match(/(\d+)\s*-\s*(\d+)/);if(m)return [parseInt(m[1],10),parseInt(m[2],10)];var s=(SHIP_TIME||"").match(/(\d+)/);if(s)return [parseInt(s[1],10),parseInt(s[1],10)];return null;}
 function shipRangeText(){var r=parseShipRange();if(!r)return SHIP_TIME||"—";return r[0]+" - "+r[1]+" days (Get it "+fmtDateAdd(r[0])+" - "+fmtDateAdd(r[1])+")";}
 function money(n){return '₦'+Number(n||0).toLocaleString();}
-function feeText(f){ if(f===null||f===undefined) return ""; if(f>0) return money(f); return "Free"; }
+function feeText(f){ if(f===null||f===undefined) return "Not set for this state"; if(f>0) return money(f); return "Free"; }
 function totals(){var prod=PRICE*Math.max(1,_vTotal());var del=(_curDeliveryFee===null?0:_curDeliveryFee);var grand=prod+SHIP_FEE+del;return {prod:prod,ship:SHIP_FEE,del:_curDeliveryFee,grand:grand};}
 function showOrderInfo(){var t=totals();var el=document.getElementById("orderDateTime");if(el)el.textContent=fmtNow();var s2=document.getElementById("shipRangeText2");if(s2)s2.textContent=shipRangeText();var au=document.getElementById("addressInUse");if(au)au.textContent=_curAddrTxt;var pt=document.getElementById("prodTotalText");if(pt)pt.textContent=money(t.prod);var sfLine=document.getElementById("shipFeeLine");var sf2=document.getElementById("shipFeeText2");if(sfLine&&sf2){if(SHIP_FEE>0){sfLine.style.display='inline';sf2.textContent=money(SHIP_FEE);}else{sfLine.style.display='none';}}var rf=document.getElementById("realFeeText");if(rf)rf.textContent=feeText(_curDeliveryFee);var gt=document.getElementById("grandTotalText");if(gt)gt.textContent=money(t.grand);}
 function buildDots(){var d=document.getElementById('dots');d.innerHTML='';slides.forEach(function(_,i){var s=document.createElement('span');if(i===cur)s.className='on';d.appendChild(s)});}

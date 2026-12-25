@@ -291,9 +291,10 @@ function shareShop(){
   if(navigator.share){navigator.share({title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:link});}
   else{navigator.clipboard.writeText(link);alert('Shop link copied: '+link);}
 }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
+
 </script>
 <script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox').classList.toggle('open');}
 document.addEventListener('click',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});</script>
+<script>window.addEventListener('pageshow',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});</script>
 </body>
 </html>

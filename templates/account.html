@@ -128,31 +128,31 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 
 <div class="container">
 {% if user %}
-<div class="box prof"><div class="in">
-<div class="avatar">{% if user.profile_pic %}<img src="{% if user.profile_pic.startswith('http') %}{{ user.profile_pic }}{% elif user.profile_pic.startswith('/static/') %}{{ user.profile_pic }}{% else %}{{ url_for('static', filename='images/' + user.profile_pic) }}{% endif %}" alt="profile">{% else %}??{% endif %}</div>
-<div><h3>{{ user.name }}</h3><p>{{ user.email }}</p><p>{% if user.phone %}?? {{ user.phone }}{% else %}Add your phone number{% endif %}</p></div></div>
-<a class="edit" href="{{ url_for('profile') }}">Edit</a></div>
+<a class="box prof" href="{{ url_for('profile') }}" style="display:block"><div class="in">
+<div class="avatar">{% if user.profile_pic %}<img src="{% if user.profile_pic.startswith('http') %}{{ user.profile_pic }}{% elif user.profile_pic.startswith('/static/') %}{{ user.profile_pic }}{% else %}{{ url_for('static', filename='images/' + user.profile_pic) }}{% endif %}" alt="">{% else %}{% endif %}</div>
+<div><h3>{{ user.name }}</h3><p>{{ user.email }}</p><p>{% if user.phone %}&#128205; {{ user.phone }}{% else %}Add your phone number{% endif %}</p></div></div>
+</a>
 
-<div class="box addr"><h3>?? My Address</h3>
-<p>{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>?? 0907 248 8838{% elif user.address %}{{ user.address }}{% else %}Add your delivery address{% endif %}</p>
-<a class="edit" href="{{ url_for('profile') }}">Edit</a></div>
+<a class="box addr" href="{{ url_for('profile') }}" style="display:block"><h3>&#128205; My Address</h3>
+<p>{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>&#128205; 0907 248 8838{% elif user.address %}{{ user.address }}{% else %}Add your delivery address{% endif %}</p>
+</a>
 
-<a class="box ord" href="{{ url_for('orders') }}"><h3>?? My Orders ? {{ orders|length if orders is defined else 0 }} Orders ?</h3>
+<a class="box ord" href="{{ url_for('orders') }}"><h3>&#128205; My Orders - {{ orders|length if orders is defined else 0 }} Orders &#8250;</h3>
 <div class="orders-row">
-<span style="display:contents"><a><span>??</span><b>Pending</b></a></span>
-<a><span>?</span><b>Processing</b></a><a><span>??</span><b>Shipped</b></a><a><span>?</span><b>Delivered</b></a>
+<span style="display:contents"><a><span></span><b>Pending</b></a></span>
+<a><span>?</span><b>Processing</b></a><a><span></span><b>Shipped</b></a><a><span>?</span><b>Delivered</b></a>
 </div><p style="text-align:center;margin-top:8px">Tap to see all your orders</p></a>
 
 <div class="two">
 <a class="about" href="/about"><span>?</span>About Us</a>
-<a class="contact" href="/contact"><span>??</span>Contact</a>
-<a class="deliv" href="/terms"><span>??</span>Delivery</a>
-<a class="priv" href="/privacy"><span>??</span>Privacy</a>
-<button class="share" type="button" onclick="shareShop()"><span>??</span>Share</button>
+<a class="contact" href="/contact"><span></span>Contact</a>
+<a class="deliv" href="/terms"><span></span>Delivery</a>
+<a class="priv" href="/privacy"><span></span>Privacy</a>
+<button class="share" type="button" onclick="shareShop()"><span></span>Share</button>
 <a class="sett" href="/settings"><span>?</span>Settings</a>
 </div>
-{% if is_admin %}<a class="box adminb" href="{{ url_for('admin') }}">?? Admin Dashboard</a>{% endif %}
-<a class="box logoutb" href="{{ url_for('logout') }}" onclick="return confirm('Logout from Dan Kabo Mart?')">?? Logout</a>
+{% if is_admin %}<a class="box adminb" href="{{ url_for('admin') }}">&#128205; Admin Dashboard</a>{% endif %}
+<a class="box logoutb" href="{{ url_for('logout') }}" onclick="return confirm('Logout from Dan Kabo Mart?')">&#128205; Logout</a>
 {% else %}
 <div class="account-box">
 <div class="logo-big" style="color:#f68b1e">DAN KABO MART</div>

@@ -124,10 +124,10 @@ body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 
 <div class="card">
 <h2 class="blue">📍 My Saved Address</h2>
-<span class="selected-badge" id="selectedBadge">Selected: My Address</span>
+<span class="selected-badge" id="selectedBadge">Selected: {% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station{% else %}My Address{% endif %}</span>
 <div class="saved-row"><span>Name</span><b>{{ user.name }}</b></div>
 <div class="saved-row"><span>Phone Number</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
-<div class="saved-row"><span>Location</span><b id="savedLocationText">{{ user.address if user.address else 'No address saved yet. Tap Edit Address to add.' }}</b><br><button type="button" class="copy-btn" style="position:static;margin-top:6px" onclick="copySavedAddress()">Copy</button></div>
+<div class="saved-row"><span>Location</span><b id="savedLocationText">{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% elif user.address %}{{ user.address }}{% else %}No address saved yet. Tap Edit Address to add.{% endif %}</b><br><button type="button" class="copy-btn" style="position:static;margin-top:6px" onclick="copySavedAddress()">Copy</button></div>
 <div id="savedDeliveryFeeBox" class="fee-box">Delivery fee to your current address = <b id="savedDeliveryFeeAmount"></b></div>
 </div>
 
@@ -314,7 +314,7 @@ function copySavedAddress(){navigator.clipboard.writeText(document.getElementByI
 function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;let city=feeForText(g);if(city&&!stateSel.value){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';}else{updateDeliveryFee();}}
 function buildAddress(){let type=document.getElementById('deliveryAddrType').value;localStorage.setItem('dkm_addr_type',type);if(type==='pickup'){let old=document.getElementById('savedLocationText').innerText||'';document.getElementById('finalAddress').value=(old&&!old.includes('No address'))?old:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn=document.getElementById('fullNameInput').value.trim();let ph=document.getElementById('addrPhoneInput').value.trim();let landmark=document.getElementById('googleAddress').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;document.getElementById('finalAddress').value=[landmark,lga,st].filter(Boolean).join(', ');document.getElementById('addrNameHidden').value=fn;document.getElementById('addrPhoneHidden').value=ph;return true;}
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
-(function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup=saved.includes('Amana Plaza')||localStorage.getItem('dkm_addr_type')==='pickup';let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
+(function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup='{{ session.get('delivery_addr_type','') }}'==='pickup';let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
 if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}
 let box=document.getElementById('savedDeliveryFeeBox');
 if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';box.style.display='block';}

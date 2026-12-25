@@ -134,6 +134,30 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 .logoutb{background:linear-gradient(135deg,#e63946,#f04b57);text-align:center;font-weight:800;font-size:15px}
 .adminb .in,.logoutb .in{justify-content:center}
 </style>
+<style>/*ACC2*/
+.box{position:relative;overflow:hidden;border-radius:20px;padding:18px;margin-top:12px;color:#fff;display:block;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.box:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.30),rgba(255,255,255,0) 40%);pointer-events:none}
+.box>*{position:relative;z-index:1}
+.prof,.addr,.ord{min-height:104px}
+.in{display:flex;align-items:center;gap:14px}
+.icn{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:#fff;display:flex!important;align-items:center;justify-content:center;margin:0!important;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.icn svg{width:28px;height:28px;fill:currentColor;stroke:currentColor}
+.prof .icn{color:#f68b1e}.addr .icn{color:#159947}.ord .icn{color:#2456c8}
+.about .icn{color:#7b3fe4}.contact .icn{color:#00838f}.deliv .icn{color:#8d5a2b}
+.priv .icn{color:#283593}.share .icn{color:#d81b60}.sett .icn{color:#546e7a}
+.adminb .icn{color:#111827}.logoutb .icn{color:#e63946}
+.edit{margin:0 0 0 auto!important;background:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.prof .edit{color:#f68b1e}.addr .edit{color:#159947}.edit svg{width:14px;height:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.two a,.two button{border:0;cursor:pointer;border-radius:18px;padding:12px;color:#fff;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 5px 14px rgba(0,0,0,.13);position:relative;overflow:hidden}
+.two a:after,.two button:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),rgba(255,255,255,0) 42%);pointer-events:none}
+.two .icn{width:40px;height:40px;flex-basis:40px}.two .icn svg{width:21px;height:21px}
+.two i{margin-left:auto;font-style:normal;font-size:18px;opacity:.9}
+.steps{display:flex;justify-content:space-between;text-align:center;margin-top:14px}
+.steps>div{flex:1}.steps .icn{width:46px;height:46px;flex-basis:46px;margin:0 auto 6px!important}
+.steps .icn svg{width:23px;height:23px}.steps b{font-size:11px;color:#fff}
+.avatar{width:60px;height:60px;flex-shrink:0}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>

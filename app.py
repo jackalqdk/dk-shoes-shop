@@ -1147,6 +1147,15 @@ def checkout():
         session['delivery_addr_type'] = delivery_type
         session['delivery_address_choice'] = address
         session['payment_method'] = "paystack"
+        _ship_only = max([float(_x.get("shipment_fee", 0) or 0) for _x in products] or [0])
+        _del_fee = 0
+        if delivery_type == "owner":
+            _low = _owner_addr.lower().replace("nigeria", "")
+            for _state, _fee in DELIVERY_FEES.items():
+                if _state.lower() in _low or (_state == "FCT - Abuja" and "abuja" in _low):
+                    _del_fee = _fee
+                    break
+        grand_total = total + _ship_only + _del_fee
         _coupon = (request.form.get('coupon_code') or '').strip().upper()
         _discount = int(round(total * 0.03)) if _coupon == 'DKM3' else 0
         grand_total = max(0, grand_total - _discount)

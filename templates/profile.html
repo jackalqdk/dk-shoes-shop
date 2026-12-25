@@ -100,6 +100,43 @@ body.dark-mode .menu-box{background:#1c1c1c}body.dark-mode .menu-box a{color:#ff
 .head-btns button{display:flex;align-items:center;justify-content:center;gap:7px}
 .head-btns svg{width:17px;height:17px;fill:currentColor;stroke:currentColor}
 </style>
+<style>/*PROF2*/
+body{background:#f7f7f8}
+.header{background:#f7f7f8;box-shadow:none;padding:12px 14px}
+.header-top>a:first-child,.dots-btn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#fff!important;box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center}
+.search{background:#ececee;border-radius:14px;padding:12px 14px}
+.search button{display:none}.search input{font-size:15px}
+.page-title{padding:8px 18px 14px}.page-title h1{font-size:32px;letter-spacing:-.5px}.page-title p{color:#666;margin-top:4px;font-size:15px}
+.profile-head{margin:0 14px;border-radius:24px;padding:20px 16px 22px;background:linear-gradient(135deg,#ff6a00,#ff8a00 55%,#ffa31a);box-shadow:0 10px 24px rgba(255,106,0,.28)}
+.brand-row{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px}
+.verified{background:#fff;color:#f06400;padding:7px 12px;border-radius:999px;font-size:12px}
+.verified i{display:inline-block;width:8px;height:8px;background:#22c55e;border-radius:50%;margin-right:5px}
+.avatar{width:132px;height:132px;border:5px solid #fff;margin-top:8px;position:relative}
+.profile-head h2{font-size:25px;margin-top:14px}.profile-head p{font-size:14px}
+.head-btns{margin-top:14px}.head-btns button{max-width:220px;padding:13px;border-radius:999px;font-size:15px}
+.btn-addr{display:none}
+.wrap{max-width:560px;padding:16px 14px}
+.card{background:transparent;box-shadow:none;padding:0;margin:0}
+.detail-row{background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:13px;box-shadow:0 2px 10px rgba(0,0,0,.05);cursor:pointer}
+.sq{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.sq svg{width:24px;height:24px;fill:currentColor;stroke:currentColor}
+.sq-blue{background:#e3edff;color:#2f6df0}.sq-red{background:#ffe7e2;color:#f04b2f}.sq-green{background:#dcf7e5;color:#16a34a}
+.detail-row small{display:block;color:#777;font-size:13px}.detail-row b{font-size:16px;word-break:break-all}
+.pen{margin-left:auto;color:#999;font-size:18px}
+.addr-box{background:linear-gradient(180deg,#eefbf2,#f7fff9);border:1.5px solid #bdeed0;border-radius:22px;padding:16px;margin-top:6px;cursor:pointer}
+.addr-top{display:flex;align-items:center;gap:12px}.addr-top h3{font-size:20px}.addr-top p{color:#666;font-size:13px;margin-top:2px}
+.default{margin-left:auto;background:#22b45e;color:#fff;padding:7px 12px;border-radius:9px;font-weight:800;font-size:13px}
+.addr-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.opt{background:#fff;border:1.5px solid #e3e3e3;border-radius:16px;padding:13px}
+.opt.sel{background:linear-gradient(135deg,#16a34a,#22b45e);color:#fff;border-color:#16a34a}
+.opt b{font-size:15px}.opt p{font-size:12px;opacity:.85;margin-top:3px}
+.addr-text{background:#fff;border:1px solid #e6e6e6;border-radius:16px;padding:15px;font-size:15px;line-height:1.5}
+#editProfileCard,#editAddressCard{background:#fff;border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.btn{background:linear-gradient(90deg,#ff6a00,#ff8a00);border-radius:16px;padding:16px;font-size:16px;box-shadow:0 8px 18px rgba(255,106,0,.30)}
+.input,.select{border-radius:14px;padding:13px}
+body.dark-mode{background:#111}body.dark-mode .header{background:#111}
+body.dark-mode .detail-row,body.dark-mode .addr-text,body.dark-mode .opt{background:#1c1c1c;color:#fff}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
@@ -117,7 +154,9 @@ body.dark-mode .menu-box{background:#1c1c1c}body.dark-mode .menu-box a{color:#ff
 <a href="/about">&#8505; About</a><a href="/terms">&#128196; Terms</a><a href="/privacy">&#128737; Privacy</a>
 </div></div></div></header>
 
+<div class="page-title"><h1>Edit Profile</h1><p>Update your personal details</p></div>
 <div class="profile-head">
+<div class="brand-row"><span>Dan Kabo Mart</span><span class="verified"><i></i>Verified Account</span></div>
 <div class="avatar">
 {% if user.profile_pic and (user.profile_pic.startswith('http') or user.profile_pic.startswith('/static/')) %}<img src="{{ user.profile_pic }}" alt="photo">
 {% elif user.profile_pic %}<img src="{{ url_for('static', filename='images/' + user.profile_pic) }}" alt="photo">
@@ -136,21 +175,21 @@ body.dark-mode .menu-box{background:#1c1c1c}body.dark-mode .menu-box a{color:#ff
 {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
 
 <div class="card">
-<h2 class="orange"><span class="icn ic-orange"[STRIPPED 14 bytes]"0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span>My Details</h2>
-<div class="row"><span>Full Name</span><b>{{ user.name }}</b></div>
-<div class="row"><span>Email</span><b>{{ user.email }}</b></div>
-<div class="row"><span>Phone</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
+<div class="detail-row" onclick="openEdit()"><span class="sq sq-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span><div><small>Full Name</small><b>{{ user.name }}</b></div><span class="pen">&#9998;</span></div>
+<div class="detail-row" onclick="openEdit()"><span class="sq sq-red"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="2"/></svg></span><div><small>Email</small><b>{{ user.email }}</b></div><span class="pen">&#9998;</span></div>
+<div class="detail-row" onclick="openEdit()"><span class="sq sq-green"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><small>Phone Number</small><b>{{ user.phone if user.phone else 'Not added' }}</b></div><span class="pen">&#9998;</span></div>
 </div>
-
-<div class="card">
-<h2 class="blue"><span class="icn ic-blue"[STRIPPED 14 bytes]"0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span>My Saved Address</h2>
-<span class="selected-badge" id="selectedBadge">Selected: {% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station{% else %}My Address{% endif %}</span>
-<div class="saved-row"><span>Name</span><b>{{ user.name }}</b></div>
-<div class="saved-row"><span>Phone Number</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
-<div class="saved-row"><span>Location</span><b id="savedLocationText">{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% elif user.address %}{{ user.address }}{% else %}No address saved yet. Tap Edit Address to add.{% endif %}</b><br><button type="button" class="copy-btn" style="position:static;margin-top:6px" onclick="copySavedAddress()">Copy</button></div>
-<div id="savedDeliveryFeeBox" class="fee-box">Delivery fee to your current address = <b id="savedDeliveryFeeAmount"></b></div>
+<div class="addr-box" onclick="openAddress()">
+<div class="addr-top"><span class="sq" style="background:#fff;color:#16a34a;border-radius:50%"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span>
+<div><h3>Address</h3><p>Choose how you receive your orders</p></div><span class="default">Default &#10003;</span></div>
+<div class="addr-opts">
+<div class="opt {% if session.get('delivery_addr_type') != 'pickup' %}sel{% endif %}"><b>My Address</b><p>Home / Office Delivery</p></div>
+<div class="opt {% if session.get('delivery_addr_type') == 'pickup' %}sel{% endif %}"><b>My Pickup Station</b><p>Pick up nearby</p></div>
 </div>
-
+<div class="addr-text" id="savedLocationText">{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% elif user.address %}{{ user.address }}{% else %}No address saved yet. Tap to add.{% endif %}</div>
+<span class="selected-badge" id="selectedBadge" style="display:none"></span>
+<div id="savedDeliveryFeeBox" class="fee-box">Delivery fee = <b id="savedDeliveryFeeAmount"></b></div>
+</div>
 <div class="card hidden" id="editProfileCard">
 <h2 class="orange"><span class="icn ic-orange"[STRIPPED 14 bytes]"0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/></svg></span>Edit Profile</h2>
 <p style="font-size:16px;font-weight:900;color:#f68b1e;margin:0 0 10px">{{ user.name }}</p>

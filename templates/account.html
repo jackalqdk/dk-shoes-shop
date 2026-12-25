@@ -164,7 +164,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 
 <div class="card">
 <a href="{{ url_for('profile') }}" class="row"><span class="ic">👤</span><div>My Profile<small>Edit name, phone and profile picture</small></div><i>›</i></a>
-<a href="{{ url_for('profile') }}" class="row"><span class="ic">📍</span><div>My Address<small>{% if user.address %}{{ user.address }}{% else %}Add your delivery address{% endif %}</small></div><i>›</i></a>
+<a href="{{ url_for('profile') }}" class="row"><span class="ic">📍</span><div>My Address<small>{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% elif user.address %}{{ user.address }}{% else %}Add your delivery address{% endif %}</small></div><i>›</i></a>
 <a href="/wishlist" class="row"><span class="ic red-heart">❤️</span><div>My Wishlist<small>Saved items</small></div><i>›</i></a>
 <a href="/cart" class="row"><span class="ic">🛒</span><div>My Cart<small>{% if cart_count|default(0) %}{{ cart_count }} item(s) in cart{% else %}Your cart{% endif %}</small></div><i>›</i></a>
 <a href="javascript:void(0)" onclick="toggleHelp()" class="row"><span class="ic">❓</span><div>Help &amp; Info<small>About, Contact, Delivery, Privacy</small></div><i id="helpArrow">›</i></a>

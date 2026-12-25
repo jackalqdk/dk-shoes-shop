@@ -1966,7 +1966,8 @@ def product_detail(product_id):
         _cart_qty = 0
     _u = current_user()
     _owner_addr = (getattr(_u, "address", "") or "").strip() if _u else ""
-    session["delivery_addr_type"] = "owner" if _owner_addr and "Zoo Road" not in _owner_addr and "Amana Plaza" not in _owner_addr else "pickup"
+    _st = session.get("delivery_addr_type")
+    session["delivery_addr_type"] = _st if _st in ("pickup", "owner") and (_st == "pickup" or _owner_addr) else ("owner" if _owner_addr and "Zoo Road" not in _owner_addr and "Amana Plaza" not in _owner_addr else "pickup")
     if session["delivery_addr_type"] == "owner":
         session["delivery_address_choice"] = _owner_addr
     questions=ProductQuestion.query.filter_by(product_id=product_id).order_by(ProductQuestion.id.desc()).all()

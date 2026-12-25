@@ -120,7 +120,7 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 </header>
 <div class="container">
 {% set _addr_text = (owner_address if owner_address is defined and owner_address else '') %}
-{% set _is_owner = _addr_text and 'Zoo Road' not in _addr_text and 'Amana Plaza' not in _addr_text %}
+{% set _is_owner = (delivery_addr_type == 'owner') if delivery_addr_type is defined and delivery_addr_type else (_addr_text and 'Zoo Road' not in _addr_text and 'Amana Plaza' not in _addr_text) %}
 <input type="hidden" id="addrType" value="{{'owner' if _is_owner else 'pickup'}}" data-address="{{_addr_text}}">
 <div id="cartMain">
 {% if products %}

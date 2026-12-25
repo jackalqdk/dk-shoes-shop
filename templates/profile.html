@@ -84,18 +84,38 @@ body.dark-mode .flash{background:#12351f;color:#4ade80;border-color:#1f5c33}
 body.dark-mode .small{color:#bbb}
 body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 </style>
+<style>/*PROF*/
+.header-icons{position:relative}.dots-btn{font-size:22px;background:none;border:none;cursor:pointer;color:#333}
+.menu-box{display:none;position:absolute;top:35px;right:0;background:#fff;border-radius:10px;box-shadow:0 5px 20px rgba(0,0,0,.2);width:200px;padding:6px;z-index:300}
+.menu-box.open{display:block}.menu-box a{display:block;padding:10px;text-decoration:none;color:#333;font-size:13px;border-bottom:1px solid #f9f9f9}
+body.dark-mode .menu-box{background:#1c1c1c}body.dark-mode .menu-box a{color:#fff}
+.profile-head{background:linear-gradient(135deg,#f68b1e,#ff9f2e);position:relative;overflow:hidden;border-radius:0 0 24px 24px}
+.profile-head:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.30),rgba(255,255,255,0) 42%);pointer-events:none}
+.profile-head>*{position:relative;z-index:1}
+.card{border-radius:20px;position:relative;overflow:hidden}
+.icn{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-right:8px;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.16)}
+.icn svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.ic-orange{background:linear-gradient(135deg,#f68b1e,#ff9f2e)}.ic-blue{background:linear-gradient(135deg,#2456c8,#2f6df0)}
+.ic-green{background:linear-gradient(135deg,#159947,#22b45e)}.ic-purple{background:linear-gradient(135deg,#7b3fe4,#9b5cff)}
+.head-btns button{display:flex;align-items:center;justify-content:center;gap:7px}
+.head-btns svg{width:17px;height:17px;fill:currentColor;stroke:currentColor}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header">
-<div class="header-top">
-<a href="/account">←</a>
-<div class="logo">Profile</div>
-<a href="/account" class="bell">🔔<i></i></a>
-
-</div>
-<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><button type="submit">Search</button></form>
-</header>
+<header class="header"><div class="header-top">
+<a href="/account">&#8592;</a>
+<form class="search" action="/shop" method="GET" style="flex:1;margin:0"><input type="text" name="q" placeholder="Search products..."><button type="submit">Search</button></form>
+<div class="header-icons">
+<button class="dots-btn" style="background:none;border:0;font-size:26px;font-weight:900;color:#333;cursor:pointer;padding:2px 8px;line-height:1" onclick="toggleMenu(event)">&#8942;</button>
+<div class="menu-box" id="menuBox">
+<a href="/notifications">&#128276; Notifications{% if notif_count|default(0) %} <span style="background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px">{{ notif_count }}</span>{% endif %}</a>
+<a href="/track">&#128230; Track Order</a><a href="/orders">&#128230; My Orders</a>
+<a href="/wishlist">&#10084; Wishlist</a><a href="/account">&#128100; My Account</a>
+<a href="/settings">&#9881; Settings</a>
+<a href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank">&#128172; Help WhatsApp</a>
+<a href="/about">&#8505; About</a><a href="/terms">&#128196; Terms</a><a href="/privacy">&#128737; Privacy</a>
+</div></div></div></header>
 
 <div class="profile-head">
 <div class="avatar">
@@ -107,8 +127,8 @@ body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 <p>{{ user.email }}</p>
 <p>{{ user.phone if user.phone else 'No phone yet' }}</p>
 <div class="head-btns">
-<button class="btn-edit" onclick="openEdit()">✏️ Edit Profile</button>
-<button class="btn-addr" onclick="openAddress()">📍 Edit Address</button>
+<button class="btn-edit" [STRIPPED 15 bytes]"0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/></svg>Edit Profile</button>
+<button class="btn-addr" [STRIPPED 15 bytes]"0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>Edit Address</button>
 </div>
 </div>
 
@@ -116,14 +136,14 @@ body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
 
 <div class="card">
-<h2 class="orange">👤 My Details</h2>
+<h2 class="orange"><span class="icn ic-orange"[STRIPPED 14 bytes]"0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span>My Details</h2>
 <div class="row"><span>Full Name</span><b>{{ user.name }}</b></div>
 <div class="row"><span>Email</span><b>{{ user.email }}</b></div>
 <div class="row"><span>Phone</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
 </div>
 
 <div class="card">
-<h2 class="blue">📍 My Saved Address</h2>
+<h2 class="blue"><span class="icn ic-blue"[STRIPPED 14 bytes]"0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span>My Saved Address</h2>
 <span class="selected-badge" id="selectedBadge">Selected: {% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station{% else %}My Address{% endif %}</span>
 <div class="saved-row"><span>Name</span><b>{{ user.name }}</b></div>
 <div class="saved-row"><span>Phone Number</span><b>{{ user.phone if user.phone else 'Not added' }}</b></div>
@@ -132,7 +152,7 @@ body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 </div>
 
 <div class="card hidden" id="editProfileCard">
-<h2 class="orange">✏️ Edit Profile</h2>
+<h2 class="orange"><span class="icn ic-orange"[STRIPPED 14 bytes]"0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/></svg></span>Edit Profile</h2>
 <p style="font-size:16px;font-weight:900;color:#f68b1e;margin:0 0 10px">{{ user.name }}</p>
 <form method="POST" action="/profile" enctype="multipart/form-data">
 <label>Profile Photo</label>
@@ -156,7 +176,7 @@ body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 <input type="tel" name="phone" value="{{ user.phone if user.phone else '' }}" placeholder="e.g 09072488838" class="input">
 <div id="morePhones"></div>
 <button type="button" class="btn-outline" onclick="addPhone()">+ Add Another Number</button>
-<h3 style="font-size:14px;margin:16px 0 4px" class="blue">🔐 Change Password</h3>
+<h3 style="font-size:14px;margin:16px 0 4px" class="blue"><span class="icn ic-purple"[STRIPPED 14 bytes]"0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke-width="2"/></svg></span>Change Password</h3>
 <label>Current Password</label>
 <input type="password" name="current_password" placeholder="Current password" class="input">
 <label>New Password</label>
@@ -170,7 +190,7 @@ body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 </div>
 
 <div class="card hidden" id="editAddressCard">
-<h2 class="blue">📍 {% if user.address %}Edit Address{% else %}Add Address{% endif %}</h2>
+<h2 class="blue"><span class="icn ic-green"[STRIPPED 14 bytes]"0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span>{% if user.address %}Edit Address{% else %}Add Address{% endif %}</h2>
 <form method="POST" action="/profile" id="addrForm" onsubmit="return buildAddress()">
 <div style="border:1px solid #f68b1e;border-radius:10px;padding:12px;margin-bottom:12px;background:#fff7ef;color:#333">
 <label><input type="radio" name="addr_choice" value="pickup" onclick="showAddr('pickup');fetch('/save-delivery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({addr_type:'pickup',delivery_address:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano',apply_to_all:true})})"> <b class="green">My Pickup Station - FREE</b></label>
@@ -319,7 +339,10 @@ if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('goo
 let box=document.getElementById('savedDeliveryFeeBox');
 if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';box.style.display='block';}
 else{let city=feeForText(saved);if(city){document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();box.style.display='block';}}})();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
+
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
+<script>function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox').classList.toggle('open');}
+document.addEventListener('click',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});
+window.addEventListener('pageshow',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});</script>
+</body>
 </html>

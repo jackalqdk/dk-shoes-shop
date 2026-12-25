@@ -86,6 +86,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 <form action="/shop" method="GET" class="search"><input name="q" placeholder="Search products..."><button type="submit" style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px">Search</button></form>
 </header>
 <div class="container">
+{% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div style="background:#fff3e6;color:#b35c00;border:1px solid #f68b1e;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;font-weight:700">{{ msg }}</div>{% endfor %}{% endwith %}
 <form method="POST" action="/checkout" id="checkoutForm">
 <input type="hidden" name="payment_method" value="paystack">
 <input type="hidden" name="delivery_type" value="{{'owner' if _is_owner else 'pickup'}}">

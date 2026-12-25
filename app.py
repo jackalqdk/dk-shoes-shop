@@ -1236,7 +1236,7 @@ def paystack_callback():
             flash(f"Payment successful! Ref: {reference}", 'success')
             return redirect(url_for("orders", open=order.id))
         else:
-            flash('Payment verification failed!', 'danger')
+            flash(f"Payment verification failed! status={_paid.get('status')} paid={_paid.get('amount')} expected={_expected_kobo} currency={_paid.get('currency')}", 'danger')
             return redirect(url_for("checkout"))
     except Exception as e:
         flash(f'Error: {str(e)}', 'danger')

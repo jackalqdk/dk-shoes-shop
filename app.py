@@ -1203,6 +1203,8 @@ def paystack_callback():
             phone = session.get('delivery_phone', '')
             address = session.get('delivery_address', '')
             products, total, shipment_total, grand_total = get_cart_products()
+            if session.get('cart_total'):
+                grand_total = float(session.get('cart_total'))
             user = current_user()
             order = Order(
                 user_id=user.id if user else None,

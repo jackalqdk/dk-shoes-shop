@@ -176,7 +176,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <header class="header"><div class="header-top">
 <a href="javascript:history.back()">&#8592;</a>
 <form class="search" action="{{ url_for('shop') }}" method="GET" style="flex:1;margin:0"><input type="text" name="q" placeholder="Search products..."><button type="submit">Search</button></form>
-<a href="{{ url_for('orders') }}" style="font-size:24px;font-weight:900;padding:0 4px">&#8942;</a>
+<a href="{{ url_for('orders') }}" aria-label="Menu" style="width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#f1f1f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px"><span style="width:5px;height:5px;border-radius:50%;background:#333;display:block"></span><span style="width:5px;height:5px;border-radius:50%;background:#333;display:block"></span><span style="width:5px;height:5px;border-radius:50%;background:#333;display:block"></span></a>
 </div></header>
 
 <div class="container">

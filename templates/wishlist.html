@@ -194,6 +194,18 @@ body.dark-mode .v-opt button:disabled{color:#777 !important;background:#2a2a2a !
 <script>
 if(localStorage.getItem('dkm_dark')==='1'){ document.documentElement.classList.add('dark-mode'); }
 </script>
+<style>
+.wishlist-main{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:transparent;box-shadow:none;padding:0}
+.wishlist-main>h2,.wishlist-main>p,.empty-wishlist{grid-column:1/-1}
+.wishlist-item{flex-direction:column;gap:8px;background:#fff;border:0;border-radius:16px;padding:10px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.left-col{width:100%;margin:0}.img-wrap{width:100%;height:150px}.img-wrap img{border-radius:12px}
+.item-info{width:100%}.cur-price{color:#f68b1e}
+.ranks{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ranks .show-more-btn{margin-left:auto;white-space:nowrap}
+.action-row{flex-wrap:nowrap}.action-row>*{flex:1;text-align:center}
+.remove-link,.add-cart-btn,.soldout-btn{padding:9px 6px}
+body.dark-mode .wishlist-item{background:#1c1c1c}
+</style>
 </head>
 <body>
 <script>
@@ -236,10 +248,9 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}" style="text-decoration:none;color:#333"><p class="item-name">{{ item.product.name }}</p></a>
 <p class="item-desc">{{ (item.product.description or item.product.name)[:80] }}{% if item.product.description and item.product.description|length > 80 %}...{% endif %}</p>
 {% if item.product.description and item.product.description|length > 80 %}
-<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More ▾</button>
 <p class="full-desc">{{ item.product.description }}</p>
 {% endif %}
-<p class="ranks">{% if r and r > 0 %}{% for i in range(r|round|int) %}★{% endfor %}{% for i in range(5 - (r|round|int)) %}☆{% endfor %} <span>({{ r }})</span>{% else %}<span style="color:#999">Not yet rated</span>{% endif %}</p>
+<p class="ranks">{% if r and r > 0 %}{% for i in range(r|round|int) %}★{% endfor %}{% for i in range(5 - (r|round|int)) %}☆{% endfor %} <span>({{ r }})</span>{% else %}<span style="color:#999">Not yet rated</span>{% endif %}{% if item.product.description and item.product.description|length > 80 %}<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button>{% endif %}</p>
 <div class="price-row">
 <span class="cur-price">₦{{ "{:,.0f}".format(item.product.price) }}</span>
 {% if item.product.old_price and item.product.old_price > item.product.price %}
@@ -335,7 +346,7 @@ function openVariantFromWish(id){ openWishVariant(id, null); }
 function simplePlus(id,btn){var box=document.getElementById('sq-'+id);var fee=box.dataset.fee||'0',time=box.dataset.time||'',stock=box.dataset.stock||'';var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(stock!==''&&cur+1>Number(stock)){alert('Only '+stock+' left in stock.');return;}var fd=new FormData();fd.append('quantity','1');fd.append('shipment_fee',fee);fd.append('shipping_time',time);fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){alert(j.message||'Could not add');return;}if(cur===0){box.classList.remove('sq-empty');box.innerHTML='<button type="button" class="s-minus on" onclick="simpleMinus('+id+',this)">-</button><span>1</span><button type="button" onclick="simplePlus('+id+',this)">+</button>';}else{numEl.textContent=cur+1;}var item=document.getElementById('wish-'+id);if(item){var old=item.querySelector('.in-cart-badge');if(old)old.remove();var b=document.createElement('span');b.className='in-cart-badge';b.textContent='In Cart: '+(cur+1);item.appendChild(b);}});}
 function simpleMinus(id,btn){var box=document.getElementById('sq-'+id);var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(cur<=0)return;var url=cur===1?'/remove-from-cart/'+id:'/decrease-cart/'+id;var fd=new FormData();fd.append('quantity','1');fetch(url,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(){if(cur===1){box.classList.add('sq-empty');box.innerHTML='<button type="button" class="add-cart-btn" onclick="simplePlus('+id+',this)">Add to Cart</button>';var it=document.getElementById('wish-'+id);var ob=it?it.querySelector('.in-cart-badge'):null;if(ob)ob.remove();}else{numEl.textContent=cur-1;var it2=document.getElementById('wish-'+id);var ob2=it2?it2.querySelector('.in-cart-badge'):null;if(ob2)ob2.textContent='In Cart: '+(cur-1);}});}
 function toggleDesc(btn){
-var full = btn.nextElementSibling;
+var full = btn.closest('.wishlist-item').querySelector('.full-desc');
 if(!full) return;
 var open = full.style.display === 'block';
 full.style.display = open ? 'none' : 'block';

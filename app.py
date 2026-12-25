@@ -1157,7 +1157,7 @@ def checkout():
         try:
             _ref = "DKM-" + uuid.uuid4().hex[:12].upper()
             _headers = {"Authorization": f"Bearer {PAYSTACK_SECRET_KEY}", "Content-Type": "application/json"}
-            _data = {"email": email, "amount": int(grand_total * 100), "reference": _ref, "callback_url": url_for("paystack_callback", _external=True)}
+            _data = {"email": email, "amount": int(grand_total * 100), "reference": _ref, "callback_url": url_for("paystack_callback", _external=True), "metadata": {"delivery_address": address, "delivery_type": delivery_type, "customer_name": name, "customer_phone": phone, "custom_fields": [{"display_name": "Delivery Address", "variable_name": "delivery_address", "value": address}, {"display_name": "Delivery Type", "variable_name": "delivery_type", "value": "My Pickup Station" if delivery_type == "pickup" else "My Address"}, {"display_name": "Customer Name", "variable_name": "customer_name", "value": name}, {"display_name": "Customer Phone", "variable_name": "customer_phone", "value": phone}]}}
             _r = requests.post("https://api.paystack.co/transaction/initialize", json=_data, headers=_headers, timeout=15)
             _j = _r.json()
             if _j.get("status") and _j.get("data", {}).get("authorization_url"):

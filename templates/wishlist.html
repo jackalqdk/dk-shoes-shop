@@ -212,6 +212,7 @@ body.dark-mode .wishlist-item{background:#1c1c1c}
 .action-row .simple-qty{display:flex}
 .action-row .simple-qty span{flex:1;display:flex;align-items:center;justify-content:center}
 </style>
+<style>.wishlist-item{height:100%}.item-info{display:flex;flex-direction:column;flex:1}.action-row{margin-top:auto;padding-top:8px}.remove-link{color:#e53935 !important;border-color:#e53935 !important;background:#fff0f0 !important}</style>
 </head>
 <body>
 <script>
@@ -224,7 +225,6 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <div class="wrap">
 <div class="wishlist-main">
 <h2 style="font-size:16px;margin:0 0 4px">Wishlist (<span id="wishCount">{{ items|length if items else 0 }}</span>)</h2>
-<p style="font-size:12px;color:#888;margin:0 0 10px"><span id="wishCount2">{{ items|length if items else 0 }}</span> items saved to your favorites</p>
 {% if items %}
 {% for item in items %}
 {% set _cq = session.get('cart', {}).get(item.product.id|string, 0) %}
@@ -232,7 +232,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 {% set cart_qty = cart_qty|int if cart_qty else 0 %}
 {% set is_out = item.product.stock is not none and item.product.stock != '' and item.product.stock|int <= 0 %}
 {% set r = ratings[item.product.id] if ratings is defined and item.product.id in ratings else 0 %}
-<div class="wishlist-item" id="wish-{{ item.product.id }}" data-name="{{ item.product.name|e }}" data-desc="{{ (item.product.description or '')|e|truncate(120) }}" data-img="{{ item.product.image or '' }}" data-price="{{ item.product.price }}" data-old="{{ item.product.old_price or 0 }}" data-size="{{ item.product.size or '' }}" data-color="{{ item.product.color or '' }}" data-stock="{{ item.product.stock if item.product.stock is not none else '' }}" data-fee="{{ item.product.shipment_fee or 0 }}" data-time="{{ item.product.shipping_time or item.product.delivery_time or '' }}">
+<div class="wishlist-item" id="wish-{{ item.product.id }}" data-name="{{ item.product.name|e }}" data-desc="{{ (item.product.description or '')|e|truncate(120) }}" data-img="{{ item.product.image or '' }}" data-price="{{ item.product.price }}" data-old="{{ item.product.old_price or 0 }}" data-size="{{ item.product.size or '' }}" data-color="{{ item.product.color or '' }}" data-stock="{{ item.product.stock if item.product.stock is not none else '' }}" data-fee="{{ item.product.shipment_fee or 0 }}" data-time="{{ item.product.shipping_time or item.product.delivery_time or '' }}" data-csize="{{ session.get('cart_sizes',{}).get(item.product.id|string,'') }}" data-ccolor="{{ session.get('cart_colors',{}).get(item.product.id|string,'') }}">
 <div class="left-col">
 <div class="img-wrap">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
@@ -253,9 +253,7 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 <div class="item-info">
 <a href="{{ url_for('product_detail', product_id=item.product.id) }}" style="text-decoration:none;color:#333"><p class="item-name">{{ item.product.name }}</p></a>
 <p class="item-desc">{{ (item.product.description or item.product.name)[:80] }}{% if item.product.description and item.product.description|length > 80 %}...{% endif %}</p>
-{% if item.product.description and item.product.description|length > 80 %}
 <p class="full-desc">{% if item.product.brand %}Brand: {{ item.product.brand }}<br>{% endif %}{% if item.product.condition %}Condition: {{ item.product.condition }}<br>{% endif %}{% if item.product.material %}Material: {{ item.product.material }}<br>{% endif %}{% if item.product.size %}Size: {{ item.product.size }}<br>{% endif %}{% if item.product.color %}Colour: {{ item.product.color }}<br>{% endif %}{% if item.product.stock is not none %}Stock: {{ item.product.stock }} units{% endif %}</p>
-{% endif %}
 <p class="ranks">{% if r and r > 0 %}{% for i in range(r|round|int) %}★{% endfor %}{% for i in range(5 - (r|round|int)) %}☆{% endfor %} <span>({{ r }})</span>{% else %}<span style="color:#999">Not yet rated</span>{% endif %}<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button></p>
 <div class="price-row">
 <span class="cur-price">₦{{ "{:,.0f}".format(item.product.price) }}</span>
@@ -293,7 +291,6 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 {% endif %}
 </div>
 </div>
-<div style="text-align:center;padding:12px;font-size:12px;color:#888">© 2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd.</div>
 <style>/*DKM_FOOTER*/
 body{padding-bottom:86px!important}
 .dkm-footer{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:2px;
@@ -344,7 +341,8 @@ function updateWishTotal(id,q){var item=document.getElementById('wish-'+id);if(!
 function openWishVariant(id, btn){
   var item = document.getElementById('wish-'+id);
   if(!item) return;
-  openVariant(id, item.dataset.name||'', item.dataset.desc||'', item.dataset.img||'', Number(item.dataset.price||0), Number(item.dataset.old||0), item.dataset.size||'', item.dataset.color||'', item.dataset.stock||'', item.dataset.fee||'0', item.dataset.time||'');
+  if(!_vSaved[id]||!Object.keys(_vSaved[id]).length){var _g={},_ss=(item.dataset.csize||'').split(',').map(function(x){return x.trim();}).filter(Boolean),_cs=(item.dataset.ccolor||'').split(',').map(function(x){return x.trim();}).filter(Boolean),_n=Math.max(_ss.length,_cs.length);for(var _i=0;_i<_n;_i++){var _k=(_cs[_i]||'')+'||'+(_ss[_i]||'');_g[_k]=(_g[_k]||0)+1;}_vSaved[id]=_g;}
+ openVariant(id, item.dataset.name||'', item.dataset.desc||'', item.dataset.img||'', Number(item.dataset.price||0), Number(item.dataset.old||0), item.dataset.size||'', item.dataset.color||'', item.dataset.stock||'', item.dataset.fee||'0', item.dataset.time||'');
 }
 function openVariantFromWish(id){ openWishVariant(id, null); }
 function simplePlus(id,btn){var box=document.getElementById('sq-'+id);var fee=box.dataset.fee||'0',time=box.dataset.time||'',stock=box.dataset.stock||'';var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(stock!==''&&cur+1>Number(stock)){alert('Only '+stock+' left in stock.');return;}var fd=new FormData();fd.append('quantity','1');fd.append('shipment_fee',fee);fd.append('shipping_time',time);fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){alert(j.message||'Could not add');return;}if(cur===0){box.classList.remove('sq-empty');box.innerHTML='<button type="button" class="s-minus on" onclick="simpleMinus('+id+',this)">-</button><span>1</span><button type="button" onclick="simplePlus('+id+',this)">+</button>';}else{numEl.textContent=cur+1;}var item=document.getElementById('wish-'+id);if(item){}});}
@@ -483,7 +481,7 @@ function confirmVariant(goCart){
   var jobs=[];keys.forEach(function(k){var p=k.split('||');jobs.push([p[1]||'',p[0]||'',_vGrid[k]]);});
   var p=Promise.resolve();
   jobs.forEach(function(j){p=p.then(function(){return _vPostOne(j[0],j[1],j[2],false);});});
-  p.then(function(){_vGrid={};_vSaved[_vId]={};try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}closeVariant();if(goCart){window.location.href='/cart';}else{location.reload();}}).catch(function(){alert('Could not add, try again');});
+  p.then(function(){_vSaved[_vId]=JSON.parse(JSON.stringify(_vGrid));try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}closeVariant();if(goCart){window.location.href='/cart';}else{location.reload();}}).catch(function(){alert('Could not add, try again');});
 }
 </script>
 <script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>

@@ -1223,10 +1223,8 @@ def paystack_callback():
                 except Exception:
                     pass
             db.session.commit()
-            try:
-                send_admin_email('New Order #' + str(order.id), 'Paid order ' + str(order.id))
-            except Exception:
-                pass
+            send_admin_email(f"?? New Order #{order.id} - ?{grand_total:,.0f} - DAN KABO MART",
+                f"New paid order!\n\nOrder: #{order.id}\nCustomer: {name}\nPhone: {phone}\nAddress: {address}\nTotal: ?{grand_total:,.0f}\nPayment: Paystack - Paid\n\nOpen admin: https://dankabomart420.pythonanywhere.com/admin/orders")
             session['cart'] = {}
             session.pop('cart_sizes', None)
             session.pop('cart_colors', None)
@@ -1307,10 +1305,549 @@ def login():
             session["recently_viewed"] = saved_recent
             session.modified = True
             if app.config.get("ADMIN_EMAIL") and user.email.lower() == app.config["ADMIN_EMAIL"].lower():
-                try:
-                send_admin_email('New Order #' + str(order.id), 'Paid order ' + str(order.id))
+                send_admin_email("?? Admin Login - DAN KABO MART",
+                    f"Admin account just logged in.\n\nEmail: {user.email}\nTime: {__import__('datetime').datetime.now().strftime('%d %b %Y, %I:%M %p')}\nIP: {request.remote_addr}\n\nIf this was not you, change your password immediately.")
+            flash("Login successful.")
+            return redirect('/privacy?popup=1')
+        flash("Incorrect email or password.")
+    return render_template("login.html")
+
+@app.route('/forgot-password', methods=['GET', 'POST'])
+def forgot_password():
+    if request.method == 'POST':
+        email = request.form.get('email', '').strip().lower()
+        user = User.query.filter_by(email=email).first()
+        if not user:
+            flash('If that email exists, we sent you a reset link. Check your inbox + Spam.')
+            return redirect(url_for('forgot_password'))
+        token = serializer.dumps(email, salt='password-reset')
+        reset_link = url_for('reset_password', token=token, _external=True)
+        sent = send_reset_email(email, reset_link)
+        if sent:
+            flash('Reset link sent! Check your email + Spam folder.')
+        else:
+            flash('Email failed to send. Please WhatsApp us on 0907 248 8838. Or copy this link: ' + reset_link)
+        return redirect(url_for('forgot_password'))
+    return render_template('forgot_password.html')
+
+@app.route('/reset-password/<token>', methods=['GET', 'POST'])
+def reset_password(token):
+    try:
+        email = serializer.loads(token, salt='password-reset', max_age=3600)
+    except Exception as e:
+        print("RESET TOKEN ERROR:", e)
+        flash('Reset link expired or invalid. Request a new one.')
+        return redirect(url_for('forgot_password'))
+    if request.method == 'POST':
+        new_password = request.form.get('password', '')
+        confirm = request.form.get('confirm_password', '')
+        if new_password != confirm:
+            flash('Passwords do not match.')
+            return redirect(url_for('reset_password', token=token))
+        if len(new_password) < 8:
+            flash('Password must be at least 8 characters.')
+            return redirect(url_for('reset_password', token=token))
+        user = User.query.filter_by(email=email).first()
+        if user:
+            user.password = generate_password_hash(new_password)
+            db.session.commit()
+            flash('Password changed! Now login with new password.')
+            return redirect(url_for('login'))
+    return render_template('reset_password.html', token=token)
+
+@app.route("/account")
+def account():
+    user = current_user()
+    customer_orders = []
+    if user:
+        customer_orders = Order.query.filter_by(user_id=user.id).order_by(Order.id.desc()).all()
+    return render_template("account.html", user=user, orders=customer_orders)
+
+@app.route("/profile", methods=["GET", "POST"])
+def profile():
+    user = current_user()
+    if not user:
+        return redirect(url_for("login"))
+    if request.method == "POST":
+        name = request.form.get("name", "").strip() or request.form.get("full_name", "").strip()
+        email = request.form.get("email", "").strip()
+        phone = request.form.get("phone", "").strip() or request.form.get("addr_phone", "").strip()
+        address = request.form.get("address", "").strip() or request.form.get("google_address", "").strip()
+        current_password = request.form.get("current_password", "").strip()
+        new_password = request.form.get("new_password", "").strip()
+        confirm_password = request.form.get("confirm_password", "").strip()
+        # Profile pic - Change / Remove / Add
+        if request.form.get("remove_pic") == "1":
+            user.profile_pic = ""
+        elif 'profile_pic' in request.files and request.files['profile_pic'].filename != '':
+            _pic = save_image(request.files['profile_pic'])
+            if _pic:
+                user.profile_pic = _pic
+        if not name:
+            flash("Name cannot be empty.")
+        elif new_password and not current_password:
+            flash("Enter your current password first.")
+        elif new_password and not check_password_hash(user.password, current_password):
+            flash("Current password is wrong.")
+        elif new_password and new_password != confirm_password:
+            flash("New passwords do not match.")
+        elif new_password and len(new_password) < 8:
+            flash("Password must be at least 8 characters.")
+        else:
+            user.name = name
+            if email: user.email = email
+            if hasattr(user, 'phone'): user.phone = phone
+            _at = request.form.get("delivery_addr_type", "").strip()
+            if _at == "pickup":
+                session["delivery_addr_type"] = "pickup"
+            elif _at == "owner":
+                session["delivery_addr_type"] = "owner"
+                if address and hasattr(user, 'address'): user.address = address
+            elif address and hasattr(user, 'address'):
+                user.address = address
+            if new_password:
+                user.password = generate_password_hash(new_password)
+            try:
+                db.session.commit()
+                flash("Profile updated successfully.")
+            except Exception:
+                db.session.rollback()
+                flash("Could not update your profile.")
+        return redirect(url_for("profile"))
+    return render_template("profile.html", user=user)
+
+@app.route("/logout")
+def logout():
+    saved_cart = session.get("cart", {})
+    saved_sizes = session.get("cart_sizes", {})
+    saved_colors = session.get("cart_colors", {})
+    saved_ship = session.get("cart_shipment", {})
+    saved_cart_addr = session.get("cart_address", {})
+    saved_addr_type = session.get("delivery_addr_type", "pickup")
+    saved_addr_choice = session.get("delivery_address_choice", "")
+    saved_recent = session.get("recently_viewed", []) or []
+    session.clear()
+    session["cart"] = saved_cart
+    session["cart_sizes"] = saved_sizes
+    session["cart_colors"] = saved_colors
+    session["cart_shipment"] = saved_ship
+    session["cart_address"] = saved_cart_addr
+    session["delivery_addr_type"] = saved_addr_type
+    session["delivery_address_choice"] = saved_addr_choice
+    session["recently_viewed"] = saved_recent
+    flash("You have logged out.")
+    return redirect(url_for("home"))
+
+@app.route("/orders")
+def orders():
+    user = current_user()
+    if not user:
+        return redirect(url_for("login"))
+    status_filter = request.args.get("status", "All")
+    if is_admin():
+        query = Order.query
+    else:
+        query = Order.query.filter_by(user_id=user.id)
+    if status_filter and status_filter != "All":
+        query = query.filter(Order.status == status_filter)
+    all_orders = query.order_by(Order.id.desc()).all()
+    # Build products for each order - Image, Description, Price
+    import ast
+    order_products = {}
+    for o in all_orders:
+        plist = []
+        try:
+            items_dict = ast.literal_eval(o.items) if o.items else {}
+            if isinstance(items_dict, dict):
+                for pid, qty in items_dict.items():
+                    p = db.session.get(Product, int(pid))
+                    if p:
+                        # qty can be 2 OR {"qty":2, "size":"42"}
+                        size = ""
+                        color = ""
+                        ship_fee = 0
+                        ship_time = ""
+                        q = qty
+                        if isinstance(qty, dict):
+                            q = qty.get("qty", 1)
+                            size = qty.get("size", "")
+                            color = qty.get("color", "")
+                            ship_fee = qty.get("shipment_fee", 0) or 0
+                            ship_time = qty.get("shipping_time", "") or ""
+                        plist.append({"product": p, "qty": int(q), "subtotal": p.price * int(q), "size": size, "color": color, "shipment_fee": ship_fee, "shipping_time": ship_time})
+        except:
+            pass
+        order_products[o.id] = plist
+    my_reviews = {}
+    for r in Review.query.filter_by(user_id=user.id).all():
+        if r.order_id: my_reviews[str(r.order_id) + "_" + str(r.product_id)] = r
+    return render_template("orders.html", orders=all_orders, selected_status=status_filter, order_products=order_products, my_reviews=my_reviews, open_id=request.args.get("open", ""))
+
+
+
+@app.route("/product/<int:product_id>/ask", methods=["POST"])
+def ask_question(product_id):
+    user=current_user()
+    if not user: return redirect(url_for("login"))
+    q=(request.form.get("question") or "").strip()[:300]
+    if q:
+        db.session.add(ProductQuestion(user_id=user.id,product_id=product_id,question=q)); db.session.commit()
+        flash("Question sent! We will answer soon.")
+    return redirect(url_for("product_detail",product_id=product_id))
+
+@app.route("/question/<int:qid>/answer", methods=["POST"])
+def answer_question(qid):
+    if not is_admin(): return "Access denied",403
+    item=db.session.get(ProductQuestion,qid)
+    if item:
+        item.answer=(request.form.get("answer") or "").strip()[:500]; db.session.commit()
+    return redirect(request.referrer or url_for("product_detail",product_id=item.product_id if item else 0))
+
+
+@app.route("/admin/questions")
+def admin_questions():
+    if not is_admin():
+        if not current_user(): return redirect(url_for("login"))
+        return "Access denied: administrators only.",403
+    qs=ProductQuestion.query.order_by(ProductQuestion.answer.isnot(None),ProductQuestion.id.desc()).all()
+    return render_template("admin_questions.html", questions=qs,
+        unanswered=len([q for q in qs if not q.answer]))
+
+
+@app.route("/admin/scan")
+def admin_scan():
+    if not is_admin():
+        if not current_user(): return redirect(url_for("login"))
+        return "Access denied: administrators only.",403
+    return render_template("admin_scan.html")
+
+@app.route("/order/<int:order_id>/receipt")
+def order_receipt(order_id):
+    user=current_user()
+    if not user: return redirect(url_for("login"))
+    o=db.session.get(Order, order_id)
+    if not o or (o.user_id!=user.id and not is_admin()): return "Order not found",404
+    import ast
+    items=[]
+    try:
+        d=ast.literal_eval(o.items) if o.items else {}
+        if isinstance(d,dict):
+            for pid,qty in d.items():
+                prod=db.session.get(Product,int(pid))
+                if not prod: continue
+                q=qty.get("qty",1) if isinstance(qty,dict) else qty
+                items.append({"name":prod.name,"qty":int(q),"price":prod.price,"subtotal":prod.price*int(q),
+                              "size":qty.get("size","") if isinstance(qty,dict) else "",
+                              "color":qty.get("color","") if isinstance(qty,dict) else ""})
+    except Exception: pass
+    return render_template("receipt.html", o=o, items=items)
+
+@app.route("/admin/add", methods=["GET", "POST"])
+def admin_add_old():
+    if request.method == "POST":
+        return admin_add_page("fashion")
+    _cat = request.args.get("cat", "").strip().lower()
+    _back = {"fashion": "fashion", "flash sales": "flash", "flash": "flash", "mobiles": "mobiles", "gaming": "gaming", "electronics": "electronics", "health": "health", "office": "office", "home": "home", "automobiles": "automobiles", "vehicles": "automobiles", "machines": "machines", "food": "food"}
+    if _cat in _back:
+        return redirect(f"/admin/add/{_back[_cat]}?cat={request.args.get('cat', '')}")
+    return redirect(url_for("admin"))
+
+@app.route("/admin/add/<page>", methods=["GET", "POST"])
+def admin_add_page(page):
+    if not is_admin():
+        if not current_user():
+            return redirect(url_for("login"))
+        return "Access denied: administrators only.", 403
+    selected_cat = request.args.get("cat", "").strip()
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        description = request.form.get("description", "").strip()
+        price_text = request.form.get("price", "").strip()
+        old_price_text = request.form.get("old_price", "0").strip()
+        category = request.form.get("category", "Fashion").strip()
+        subcategory = request.form.get("subcategory", "").strip() or category
+        brand = request.form.get("brand", "").strip()
+        material = request.form.get("material", "").strip()
+        delivery_time = request.form.get("delivery_time", "").strip()
+        shipment_fee = request.form.get("shipment_fee", "").strip()
+        shipping_time = request.form.get("shipping_time", "").strip() or delivery_time
+        color = request.form.get("color", "").strip()
+        condition = request.form.get("condition", "New").strip()
+        stock_text = request.form.get("stock", "1").strip()
+        fits_model = request.form.get("fits_model", "").strip()
+        flash_end = request.form.get("flash_end", "").strip()
+        crop_data = request.form.get("crop_data", "").strip()
+        filter_data = request.form.get("filter_data", "").strip()
+        text_data = request.form.get("text_data", "").strip()
+        try:
+            stock = int(stock_text) if stock_text else 1
+        except:
+            stock = 1
+        _sizes = [s.strip() for s in request.form.getlist('sizes') if s and s.strip()]
+        _manual = request.form.get('size', '').strip()
+        if _manual and _manual not in _sizes:
+            _sizes.append(_manual)
+        size = ",".join(_sizes)
+        image = request.files.get("image")
+        if not name or not price_text:
+            flash("Product name and price are required.")
+            return redirect(f"/admin/add/{page}?cat={selected_cat}")
+        try:
+            price = float(price_text)
+            old_price = float(old_price_text) if old_price_text else 0
+        except:
+            flash("Enter valid price.")
+            return redirect(f"/admin/add/{page}?cat={selected_cat}")
+        filename = save_image(image)
+        if not filename:
+            flash("Upload valid image.")
+            return redirect(f"/admin/add/{page}?cat={selected_cat}")
+        try:
+            product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand)
+            try:
+                product.delivery_time = delivery_time
             except Exception:
                 pass
+            try:
+                _ship_fee = float(shipment_fee) if str(shipment_fee).strip() else 0
+            except:
+                _ship_fee = 0
+            for _field, _val in [("color", color), ("condition", condition), ("stock", stock), ("fits_model", fits_model), ("flash_end", flash_end), ("crop_data", crop_data), ("filter_data", filter_data), ("text_data", text_data), ("shipment_fee", _ship_fee), ("shipping_time", shipping_time), ("material", material)]:
+                try:
+                    setattr(product, _field, _val)
+                except Exception:
+                    pass
+            db.session.add(product)
+            db.session.commit()
+            extra_files = request.files.getlist('extra_images')
+            for f in extra_files:
+                if f and f.filename:
+                    url = save_image(f)
+                    if url:
+                        db.session.add(ProductImage(product_id=product.id, image_url=url))
+            db.session.commit()
+            flash("Product published successfully!")
+        except Exception as e:
+            db.session.rollback()
+            flash(f"Could not save: {e}")
+        return redirect(url_for("admin"))
+    _map = {"fashion": "Fashion", "flash": "Flash Sales", "mobiles": "Mobiles", "gaming": "Gaming", "electronics": "Electronics", "health": "Health", "office": "Office", "home": "Home", "automobiles": "Automobiles", "auto": "Automobiles", "vehicles": "Automobiles", "machines": "Machines", "food": "Food"}
+    _name = page.lower()
+    if _name in ("automobiles", "auto"):
+        _name = "vehicles"
+    if _name not in ("fashion","flash","mobiles","gaming","electronics","health","office","home","vehicles","machines"):
+        _name = "fashion"
+    _cat = _map.get(_name, selected_cat or _name)
+    _data = []
+    for _p in Product.query.order_by(Product.id.desc()).all():
+        try:
+            _extras = [e.image_url for e in _p.extra_images] if getattr(_p, "extra_images", None) else []
+        except Exception:
+            _extras = []
+        _data.append({"id": _p.id, "name": _p.name, "description": _p.description or "", "price": float(_p.price or 0), "old_price": float(getattr(_p, "old_price", 0) or 0), "brand": getattr(_p, "brand", "") or "", "color": getattr(_p, "color", "") or "", "condition": getattr(_p, "condition", "New") or "New", "stock": getattr(_p, "stock", 1) or 1, "material": getattr(_p, "material", "") or "", "delivery_time": getattr(_p, "delivery_time", "") or "", "fits_model": getattr(_p, "fits_model", "") or "", "flash_end": getattr(_p, "flash_end", "") or "", "shipment_fee": float(getattr(_p, "shipment_fee", 0) or 0), "shipping_time": getattr(_p, "shipping_time", "") or getattr(_p, "delivery_time", "") or "", "size": getattr(_p, "size", "") or "", "category": _p.category or "", "subcategory": getattr(_p, "subcategory", "") or _p.category or "", "image": _p.image or "", "extra_images": _extras})
+    return render_template(f"admin_add/{_name}.html", selected_cat=_cat, products=_data)
+
+@app.route("/admin", methods=["GET", "POST"])
+def admin():
+    if not is_admin():
+        if not current_user():
+            return redirect(url_for("login"))
+        return "Access denied: administrators only.", 403
+
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        description = request.form.get("description", "").strip()
+        price_text = request.form.get("price", "").strip()
+        old_price_text = request.form.get("old_price", "0").strip()
+        category = request.form.get("category", "Fashion").strip()
+        subcategory = request.form.get("subcategory", "").strip() or category
+        brand = request.form.get("brand", "").strip()
+        # Size - from checkboxes OR text box
+        sizes = request.form.getlist("sizes")
+        if sizes:
+            size = ",".join(sizes)
+        else:
+            size = request.form.get("size", "").strip()
+
+        image = request.files.get("image")
+        if not name or not price_text:
+            flash("Product name and price are required.")
+            return redirect(url_for("admin"))
+        try:
+            price = float(price_text)
+            old_price = float(old_price_text) if old_price_text else 0
+        except:
+            flash("Enter valid price.")
+            return redirect(url_for("admin"))
+        filename = save_image(image)
+        if not filename:
+            flash("Upload valid image.")
+            return redirect(url_for("admin"))
+        # Save with new fields
+        try:
+            product = Product(name=name, description=description, price=price, old_price=old_price, image=filename, size=size, category=category, subcategory=subcategory, brand=brand)
+        except:
+            product = Product(name=name, description=description, price=price, image=filename, size=size)
+        try:
+            db.session.add(product)
+            db.session.commit()
+            extra_files = request.files.getlist('extra_images')
+            for f in extra_files:
+                if f and f.filename:
+                    url = save_image(f)
+                    if url:
+                        db.session.add(ProductImage(product_id=product.id, image_url=url))
+            db.session.commit()
+            flash("Product published successfully!")
+        except Exception as e:
+            db.session.rollback()
+            flash(f"Could not save: {e}")
+        return redirect(url_for("admin"))
+
+    products = Product.query.order_by(Product.id.desc()).all()
+    orders = Order.query.order_by(Order.id.desc()).all()
+    customers = User.query.all()
+    from datetime import datetime as _dt
+    _today = (_dt.utcnow() + timedelta(hours=1)).date()
+    _live = [o for o in orders if (o.status or "").lower() != "cancelled"]
+    sales_total = sum(o.total or 0 for o in _live)
+    _today_orders = [o for o in _live if o.created_at and (o.created_at + timedelta(hours=1)).date() == _today]
+    today_sales = sum(o.total or 0 for o in _today_orders)
+    pending_count = len([o for o in orders if (o.status or "").lower() == "pending"])
+    delivered_count = len([o for o in orders if (o.status or "").lower() in ("delivered","picked up","picked-up")])
+    low_stock = len([p for p in products if p.stock is not None and 0 < p.stock <= 3])
+    low_stock_items = sorted([p for p in products if p.stock is not None and str(p.stock) != '' and int(p.stock) <= 5], key=lambda p: int(p.stock))
+    return render_template("admin.html", products=products, orders=orders, customers=customers, sales_total=sales_total, today_sales=today_sales, today_orders=len(_today_orders), pending_count=pending_count, delivered_count=delivered_count, low_stock=low_stock, low_stock_items=low_stock_items, unanswered_q=ProductQuestion.query.filter(db.or_(ProductQuestion.answer==None,ProductQuestion.answer=='')).count())
+
+
+@app.route("/admin/duplicate/<int:product_id>", methods=["POST"])
+def admin_duplicate(product_id):
+    if not is_admin():
+        return "Access denied", 403
+    p = db.session.get(Product, product_id)
+    if not p:
+        return "Not found", 404
+    data = {}
+    for c in Product.__table__.columns:
+        if c.name not in ("id", "created_at"):
+            data[c.name] = getattr(p, c.name)
+    data["name"] = (p.name or "Product") + " Copy"
+    newp = Product(**data)
+    db.session.add(newp)
+    db.session.commit()
+    try:
+        for e in (p.extra_images or []):
+            db.session.add(ProductImage(product_id=newp.id, image_url=e.image_url))
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+    return {"ok": True, "id": newp.id, "name": newp.name}
+
+@app.route("/admin/edit/<int:product_id>", methods=["GET", "POST"])
+def edit_product(product_id):
+    # Old route removed - new Edit lives in /admin/edit-products hub
+    return redirect(url_for("admin_edit_hub"))
+
+@app.route("/admin/delete/<int:product_id>", methods=["POST"])
+def delete_product(product_id):
+    if not is_admin():
+        if not current_user():
+            return redirect(url_for("login"))
+        return "Access denied: administrators only.", 403
+    product = db.session.get(Product, product_id)
+    if not product:
+        flash("Product not found.")
+        return redirect(url_for("admin"))
+    try:
+        from datetime import datetime as _dt2
+        product.is_deleted = True
+        product.deleted_at = _dt2.utcnow()
+        db.session.commit()
+        flash("Moved to Trash. Restore anytime in Admin > Trash.")
+    except Exception as e:
+        db.session.rollback()
+        print(f"Delete error: {e}")
+        flash(f"Could not delete: {str(e)}")
+    return redirect(url_for("admin"))
+
+
+@app.route("/admin/trash")
+def admin_trash():
+    if not is_admin():
+        if not current_user(): return redirect(url_for("login"))
+        return "Access denied: administrators only.",403
+    items=db.session.execute(db.select(Product).where(Product.is_deleted==True).order_by(Product.deleted_at.desc()).execution_options(include_deleted=True)).scalars().all()
+    return render_template("admin_trash.html", items=items)
+
+@app.route("/admin/trash/<int:product_id>/restore", methods=["POST"])
+def restore_product(product_id):
+    if not is_admin(): return "Access denied",403
+    prod=db.session.execute(db.select(Product).where(Product.id==product_id).execution_options(include_deleted=True)).scalar_one_or_none()
+    if prod:
+        prod.is_deleted=False; prod.deleted_at=None; db.session.commit(); flash("Product restored!")
+    return redirect(url_for("admin_trash"))
+
+@app.route("/admin/trash/<int:product_id>/delete-forever", methods=["POST"])
+def delete_forever(product_id):
+    if not is_admin(): return "Access denied",403
+    prod=db.session.execute(db.select(Product).where(Product.id==product_id).execution_options(include_deleted=True)).scalar_one_or_none()
+    if prod:
+        Review.query.filter_by(product_id=product_id).delete()
+        Wishlist.query.filter_by(product_id=product_id).delete()
+        ProductImage.query.filter_by(product_id=product_id).delete()
+        ProductQuestion.query.filter_by(product_id=product_id).delete()
+        db.session.delete(prod); db.session.commit(); flash("Deleted forever.")
+    return redirect(url_for("admin_trash"))
+
+
+@app.route("/admin/banners", methods=["GET","POST"])
+def admin_banners():
+    if not is_admin():
+        if not current_user(): return redirect(url_for("login"))
+        return "Access denied: administrators only.",403
+    if request.method=="POST":
+        img=(request.form.get("image") or "").strip()
+        if img:
+            db.session.add(Banner(image=img,title=(request.form.get("title") or "").strip(),link=(request.form.get("link") or "/shop").strip()))
+            db.session.commit(); flash("Banner added!")
+        return redirect(url_for("admin_banners"))
+    return render_template("admin_banners.html", banners=Banner.query.order_by(Banner.id.desc()).all())
+
+@app.route("/admin/banners/<int:bid>/delete", methods=["POST"])
+def delete_banner(bid):
+    if not is_admin(): return "Access denied",403
+    b=db.session.get(Banner,bid)
+    if b: db.session.delete(b); db.session.commit(); flash("Banner deleted.")
+    return redirect(url_for("admin_banners"))
+
+
+@app.route("/notifications")
+def notifications_page():
+    u=current_user()
+    if not u: return redirect(url_for("login"))
+    if Notification.query.filter_by(user_id=u.id).count()==0:
+        notify(u.id,"Welcome to DAN KABO MART","Quality You Can Trust. Shop new arrivals now.","/shop")
+        notify(u.id,"Flash Sales","Flash Sales ends tonight 12am!","/shop")
+    items=Notification.query.filter_by(user_id=u.id).order_by(Notification.id.desc()).all()
+    return render_template("notifications.html", items=items)
+
+@app.route("/notifications/read-all", methods=["POST"])
+def notifications_read_all():
+    u=current_user()
+    if u:
+        Notification.query.filter_by(user_id=u.id,is_read=False).update({"is_read":True}); db.session.commit()
+    return redirect(url_for("notifications_page"))
+
+@app.route("/notifications/<int:nid>/open")
+def notification_open(nid):
+    u=current_user()
+    if not u: return redirect(url_for("login"))
+    n=db.session.get(Notification,nid)
+    if n and n.user_id==u.id:
+        n.is_read=True; db.session.commit(); return redirect(n.link or "/orders")
+    return redirect(url_for("notifications_page"))
+
+@app.route("/admin/orders")
 def admin_orders():
     if not is_admin():
         if not current_user():

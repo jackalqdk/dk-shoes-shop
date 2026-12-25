@@ -1201,7 +1201,7 @@ def paystack_callback():
         if reference != session.get('paystack_ref'):
             flash('Payment reference does not match this checkout!', 'danger')
             return redirect(url_for('checkout'))
-        if data.get('status') and _paid.get('status') == 'success' and int(_paid.get('amount') or 0) == _expected_kobo and _paid.get('currency') == 'NGN':
+        if data.get('status') and _paid.get('status') == 'success' and int(_paid.get('amount') or 0) >= _expected_kobo and _paid.get('currency') == 'NGN':
             name = session.get('delivery_name', 'Customer')
             phone = session.get('delivery_phone', '')
             address = session.get('delivery_address', '')

@@ -173,9 +173,9 @@ body.dark-mode .row span,body.dark-mode .saved-row span{color:#aaa}
 <h2 class="blue">📍 {% if user.address %}Edit Address{% else %}Add Address{% endif %}</h2>
 <form method="POST" action="/profile" id="addrForm" onsubmit="return buildAddress()">
 <div style="border:1px solid #f68b1e;border-radius:10px;padding:12px;margin-bottom:12px;background:#fff7ef;color:#333">
-<label><input type="radio" name="addr_choice" value="pickup" onclick="showAddr('pickup')"> <b class="green">My Pickup Station - FREE</b></label>
+<label><input type="radio" name="addr_choice" value="pickup" onclick="showAddr('pickup');fetch('/save-delivery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({addr_type:'pickup',delivery_address:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano',apply_to_all:true})})"> <b class="green">My Pickup Station - FREE</b></label>
 <p class="small">Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - 0907 248 8838</p>
-<label><input type="radio" name="addr_choice" value="owner" onclick="showAddr('owner')"> <b class="blue">My Address - Home / Shop</b></label>
+<label><input type="radio" name="addr_choice" value="owner" onclick="showAddr('owner');fetch('/save-delivery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({addr_type:'owner',apply_to_all:true})})"> <b class="blue">My Address - Home / Shop</b></label>
 </div>
 <input type="hidden" name="name" id="addrNameHidden" value="{{ user.name }}">
 <input type="hidden" name="email" value="{{ user.email }}">

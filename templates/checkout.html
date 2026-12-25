@@ -98,18 +98,18 @@ body.dark-mode .bottom-nav a{color:#bbb}
 <div class="card" style="display:none">
 <div class="card-head"><h3>Delivery Address</h3><a href="/profile" class="edit-btn">Edit Address</a></div>
 <div class="addr-show">
-{% if _is_owner %}<b>My Address</b><br>{{_addr_text if _addr_text else 'No address saved'}}
-{% else %}<b>My Pickup Station</b><br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838{% endif %}
+{% if _is_owner %}My Address<br>{{_addr_text if _addr_text else 'No address saved'}}
+{% else %}My Pickup Station<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838{% endif %}
 </div></div>
 
 <div class="card"><h3>Order Summary</h3>
-<div class="summary-row"><span><b>Total products price</b></span><span id="sumProducts">₦0</span></div>
-<div class="summary-row"><span><b>Delivery price</b></span><span id="sumDelivery" style="text-align:right"></span></div>
-<div class="summary-row" style="display:none"><span><b>Shipment:</b></span><span id="sumShip" style="text-align:right"></span></div>
-<div class="summary-row"><span><b>Address</b></span><span style="text-align:right">{% if _is_owner %}<b>My Address</b><br>{{_addr_text if _addr_text else 'No address saved'}}{% else %}<b>My Pickup Station</b><br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% endif %}</span></div>
-<div class="summary-row"><span><b>Delivery time</b></span><span id="sumTime" style="text-align:right"></span></div>
-<div style="display:flex;gap:8px;margin:10px 0 4px"><input id="couponCode" name="coupon_code" placeholder="Coupon code" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:13px;text-transform:uppercase"><button type="button" onclick="applyCoupon()" style="background:#f68b1e;color:#fff;border:0;padding:0 16px;border-radius:8px;font-weight:700">Apply</button></div><div id="couponMsg" style="font-size:12px;margin-bottom:6px"></div><div class="summary-row" id="couponRow" style="display:none;color:green"><span><b>Coupon</b></span><span id="sumCoupon"></span></div>
-<div class="summary-row total"><span>Subtotal</span><span id="sumGrand">₦0</span></div>
+<div class="summary-row"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgb(246,139,30)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px"><path d="M6 8h15l-1.5 12h-12L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Total products price</b></span><span id="sumProducts">₦0</span></div>
+<div class="summary-row"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgb(246,139,30)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><b>Delivery price</b></span><span id="sumDelivery" style="text-align:right"></span></div>
+<div class="summary-row"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgb(246,139,30)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>Total shipment fee</b></span><span id="sumShip" style="text-align:right"></span></div>
+<div class="summary-row"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgb(246,139,30)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Address</b></span><span style="text-align:right">{% if _is_owner %}My Address<br>{{_addr_text if _addr_text else 'No address saved'}}{% else %}My Pickup Station<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% endif %}</span></div>
+<div class="summary-row"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgb(246,139,30)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Delivery time</b></span><span id="sumTime" style="text-align:right"></span></div>
+<div style="display:flex;gap:8px;margin:10px 0 4px"><span id="couponIcon" style="display:flex;align-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgb(246,139,30)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span><input id="couponCode" name="coupon_code" placeholder="Coupon code" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:13px;text-transform:uppercase"><button type="button" onclick="applyCoupon()" style="background:#f68b1e;color:#fff;border:0;padding:0 16px;border-radius:8px;font-weight:700">Apply</button></div><div id="couponMsg" style="font-size:12px;margin-bottom:6px"></div><div class="summary-row" id="couponRow" style="display:none;color:green"><span><b>Coupon</b></span><span id="sumCoupon"></span></div>
+<div class="summary-row total"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgb(246,139,30)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Subtotal</span><span id="sumGrand">₦0</span></div>
 </div>
 
 <div class="card"><h3>Payment Method</h3>
@@ -227,8 +227,8 @@ box.innerHTML='<div class="dkm-top">'
 +'<div class="dkm-info"><p class="item-name">'+esc(g.name)+'</p>'
 +'<p class="item-desc">'+esc(desc)+'</p>'
 +(_det?'<button type="button" class="show-more-btn" onclick="toggleDesc(this)">Show More</button><div class="full-desc dkm-det">'+_det+'</div>':'')
-+'<div class="variant-lines">'+variantLines(g)+'</div></div></div>'
-+'<div class="dkm-bottom"><span class="dkm-price">'+fmt(prodTotal+ship)+'</span></div>';
++'<div class="dkm-varprice"><div class="variant-lines">'+variantLines(g)+'</div>'
++'<span class="dkm-price">'+fmt(prodTotal+ship)+'</span></div></div></div>';
 wrap.appendChild(box);});
 var fees={"Kano":1500,"Katsina":2500,"Kaduna":4000,"Jigawa":2500,"Bauchi":4000,"Sokoto":5000,"Zamfara":4000,"Kebbi":5000,"Yobe":4000,"Borno":5000,"Gombe":4000,"Taraba":5000,"Adamawa":6000,"Plateau":4000,"Nasarawa":4000,"Abuja":5000,"FCT":5000,"Niger":5000,"Kwara":5000,"Kogi":5000,"Benue":5000,"Oyo":6000,"Osun":6000,"Ogun":7000,"Lagos":7000,"Ondo":7000,"Ekiti":6000,"Edo":6000,"Delta":7000,"Anambra":6000,"Imo":7000,"Enugu":6000,"Abia":7000,"Ebonyi":6000,"Rivers":7000,"Bayelsa":7000,"Cross River":7000,"Akwa Ibom":7000};
 var addrEl=document.getElementById('addrType'),addr=addrEl.value,addrText=addrEl.dataset.address||'',deliveryFee=0,deliveryKnown=false;
@@ -316,6 +316,16 @@ body.dark-mode .dkm-det{color:rgb(174,174,178)}
 .dkm-img{height:auto !important;min-height:130px;align-self:stretch}
 .dkm-img img{height:100% !important}
 .pay-option{padding:10px 12px !important}
+.phone-btn svg{display:block !important}
+</style>
+<style id="dkm-checkout-icons">
+.summary-row.total{font-size:17px !important}
+.summary-row.total span:last-child{font-size:17px}
+.dkm-varprice{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dkm-varprice .variant-lines{margin:6px 0 0 !important}
+.dkm-varprice .dkm-price{margin-top:6px;white-space:nowrap}
+.pay-option{padding:9px 12px !important}
+.pay-option small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .phone-btn svg{display:block !important}
 </style>
 </body></html>

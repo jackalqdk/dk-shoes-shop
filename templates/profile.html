@@ -150,6 +150,26 @@ button[onclick^="addPhone"],button[onclick^="addAddrPhone"]{display:none!importa
 body.dark-mode .one-box{background:#1c1c1c}
 body.dark-mode .detail-row{border-color:#333}
 </style>
+<style>/*PROF4*/
+.profile-head{padding:14px 14px 16px;border-radius:20px}
+.avatar{width:92px;height:92px;border-width:4px}
+.profile-head h2{font-size:19px;margin-top:9px}.profile-head p{font-size:13px}
+.brand-row{font-size:14px}.verified{font-size:11px;padding:5px 10px}
+.wrap{padding:12px}
+.one-box{border-radius:18px;padding:2px 14px 8px}
+.one-top h3{font-size:15px}.one-edit{padding:7px 16px;font-size:13px}
+.detail-row{padding:11px 0;gap:11px}.sq{width:40px;height:40px;flex-basis:40px;border-radius:11px}.sq svg{width:21px;height:21px}
+.detail-row small{font-size:12px}.detail-row b{font-size:14px}
+.addr-box{background:linear-gradient(180deg,#eefbf2,#f7fff9);border:1.5px solid #bdeed0;border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.addr-top h3{font-size:16px}.addr-top p{font-size:12px}
+.opt{padding:11px;border-radius:14px}.opt b{font-size:13px}.opt p{font-size:11px}
+.addr-text{font-size:13px;padding:12px;border-radius:14px;line-height:1.6}
+button[onclick^="addPhone"],button[onclick^="addAddrPhone"]{display:block!important}
+#editProfileCard,#editAddressCard{border-radius:18px;padding:14px}
+.input,.select{padding:11px;font-size:14px;border-radius:12px}
+.btn{padding:13px;font-size:14px;border-radius:14px}
+body.dark-mode .addr-box{background:#14251a}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
@@ -188,21 +208,21 @@ body.dark-mode .detail-row{border-color:#333}
 
 <div class="one-box"><div class="one-top"><h3>My Details &amp; Address</h3><button type="button" class="one-edit" onclick="openBoth()">Edit</button></div>
 <div class="card">
-<div class="detail-row" onclick="openEdit()"><span class="sq sq-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span><div><small>Full Name</small><b>{{ user.name }}</b></div><span class="pen">&#9998;</span></div>
-<div class="detail-row" onclick="openEdit()"><span class="sq sq-red"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="2"/></svg></span><div><small>Email</small><b>{{ user.email }}</b></div><span class="pen">&#9998;</span></div>
-<div class="detail-row" onclick="openEdit()"><span class="sq sq-green"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><small>Phone Number</small><b>{{ user.phone if user.phone else 'Not added' }}</b></div><span class="pen">&#9998;</span></div>
+<div class="detail-row" onclick="openEdit()"><span class="sq sq-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span><div><small>Full Name</small><b>{{ user.name }}</b></div></div>
+<div class="detail-row" onclick="openEdit()"><span class="sq sq-red"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="2"/></svg></span><div><small>Email</small><b>{{ user.email }}</b></div></div>
+<div class="detail-row" onclick="openEdit()"><span class="sq sq-green"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><small>Phone Number</small><b>{{ user.phone if user.phone else 'Not added' }}</b></div></div>
 </div>
-<div class="addr-box" onclick="openAddress()">
+</div>
+<div class="addr-box" id="addrSeparate">
 <div class="addr-top"><span class="sq" style="background:#fff;color:#16a34a;border-radius:50%"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span>
-<div><h3>Address</h3><p>Choose how you receive your orders</p></div><span class="default">Default &#10003;</span></div>
+<div><h3>Address</h3><p>Choose how you receive your orders</p></div><button type="button" class="one-edit" onclick="event.stopPropagation();openAddress()">Edit</button></div>
 <div class="addr-opts">
 <div class="opt {% if session.get('delivery_addr_type') != 'pickup' %}sel{% endif %}"><b>My Address</b><p>Home / Office Delivery</p></div>
 <div class="opt {% if session.get('delivery_addr_type') == 'pickup' %}sel{% endif %}"><b>My Pickup Station</b><p>Pick up nearby</p></div>
 </div>
-<div class="addr-text" id="savedLocationText">{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano{% elif user.address %}{{ user.address }}{% else %}No address saved yet. Tap to add.{% endif %}</div>
+<div class="addr-text"><b>{{ user.name }}</b><br>{{ user.phone if user.phone else 'No phone yet' }}<br><span id="savedLocationText">{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - 0907 248 8838{% elif user.address %}{{ user.address }}{% else %}No address saved yet. Tap Edit to add.{% endif %}</span></div>
 <span class="selected-badge" id="selectedBadge" style="display:none"></span>
 <div id="savedDeliveryFeeBox" class="fee-box">Delivery fee = <b id="savedDeliveryFeeAmount"></b></div>
-</div>
 </div>
 <div class="card hidden" id="editProfileCard">
 <h2 class="orange"><span class="icn ic-orange"[STRIPPED 14 bytes]"0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/></svg></span>Edit Profile</h2>
@@ -378,14 +398,14 @@ function openEdit(){document.getElementById('editProfileCard').classList.remove(
 function openAddress(){document.getElementById('editAddressCard').classList.remove('hidden');document.getElementById('editProfileCard').classList.add('hidden');document.getElementById('editAddressCard').scrollIntoView({behavior:'smooth'});}
 function closeAll(){document.getElementById('editProfileCard').classList.add('hidden');document.getElementById('editAddressCard').classList.add('hidden');}
 function showAddr(t){document.getElementById('deliveryAddrType').value=t;document.getElementById('ownerBox').classList.toggle('hidden',t!=='owner');localStorage.setItem('dkm_addr_type',t);}
-function addPhone(){let d=document.createElement('input');d.type='tel';d.name='phone2';d.placeholder='Another number';d.className='input';document.getElementById('morePhones').appendChild(d);}
-function addAddrPhone(){let d=document.createElement('input');d.type='tel';d.name='addr_phone2';d.placeholder='Another number';d.className='input';document.getElementById('moreAddrPhones').appendChild(d);}
+var phoneCount=0;function addPhone(){if(phoneCount>=2){alert('Maximum 2 extra numbers');return;}phoneCount++;let d=document.createElement('input');d.type='tel';d.name='phone2';d.placeholder='Another number';d.className='input';document.getElementById('morePhones').appendChild(d);}
+var addrPhoneCount=0;function addAddrPhone(){if(addrPhoneCount>=2){alert('Maximum 2 extra numbers');return;}addrPhoneCount++;let d=document.createElement('input');d.type='tel';d.name='addr_phone2';d.placeholder='Another number';d.className='input';document.getElementById('moreAddrPhones').appendChild(d);}
 function previewPic(inp){if(inp.files&&inp.files[0]){document.getElementById('removePicFlag').value='0';let r=new FileReader();r.onload=e=>{let im=document.getElementById('miniThumb');im.src=e.target.result;im.style.display='block';};r.readAsDataURL(inp.files[0]);}}
 function removePic(){document.getElementById('removePicFlag').value='1';document.getElementById('miniThumb').src='';document.getElementById('miniThumb').style.display='none';document.getElementById('picInput').value='';}
 function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.select();document.execCommand('copy');alert('Copied');}
 function copySavedAddress(){navigator.clipboard.writeText(document.getElementById('savedLocationText').innerText);alert('Copied');}
 function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;let city=feeForText(g);if(city&&!stateSel.value){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';}else{updateDeliveryFee();}}
-function buildAddress(){let type=document.getElementById('deliveryAddrType').value;localStorage.setItem('dkm_addr_type',type);if(type==='pickup'){let old=document.getElementById('savedLocationText').innerText||'';document.getElementById('finalAddress').value=(old&&!old.includes('No address'))?old:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn=document.getElementById('fullNameInput').value.trim();let ph=document.getElementById('addrPhoneInput').value.trim();let landmark=document.getElementById('googleAddress').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;document.getElementById('finalAddress').value=[landmark,lga,st].filter(Boolean).join(', ');document.getElementById('addrNameHidden').value=fn;document.getElementById('addrPhoneHidden').value=ph;return true;}
+function buildAddress(){let type=document.getElementById('deliveryAddrType').value;localStorage.setItem('dkm_addr_type',type);if(type==='pickup'){let old=document.getElementById('savedLocationText').innerText||'';document.getElementById('finalAddress').value=(old&&!old.includes('No address'))?old:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn=document.getElementById('fullNameInput').value.trim();let ph=document.getElementById('addrPhoneInput').value.trim();let landmark=document.getElementById('googleAddress').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;if(!fn||!ph||!st||!lga||!landmark){alert('Fill all address boxes first');return false;}document.getElementById('finalAddress').value=[landmark,lga,st].filter(Boolean).join(', ');document.getElementById('addrNameHidden').value=fn;document.getElementById('addrPhoneHidden').value=ph;return true;}
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 (function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup='{{ session.get('delivery_addr_type','') }}'==='pickup';let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
 if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}

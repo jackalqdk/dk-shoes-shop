@@ -518,7 +518,8 @@ def get_cart_products():
         # Real address only - from Profile
         _ua = current_user()
         _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
-        addr_type = "owner" if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa else "pickup"
+        _st = session.get("delivery_addr_type")
+        addr_type = _st if _st in ("pickup", "owner") and (_st == "pickup" or _oa) else ("owner" if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa else "pickup")
         addr_label = "My Pickup" if addr_type == "pickup" else "My Address"
         # Group key: pickup = one group, owner = one group, custom = its full address
         group_key = "shipment"
@@ -532,7 +533,7 @@ def get_cart_products():
     _ua = current_user()
     _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
     delivery_fee = 0
-    if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa:
+    if session.get("delivery_addr_type") != "pickup" and _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa:
         _addr_low = _oa.lower().replace("nigeria", "")
         for _state, _fee in DELIVERY_FEES.items():
             if _state.lower() in _addr_low or (_state == "FCT - Abuja" and "abuja" in _addr_low):

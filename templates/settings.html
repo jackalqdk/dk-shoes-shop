@@ -86,7 +86,7 @@ body.dark-mode .set-dots,body.dark-mode .set-select{background:#2a2a2a;color:#ff
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header"><div class="set-head">
 <a class="set-back" href="javascript:history.back()">&#8592;</a>
-<form class="search" action="/search" method="GET"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search settings..."></form>
+<form class="search" action="/search" method="GET"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4">[STRIPPED 13 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search settings..."></form>
 <button type="button" class="set-dots" onclick="document.getElementById('setMenu').classList.toggle('open')">&#8942;</button>
 <div class="set-menu" id="setMenu"><a href="/notifications">Notifications</a><a href="/orders">Track Order</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a><a href="https://wa.me/2349072488838" target="_blank">Help on WhatsApp</a><button type="button" onclick="toggleDark()">Dark Mode</button></div>
 </div></header>
@@ -102,22 +102,9 @@ body.dark-mode .set-dots,body.dark-mode .set-select{background:#2a2a2a;color:#ff
 </div>
 
 <div class="card">
-<h3 class="blue">👤 My Account</h3>
-<div class="row"><div><b>👤 Profile</b><small>Name, phone and address</small></div><a href="/profile">Open →</a></div>
-<div class="row"><div><b>🧾 My Orders</b><small>See order status</small></div><a href="/orders">Open →</a></div>
-<div class="row"><div><b>❤️ Wishlist</b><small>Products you saved</small></div><a href="/wishlist">Open →</a></div>
-<div class="row"><div><b>🛒 Cart</b><small>Products you want to buy</small></div><a href="/cart">Open →</a></div>
-</div>
-
-<div class="card">
 <h3 class="orange">📱 App</h3>
 <button type="button" class="btn btn-green" id="installBtn" onclick="installApp()">📲 Install Dan Kabo Mart App</button>
 <div class="row"><div><b>📲 Install App</b><small id="installText">If install button does not show, use browser menu: Add to Home Screen</small></div><span class="val">PWA</span></div>
-<button type="button" class="link" onclick="shareApp()">Share</button></div>
-<a href="/privacy">Open →</a></div>
-<a href="/terms">Open →</a></div>
-<a href="/about">Open →</a></div>
-<a href="/contact">Open →</a></div>
 </div>
 
 <div class="card">
@@ -195,7 +182,6 @@ syncDark();
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 var h=new Date().getHours();
 document.getElementById('openText').textContent=(h>=14&&h<23)?'🟢 Open Now - closes 11pm':'🔴 Shop Closed - opens 2pm, Online 24/7';
-document.getElementById('privacyText').textContent=localStorage.getItem('dk_privacy_accepted')==='yes'?'✅ Accepted on this phone':'Not accepted yet on this phone';
 function notifState(){
   var sw=document.getElementById('notifSwitch'),t=document.getElementById('notifText');
   if(!('Notification' in window)){sw.classList.remove('on');t.textContent='Not supported on this browser';return;}

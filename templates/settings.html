@@ -60,18 +60,35 @@ body.dark-mode .bottom-nav a{color:#bbb}
 body.dark-mode .bottom-nav a.active{color:#f68b1e}
 body.dark-mode .btn-red{background:#2a1414;border-color:#5c2222}
 </style>
+<style>/*SET1*/
+.header{padding:10px 12px;border-radius:0 0 18px 18px}
+.set-head{display:flex;align-items:center;gap:9px;position:relative}
+.set-back,.set-dots{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;text-decoration:none}
+.set-back{background:#fff1e3;color:#f68b1e!important;font-size:19px;font-weight:900}.set-dots{background:#f1f1f2;font-size:22px;font-weight:900}
+.set-head .search{flex:1;margin:0;padding:10px 12px;border-radius:999px;gap:7px}
+.set-menu{display:none;position:absolute;right:0;top:46px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;min-width:190px;z-index:300}
+.set-menu.open{display:block}.set-menu a,.set-menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;font-size:13px;font-weight:700;color:#222;text-decoration:none;border-radius:11px;cursor:pointer}
+.container{padding:0 12px}.card{border-radius:20px;padding:6px 14px;margin-bottom:12px}
+.card h3{font-size:15px;padding:13px 0 4px}
+.row{padding:12px 0}.row b{font-size:13px}.row small{font-size:11px}
+.row>div:first-child{display:flex;align-items:center;gap:11px}
+.set-ic{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.set-ic svg{width:21px;height:21px}
+.set-select{border:0;background:#f1f1f2;border-radius:999px;padding:8px 10px;font-size:12px;font-weight:800}
+.switch{width:46px;height:26px}.switch.on{background:linear-gradient(90deg,#35c759,#0a8a3a)}
+.btn{border-radius:999px;padding:13px;font-size:13px}
+body.dark-mode .set-menu{background:#1c1c1c}body.dark-mode .set-menu a,body.dark-mode .set-menu button{color:#fff}
+body.dark-mode .set-dots,body.dark-mode .set-select{background:#2a2a2a;color:#fff}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header">
-<div class="header-top">
-<a href="javascript:history.back()">←</a>
-<a href="/" class="logo" style="color:#f68b1e;text-decoration:none">DAN KABO MART</a>
-<a href="/account" class="bell">🔔<i></i></a>
-<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
-</div>
-<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><button type="submit">Search</button></form>
-</header>
+<header class="header"><div class="set-head">
+<a class="set-back" href="javascript:history.back()">&#8592;</a>
+<form class="search" action="/search" method="GET"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search settings..."></form>
+<button type="button" class="set-dots" onclick="document.getElementById('setMenu').classList.toggle('open')">&#8942;</button>
+<div class="set-menu" id="setMenu"><a href="/notifications">Notifications</a><a href="/orders">Track Order</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a><a href="https://wa.me/2349072488838" target="_blank">Help on WhatsApp</a><button type="button" onclick="toggleDark()">Dark Mode</button></div>
+</div></header>
 
 <div class="container">
 <div class="card">
@@ -95,11 +112,11 @@ body.dark-mode .btn-red{background:#2a1414;border-color:#5c2222}
 <h3 class="orange">📱 App</h3>
 <button type="button" class="btn btn-green" id="installBtn" onclick="installApp()">📲 Install Dan Kabo Mart App</button>
 <div class="row"><div><b>📲 Install App</b><small id="installText">If install button does not show, use browser menu: Add to Home Screen</small></div><span class="val">PWA</span></div>
-<div class="row"><div><b>🔗 Share App</b><small>Send shop link to family and friends</small></div><button type="button" class="link" onclick="shareApp()">Share</button></div>
-<div class="row"><div><b>🛡️ Privacy Policy</b><small id="privacyText">Checking...</small></div><a href="/privacy">Open →</a></div>
-<div class="row"><div><b>📄 Terms</b><small>Terms, delivery and returns</small></div><a href="/terms">Open →</a></div>
-<div class="row"><div><b>📖 About Us</b><small>Our story since 2022</small></div><a href="/about">Open →</a></div>
-<div class="row"><div><b>📞 Contact Us</b><small>Call, WhatsApp and Email</small></div><a href="/contact">Open →</a></div>
+<button type="button" class="link" onclick="shareApp()">Share</button></div>
+<a href="/privacy">Open →</a></div>
+<a href="/terms">Open →</a></div>
+<a href="/about">Open →</a></div>
+<a href="/contact">Open →</a></div>
 </div>
 
 <div class="card">
@@ -228,5 +245,49 @@ function deleteAccount(){
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>
+var setIcons=[["Language","#7b1fa2",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+["Dark","#263238",'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>'],
+["Notification","#f68b1e",'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/>'],
+["Recently","#1565c0",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+["Reset","#c62828",'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>'],
+["Install","#0a8a3a",'<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/>'],
+["Order Updates","#1565c0",'<path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>'],
+["Offers","#f68b1e",'<path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/>'],
+["Text","#6a1b9a",'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],
+["Currency","#0a8a3a",'<circle cx="12" cy="12" r="9"/><path d="M8 7v10M16 7v10M8 16L16 8"/>'],
+["Data","#00838f",'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'],
+["Search History","#5d4037",'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'],
+["Cache","#455a64",'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'],
+["Password","#c62828",'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'],
+["Delivery","#1565c0",'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'],
+["Payment","#0a8a3a",'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'],
+["WhatsApp","#25D366",'<path d="M21 12a9 9 0 1 1-16.6 4L3 21l5.2-1.3A9 9 0 0 1 21 12z"/>'],
+["Update","#f68b1e",'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>'],
+["Open Hours","#f68b1e",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+["Shop Address","#1565c0",'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'],
+["Phone","#0a8a3a",'<path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>'],
+["Instagram","#c2185b",'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/>'],
+["Version","#455a64",'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>']];
+document.querySelectorAll(".row").forEach(function(row){
+var b=row.querySelector("b");if(!b)return;
+var label=b.textContent.replace(/^[^A-Za-z]+/,"").trim();b.textContent=label;
+var found=null;setIcons.forEach(function(x){if(label.indexOf(x[0])>-1)found=x;});
+if(!found)found=["","#f68b1e",'<circle cx="12" cy="12" r="9"/>'];
+var wrap=document.createElement("span");var text=document.createElement("span");
+while(row.firstChild.firstChild)text.appendChild(row.firstChild.firstChild);
+var ic=document.createElement("span");ic.className="set-ic";ic.style.background="linear-gradient(180deg,"+found[1]+","+found[1]+")";
+ic.innerHTML=[STRIPPED 125 bytes]+found[2]+'</svg>';
+row.firstChild.appendChild(ic);row.firstChild.appendChild(text);
+});
+document.querySelectorAll(".card h3").forEach(function(h){h.textContent=h.textContent.replace(/^[^A-Za-z]+/,"").trim();});
+function togglePref(el){var on=el.classList.toggle("on");localStorage.setItem("dkm_"+el.dataset.key,on?"1":"0");}
+document.querySelectorAll(".pref").forEach(function(el){var v=localStorage.getItem("dkm_"+el.dataset.key);if(v===null||v==="1")el.classList.add("on");});
+function setTextSize(v){localStorage.setItem("dkm_text_size",v);document.body.style.fontSize=(v==="large"?"17px":(v==="small"?"13px":"15px"));}
+var ts=localStorage.getItem("dkm_text_size")||"normal";document.getElementById("textSize").value=ts;setTextSize(ts);
+function clearSearch(){["dkm_search_history","search_history","dkm_recent_searches"].forEach(function(k){localStorage.removeItem(k);});alert("Search history cleared.");}
+function clearCache(){if("caches" in window){caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});alert("Cache cleared. Page will reload.");location.reload(true);});}else{location.reload(true);}}
+var db=document.getElementById("darkBtn");if(db)db.remove();
+</script>
+</body>
 </html>

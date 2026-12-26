@@ -81,12 +81,19 @@ body.dark-mode .btn-red{background:#2a1414;border-color:#5c2222}
 body.dark-mode .set-menu{background:#1c1c1c}body.dark-mode .set-menu a,body.dark-mode .set-menu button{color:#fff}
 body.dark-mode .set-dots,body.dark-mode .set-select{background:#2a2a2a;color:#fff}
 </style>
+<style>/*SET2*/
+.set-head{display:flex!important;align-items:center!important;gap:9px!important}
+.set-back{flex:0 0 38px!important}
+.set-head .search{flex:1 1 auto!important;min-width:0!important;margin:0!important;display:flex!important;align-items:center!important}
+.set-head .search input{min-width:0!important;flex:1!important}
+.set-dots{flex:0 0 38px!important;margin-left:0!important}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header"><div class="set-head">
 <a class="set-back" href="javascript:history.back()">&#8592;</a>
-<form class="search" action="/search" method="GET"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search settings..."></form>
+<form class="search" action="/search" method="GET"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search settings..."></form>
 <button type="button" class="set-dots" onclick="document.getElementById('setMenu').classList.toggle('open')">&#8942;</button>
 <div class="set-menu" id="setMenu"><a href="/notifications">Notifications</a><a href="/orders">Track Order</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a><a href="https://wa.me/2349072488838" target="_blank">Help on WhatsApp</a><button type="button" onclick="toggleDark()">Dark Mode</button></div>
 </div></header>

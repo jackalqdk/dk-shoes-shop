@@ -93,29 +93,56 @@ body.dark-mode .bottom-nav a{color:#bbb}
 body.dark-mode .bottom-nav a.active{color:#f68b1e}
 body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 </style>
+<style>/*ORD1*/
+.header{padding:10px 12px;border-radius:0 0 18px 18px}
+.ord-head{display:flex;align-items:center;gap:9px;position:relative}
+.ord-back{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#fff1e3;color:#f68b1e!important;display:flex;align-items:center;justify-content:center;font-size:19px!important;text-decoration:none}
+.ord-head .search{flex:1;margin:0;padding:10px 12px;border-radius:999px;gap:7px}
+.ord-dots{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:50%;background:#f1f1f2;font-size:22px;font-weight:900;cursor:pointer}
+.ord-menu{display:none;position:absolute;right:0;top:46px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;min-width:190px;z-index:300}
+.ord-menu.open{display:block}.ord-menu a,.ord-menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;font-size:13px;font-weight:700;color:#222;text-decoration:none;border-radius:11px;cursor:pointer}
+.orders-container{padding:0 12px}.count{font-size:13px;font-weight:800;color:#333}
+.filter-tabs{border-radius:18px;padding:8px}.filter-tabs a{padding:8px 13px;font-size:12px}
+.filter-tabs a.active{background:linear-gradient(90deg,#ff6a00,#ff8a00);box-shadow:0 4px 10px rgba(255,106,0,.3)}
+.order-card{border-radius:20px;padding:14px}
+.order-top h3{font-size:15px}.badge{padding:6px 11px}
+.ord-preview{display:flex;gap:11px;margin-top:12px;padding:11px;background:#fafafa;border-radius:16px;align-items:center}
+.ord-preview img{width:64px;height:64px;object-fit:cover;border-radius:13px}
+.ord-preview b{font-size:13px}.ord-preview p{font-size:11px;color:#888;margin:3px 0}.ord-addr{color:#1565c0!important;font-weight:700}
+.t-step{font-size:9px}.t-step span{width:30px;height:30px;font-size:14px}
+.t-green span{background:linear-gradient(180deg,#35c759,#0a8a3a);color:#fff;border-color:#0a8a3a}
+.t-blue span{background:linear-gradient(180deg,#4da3ff,#1565c0);color:#fff;border-color:#1565c0}
+.t-red span{background:linear-gradient(180deg,#ff6b60,#c62828);color:#fff;border-color:#c62828}
+.ord-actions{display:flex;gap:9px;margin-top:11px}
+.ord-track{flex:1;border:0;background:linear-gradient(90deg,#ff6a00,#ff8a00);color:#fff;padding:11px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 5px 12px rgba(255,106,0,.3)}
+.ord-ask{flex:1;text-align:center;background:#e8f5e9;color:#0a8a3a;padding:11px;border-radius:999px;font-weight:900;font-size:13px;text-decoration:none}
+body.dark-mode .ord-menu{background:#1c1c1c}body.dark-mode .ord-menu a,body.dark-mode .ord-menu button{color:#fff}
+body.dark-mode .ord-preview{background:#242424}body.dark-mode .ord-dots{background:#2a2a2a;color:#fff}
+body.dark-mode .count{color:#fff}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header">
-<div class="header-top">
-<a href="javascript:history.back()">←</a>
-<div class="logo">Orders</div>
-<a href="/account" class="bell">🔔<i></i></a>
-
-</div>
-<div class="search"><input type="text" id="orderSearch" placeholder="Search order # or product name..." oninput="filterOrders()"></div>
-</header>
+<header class="header"><div class="ord-head">
+<a class="ord-back" href="javascript:history.back()">&#8592;</a>
+<div class="search"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="orderSearch" placeholder="Search order # or product..." oninput="filterOrders()"></div>
+<button type="button" class="ord-dots" onclick="document.getElementById('ordMenu').classList.toggle('open')">&#8942;</button>
+<div class="ord-menu" id="ordMenu">
+<a href="/notifications">Notifications</a><a href="/orders">Track Order</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
+<a href="https://wa.me/2349072488838" target="_blank">Help on WhatsApp</a>
+<button type="button" onclick="var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d'1':'0')">Dark Mode</button>
+</div></div></header>
 
 <main class="orders-container">
 <div class="count">📦 {{ orders|length }} order(s)</div>
 <div class="filter-tabs">
-<a href="/orders?status=All" class="{% if selected_status=='All' %}active{% endif %}">All</a>
-<a href="/orders?status=Pending" class="{% if selected_status=='Pending' %}active{% endif %}">Pending</a>
-<a href="/orders?status=Processing" class="{% if selected_status=='Processing' %}active{% endif %}">Processing</a>
-<a href="/orders?status=Shipped" class="{% if selected_status=='Shipped' %}active{% endif %}">Shipped</a>
-<a href="/orders?status=Delivered" class="{% if selected_status=='Delivered' %}active{% endif %}">Delivered</a>
-<a href="/orders?status=Ready to Pickup" class="{% if selected_status=='Ready to Pickup' %}active{% endif %}">Ready to Pickup</a>
-<a href="/orders?status=Cancelled" class="{% if selected_status=='Cancelled' %}active{% endif %}">Cancelled</a>
+<a href="/ordersstatus=All" class="{% if selected_status=='All' %}active{% endif %}">All</a>
+<a href="/ordersstatus=Pending" class="{% if selected_status=='Pending' %}active{% endif %}">Pending</a>
+<a href="/ordersstatus=Processing" class="{% if selected_status=='Processing' %}active{% endif %}">Processing</a>
+<a href="/ordersstatus=Shipped" class="{% if selected_status=='Shipped' %}active{% endif %}">Shipped</a>
+<a href="/ordersstatus=Delivered" class="{% if selected_status=='Delivered' %}active{% endif %}">Delivered</a>
+<a href="/ordersstatus=Ready to Pickup" class="{% if selected_status=='Ready to Pickup' %}active{% endif %}">Ready to Pickup</a>
+<a href="/ordersstatus=Cancelled" class="{% if selected_status=='Cancelled' %}active{% endif %}">Cancelled</a>
 </div>
 
 {% if orders %}
@@ -135,17 +162,22 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <span class="badge {{ (order.status or 'Pending').split(' ')[0] }}">{{ order.status or 'Pending' }}</span>
 </div>
 
+{% if order_products[order.id] %}{% set first=order_products[order.id][0] %}
+<div class="ord-preview">
+{% set pimg=first.product.image %}{% if pimg and (pimg.startswith('http') or pimg.startswith('/static/')) %}<img src="{{ pimg|cimg(400) }}">{% elif pimg %}<img src="{{ url_for('static', filename='images/' + pimg) }}">{% endif %}
+<div><b>{{ first.product.name }}</b><p>{% if first.size %}Size: {{ first.size }} {% endif %}{% if first.color %}Color: {{ first.color }} {% endif %}Qty: {{ first.qty }}</p><p class="ord-addr">{{ order.address }}</p></div>
+</div>{% endif %}
 <div class="timeline">
-<a href="/orders?status=Pending" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 0 %}t-green{% elif cur == 0 %}t-blue{% endif %}"><span>🕒</span>Pending</a><div class="t-line"></div>
-<a href="/orders?status=Processing" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 1 %}t-green{% elif cur == 1 %}t-blue{% endif %}"><span>⚙️</span>Processing</a><div class="t-line"></div>
+<a href="/ordersstatus=Pending" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 0 %}t-green{% elif cur == 0 %}t-blue{% endif %}"><span>🕒</span>Pending</a><div class="t-line"></div>
+<a href="/ordersstatus=Processing" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 1 %}t-green{% elif cur == 1 %}t-blue{% endif %}"><span>⚙️</span>Processing</a><div class="t-line"></div>
 {% if is_pickup %}
-<a href="/orders?status=Ready to Pickup" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% endif %}"><span>🛍️</span>Ready to Pickup</a><div class="t-line"></div>
-<a href="/orders?status=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur == 3 %}t-blue{% endif %}"><span>✅</span>Picked Up</a><div class="t-line"></div>
+<a href="/ordersstatus=Ready to Pickup" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% endif %}"><span>🛍️</span>Ready to Pickup</a><div class="t-line"></div>
+<a href="/ordersstatus=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur == 3 %}t-blue{% endif %}"><span>✅</span>Picked Up</a><div class="t-line"></div>
 {% else %}
-<a href="/orders?status=Shipped" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% endif %}"><span>🚚</span>Shipping</a><div class="t-line"></div>
-<a href="/orders?status=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur == 3 %}t-blue{% endif %}"><span>✅</span>Delivered</a><div class="t-line"></div>
+<a href="/ordersstatus=Shipped" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% endif %}"><span>🚚</span>Shipping</a><div class="t-line"></div>
+<a href="/ordersstatus=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur == 3 %}t-blue{% endif %}"><span>✅</span>Delivered</a><div class="t-line"></div>
 {% endif %}
-<a href="/orders?status=Cancelled" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-red{% endif %}"><span>❌</span>Cancelled</a>
+<a href="/ordersstatus=Cancelled" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-red{% endif %}"><span>❌</span>Cancelled</a>
 </div>
 
 {% if is_cancelled %}
@@ -156,7 +188,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <p style="font-size:12px;margin:6px 0"><a href="/shop" class="orange" style="font-weight:700;text-decoration:none">↻ Buy Again ›</a></p>
 {% elif is_pickup %}
 <p class="delivery-caption pickup">🛍️ Ready to Pickup - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - FREE - Code: Order #{{ order.id }}</p>
-<div style="text-align:center;margin:8px 0" onclick="event.stopPropagation()"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=8&data={{ ('DKM-PICKUP Order #' ~ order.id ~ ' Phone: ' ~ (order.phone or ''))|urlencode }}" alt="Pickup QR" style="width:130px;height:130px;border:2px solid #f68b1e;border-radius:12px;background:white"><div style="font-size:11px;font-weight:800;color:#b35c00">Show this QR at pickup station</div></div>
+<div style="text-align:center;margin:8px 0" onclick="event.stopPropagation()"><img src="https://api.qrserver.com/v1/create-qr-code/size=150x150&margin=8&data={{ ('DKM-PICKUP Order #' ~ order.id ~ ' Phone: ' ~ (order.phone or ''))|urlencode }}" alt="Pickup QR" style="width:130px;height:130px;border:2px solid #f68b1e;border-radius:12px;background:white"><div style="font-size:11px;font-weight:800;color:#b35c00">Show this QR at pickup station</div></div>
 {% else %}
 <p class="delivery-caption">🚚 Out for Delivery</p>
 {% endif %}
@@ -196,7 +228,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 </div>
 {% endfor %}
 {% if not order_products[order.id] %}<p style="font-size:12px;color:#888">No product details saved for this order.</p>{% endif %}
-<a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%20I%20want%20to%20ask%20about%20Order%20%23{{ order.id }}" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:700;font-size:12px;margin-top:8px">💬 Ask About This Order</a>
+<a href="https://wa.me/2349072488838text=Hello%20Dan%20Kabo%20Mart%20I%20want%20to%20ask%20about%20Order%20%23{{ order.id }}" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:700;font-size:12px;margin-top:8px">💬 Ask About This Order</a>
 </div>
 <div style="text-align:center;margin-top:8px"><span class="view-btn">View Details ▼</span></div>
 </div>
@@ -217,7 +249,7 @@ body.dark-mode .count,body.dark-mode .order-top p{color:#aaa}
 <p id="rateName" style="font-size:13px;color:#888;margin:6px 0"></p>
 <form id="rateForm" method="POST">
 <input type="hidden" name="rating" id="rateValue" value="0">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="rate-stars" id="rateStars"></div><button type="submit" class="rate-submit" style="width:auto;flex-shrink:0;padding:10px 16px;margin:0">Post ?</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="rate-stars" id="rateStars"></div><button type="submit" class="rate-submit" style="width:auto;flex-shrink:0;padding:10px 16px;margin:0">Post </button></div>
 <p id="rateWord" style="font-size:12px;font-weight:800;color:#f68b1e;margin:2px">Tap the stars</p>
 <div>
 <button type="button" class="rate-chip" onclick="setComment('Very good quality 👍')">Very good quality 👍</button>
@@ -263,20 +295,20 @@ body.dark-mode .dkm-badge,body.dark .dkm-badge{border-color:#161616}
 <a href="{% if session.get('user_id') %}/account{% else %}/login{% endif %}" data-nav="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg><span>Account</span></a>
 </nav>
 <script>(function(){var p=location.pathname;
-var k=p==='/'?'home':p.indexOf('/categories')===0?'categories':
-(p.indexOf('/shop')===0||p.indexOf('/product/')===0)?'shop':
-(p.indexOf('/cart')===0||p.indexOf('/checkout')===0)?'cart':
-p.indexOf('/wishlist')===0?'wishlist':
+var k=p==='/''home':p.indexOf('/categories')===0'categories':
+(p.indexOf('/shop')===0||p.indexOf('/product/')===0)'shop':
+(p.indexOf('/cart')===0||p.indexOf('/checkout')===0)'cart':
+p.indexOf('/wishlist')===0'wishlist':
 (p.indexOf('/account')===0||p.indexOf('/profile')===0||
 p.indexOf('/orders')===0||p.indexOf('/settings')===0||
-p.indexOf('/login')===0||p.indexOf('/register')===0)?'account':'';
+p.indexOf('/login')===0||p.indexOf('/register')===0)'account':'';
 if(k){var a=document.querySelector('.dkm-footer a[data-nav="'+k+'"]');
 if(a)a.classList.add('active');}})();</script>
 
 <script>
-function filterOrders(){var q=document.getElementById('orderSearch').value.toLowerCase().trim();document.querySelectorAll('.order-card').forEach(function(card){var txt=(card.getAttribute('data-search')||'').toLowerCase();card.style.display=(!q||txt.indexOf(q)!==-1)?'':'none';});}
+function filterOrders(){var q=document.getElementById('orderSearch').value.toLowerCase().trim();document.querySelectorAll('.order-card').forEach(function(card){var txt=(card.getAttribute('data-search')||'').toLowerCase();card.style.display=(!q||txt.indexOf(q)!==-1)'':'none';});}
 function toggleDetails(id,card){var el=document.getElementById(id);var btn=card.querySelector('.view-btn');var isOpen=el.classList.contains('open');document.querySelectorAll('.order-details').forEach(function(d){d.classList.remove('open');});document.querySelectorAll('.view-btn').forEach(function(b){b.textContent='View Details ▼';});if(!isOpen){el.classList.add('open');btn.textContent='Hide Details ▲';}}
-window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
+window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300'block':'none';});
 window.addEventListener('load',function(){var openId="{{ open_id or '' }}";if(openId){var el=document.getElementById('details-'+openId);if(el){el.classList.add('open');var btn=el.closest('.order-card').querySelector('.view-btn');if(btn)btn.textContent='Hide Details ▲';el.scrollIntoView({behavior:'smooth'});}}});
 var rateWords=['Tap the stars','😞 Bad','😐 Fair','🙂 Good','😊 Very good','🤩 Excellent!'];
 function openRate(e,btn){e.stopPropagation();document.getElementById('rateName').textContent=btn.dataset.name;document.getElementById('rateForm').action='/orders/'+btn.dataset.order+'/product/'+btn.dataset.product+'/review';setStars(0);document.getElementById('rateComment').value='';document.getElementById('rateModal').classList.add('open');}

@@ -1319,22 +1319,12 @@ def login():
         password = request.form.get("password", "")
         user = User.query.filter_by(email=email).first()
         if user and check_password_hash(user.password, password):
-            saved_cart = session.get("cart", {})
-            saved_sizes = session.get("cart_sizes", {})
-            saved_colors = session.get("cart_colors", {})
-            saved_ship = session.get("cart_shipment", {})
-            saved_cart_addr = session.get("cart_address", {})
             saved_addr_type = session.get("delivery_addr_type", "pickup")
             saved_addr_choice = session.get("delivery_address_choice", "")
             saved_recent = session.get("recently_viewed", []) or []
             session.clear()
             session.permanent = True
             session["user_id"] = user.id
-            session["cart"] = saved_cart
-            session["cart_sizes"] = saved_sizes
-            session["cart_colors"] = saved_colors
-            session["cart_shipment"] = saved_ship
-            session["cart_address"] = saved_cart_addr
             session["delivery_addr_type"] = saved_addr_type
             session["delivery_address_choice"] = saved_addr_choice
             session["recently_viewed"] = saved_recent

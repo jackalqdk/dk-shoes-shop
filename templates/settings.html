@@ -86,7 +86,7 @@ body.dark-mode .set-dots,body.dark-mode .set-select{background:#2a2a2a;color:#ff
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header"><div class="set-head">
 <a class="set-back" href="javascript:history.back()">&#8592;</a>
-<form class="search" action="/search" method="GET"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4">[STRIPPED 13 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search settings..."></form>
+<form class="search" action="/search" method="GET"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search settings..."></form>
 <button type="button" class="set-dots" onclick="document.getElementById('setMenu').classList.toggle('open')">&#8942;</button>
 <div class="set-menu" id="setMenu"><a href="/notifications">Notifications</a><a href="/orders">Track Order</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a><a href="https://wa.me/2349072488838" target="_blank">Help on WhatsApp</a><button type="button" onclick="toggleDark()">Dark Mode</button></div>
 </div></header>
@@ -166,8 +166,8 @@ if(a)a.classList.add('active');}})();</script>
 <script>
 function syncDark(){
   var on=document.body.classList.contains('dark-mode');
-  document.getElementById('darkBtn').textContent=on?'☀️':'🌙';
-  document.getElementById('darkSwitch').classList.toggle('on',on);
+  var sw=document.getElementById('darkSwitch');
+  if(sw)sw.classList.toggle('on',on);
 }
 function toggleDark(){
   var on=document.body.classList.toggle('dark-mode');
@@ -232,49 +232,5 @@ function deleteAccount(){
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>
-var setIcons=[["Language","#7b1fa2",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
-["Dark","#263238",'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>'],
-["Notification","#f68b1e",'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/>'],
-["Recently","#1565c0",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
-["Reset","#c62828",'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>'],
-["Install","#0a8a3a",'<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/>'],
-["Order Updates","#1565c0",'<path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>'],
-["Offers","#f68b1e",'<path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/>'],
-["Text","#6a1b9a",'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],
-["Currency","#0a8a3a",'<circle cx="12" cy="12" r="9"/><path d="M8 7v10M16 7v10M8 16L16 8"/>'],
-["Data","#00838f",'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'],
-["Search History","#5d4037",'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'],
-["Cache","#455a64",'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'],
-["Password","#c62828",'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'],
-["Delivery","#1565c0",'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'],
-["Payment","#0a8a3a",'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'],
-["WhatsApp","#25D366",'<path d="M21 12a9 9 0 1 1-16.6 4L3 21l5.2-1.3A9 9 0 0 1 21 12z"/>'],
-["Update","#f68b1e",'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>'],
-["Open Hours","#f68b1e",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
-["Shop Address","#1565c0",'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'],
-["Phone","#0a8a3a",'<path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>'],
-["Instagram","#c2185b",'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/>'],
-["Version","#455a64",'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>']];
-document.querySelectorAll(".row").forEach(function(row){
-var b=row.querySelector("b");if(!b)return;
-var label=b.textContent.replace(/^[^A-Za-z]+/,"").trim();b.textContent=label;
-var found=null;setIcons.forEach(function(x){if(label.indexOf(x[0])>-1)found=x;});
-if(!found)found=["","#f68b1e",'<circle cx="12" cy="12" r="9"/>'];
-var wrap=document.createElement("span");var text=document.createElement("span");
-while(row.firstChild.firstChild)text.appendChild(row.firstChild.firstChild);
-var ic=document.createElement("span");ic.className="set-ic";ic.style.background="linear-gradient(180deg,"+found[1]+","+found[1]+")";
-ic.innerHTML=[STRIPPED 125 bytes]+found[2]+'</svg>';
-row.firstChild.appendChild(ic);row.firstChild.appendChild(text);
-});
-document.querySelectorAll(".card h3").forEach(function(h){h.textContent=h.textContent.replace(/^[^A-Za-z]+/,"").trim();});
-function togglePref(el){var on=el.classList.toggle("on");localStorage.setItem("dkm_"+el.dataset.key,on?"1":"0");}
-document.querySelectorAll(".pref").forEach(function(el){var v=localStorage.getItem("dkm_"+el.dataset.key);if(v===null||v==="1")el.classList.add("on");});
-function setTextSize(v){localStorage.setItem("dkm_text_size",v);document.body.style.fontSize=(v==="large"?"17px":(v==="small"?"13px":"15px"));}
-var ts=localStorage.getItem("dkm_text_size")||"normal";document.getElementById("textSize").value=ts;setTextSize(ts);
-function clearSearch(){["dkm_search_history","search_history","dkm_recent_searches"].forEach(function(k){localStorage.removeItem(k);});alert("Search history cleared.");}
-function clearCache(){if("caches" in window){caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});alert("Cache cleared. Page will reload.");location.reload(true);});}else{location.reload(true);}}
-var db=document.getElementById("darkBtn");if(db)db.remove();
-</script>
-</body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
 </html>

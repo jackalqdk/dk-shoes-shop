@@ -74,13 +74,6 @@ def inject_notification_count():
         count = 0
     return dict(notification_count=count)
 
-@app.route("/notifications")
-def notifications_page():
-    uid = session.get("user_id")
-    if not uid:
-        return redirect(url_for("login"))
-    items = Notification.query.filter_by(user_id=int(uid)).order_by(Notification.id.desc()).all()
-    return render_template("notifications.html", notifications=items)
 
 
 @app.route("/sw.js")
@@ -1867,11 +1860,8 @@ def delete_banner(bid):
 def notifications_page():
     u=current_user()
     if not u: return redirect(url_for("login"))
-    if Notification.query.filter_by(user_id=u.id).count()==0:
-        notify(u.id,"Welcome to DAN KABO MART","Quality You Can Trust. Shop new arrivals now.","/shop")
-        notify(u.id,"Flash Sales","Flash Sales ends tonight 12am!","/shop")
     items=Notification.query.filter_by(user_id=u.id).order_by(Notification.id.desc()).all()
-    return render_template("notifications.html", items=items)
+    return render_template("notifications.html", notifications=items)
 
 @app.route("/notifications/read-all", methods=["POST"])
 def notifications_read_all():

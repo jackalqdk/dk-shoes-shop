@@ -43,6 +43,46 @@ def security_headers(r):
     r.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
     return r
 
+class Notification(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, index=True)
+    title = db.Column(db.String(160))
+    message = db.Column(db.Text)
+    type = db.Column(db.String(30), default="system")
+    link = db.Column(db.String(255), default="/orders")
+    is_read = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+def notify_user(user_id, title, message, type="orders", link="/orders"):
+    if not user_id:
+        return
+    try:
+        db.session.add(Notification(user_id=int(user_id), title=title, message=message, type=type, link=link))
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print("NOTIFY ERROR:", e)
+
+@app.context_processor
+def inject_notification_count():
+    count = 0
+    try:
+        uid = session.get("user_id")
+        if uid:
+            count = Notification.query.filter_by(user_id=int(uid), is_read=False).count()
+    except Exception:
+        count = 0
+    return dict(notification_count=count)
+
+@app.route("/notifications")
+def notifications_page():
+    uid = session.get("user_id")
+    if not uid:
+        return redirect(url_for("login"))
+    items = Notification.query.filter_by(user_id=int(uid)).order_by(Notification.id.desc()).all()
+    return render_template("notifications.html", notifications=items)
+
+
 @app.route("/sw.js")
 def service_worker():
     r = app.send_static_file("sw.js")
@@ -1878,6 +1918,7 @@ def update_order_status(order_id):
         return redirect(url_for("admin_orders"))
     order.status = new_status
     db.session.commit()
+    notify_user(order.user_id, 'Order status updated', f'Order #{order.id} is now {new_status}.', 'orders', f'/orders?open={order.id}')
     flash(f"Order #{order.id} status updated to {new_status}.")
     return redirect(url_for("admin_orders"))
 

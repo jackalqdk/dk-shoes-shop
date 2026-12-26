@@ -118,9 +118,9 @@ body.dark-mode .footer-links a{color:#ccc}
 <div class="card"><h2 class="blue">📍 CONTACT INFORMATION</h2>
 <div class="contact-row"><span>📍 Address</span><b id="shopAddress">Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</b></div>
 <div class="addr-btns"><button type="button" class="copy-btn" id="copyBtn" onclick="copyAddress()">📋 Copy Address</button><a class="dir-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Amana+Plaza+Zoo+Road+Kano">🧭 Directions</a></div>
-<div class="contact-row"><span>📞 Phone</span><b><a href="tel:09072488838">0907 248 8838</a> / <a href="tel:08034466999">0803 446 6999</a></b></div>
+
 <div class="contact-row"><span>💬 WhatsApp</span><b><a href="https://wa.me/2349072488838" target="_blank" class="green">Chat on WhatsApp</a></b></div>
-<div class="contact-row"><span>✉️ Email</span><b><a href="mailto:abdulqadirmuhammadumar420@gmail.com">abdulqadirmuhammadumar420@gmail.com</a></b></div>
+
 <div class="contact-row"><span>🕒 Open</span><b>Shop 2pm to 11pm, Online 24/7</b></div>
 <div class="pickup"><b class="green">🛍️ My Pickup Station - FREE Pickup</b><br>DAN KABO SHOES Nig. Ltd.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>Phone: 0907 248 8838<br>Come and Collect: 2pm to 11pm</div>
 </div>
@@ -183,7 +183,7 @@ if(a)a.classList.add('active');}})();</script>
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 var h=new Date().getHours(),st=document.getElementById('openStatus');
 if(h>=14&&h<23){st.textContent='🟢 Open Now - closes 11pm';}else{st.textContent='🔴 Shop Closed - opens 2pm, Online 24/7';st.classList.add('closed');}
-['cName','cEmail','cPhone'].forEach(function(id){var v=localStorage.getItem('dkm_'+id);if(v)document.getElementById(id).value=v;});
+['dkm_cName','dkm_cEmail','dkm_cPhone'].forEach(function(k){localStorage.removeItem(k);});
 function copyAddress(){
   var t=document.getElementById('shopAddress').textContent.trim();
   function done(){var b=document.getElementById('copyBtn');b.textContent='✅ Copied';setTimeout(function(){b.textContent='📋 Copy Address';},2000);}
@@ -196,7 +196,7 @@ function sendToWhatsApp(){
   var topic=document.getElementById('cTopic').value;
   var order=document.getElementById('cOrder').value.trim();
   var m=document.getElementById('cMsg').value.trim();
-  localStorage.setItem('dkm_cName',n);localStorage.setItem('dkm_cEmail',e);localStorage.setItem('dkm_cPhone',p);
+  
   var msg="Hello Dan Kabo Mart,\n\nTopic: "+topic+"\nName: "+n+(e?"\nEmail: "+e:"")+"\nPhone: "+p+(order?"\nOrder Number: "+order:"")+"\nMessage: "+m;
   window.open("https://wa.me/2349072488838?text="+encodeURIComponent(msg),"_blank");
   return false;

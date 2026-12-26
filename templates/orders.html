@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Orders | Dan Kabo Mart</title>
 <style>
@@ -125,6 +126,13 @@ body.dark-mode .count{color:#fff}
 .view-rate-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 .view-btn{background:#fff1e3;padding:9px 16px;border-radius:999px}
 </style>
+<style>/*ORD3*/
+.addr-line{display:flex;align-items:center;gap:9px}
+.copy-addr{flex-shrink:0;border:0;background:#e3f2fd;color:#1565c0;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:900;cursor:pointer}
+.prod-row{gap:11px;padding:11px 0;align-items:flex-start}
+.prod-row img{width:64px;height:64px;border-radius:13px}
+.size-badge{background:#f1f1f2;color:#333}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
@@ -201,7 +209,7 @@ body.dark-mode .count{color:#fff}
 
 <div class="order-details" id="details-{{ order.id }}" onclick="event.stopPropagation()">
 <div style="height:1px;background:#eee;margin:8px 0"></div>
-<p><b class="blue">📍 Address:</b> {{ order.address }}</p>
+<div class="addr-line"><p style="flex:1;margin:0"><b class="blue">Address:</b> <span>{{ order.address }}</span></p><button type="button" class="copy-addr" data-address="{{ order.address|e }}" onclick="copyAddr(event,this)">Copy</button></div>
 <div style="height:1px;background:#eee;margin:8px 0"></div>
 <p><b class="orange">💳 Payment:</b> {{ order.payment_method or 'Paystack' }}</p>
 <div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
@@ -222,9 +230,9 @@ body.dark-mode .count{color:#fff}
 <div style="display:flex;align-items:flex-start;gap:8px"><a href="/product/{{ item.product.id }}" onclick="event.stopPropagation()" style="text-decoration:none;color:inherit;flex:1"><div style="font-size:13px;font-weight:700">{{ item.product.name }} ›</div></a>{% if cur == 3 %}{% if my_reviews.get(order.id|string + '_' + item.product.id|string) %}<span class="reviewed-badge">✓ Reviewed {{ my_reviews.get(order.id|string + '_' + item.product.id|string).rating }}★</span>{% else %}<button type="button" class="rate-btn" data-order="{{ order.id }}" data-product="{{ item.product.id }}" data-name="{{ item.product.name|e }}" onclick="openRate(event,this)">⭐ Rate</button>{% endif %}{% endif %}</div>
 <div style="font-size:11px;color:#888;margin:3px 0">{{ item.product.description or '' }}</div>
 <div style="font-size:12px">Qty: {{ item.qty }} × ₦{{ "{:,.0f}".format(item.product.price) }} = <b>₦{{ "{:,.0f}".format(item.subtotal) }}</b>{% if item.size %} <span class="size-badge">Size: {{ item.size }}</span>{% endif %}{% if item.color %} <span class="size-badge">Color: {{ item.color }}</span>{% endif %}</div>
-<div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
-<div class="fee-line"><span class="orange">📦 Shipment</span><b>{% if item.shipment_fee %}₦{{ "{:,.0f}".format(item.shipment_fee) }}{% elif order_products[order.id][0].shipment_fee %}₦{{ "{:,.0f}".format(order_products[order.id][0].shipment_fee) }}{% else %}—{% endif %}</b></div>
-<div class="fee-line"><span>🕒 Time</span><b>{{ item.shipping_time or order.shipping_time or '—' }}</b></div>
+
+
+
 </div>
 </div>
 {% endfor %}
@@ -317,7 +325,8 @@ function closeRate(){document.getElementById('rateModal').classList.remove('open
 function setStars(n){document.getElementById('rateValue').value=n;document.getElementById('rateWord').textContent=rateWords[n];var box=document.getElementById('rateStars');box.innerHTML='';for(var i=1;i<=5;i++){(function(i){var b=document.createElement('button');b.type='button';b.textContent='★';if(i<=n)b.className='on';b.onclick=function(){setStars(i);};box.appendChild(b);})(i);}}
 function setComment(t){document.getElementById('rateComment').value=t;}
 document.getElementById('rateForm').addEventListener('submit',function(e){if(document.getElementById('rateValue').value==='0'){e.preventDefault();alert('Please tap the stars first ⭐');}});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
+
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>function copyAddr(e,btn){e.stopPropagation();var t=btn.getAttribute('data-address')||'';function done(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy';},1500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallbackCopy(t);done();});}else{fallbackCopy(t);done();}}function fallbackCopy(t){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(err){}x.remove();}</script>
+</body>
 </html>

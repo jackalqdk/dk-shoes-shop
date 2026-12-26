@@ -84,10 +84,10 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <div class="header-top">
 <a href="javascript:history.back()">←</a>
 <span></span>
-<a href="/account" class="bell">🔔<i></i></a>
+<button type="button" class="dark-btn" id="darkBtn" onclick="toggleDark()" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#f68b1e" stroke-width="2" stroke-linecap="round"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></button>
 
 </div>
-<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><button type="submit">Search</button></form>
+
 </header>
 
 <main class="login-box">
@@ -195,5 +195,6 @@ document.getElementById('loginForm').addEventListener('submit',function(){
 });
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
+<script>function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');}</script>
+</body>
 </html>

@@ -290,37 +290,73 @@ def _dkm_float(resp):
             if "</body>" in html and "dkm-bell2dots" not in html:
                 try:
                     _u=current_user(); _nc=Notification.query.filter_by(user_id=_u.id,is_read=False).count() if _u else 0
+                    _admin=is_admin()
                 except Exception:
-                    _nc=0
-                _badge=f'<span style="background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px">{_nc}</span>' if _nc else ''
-                menu=f"""<div id="dkmMenu" style="display:none;position:fixed;right:10px;top:56px;z-index:970;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);width:220px;padding:8px;font-family:Arial">
-<a href="/notifications" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128276; Notifications {_badge}</a>
-<a href="/track" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128230; Track Order</a>
-<a href="/orders" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128230; My Orders</a>
-<a href="/wishlist" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#10084; Wishlist</a>
-<a href="/account" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128100; My Account</a>
-<a href="#" onclick="toggleDarkMenu(event)" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#127769; Dark Mode <span id="darkState" style="float:right;font-weight:800;color:#f68b1e"></span></a>
-<a href="/settings" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#9881; Settings</a>
-<a href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128172; Help WhatsApp</a>
-<a href="/about" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#8505; About</a>
-<a href="/terms" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128196; Terms</a>
-<a href="/privacy" style="display:block;padding:11px 12px;color:#222;text-decoration:none;font-size:14px">&#128737; Privacy</a>
+                    _nc=0; _admin=False
+                _badge=f'<span style="background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;margin-left:auto">{_nc}</span>' if _nc else ''
+                _adminlink=[STRIPPED 216 bytes] if _admin else ''
+                menu = """
+<style id="dkm-menu-style">
+.dkm-mi{display:flex;align-items:center;gap:11px;padding:10px;color:#222;text-decoration:none;font-size:13px;font-weight:700;border-radius:12px;background:none;border:0;width:100%;text-align:left;cursor:pointer;font-family:Arial}
+.dkm-mi:active{background:#fff1e3}
+.dkm-ic{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.dkm-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dkm-sw{margin-left:auto;width:46px;height:26px;border-radius:99px;background:#ddd;position:relative;flex:0 0 46px}
+.dkm-sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
+.dkm-sw.on{background:linear-gradient(90deg,#35c759,#0a8a3a)} .dkm-sw.on:after{left:23px}
+#dkmMenu{display:none;position:fixed;right:10px;top:58px;z-index:980;background:#fff;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.22);width:248px;padding:8px;font-family:Arial}
+body.dark-mode #dkmMenu{background:#1c1c1c} body.dark-mode .dkm-mi{color:#fff}
+#dkmDots{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:#f1f1f2;font-size:22px;font-weight:900;cursor:pointer;z-index:5;color:#222}
+body.dark-mode #dkmDots{background:#2a2a2a;color:#fff}
+.dkm-authrow{display:flex;gap:8px;align-items:center}
+.dkm-authrow button{width:38px;height:38px;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff}
+.dkm-authrow svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="dkmMenu">
+<a class="dkm-mi" href="/notifications"><span class="dkm-ic" style="background:linear-gradient(180deg,[STRIPPED 170 bytes]
+<a class="dkm-mi" href="/settings"><span class="dkm-ic" style="background:linear-gradient(180deg,[STRIPPED 199 bytes]
+<button type="button" class="dkm-mi" onclick="dkmDark(event)"><span class="dkm-ic" style="background:linear-gradient(180deg,[STRIPPED 167 bytes]
+<button type="button" class="dkm-mi" onclick="dkmInstall(event)"><span class="dkm-ic" style="background:linear-gradient(180deg,[STRIPPED 138 bytes]
+<button type="button" class="dkm-mi" onclick="dkmShare(event)"><span class="dkm-ic" style="background:linear-gradient(180deg,[STRIPPED 218 bytes]
+<a class="dkm-mi" href="https:[STRIPPED 270 bytes]
+<a class="dkm-mi" href="/recently-viewed"><span class="dkm-ic" style="background:linear-gradient(180deg,[STRIPPED 129 bytes]
+__ADMIN__
 </div>
 <script id="dkm-bell2dots">
-function darkLabel(){{var e=document.getElementById('darkState');if(e)e.textContent=localStorage.getItem('dkm_dark')==='1'?'ON':'OFF';}}
-function toggleDarkMenu(e){{e.preventDefault();e.stopPropagation();var on=localStorage.getItem('dkm_dark')==='1';
-if(on){{localStorage.setItem('dkm_dark','0');document.body.classList.remove('dark-mode');}}
-else{{localStorage.setItem('dkm_dark','1');document.body.classList.add('dark-mode');}}darkLabel();}}
-darkLabel();
-document.querySelectorAll('.bell').forEach(function(b){{
-  var btn=document.createElement('button');btn.type='button';btn.innerHTML='&#8942;';
-  btn.style.cssText='background:none;border:0;font-size:26px;font-weight:900;color:#333;cursor:pointer;padding:2px 8px;line-height:1';
-  btn.onclick=function(e){{e.stopPropagation();var m=document.getElementById('dkmMenu');m.style.display=m.style.display=='block'?'none':'block';}};
-  b.parentNode.replaceChild(btn,b);
-}});
-document.addEventListener('click',function(){{var m=document.getElementById('dkmMenu');if(m)m.style.display='none';}});
+var dkmPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dkmPrompt=e;});
+function dkmSyncSw(){var s=document.getElementById('dkmSw');if(s)s.classList.toggle('on',document.body.classList.contains('dark-mode'));var a=document.getElementById('dkmAuthSw');if(a)a.classList.toggle('on',document.body.classList.contains('dark-mode'));}
+function dkmDark(e){if(e){e.preventDefault();e.stopPropagation();}var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');dkmSyncSw();}
+function dkmInstall(e){if(e)e.stopPropagation();if(dkmPrompt){dkmPrompt.prompt();}else{alert('Use browser menu: Add to Home Screen / Install App');}}
+function dkmShare(e){if(e)e.stopPropagation();var d={title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:location.origin+'/'};if(navigator.share)navigator.share(d);else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(function(){alert('Shop link copied');});}
+(function(){
+var path=location.pathname;
+var auth=['/login','/register','/forgot-password','/reset-password'].some(function(x){return path.indexOf(x)===0;});
+document.querySelectorAll('.menu-box,.set-menu,.dots-btn,.set-dots').forEach(function(el){el.remove();});
+var header=document.querySelector('header');
+if(auth){
+  if(header){var top=header.querySelector('.header-top')||header;
+  top.querySelectorAll('.bell,button').forEach(function(el){el.remove();});
+  var row=document.createElement('div');row.className='dkm-authrow';
+  row.innerHTML='<button title="Help WhatsApp" style="background:[STRIPPED 181 bytes]
+  +[STRIPPED 265 bytes]
+  +[STRIPPED 187 bytes]
+  +'<span class="dkm-sw" id="dkmAuthSw" onclick="dkmDark(event)" style="cursor:pointer"></span>';
+  top.appendChild(row);}
+  var m=document.getElementById('dkmMenu');if(m)m.remove();dkmSyncSw();return;
+}
+if(path.indexOf('/admin')===0||path.indexOf('/receipt')===0){var mm=document.getElementById('dkmMenu');if(mm)mm.remove();return;}
+document.querySelectorAll('.bell').forEach(function(el){el.remove();});
+var btn=document.createElement('button');btn.id='dkmDots';btn.type='button';btn.innerHTML='&#8942;';
+btn.onclick=function(e){e.stopPropagation();var m=document.getElementById('dkmMenu');m.style.display=m.style.display=='block'?'none':'block';dkmSyncSw();};
+if(header){header.style.position='sticky';var inner=header.querySelector('.header-top,.set-head')||header;inner.style.position='relative';inner.style.paddingRight='46px';inner.appendChild(btn);}
+else{btn.style.position='fixed';btn.style.top='10px';btn.style.right='10px';btn.style.transform='none';btn.style.zIndex='990';document.body.appendChild(btn);}
+var menu=document.getElementById('dkmMenu');if(menu)menu.addEventListener('click',function(e){e.stopPropagation();});
+document.addEventListener('click',function(){if(menu)menu.style.display='none';});
+dkmSyncSw();
+})();
 </script>
 </body>"""
+                menu=menu.replace("__BADGE__",_badge).replace("__ADMIN__",_adminlink)
                 html=html.replace("</body>",menu,1); resp.set_data(html)
     except Exception:
         pass
@@ -2106,6 +2142,16 @@ with app.app_context():
         pass
 
 # ===== ADMIN - CUSTOMERS LIST =====
+
+
+@app.route("/recently-viewed")
+def recently_viewed():
+    ids=session.get("recently_viewed",[]) or []
+    products=[]
+    for pid in ids:
+        p=db.session.get(Product,int(pid))
+        if p: products.append(p)
+    return render_template("recently.html",products=products)
 
 @app.route('/track', methods=['GET','POST'])
 def track_order():

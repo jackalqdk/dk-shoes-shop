@@ -1444,7 +1444,6 @@ def profile():
         return redirect(url_for("profile"))
     return render_template("profile.html", user=user)
 
-@app.route("/logout")
 def load_account_cart(user):
     try:
         d=json.loads(user.cart_data or "{}")
@@ -1465,6 +1464,7 @@ def _save_cart_after(resp):
     except Exception: db.session.rollback()
     return resp
 
+@app.route("/logout")
 def logout():
     save_account_cart()
     saved_addr_type = session.get("delivery_addr_type", "pickup")

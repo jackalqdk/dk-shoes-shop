@@ -454,12 +454,12 @@ function _vPostOne(sz,cl,qty,goCart){
   var fd=new FormData();fd.append('quantity',String(qty));fd.append('size',sz||'');fd.append('color',cl||'');fd.append('shipment_fee',_vFee);fd.append('shipping_time',_vTime);
   return fetch('/add-to-cart/'+_vId,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();});
 }
-function _vUpdateWishBtn(){var t=_vTotal();var item=document.getElementById('wish-'+_vId);if(!item)return;var q=item.querySelector('.simple-qty span');if(q){q.textContent=t;return;}var b=item.querySelector('.add-cart-btn');if(b&&t>0)b.outerHTML='<span class="simple-qty"><button type="button" class="s-minus on" onclick="openWishVariant('+_vId+',this)">-</button><span>'+t+'</span><button type="button" onclick="openWishVariant('+_vId+',this)">+</button></span>';}
+function _vUpdateWishBtn(){var t=_vTotal();var item=document.getElementById('wish-'+_vId);if(!item)return;var q=item.querySelector('.simple-qty');if(t===0){if(q)q.outerHTML='<button type="button" class="add-cart-btn" onclick="openWishVariant('+_vId+',this)">Add to Cart</button>';return;}if(q){var n=q.querySelector('span');if(n)n.textContent=t;return;}var b=item.querySelector('.add-cart-btn');if(b)b.outerHTML='<span class="simple-qty"><button type="button" class="s-minus on" onclick="openWishVariant('+_vId+',this)">-</button><span>'+t+'</span><button type="button" onclick="openWishVariant('+_vId+',this)">+</button></span>';}
 function confirmVariant(goCart){
   if(_vStockNum===0){alert('This product is out of stock.');return;}
   var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
   var err=document.getElementById('vPickErr');
-  if(!keys.length){err.textContent='Tap + on at least one size / colour first!';err.style.display='block';return;}
+  if(!keys.length&&!Object.keys(_vBase).some(function(k){return _vBase[k]>0;})){err.textContent='Tap + on at least one size / colour first!';err.style.display='block';return;}
   if(_vHasSize&&_vHasColor){
     var hasS=false,hasC=false;keys.forEach(function(k){var p=k.split('||');if(p[1])hasS=true;if(p[0])hasC=true;});
     if(!hasS||!hasC){err.textContent='Please select BOTH Size AND Colour first!';err.style.display='block';return;}

@@ -1,0 +1,7 @@
+
+<style>{% include "buttons/buttons.css" %}</style>
+<div class="dkm-topbar">
+{% if show_back is not defined or show_back %}{% include "buttons/back.html" %}{% endif %}
+{% if show_search is not defined or show_search %}{% include "buttons/search.html" %}{% else %}<span style="flex:1"></span>{% endif %}
+{% if show_dots is not defined or show_dots %}{% include "buttons/dots.html" %}{% endif %}
+</div>

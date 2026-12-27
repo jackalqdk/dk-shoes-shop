@@ -268,13 +268,13 @@ if(localStorage.getItem('dkm_dark')==='1'){ document.body.classList.add('dark-mo
 {% if is_out %}
 <button type="button" class="soldout-btn" disabled>SOLD OUT</button>
 {% elif item.product.size or item.product.color %}
-{% if cart_qty > 0 %}<span class="simple-qty"><button type="button" class="s-minus on" onclick="openWishVariant({{ item.product.id }}, this)">-</button><span>{{ cart_qty }}</span><button type="button" onclick="openWishVariant({{ item.product.id }}, this)">+</button></span>{% else %}<button type="button" class="add-cart-btn" onclick="openWishVariant({{ item.product.id }}, this)">Add to Cart</button>{% endif %}
+{% if cart_qty > 0 %}<span class="simple-qty"><button type="button" class="s-minus on" onclick="openWishVariant({{ item.product.id }}, this)">-</button><span>{{ cart_qty }}</span><button type="button" onclick="openWishVariant({{ item.product.id }}, this)">+</button></span>{% else %}<button type="button" class="add-cart-btn" onclick="openWishVariant({{ item.product.id }}, this)">[STRIPPED 13 bytes]"0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12h10.4l2-8H6"/></svg>Add to Cart</button>{% endif %}
 {% else %}
 <span class="simple-qty{% if cart_qty == 0 %} sq-empty{% endif %}" id="sq-{{ item.product.id }}" data-fee="{{ item.product.shipment_fee or 0 }}" data-time="{{ item.product.shipping_time or item.product.delivery_time or '' }}" data-stock="{{ item.product.stock if item.product.stock is not none else '' }}">
 {% if cart_qty > 0 %}
 <button type="button" class="s-minus on" onclick="simpleMinus({{ item.product.id }},this)">-</button><span>{{ cart_qty }}</span><button type="button" onclick="simplePlus({{ item.product.id }},this)">+</button>
 {% else %}
-<button type="button" class="add-cart-btn" onclick="simplePlus({{ item.product.id }},this)">Add to Cart</button>
+<button type="button" class="add-cart-btn" onclick="simplePlus({{ item.product.id }},this)">[STRIPPED 13 bytes]"0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12h10.4l2-8H6"/></svg>Add to Cart</button>
 {% endif %}
 </span>
 {% endif %}
@@ -346,7 +346,7 @@ function openWishVariant(id, btn){
 }
 function openVariantFromWish(id){ openWishVariant(id, null); }
 function simplePlus(id,btn){var box=document.getElementById('sq-'+id);var fee=box.dataset.fee||'0',time=box.dataset.time||'',stock=box.dataset.stock||'';var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(stock!==''&&cur+1>Number(stock)){alert('Only '+stock+' left in stock.');return;}var fd=new FormData();fd.append('quantity','1');fd.append('shipment_fee',fee);fd.append('shipping_time',time);fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){alert(j.message||'Could not add');return;}if(cur===0){box.classList.remove('sq-empty');box.innerHTML='<button type="button" class="s-minus on" onclick="simpleMinus('+id+',this)">-</button><span>1</span><button type="button" onclick="simplePlus('+id+',this)">+</button>';}else{numEl.textContent=cur+1;}var item=document.getElementById('wish-'+id);if(item){}});}
-function simpleMinus(id,btn){var box=document.getElementById('sq-'+id);var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(cur<=0)return;var url=cur===1?'/remove-from-cart/'+id:'/decrease-cart/'+id;var fd=new FormData();fd.append('quantity','1');fetch(url,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(){if(cur===1){box.classList.add('sq-empty');box.innerHTML='<button type="button" class="add-cart-btn" onclick="simplePlus('+id+',this)">Add to Cart</button>';var it=document.getElementById('wish-'+id);}else{numEl.textContent=cur-1;var it2=document.getElementById('wish-'+id);}});}
+function simpleMinus(id,btn){var box=document.getElementById('sq-'+id);var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(cur<=0)return;var url=cur===1?'/remove-from-cart/'+id:'/decrease-cart/'+id;var fd=new FormData();fd.append('quantity','1');fetch(url,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(){if(cur===1){box.classList.add('sq-empty');box.innerHTML='<button type="button" class="add-cart-btn" onclick="simplePlus('+id+',this)">[STRIPPED 13 bytes]"0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12h10.4l2-8H6"/></svg>Add to Cart</button>';var it=document.getElementById('wish-'+id);}else{numEl.textContent=cur-1;var it2=document.getElementById('wish-'+id);}});}
 function toggleDesc(btn){
 var full = btn.closest('.wishlist-item').querySelector('.full-desc');
 if(!full) return;
@@ -355,20 +355,31 @@ full.style.display = open ? 'none' : 'block';
 btn.textContent = open ? 'Show More ▾' : 'Show Less ▴';
 }
 </script>
+<style>
+.add-cart-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.v-size-scroll{display:flex!important;flex-direction:column!important;gap:8px;overflow:visible!important}
+.v-size-card{display:flex!important;align-items:center;justify-content:space-between;width:100%!important;box-sizing:border-box;padding:10px 12px;border:1.5px solid #eee;border-radius:12px;background:#fff}
+.v-size-card.picked{border-color:#f68b1e;background:#fef3e9}
+body.dark-mode .v-size-card{background:#222;border-color:#333}
+body.dark-mode .v-size-card.picked{background:#3a2a1a;border-color:#f68b1e}
+.v-chip-count{background:#f68b1e;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800;margin-left:5px;display:none}
+#vTotal{font-weight:800;margin-top:6px}
+#vShip{font-size:12px;color:#777;margin-top:4px}
+</style>
 <!-- VARIANT BOTTOM SHEET - 1/4 BOTTOM -->
 <div class="variant-bg" id="variantBg" onclick="closeVariant()"></div>
 <div class="variant-sheet" id="variantSheet">
 <button class="v-close" onclick="closeVariant()">✕</button>
 <div class="v-top"><img id="vImg" src=""><div><div class="v-name" id="vName"></div><div class="v-desc" id="vDesc"></div><div><span class="v-price" id="vPrice"></span><span class="v-old" id="vOld"></span><span class="v-disc" id="vDisc"></span></div><div class="v-stock" id="vStock"></div><div id="vOut" style="display:none;color:#e53935;font-size:12px;font-weight:800;margin-top:4px">OUT OF STOCK - 0 Units Left</div></div></div>
-<div id="vTableWrap" style="display:none"><div class="v-sec">Select Colour & Size:</div><div id="vColorScroll" class="v-color-scroll"></div><div class="v-list" id="vTableBox"></div></div>
+<div id="vShip"></div><div id="vTableWrap" style="display:none"><div class="v-sec">Select Colour & Size:</div><div id="vColorScroll" class="v-color-scroll"></div><div class="v-list" id="vTableBox"></div></div>
 <div class="v-selected" id="vSelected">Selected: <span id="vSelectedTxt"></span></div>
-<p id="vPickErr" style="color:red;font-size:12px;display:none;margin-top:8px;text-align:center">Tap + on at least one size / colour first!</p>
+<div id="vTotal"></div><p id="vPickErr" style="color:red;font-size:12px;display:none;margin-top:8px;text-align:center">Tap + on at least one size / colour first!</p>
 <div class="v-bottom"><button class="v-view" id="vViewBtn" onclick="confirmVariant(true)">View Cart</button><button class="v-cont" onclick="confirmVariant(false)">Continue Shopping</button></div>
 </div>
 <script>
 var _vId=0,_vFee='0',_vTime='',_vPrice=0,_vOldP=0,_vStockNum=-1,_vSizeCounts={},_vColorCounts={},_vHasSize=false,_vHasColor=false;
-var _vGrid={},_vSaved={},_vSizeList=[],_vColorList=[];
-try{_vSaved=JSON.parse(localStorage.getItem('dkm_variant')||'{}')||{};}catch(e){_vSaved={};}
+var _vGrid={},_vBase={},_vSaved={},_vSizeList=[],_vColorList=[];
+_vSaved={};{% for v in session.get('cart_address',{}).get('_variants',[]) %}_vSaved[{{ v.id }}]=_vSaved[{{ v.id }}]||{};_vSaved[{{ v.id }}][{{ (v.color or '')|tojson }}+'||'+{{ (v.size or '')|tojson }}]={{ v.qty|int }};{% endfor %}
 function _vSetGrid(cl,sz,n){_vGrid[_vGridKey(cl,sz)]=n;_vSaved[_vId]=JSON.parse(JSON.stringify(_vGrid));try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}document.getElementById('vPickErr').style.display='none';_vRefreshViewBtn();}
 
 function money2(n){return '₦'+Number(n).toLocaleString();}
@@ -376,7 +387,7 @@ function _vLeftTxt(){if(_vStockNum<0)return '';if(_vStockNum===0)return 'Out of 
 function _vLeftCls(){return (_vStockNum>=0&&_vStockNum<=5)?'v-left red':'v-left';}
 function _vTotal(){var t=0;Object.keys(_vGrid).forEach(function(k){t+=_vGrid[k];});return t;}
 function _vGridKey(cl,sz){return (cl||'')+'||'+(sz||'');}
-function _vRefreshViewBtn(){var b=document.getElementById('vViewBtn');if(!b)return;var t=_vTotal();b.textContent=t>0?('View Cart ('+t+')'):'View Cart';b.classList.toggle('on',t>0);var parts=[];Object.keys(_vGrid).forEach(function(k){if(_vGrid[k]>0){var p=k.split('||');var lab='';if(p[0])lab+=p[0]+' ';if(p[1])lab+=(p[0]?'':'Size ')+p[1];if(!p[0]&&!p[1])lab='Item';parts.push(lab.trim()+' x'+_vGrid[k]);}});var box=document.getElementById('vSelected');if(parts.length){box.style.display='block';document.getElementById('vSelectedTxt').textContent=parts.join('  •  ');}else{box.style.display='none';}}
+function _vRefreshViewBtn(){var b=document.getElementById('vViewBtn');if(!b)return;var t=_vTotal();b.textContent=t>0?('View Cart ('+t+') ? '+money2(t*_vPrice)):'View Cart';var _vt=document.getElementById('vTotal');if(_vt)_vt.textContent=t>0?('Total: '+money2(t*_vPrice)):'';document.querySelectorAll('.v-color-chip').forEach(function(c){var n=0;Object.keys(_vGrid).forEach(function(k){if(k.split('||')[0]===c.dataset.color)n+=_vGrid[k];});var bd=c.querySelector('.v-chip-count');if(bd){bd.textContent=n;bd.style.display=n?'inline-block':'none';}});b.classList.toggle('on',t>0);var parts=[];Object.keys(_vGrid).forEach(function(k){if(_vGrid[k]>0){var p=k.split('||');var lab='';if(p[0])lab+=p[0]+' ';if(p[1])lab+=(p[0]?'':'Size ')+p[1];if(!p[0]&&!p[1])lab='Item';parts.push(lab.trim()+' x'+_vGrid[k]);}});var box=document.getElementById('vSelected');if(parts.length){box.style.display='block';document.getElementById('vSelectedTxt').textContent=parts.join('  •  ');}else{box.style.display='none';}}
 function _vMakeCell(cl,sz,rowEl){
   var cell=document.createElement('div');cell.className='v-tcell';
   var wrap=document.createElement('div');wrap.className='v-cell-qty';
@@ -409,7 +420,7 @@ function _vBuildTable(){
   }
   if(_vHasSize&&_vHasColor){
     _vColorList.forEach(function(col){
-      var chip=document.createElement('button');chip.type='button';chip.className='v-color-chip';chip.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col;
+      var chip=document.createElement('button');chip.type='button';chip.className='v-color-chip';chip.dataset.color=col;chip.innerHTML='<span class="dot" style="background:'+(map[col.toLowerCase()]||'#ccc')+'"></span>'+col+'<span class="v-chip-count"></span>';
       chip.onclick=function(){scroll.querySelectorAll('.v-color-chip').forEach(function(c){c.classList.remove('on');});chip.classList.add('on');box.querySelectorAll('.v-color-sec').forEach(function(x){x.style.display='none';});document.getElementById('v-sec-'+col.replace(/[^a-z0-9]/gi,'')).style.display='block';};
       scroll.appendChild(chip);
       var sec=document.createElement('div');sec.className='v-color-sec';sec.id='v-sec-'+col.replace(/[^a-z0-9]/gi,'');
@@ -441,7 +452,7 @@ function _vMakeRow(label,hex,price,oldP,isColor){
 }
 function openVariant(id,name,desc,img,price,oldP,size,color,stock,fee,time){
   _vId=id;_vFee=fee;_vTime=time;_vPrice=price;_vOldP=oldP;_vSizeCounts={};_vColorCounts={};
-  _vGrid=_vSaved[id]?JSON.parse(JSON.stringify(_vSaved[id])):{};
+  _vGrid=_vSaved[id]?JSON.parse(JSON.stringify(_vSaved[id])):{};_vBase=JSON.parse(JSON.stringify(_vGrid));
   _vHasSize=((size||'').split(',').map(function(c){return c.trim();}).filter(function(c){return c;}).length>0);
   _vHasColor=((color||'').split(',').map(function(c){return c.trim();}).filter(function(c){return c;}).length>0);
   document.getElementById('vName').textContent=name;
@@ -451,7 +462,7 @@ function openVariant(id,name,desc,img,price,oldP,size,color,stock,fee,time){
   var o=document.getElementById('vOld'),d=document.getElementById('vDisc');
   if(oldP&&oldP>price){o.textContent=money2(oldP);d.textContent='-'+Math.round((oldP-price)/oldP*100)+'%';}else{o.textContent='';d.textContent='';}
   _vStockNum=(stock!==''&&stock!==null&&!isNaN(stock))?parseInt(stock,10):-1;
-  document.getElementById('vStock').textContent=(_vStockNum>=0)?'Units Left: '+_vStockNum:'';
+  document.getElementById('vStock').textContent=(_vStockNum>=0)?'Units Left: '+_vStockNum:'';document.getElementById('vShip').textContent='Shipment: '+(Number(fee)>0?money2(fee):'Free')+(time?' ? '+time:'');
   var _vOut=document.getElementById('vOut');
   if(_vStockNum===0){_vOut.style.display='block';}else{_vOut.style.display='none';}
   document.getElementById('vPickErr').style.display='none';_vRefreshViewBtn();
@@ -467,6 +478,7 @@ function _vPostOne(sz,cl,qty,goCart){
   var fd=new FormData();fd.append('quantity',String(qty));fd.append('size',sz||'');fd.append('color',cl||'');fd.append('shipment_fee',_vFee);fd.append('shipping_time',_vTime);
   return fetch('/add-to-cart/'+_vId,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();});
 }
+function _vUpdateWishBtn(){var t=_vTotal();var item=document.getElementById('wish-'+_vId);if(!item)return;var q=item.querySelector('.simple-qty span');if(q){q.textContent=t;return;}var b=item.querySelector('.add-cart-btn');if(b&&t>0)b.outerHTML='<span class="simple-qty"><button type="button" class="s-minus on" onclick="openWishVariant('+_vId+',this)">-</button><span>'+t+'</span><button type="button" onclick="openWishVariant('+_vId+',this)">+</button></span>';}
 function confirmVariant(goCart){
   if(_vStockNum===0){alert('This product is out of stock.');return;}
   var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
@@ -478,10 +490,13 @@ function confirmVariant(goCart){
   }
   _vSaved[_vId]=JSON.parse(JSON.stringify(_vGrid));
   try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}
-  var jobs=[];keys.forEach(function(k){var p=k.split('||');jobs.push([p[1]||'',p[0]||'',_vGrid[k]]);});
+  var all={};Object.keys(_vGrid).forEach(function(k){all[k]=1;});Object.keys(_vBase).forEach(function(k){all[k]=1;});
   var p=Promise.resolve();
-  jobs.forEach(function(j){p=p.then(function(){return _vPostOne(j[0],j[1],j[2],false);});});
-  p.then(function(){_vSaved[_vId]=JSON.parse(JSON.stringify(_vGrid));try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}closeVariant();if(goCart){window.location.href='/cart';}else{location.reload();}}).catch(function(){alert('Could not add, try again');});
+  Object.keys(all).forEach(function(k){var d=(_vGrid[k]||0)-(_vBase[k]||0);var pp=k.split('||');
+    if(d>0){p=p.then(function(){return _vPostOne(pp[1]||'',pp[0]||'',d,false);});}
+    for(var i=0;i<-d;i++){(function(sz,cl){p=p.then(function(){var fd=new FormData();fd.append('size',sz);fd.append('color',cl);return fetch('/decrease-cart/'+_vId,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd});});})(pp[1]||'',pp[0]||'');}
+  });
+  p.then(function(){_vSaved[_vId]=JSON.parse(JSON.stringify(_vGrid));try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}closeVariant();if(goCart){window.location.href='/cart';}else{_vBase=JSON.parse(JSON.stringify(_vGrid));_vUpdateWishBtn();}}).catch(function(){alert('Could not add, try again');});
 }
 </script>
 <script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>

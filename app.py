@@ -304,6 +304,8 @@ def _dkm_float(resp):
 #dkmAuth button{width:38px;height:38px;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #dkmAuth svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 body.dark-mode #dkmMenu{background:#1c1c1c}body.dark-mode .dkm-mi{color:#fff}body.dark-mode #dkmDots{background:#2a2a2a;color:#fff}
+.dkm-back{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#f68b1e!important;color:#fff!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-decoration:none!important;box-shadow:0 3px 8px rgba(246,139,30,.35);margin-right:8px}
+body.dark-mode .dkm-back{background:#f68b1e!important;color:#fff!important}
 </style>'''
                 _js='''<script>
 var dkmPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();dkmPrompt=e;});
@@ -313,6 +315,7 @@ function dkmInstall(e){e.stopPropagation();if(dkmPrompt)dkmPrompt.prompt();else 
 function dkmShare(e){e.stopPropagation();var d={title:"Dan Kabo Mart",text:"Shop on Dan Kabo Mart",url:location.origin+"/"};if(navigator.share)navigator.share(d);else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(function(){alert("Shop link copied");});}
 if(localStorage.getItem("dkm_dark")==="1")document.body.classList.add("dark-mode");dkmSync();
 var _dots=document.getElementById("dkmDots"),_menu=document.getElementById("dkmMenu");
+document.querySelectorAll('a[href="javascript:history.back()"],header .back,header .ord-back,header .set-back').forEach(function(x){x.classList.add("dkm-back");if(x.textContent.trim().length<=2)x.textContent="\u2190";});
 var _search=document.querySelector("header .search")||document.querySelector(".search");
 if(_dots&&_search){_search.style.marginRight="52px";var _r=_search.getBoundingClientRect();_dots.style.top=(_r.top+_r.height/2-20)+"px";}
 if(_dots)_dots.onclick=function(e){e.stopPropagation();_menu.style.display=_menu.style.display==="block"?"none":"block";dkmSync();};

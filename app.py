@@ -287,6 +287,60 @@ def _dkm_float(resp):
 
 
 
+
+            html=resp.get_data(as_text=True)
+            if "</body>" in html and "dkm-newmenu" not in html and not request.path.startswith("/admin") and not request.path.startswith("/receipt"):
+                _auth=request.path.startswith(("/login","/register","/forgot-password","/reset-password"))
+                try:
+                    _u=current_user(); _nc=Notification.query.filter_by(user_id=_u.id,is_read=False).count() if _u else 0; _adm=is_admin()
+                except Exception:
+                    _nc=0; _adm=False
+                _badge='<span style="background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;margin-left:auto">'+str(_nc)+'</span>' if _nc else ''
+                _admin='<a class="dkm-mi" href="/admin"><span class="dkm-ic" style="background:#263238"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M2 20h20"/></svg></span>Admin Dashboard</a>' if _adm else ''
+                _css='''<style id="dkm-newmenu">
+#dkmDots{position:fixed;top:10px;right:10px;z-index:990;width:40px;height:40px;border:0;border-radius:50%;background:#f1f1f2;color:#222;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#dkmMenu{display:none;position:fixed;top:56px;right:10px;z-index:991;width:250px;background:#fff;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.22);padding:8px;font-family:Arial}
+.dkm-mi{display:flex;align-items:center;gap:11px;padding:10px;color:#222;text-decoration:none;font-size:13px;font-weight:700;border-radius:12px;background:none;border:0;width:100%;text-align:left;cursor:pointer;font-family:Arial}
+.dkm-ic{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.dkm-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dkm-sw{margin-left:auto;width:46px;height:26px;border-radius:99px;background:#ddd;position:relative;flex:0 0 46px;cursor:pointer}
+.dkm-sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%}
+.dkm-sw.on{background:#0a8a3a}.dkm-sw.on:after{left:23px}
+#dkmAuth{position:fixed;top:10px;right:10px;z-index:990;display:flex;gap:8px;align-items:center}
+#dkmAuth button{width:38px;height:38px;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#dkmAuth svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body.dark-mode #dkmMenu{background:#1c1c1c}body.dark-mode .dkm-mi{color:#fff}body.dark-mode #dkmDots{background:#2a2a2a;color:#fff}
+</style>'''
+                _js='''<script>
+var dkmPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();dkmPrompt=e;});
+function dkmSync(){document.querySelectorAll(".dkm-sw").forEach(function(x){x.classList.toggle("on",document.body.classList.contains("dark-mode"));});}
+function dkmDark(e){e.preventDefault();e.stopPropagation();var on=document.body.classList.toggle("dark-mode");localStorage.setItem("dkm_dark",on?"1":"0");dkmSync();}
+function dkmInstall(e){e.stopPropagation();if(dkmPrompt)dkmPrompt.prompt();else alert("Use browser menu: Add to Home Screen / Install App");}
+function dkmShare(e){e.stopPropagation();var d={title:"Dan Kabo Mart",text:"Shop on Dan Kabo Mart",url:location.origin+"/"};if(navigator.share)navigator.share(d);else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(function(){alert("Shop link copied");});}
+if(localStorage.getItem("dkm_dark")==="1")document.body.classList.add("dark-mode");dkmSync();
+var _dots=document.getElementById("dkmDots"),_menu=document.getElementById("dkmMenu");
+if(_dots)_dots.onclick=function(e){e.stopPropagation();_menu.style.display=_menu.style.display==="block"?"none":"block";dkmSync();};
+if(_menu)_menu.onclick=function(e){e.stopPropagation();};
+document.addEventListener("click",function(){if(_menu)_menu.style.display="none";});
+</script></body>'''
+                if _auth:
+                    _html=_css+'''<div id="dkmAuth">
+<button title="Help WhatsApp" style="background:#25D366" onclick="window.open('https://wa.me/2349072488838','_blank')"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4L3 21l5.2-1.3A9 9 0 0 1 21 12z"/></svg></button>
+<button title="Share Shop" style="background:#00838f" onclick="dkmShare(event)"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></svg></button>
+<button title="Install App" style="background:#0a8a3a" onclick="dkmInstall(event)"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg></button>
+<span class="dkm-sw" onclick="dkmDark(event)"></span></div>'''+_js
+                else:
+                    _html=_css+'''<button id="dkmDots" type="button">&#8942;</button><div id="dkmMenu">
+<a class="dkm-mi" href="/notifications"><span class="dkm-ic" style="background:#f68b1e"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span>Notifications__BADGE__</a>
+<a class="dkm-mi" href="/settings"><span class="dkm-ic" style="background:#546e7a"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</a>
+<button type="button" class="dkm-mi" onclick="dkmDark(event)"><span class="dkm-ic" style="background:#263238"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></span>Dark Mode<span class="dkm-sw"></span></button>
+<button type="button" class="dkm-mi" onclick="dkmInstall(event)"><span class="dkm-ic" style="background:#0a8a3a"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg></span>Install App</button>
+<button type="button" class="dkm-mi" onclick="dkmShare(event)"><span class="dkm-ic" style="background:#00838f"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></svg></span>Share Shop</button>
+<a class="dkm-mi" href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank"><span class="dkm-ic" style="background:#25D366"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4L3 21l5.2-1.3A9 9 0 0 1 21 12z"/></svg></span>Help WhatsApp</a>
+<a class="dkm-mi" href="/recently-viewed"><span class="dkm-ic" style="background:#7b1fa2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Recently Viewed</a>
+__ADMIN__</div>'''+_js
+                    _html=_html.replace("__BADGE__",_badge).replace("__ADMIN__",_admin)
+                resp.set_data(html.replace("</body>",_html,1))
     except Exception:
         pass
     return resp

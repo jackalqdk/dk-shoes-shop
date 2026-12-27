@@ -319,6 +319,8 @@ function dkmInstall(e){e.stopPropagation();if(dkmPrompt)dkmPrompt.prompt();else 
 function dkmShare(e){e.stopPropagation();var d={title:"Dan Kabo Mart",text:"Shop on Dan Kabo Mart",url:location.origin+"/"};if(navigator.share)navigator.share(d);else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(function(){alert("Shop link copied");});}
 if(localStorage.getItem("dkm_dark")==="1")document.body.classList.add("dark-mode");dkmSync();
 var _dots=document.getElementById("dkmDots"),_menu=document.getElementById("dkmMenu");
+var _search=document.querySelector("header .search")||document.querySelector(".search");
+if(_dots&&_search){_search.style.marginRight="52px";var _r=_search.getBoundingClientRect();_dots.style.top=(_r.top+_r.height/2-20)+"px";}
 if(_dots)_dots.onclick=function(e){e.stopPropagation();_menu.style.display=_menu.style.display==="block"?"none":"block";dkmSync();};
 if(_menu)_menu.onclick=function(e){e.stopPropagation();};
 document.addEventListener("click",function(){if(_menu)_menu.style.display="none";});

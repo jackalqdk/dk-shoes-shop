@@ -540,6 +540,8 @@ window.addEventListener('scroll',function(){var b=document.getElementById('upBtn
 function copyFullAddress(e){if(e)e.stopPropagation();var el=document.getElementById('ownerFullAddr');if(!el)return;var txt=el.innerText||el.textContent||'';var btn=document.getElementById('copyAddrBtn');function done(){if(btn){btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy Address';btn.classList.remove('copied');},1500);}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt.trim()).then(done).catch(function(){alert(txt.trim());});}else{alert(txt.trim());}}
 var _vGrid={},_vSaved={},_vSizeList=[],_vColorList=[],_vHasSize=false,_vHasColor=false,_vSimpleQty=1;
 try{_vSaved=JSON.parse(localStorage.getItem('dkm_variant')||'{}')||{};}catch(e){_vSaved={};}
+_vSaved[PID]={};{% for v in session.get('cart_address',{}).get('_variants',[]) %}{% if v.id==product.id %}_vSaved[PID][{{ (v.color or '')|tojson }}+'||'+{{ (v.size or '')|tojson }}]={{ v.qty|int }};{% endif %}{% endfor %}
+var _vBase={};
 function _vGridKey(cl,sz){return (cl||'')+'||'+(sz||'');}
 function _vTotal(){var t=0;Object.keys(_vGrid).forEach(function(k){t+=_vGrid[k];});return t;}
 function _vSetGrid(cl,sz,n){_vGrid[_vGridKey(cl,sz)]=n;_vSaved[PID]=JSON.parse(JSON.stringify(_vGrid));try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}hideErrs();_vRefresh();}
@@ -595,7 +597,9 @@ function initVariant(){
   _vColorList=colorStr.split(',').map(function(c){return c.trim();}).filter(function(c){return c;});
   _vHasSize=_vSizeList.length>0;_vHasColor=_vColorList.length>0;
   _vGrid=_vSaved[PID]?JSON.parse(JSON.stringify(_vSaved[PID])):{};
-  if(!_vHasSize&&!_vHasColor){_vGrid={};_vGrid[_vGridKey('','')]=1;}
+  {% set _cq=session.get('cart',{}).get(product.id|string,0) %}{% set _cart_qty=(_cq.quantity if _cq is mapping else _cq)|int if _cq else 0 %}
+  if(!_vHasSize&&!_vHasColor){_vGrid={};_vGrid[_vGridKey('','')]={{ _cart_qty if _cart_qty>0 else 1 }};_vSimpleQty={{ _cart_qty if _cart_qty>0 else 1 }};var _sq=document.getElementById('vSimpleQty');if(_sq)_sq.textContent=_vSimpleQty;}
+  _vBase=JSON.parse(JSON.stringify(_vGrid));
   _vBuildTable();_vRefresh();
 }
 if(document.getElementById('vTableWrap'))initVariant();
@@ -751,23 +755,27 @@ function addSelected(){ buyNowWhatsApp(); }
 })();
 </script>
 <script id="dkm-buynow-fix">
-function _vValidate(){
+function _vValidate(allowZero){
  if(STOCK_NUM===0){alert('This product is out of stock.');return null;}
  var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
- if(!keys.length){var e=document.getElementById('vPickErr');if(e){e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'center'});}return null;}
+ if(!keys.length&&!(allowZero&&Object.keys(_vBase).some(function(k){return _vBase[k]>0;}))){var e=document.getElementById('vPickErr');if(e){e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'center'});}return null;}
  return keys;
 }
 function addSelected(){
- var keys=_vValidate(); if(!keys)return;
+ var keys=_vValidate(true); if(!keys)return;
  var btn=document.getElementById('addCartBtn'); if(btn)btn.textContent='Adding...';
- var jobs=keys.map(function(k){var q=k.split('||');return [q[1]||'',q[0]||'',_vGrid[k]];});
+ var all={};Object.keys(_vGrid).forEach(function(k){all[k]=1;});Object.keys(_vBase).forEach(function(k){all[k]=1;});
  var pr=Promise.resolve();
- jobs.forEach(function(j){pr=pr.then(function(){return _vPostOne(j[0],j[1],j[2]);});});
+ Object.keys(all).forEach(function(k){var d=(_vGrid[k]||0)-(_vBase[k]||0);var q=k.split('||');
+   if(d>0){pr=pr.then(function(){return _vPostOne(q[1]||'',q[0]||'',d);});}
+   for(var i=0;i<-d;i++){(function(sz,cl){pr=pr.then(function(){var fd=new FormData();fd.append('size',sz);fd.append('color',cl);return fetch('/decrease-cart/'+PID,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd});});})(q[1]||'',q[0]||'');}
+ });
  pr.then(function(){
+   _vBase=JSON.parse(JSON.stringify(_vGrid));
    _vSaved[PID]=JSON.parse(JSON.stringify(_vGrid));
    try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}
    _vBuildTable();_vRefresh();updateDelivery();
-   if(btn)btn.textContent='Added to Cart';
+   if(btn)btn.textContent=_vTotal()>0?'Added to Cart':'Add to Cart';
  }).catch(function(){alert('Could not add, try again');_vRefresh();});
 }
 function buyNowWhatsApp(){

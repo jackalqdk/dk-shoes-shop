@@ -1,5 +1,5 @@
 import json
-﻿import os
+import os
 import re
 import uuid
 import requests

@@ -246,7 +246,7 @@ body.dark-mode .addr-box{background:#14251a}
 <label>Email Address</label>
 <input type="email" name="email" value="{{ user.email }}" class="input" required>
 <label>Phone Number</label>
-<input type="tel" name="phone" value="{{ user.phone if user.phone else '' }}" placeholder="e.g 09072488838" class="input">
+<input type="tel" name="phone" value="{{ user.phone if user.phone else '' }}" placeholder="e.g 08012345678" class="input">
 <div id="morePhones"></div>
 <button type="button" class="btn-outline" onclick="addPhone()">+ Add Another Number</button>
 <h3 style="font-size:14px;margin:16px 0 4px" class="blue"><span class="icn ic-purple"[STRIPPED 14 bytes]"0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke-width="2"/></svg></span>Change Password</h3>
@@ -278,9 +278,9 @@ body.dark-mode .addr-box{background:#14251a}
 
 <div id="ownerBox" class="hidden">
 <label>Full Name</label>
-<input type="text" id="fullNameInput" name="full_name" value="{{ user.name }}" class="input">
+<input type="text" id="fullNameInput" name="full_name" placeholder="Enter full name" class="input">
 <label>Phone Number</label>
-<input type="tel" id="addrPhoneInput" name="addr_phone" value="{{ user.phone if user.phone else '' }}" class="input">
+<input type="tel" id="addrPhoneInput" name="addr_phone" placeholder="e.g 08012345678" class="input">
 <div id="moreAddrPhones"></div>
 <button type="button" class="btn-outline" onclick="addAddrPhone()">+ Add Another Number</button>
 <label>State / City</label>

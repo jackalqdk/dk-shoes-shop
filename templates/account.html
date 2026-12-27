@@ -199,19 +199,8 @@ body.dark-mode .two>*{background:#1c1c1c!important;color:#fff!important;border-c
 <a href="javascript:history.back()">&#8592;</a>
 <form class="search" action="{{ url_for('shop') }}" method="GET" style="flex:1;margin:0"><input type="text" name="q" placeholder="Search products..."><button type="submit">Search</button></form>
 <div class="header-icons">
-<button class="dots-btn" style="background:none;border:0;font-size:26px;font-weight:900;color:#333;cursor:pointer;padding:2px 8px;line-height:1" onclick="toggleMenu(event)">&#8942;</button>
-<div class="menu-box" id="menuBox">
-<a href="/notifications">&#128276; Notifications{% if notif_count|default(0) %} <span style="background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px">{{ notif_count }}</span>{% endif %}</a>
-<a href="/track">&#128230; Track Order</a>
-<a href="/orders">&#128230; My Orders</a>
-<a href="/wishlist">&#10084; Wishlist</a>
-<a href="/account">&#128100; My Account</a>
-<a href="/settings">&#9881; Settings</a>
-<a href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank">&#128172; Help WhatsApp</a>
-<a href="/about">&#8505; About</a>
-<a href="/terms">&#128196; Terms</a>
-<a href="/privacy">&#128737; Privacy</a>
-</div></div>
+
+</div>
 </div></header>
 
 <div class="container">

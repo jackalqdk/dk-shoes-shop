@@ -276,7 +276,7 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 {% if product.extra_images %}{% for im in product.extra_images %}{% set _u = im.image_url if im.image_url is defined and im.image_url else (im.image if im.image is defined and im.image else im) %}{% if _u and _u not in _all %}{% set _ = _all.append(_u) %}{% endif %}{% endfor %}{% endif %}
 {% if product.images %}{% for im in product.images %}{% set _u = im.image_url if im.image_url is defined and im.image_url else (im.image if im.image is defined and im.image else im) %}{% if _u and _u not in _all %}{% set _ = _all.append(_u) %}{% endif %}{% endfor %}{% endif %}
 <header class="header">
-<a href="javascript:history.back()" class="back">←</a>
+<a href="javascript:history.back()" class="back" style="width:40px;height:40px;min-width:40px;border-radius:50%;background:#f68b1e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-decoration:none;flex:0 0 40px;box-shadow:0 3px 8px rgba(246,139,30,.35);margin-right:8px">←</a>
 <form action="/shop" method="GET" class="search" style="flex:1">
 <input type="text" name="q" placeholder="Search products...">
 <button type="submit" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>

@@ -28,7 +28,6 @@ class Product(db.Model):
     crop_data = db.Column(db.Text)
     filter_data = db.Column(db.Text)
     text_data = db.Column(db.Text)
-    cart_data = db.Column(db.Text, default='')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class User(db.Model):
@@ -40,6 +39,7 @@ class User(db.Model):
     phone = db.Column(db.String(50))
     address = db.Column(db.String(300))
     profile_pic = db.Column(db.String(300), default='')
+    cart_data = db.Column(db.Text, default='')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class Order(db.Model):

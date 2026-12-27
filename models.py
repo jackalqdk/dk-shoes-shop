@@ -28,6 +28,7 @@ class Product(db.Model):
     crop_data = db.Column(db.Text)
     filter_data = db.Column(db.Text)
     text_data = db.Column(db.Text)
+    cart_data = db.Column(db.Text, default='')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class User(db.Model):

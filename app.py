@@ -1,3 +1,4 @@
+import json
 ﻿import os
 import re
 import uuid
@@ -1305,6 +1306,7 @@ def register():
             db.session.commit()
             session.permanent = True
             session["user_id"] = user.id
+            load_account_cart(user)
             flash("Your account was created successfully.")
             return redirect('/privacy?popup=1')
         except Exception:
@@ -1325,6 +1327,7 @@ def login():
             session.clear()
             session.permanent = True
             session["user_id"] = user.id
+            load_account_cart(user)
             session["delivery_addr_type"] = saved_addr_type
             session["delivery_address_choice"] = saved_addr_choice
             session["recently_viewed"] = saved_recent
@@ -1442,7 +1445,28 @@ def profile():
     return render_template("profile.html", user=user)
 
 @app.route("/logout")
+def load_account_cart(user):
+    try:
+        d=json.loads(user.cart_data or "{}")
+    except Exception:
+        d={}
+    for k in ["cart","cart_sizes","cart_colors","cart_shipment","cart_address"]:
+        session[k]=d.get(k,{}) or {}
+def save_account_cart():
+    uid=session.get("user_id")
+    if not uid: return
+    u=User.query.get(uid)
+    if not u: return
+    u.cart_data=json.dumps({k:session.get(k,{}) or {} for k in ["cart","cart_sizes","cart_colors","cart_shipment","cart_address"]})
+    db.session.commit()
+@app.after_request
+def _save_cart_after(resp):
+    try: save_account_cart()
+    except Exception: db.session.rollback()
+    return resp
+
 def logout():
+    save_account_cart()
     saved_addr_type = session.get("delivery_addr_type", "pickup")
     saved_addr_choice = session.get("delivery_address_choice", "")
     saved_recent = session.get("recently_viewed", []) or []
@@ -1924,6 +1948,7 @@ def google_callback():
         session.clear()
         session.permanent = True
         session["user_id"] = user.id
+        load_account_cart(user)
         session["delivery_addr_type"] = saved_addr_type
         session["delivery_address_choice"] = saved_addr_choice
         session["recently_viewed"] = saved_recent

@@ -324,11 +324,12 @@ if(_menu)_menu.onclick=function(e){e.stopPropagation();};
 document.addEventListener("click",function(){if(_menu)_menu.style.display="none";});
 </script></body>'''
                 if _auth:
-                    _html=_css+'''<div id="dkmAuth">
-<button title="Help WhatsApp" style="background:#25D366" onclick="window.open('https://wa.me/2349072488838','_blank')"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4L3 21l5.2-1.3A9 9 0 0 1 21 12z"/></svg></button>
-<button title="Share Shop" style="background:#00838f" onclick="dkmShare(event)"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></svg></button>
-<button title="Install App" style="background:#0a8a3a" onclick="dkmInstall(event)"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg></button>
-<span class="dkm-sw" onclick="dkmDark(event)"></span></div>'''+_js
+                    _html=_css+'''<button id="dkmDots" type="button">&#8942;</button><div id="dkmMenu">
+<a class="dkm-mi" href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank"><span class="dkm-ic" style="background:#25D366"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4L3 21l5.2-1.3A9 9 0 0 1 21 12z"/></svg></span>Help WhatsApp</a>
+<button type="button" class="dkm-mi" onclick="dkmShare(event)"><span class="dkm-ic" style="background:#00838f"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></svg></span>Share Shop</button>
+<button type="button" class="dkm-mi" onclick="dkmInstall(event)"><span class="dkm-ic" style="background:#0a8a3a"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg></span>Install App</button>
+<button type="button" class="dkm-mi" onclick="dkmDark(event)"><span class="dkm-ic" style="background:#263238"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></span>Dark Mode<span class="dkm-sw"></span></button>
+</div>'''+_js
                 else:
                     _html=_css+'''<button id="dkmDots" type="button">&#8942;</button><div id="dkmMenu">
 <a class="dkm-mi" href="/notifications"><span class="dkm-ic" style="background:#f68b1e"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span>Notifications__BADGE__</a>

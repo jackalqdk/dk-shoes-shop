@@ -336,22 +336,20 @@ e.preventDefault();e.stopPropagation();
 var card=btn.closest(".order-card");if(!card)return;
 var det=card.querySelector(".order-details");var oldDisplay=det?det.style.display:"";
 if(det)det.style.display="block";
+var _hide=[];card.querySelectorAll("button,a").forEach(function(x){if(/Rate|Reviewed|Copy|Buy Again|Ask About|View Details/i.test(x.textContent)){_hide.push(x);x.style.visibility="hidden";}});
 btn.style.visibility="hidden";
-var text="DAN KABO MART\n"+card.innerText.replace(/Tap to view details./,"").trim();
 try{
 var canvas=await html2canvas(card,{useCORS:true,allowTaint:false,backgroundColor:"#ffffff",scale:2});
 var blob=await new Promise(function(r){canvas.toBlob(r,"image/png");});
 var file=new File([blob],"dan-kabo-order.png",{type:"image/png"});
 if(navigator.canShare&&navigator.canShare({files:[file]})){
-await navigator.share({title:"Dan Kabo Mart Order",text:text,files:[file]});
+await navigator.share({files:[file]});
 }else{
 var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dan-kabo-order.png";a.click();
-window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+alert("Order image saved. Send it to WhatsApp from Downloads.");
 }
-}catch(err){
-if(navigator.share){await navigator.share({title:"Dan Kabo Mart Order",text:text});}
-else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}
-}
+}catch(err){alert("Could not make order image. Try again.");}
+_hide.forEach(function(x){x.style.visibility="visible";});
 btn.style.visibility="visible";
 if(det)det.style.display=oldDisplay;
 }

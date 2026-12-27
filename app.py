@@ -926,7 +926,7 @@ def cart():
         if _u:
             _w = Wishlist.query.filter_by(user_id=_u.id).order_by(Wishlist.id.desc()).limit(10).all()
             wishlist_items = [db.session.get(Product, w.product_id) for w in _w]
-            wishlist_items = [p for p in wishlist_items if p]
+            wishlist_items = [p for p in wishlist_items if p and p.id not in _cart_ids_set]
     except Exception:
         wishlist_items = []
     # Recently Viewed - saved in product_detail

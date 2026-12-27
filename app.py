@@ -294,7 +294,7 @@ def _dkm_float(resp):
                 except Exception:
                     _nc=0; _admin=False
                 _badge=f'<span style="background:#e61601;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;margin-left:auto">{_nc}</span>' if _nc else ''
-                _adminlink=[STRIPPED 216 bytes] if _admin else ''
+                _adminlink="<a class=\"dkm-mi\" href=\"/admin\">Admin Dashboard</a>" if _admin else ""
                 menu = """
 <style id="dkm-menu-style">
 .dkm-mi{display:flex;align-items:center;gap:11px;padding:10px;color:#222;text-decoration:none;font-size:13px;font-weight:700;border-radius:12px;background:none;border:0;width:100%;text-align:left;cursor:pointer;font-family:Arial}

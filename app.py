@@ -306,7 +306,7 @@ def _dkm_float(resp):
 .dkm-sw.on{background:linear-gradient(90deg,#35c759,#0a8a3a)} .dkm-sw.on:after{left:23px}
 #dkmMenu{display:none;position:fixed;right:10px;top:58px;z-index:980;background:#fff;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.22);width:248px;padding:8px;font-family:Arial}
 body.dark-mode #dkmMenu{background:#1c1c1c} body.dark-mode .dkm-mi{color:#fff}
-#dkmDots{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:#f1f1f2;font-size:22px;font-weight:900;cursor:pointer;z-index:5;color:#222}
+#dkmDots{position:fixed;right:10px;top:12px;z-index:990;box-shadow:0 2px 8px rgba(0,0,0,.15);width:38px;height:38px;border:0;border-radius:50%;background:#f1f1f2;font-size:22px;font-weight:900;cursor:pointer;z-index:5;color:#222}
 body.dark-mode #dkmDots{background:#2a2a2a;color:#fff}
 .dkm-authrow{display:flex;gap:8px;align-items:center}
 .dkm-authrow button{width:38px;height:38px;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff}
@@ -357,6 +357,9 @@ dkmSyncSw();
 </script>
 </body>"""
                 menu=menu.replace("__BADGE__",_badge).replace("__ADMIN__",_adminlink)
+                html=re.sub(r'<button class="dots-btn".*?</button>',"",html,flags=re.S)
+                html=re.sub(r'<div class="menu-box".*?</div>',"",html,flags=re.S)
+                html=re.sub(r'<div class="set-menu".*?</div>',"",html,flags=re.S)
                 html=html.replace("</body>",menu,1); resp.set_data(html)
     except Exception:
         pass

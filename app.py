@@ -306,6 +306,19 @@ def _dkm_float(resp):
 body.dark-mode #dkmMenu{background:#1c1c1c}body.dark-mode .dkm-mi{color:#fff}body.dark-mode #dkmDots{background:#2a2a2a;color:#fff}
 .dkm-back{width:40px;height:40px;flex:0 0 40px;background:transparent!important;color:#f68b1e!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-decoration:none!important;box-shadow:0 3px 8px rgba(246,139,30,.35);margin-right:8px}
 body.dark-mode .dkm-back{background:transparent!important;color:#f68b1e!important}
+/*dkm-search2*/
+body .search{display:flex!important;align-items:center!important;gap:8px!important;flex:1!important;background:#fff!important;border:1.5px solid #f68b1e!important;border-radius:999px!important;padding:4px 4px 4px 14px!important;margin:0!important;box-shadow:none!important;min-height:44px;box-sizing:border-box}
+body .search::before{content:'';width:18px;height:18px;flex:0 0 18px;background:url("data:image/svg+xml,[STRIPPED]http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+body .search>svg,body .search>span{display:none!important}
+body .search input{flex:1!important;min-width:0!important;border:0!important;outline:0!important;background:transparent!important;color:#222!important;font-size:14px!important;padding:0!important;margin:0!important;box-shadow:none!important}
+body .search input::placeholder{color:#888!important}
+body .search button{width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important;border:0!important;border-radius:50%!important;background:#f68b1e url("data:image/svg+xml,[STRIPPED]' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/17px no-repeat!important;color:transparent!important;font-size:0!important;padding:0!important;margin:0!important;cursor:pointer;box-shadow:none!important}
+body .search button svg{display:none!important}
+body .search:not(:has(button))::after{content:'';width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#f68b1e url("data:image/svg+xml,[STRIPPED]' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/17px no-repeat}
+body.dark-mode .search{background:#1c1c1e!important;border-color:#f68b1e!important}
+body.dark-mode .search input{color:#fff!important}
+#dkmDots{background:transparent!important;border:0!important;box-shadow:none!important;color:#f68b1e!important;font-size:28px!important;font-weight:900!important;line-height:1!important;width:36px!important;height:44px!important;min-width:36px!important;padding:0!important;margin-left:4px!important;cursor:pointer}
+body.dark-mode #dkmDots{background:transparent!important;color:#f68b1e!important;box-shadow:none!important}
 </style>'''
                 _js='''<script>
 var dkmPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();dkmPrompt=e;});
@@ -316,6 +329,7 @@ function dkmShare(e){e.stopPropagation();var d={title:"Dan Kabo Mart",text:"Shop
 if(localStorage.getItem("dkm_dark")==="1")document.body.classList.add("dark-mode");dkmSync();
 var _dots=document.getElementById("dkmDots"),_menu=document.getElementById("dkmMenu");
 document.querySelectorAll('a[href="javascript:history.back()"],header .back,header .ord-back,header .set-back,header .header-top>a:first-child').forEach(function(x){x.classList.add("dkm-back");x.style.setProperty("width","40px","important");x.style.setProperty("height","40px","important");x.style.setProperty("min-width","40px","important");x.style.setProperty("border-radius","50%","important");x.style.setProperty("background","transparent","important");x.style.setProperty("color","#f68b1e","important");x.style.setProperty("box-shadow","none","important");x.style.setProperty("display","inline-flex","important");x.style.setProperty("align-items","center","important");x.style.setProperty("justify-content","center","important");x.style.setProperty("font-size","20px","important");x.style.setProperty("font-weight","900","important");x.style.setProperty("text-decoration","none","important");x.style.setProperty("flex","0 0 40px","important");if(x.textContent.trim().length<=2)x.textContent="\u2190";});
+document.querySelectorAll('form.search input[name="q"]').forEach(function(x){x.placeholder="Search on Dan Kabo Mart";});var _dotsBtn=document.getElementById("dkmDots");if(_dotsBtn){_dotsBtn.textContent="\u22ee";_dotsBtn.style.setProperty("background","transparent","important");_dotsBtn.style.setProperty("color","#f68b1e","important");_dotsBtn.style.setProperty("box-shadow","none","important");_dotsBtn.style.setProperty("border","0","important");}
 var _search=document.querySelector("header .search")||document.querySelector(".search");
 if(_dots&&_search){_search.style.marginRight="52px";var _r=_search.getBoundingClientRect();_dots.style.top=(_r.top+_r.height/2-20)+"px";}
 if(_dots)_dots.onclick=function(e){e.stopPropagation();_menu.style.display=_menu.style.display==="block"?"none":"block";dkmSync();};

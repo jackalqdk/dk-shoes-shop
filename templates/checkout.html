@@ -83,7 +83,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 {% set _addr_text = (owner_address if owner_address is defined and owner_address else '') %}
 {% set _is_owner = (delivery_addr_type == 'owner') if delivery_addr_type is defined and delivery_addr_type else (_addr_text and 'Zoo Road' not in _addr_text and 'Amana Plaza' not in _addr_text) %}
 <header class="header"><a href="/cart" class="back" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px">←</a>
-<form action="/shop" method="GET" class="search"><input name="q" placeholder="Search products..."><button type="submit" style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px">Search</button></form>
+
 </header>
 <div class="container">
 {% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div style="background:#fff3e6;color:#b35c00;border:1px solid #f68b1e;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;font-weight:700">{{ msg }}</div>{% endfor %}{% endwith %}

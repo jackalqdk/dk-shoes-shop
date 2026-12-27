@@ -460,7 +460,7 @@ function confirmVariant(goCart){
   var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
   var err=document.getElementById('vPickErr');
   if(!keys.length&&!Object.keys(_vBase).some(function(k){return _vBase[k]>0;})){err.textContent='Tap + on at least one size / colour first!';err.style.display='block';return;}
-  if(_vHasSize&&_vHasColor){
+  if(keys.length&&_vHasSize&&_vHasColor){
     var hasS=false,hasC=false;keys.forEach(function(k){var p=k.split('||');if(p[1])hasS=true;if(p[0])hasC=true;});
     if(!hasS||!hasC){err.textContent='Please select BOTH Size AND Colour first!';err.style.display='block';return;}
   }

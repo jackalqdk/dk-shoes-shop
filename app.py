@@ -1367,7 +1367,8 @@ def register():
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
-        if not name or not email or not password:
+        phone = request.form.get("phone", "").strip()
+        if not name or not email or not password or not phone:
             flash("Please complete every field.")
             return redirect(url_for("register"))
         if len(password) < 8:
@@ -1377,7 +1378,16 @@ def register():
         if existing_user:
             flash("An account with this email already exists.")
             return redirect(url_for("register"))
-        user = User(name=name, email=email, password=generate_password_hash(password))
+        _d = "".join(c for c in phone if c.isdigit())
+        if len(_d) < 10:
+            flash("Enter a correct phone number.")
+            return redirect(url_for("register"))
+        for _u in User.query.filter(User.phone.isnot(None)).all():
+            _pd = "".join(c for c in (_u.phone or "") if c.isdigit())
+            if _pd and _pd[-10:] == _d[-10:]:
+                flash("An account with this phone number already exists.")
+                return redirect(url_for("register"))
+        user = User(name=name, email=email, phone=phone, password=generate_password_hash(password))
         try:
             db.session.add(user)
             db.session.commit()

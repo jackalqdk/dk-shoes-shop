@@ -118,7 +118,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <div class="input-wrap"><input type="tel" name="phone" id="phone" placeholder="e.g 08012345678" autocomplete="off" required></div>
 <p class="hint">Use a phone number we can reach you on for your order.</p>
 <label>🔒 Password</label>
-<div class="input-wrap password-wrap"><input type="password" id="password" name="password" placeholder="Create a password (min 6 chars)" autocomplete="new-password" minlength="6" required><button type="button" class="show-password" id="togglePassword">Show</button></div>
+<div class="input-wrap password-wrap"><input type="password" id="password" name="password" placeholder="Create a password (min 8 chars)" autocomplete="new-password" minlength="8" required><button type="button" class="show-password" id="togglePassword">Show</button></div>
 <div class="strength"><i id="strengthBar"></i></div>
 <p class="hint" id="strengthText">Password strength: -</p>
 <label>🔒 Confirm Password</label>
@@ -219,7 +219,7 @@ cp.addEventListener('input',checkPw);
 document.getElementById('regForm').addEventListener('submit',function(e){
   var phone=document.getElementById('phone');
   phone.value=phone.value.replace(/[\s-]/g,'');
-  if(pw.value.length<6){e.preventDefault();alert('Password must be at least 6 characters.');pw.focus();return;}
+  if(pw.value.length<8){e.preventDefault();alert('Password must be at least 8 characters.');pw.focus();return;}
   if(pw.value!==cp.value){e.preventDefault();alert('Passwords do not match. Please check again.');cp.focus();return;}
   var btn=document.getElementById('regBtn');
   btn.disabled=true;btn.textContent='⏳ Creating Account...';

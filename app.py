@@ -627,7 +627,7 @@ def wishlist_check(product_id):
     if not u: return {"in_wishlist":False}
     return {"in_wishlist": Wishlist.query.filter_by(user_id=u.id,product_id=product_id).first() is not None}
 
-@app.route("/add-to-wishlist/<int:product_id>", methods=["GET", "POST"])
+@app.route("/add-to-wishlist/<int:product_id>", methods=["POST"])
 def add_to_wishlist(product_id):
     user = current_user()
     if not user:
@@ -953,7 +953,7 @@ def cart():
         session["delivery_address_choice"] = _owner_addr2
     return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session["delivery_addr_type"], delivery_address_choice=session.get("delivery_address_choice", ""), wishlist_items=wishlist_items, recent_items=recent_items, matched_items=matched_items, owner_address=_owner_addr2)
 
-@app.route("/add-to-cart/<int:product_id>", methods=["POST", "GET"])
+@app.route("/add-to-cart/<int:product_id>", methods=["POST"])
 def add_to_cart(product_id):
     product = db.session.get(Product, product_id)
     # Shop Now - buy only this product
@@ -1099,7 +1099,7 @@ def add_to_cart(product_id):
     flash(f"{product.name} added to your cart.")
     return redirect(request.referrer or url_for("shop"))
 
-@app.route("/decrease-cart/<int:product_id>", methods=["POST", "GET"])
+@app.route("/decrease-cart/<int:product_id>", methods=["POST"])
 def decrease_cart(product_id):
     cart_items = session.get("cart", {}); key = str(product_id); qty = int(cart_items.get(key, 0))
     _size = request.form.get("size", ""); _color = request.form.get("color", "")

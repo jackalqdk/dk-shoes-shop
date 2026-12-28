@@ -1304,7 +1304,13 @@ def paystack_callback():
         data = r.json()
         _paid = data.get('data', {}) or {}
         _expected_kobo = int(float(session.get('cart_total') or 0) * 100)
-        if data.get('status') and _paid.get('status') == 'success' and (_expected_kobo == 0 or int(_paid.get('amount') or 0) >= _expected_kobo) and _paid.get('currency') == 'NGN':
+        _already = Order.query.filter(Order.payment_method.like('%' + reference + '%')).first()
+        if _already:
+            return redirect(url_for("orders", open=_already.id))
+        if reference != session.get('paystack_ref') or _expected_kobo <= 0:
+            flash('Payment session expired. Contact us with your payment reference.', 'danger')
+            return redirect(url_for("checkout"))
+        if data.get('status') and _paid.get('status') == 'success' and int(_paid.get('amount') or 0) >= _expected_kobo and _paid.get('currency') == 'NGN':
             name = session.get('delivery_name', 'Customer')
             phone = session.get('delivery_phone', '')
             address = session.get('delivery_address', '')
@@ -1318,7 +1324,7 @@ def paystack_callback():
                 customer_name=name,
                 phone=phone,
                 address=address,
-                payment_method='Paystack - Paid',
+                payment_method='Paystack - Paid ' + reference,
                 items=str({str(_pid): {"qty": sum(int(_x["quantity"]) for _x in products if _x["product"].id == _pid), "size": ",".join([str(_x.get("size", "")) for _x in products if _x["product"].id == _pid for _ in range(int(_x["quantity"])) if _x.get("size")]), "color": ",".join([str(_x.get("color", "")) for _x in products if _x["product"].id == _pid for _ in range(int(_x["quantity"])) if _x.get("color")]), "shipment_fee": max([float(_x.get("shipment_fee", 0) or 0) for _x in products if _x["product"].id == _pid] or [0])} for _pid in { _x["product"].id for _x in products }}),
                 total=grand_total
             )

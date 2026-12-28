@@ -525,8 +525,8 @@ function openEdit(i){
   document.getElementById('cropData').value='';document.getElementById('filterData').value='';document.getElementById('textData').value='';
   showCat('edit');
 }
-function confirmSave(){if(!validateEdit())return; if(confirm('Save changes for:\n\n'+document.getElementById('e_name').value+'\nTo: '+currentCode+'\n\nPress OK to Save.')){ document.getElementById('editForm').submit(); } }
-function confirmSaveNext(){if(!validateEdit())return; if(confirm('Save this one and open next product in same list?')){ document.getElementById('editForm').action=document.getElementById('editForm').action+'?next=1'; document.getElementById('editForm').submit(); } }
+function confirmSave(){if(window._dkmSaving)return;if(!validateEdit())return; if(confirm('Save changes for:\n\n'+document.getElementById('e_name').value+'\nTo: '+currentCode+'\n\nPress OK to Save.')){ window._dkmSaving=true;document.getElementById('editForm').submit(); } }
+function confirmSaveNext(){if(window._dkmSaving)return;if(!validateEdit())return; if(confirm('Save this one and open next product in same list?')){ document.getElementById('editForm').action=document.getElementById('editForm').action+'?next=1'; window._dkmSaving=true;document.getElementById('editForm').submit(); } }
 function previewMain(input){ if(input.files && input.files[0]){ document.getElementById('removeMainFlag').value='0'; document.getElementById('mainEditedFlag').value='0'; var r=new FileReader(); r.onload=function(e){ document.getElementById('mainPreview').src=e.target.result; openCropMain(); }; r.readAsDataURL(input.files[0]); } }
 function removeMain(){ document.getElementById('mainImageInput').value=''; document.getElementById('mainPreview').src=''; document.getElementById('removeMainFlag').value='1'; document.getElementById('mainEditedFlag').value='0'; document.getElementById('cropData').value=''; document.getElementById('filterData').value=''; document.getElementById('textData').value=''; }
 function changeExtra(btn){ btn.closest('.extraRow').querySelector('input[type="file"]').click(); }
@@ -550,7 +550,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}
 window.addEventListener('load',function(){try{var s=JSON.parse(sessionStorage.getItem('dkm_edit_health')||'null');if(!s||!s.panel)return;if(s.panel=='editlist'&&s.code){showEditList(s.code,s.label);}else if(s.panel!='edit'&&document.getElementById('panel-'+s.panel)){showCat(s.panel);}}catch(e){}});
 </script>
-<script>function duplicateProduct(){var a=document.getElementById('editForm').action;var id=a.split('/').pop().split('?')[0];if(!id||isNaN(id)){alert('Open a product first');return;}if(!confirm('Duplicate this product?'))return;fetch('/admin/duplicate/'+id,{method:'POST'}).then(function(r){return r.json()}).then(function(d){alert('Duplicated: '+d.name);location.reload();}).catch(function(){alert('Duplicate failed');});}</script>
+<script>function duplicateProduct(){if(window._dkmDup)return;var a=document.getElementById('editForm').action;var id=a.split('/').pop().split('?')[0];if(!id||isNaN(id)){alert('Open a product first');return;}if(!confirm('Duplicate this product?'))return;window._dkmDup=true;fetch('/admin/duplicate/'+id,{method:'POST'}).then(function(r){return r.json()}).then(function(d){alert('Duplicated: '+d.name);location.reload();}).catch(function(){alert('Duplicate failed');});}</script>
 <script>
 (function(){if(document.getElementById('copyLinkBtn'))return;
 var btns=[].slice.call(document.querySelectorAll('button,a'));

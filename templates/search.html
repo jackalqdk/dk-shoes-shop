@@ -53,8 +53,8 @@ function save(q){q=(q||'').trim();if(!q)return;var h=hist().filter(function(x){r
 function go(q){save(q);location.href='/shop?q='+encodeURIComponent(q);}
 function drawHist(){var h=hist(),box=document.getElementById('hist');
 if(!h.length){box.innerHTML='<p class="mut">No recent searches yet</p>';return;}
-box.innerHTML=h.map(function(q){return '<span class="chip" data-q="'+q+'">'+q+' ×</span>'}).join('');
-box.querySelectorAll('.chip').forEach(function(r){r.onclick=function(){go(r.dataset.q)}});}
+box.innerHTML=h.map(function(q){var e=q.replace(/&/g,'&amp;').replace(/</g,'&lt;');return '<span class="chip" data-q="'+encodeURIComponent(q)+'">'+e+' <b data-del="1">x</b></span>'}).join('');
+box.querySelectorAll('.chip').forEach(function(r){r.onclick=function(ev){var q=decodeURIComponent(r.dataset.q);if(ev.target.dataset.del){localStorage.setItem(KEY,JSON.stringify(hist().filter(function(x){return x!==q})));drawHist();return;}go(q);}});}
 document.getElementById('clearBtn').onclick=function(){localStorage.removeItem(KEY);drawHist();};
 var pops=['Sneakers','Smart Watch','Sandals','Caps','Slippers','Shirt','Boots','Suit'];
 document.getElementById('pop').innerHTML=pops.map(function(q,i){return '<span class="chip" data-q="'+q+'"><b>'+(i+1)+'</b>'+q+'</span>'}).join('');

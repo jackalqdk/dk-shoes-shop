@@ -411,5 +411,12 @@ else{let city=feeForText(saved);if(city){document.getElementById('savedDeliveryF
 document.addEventListener('click',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});
 window.addEventListener('pageshow',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});</script>
 <script>function openBoth(){document.getElementById('editProfileCard').classList.remove('hidden');document.getElementById('editAddressCard').classList.remove('hidden');document.getElementById('editProfileCard').scrollIntoView({behavior:'smooth'});}</script>
+<script id="dkm-profile-lock">
+document.querySelectorAll('form[action="/profile"]').forEach(function(f){
+ f.addEventListener('submit',function(){
+  f.querySelectorAll('button[type="submit"]').forEach(function(b){b.disabled=true;b.textContent='Saving...';});
+ });
+});
+</script>
 </body>
 </html>

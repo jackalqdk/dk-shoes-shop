@@ -187,7 +187,7 @@ if(h>=14&&h<23){st.textContent='🟢 Open Now - closes 11pm';}else{st.textConten
 function copyAddress(){
   var t=document.getElementById('shopAddress').textContent.trim();
   function done(){var b=document.getElementById('copyBtn');b.textContent='✅ Copied';setTimeout(function(){b.textContent='📋 Copy Address';},2000);}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done);}else{var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();done();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){alert(t);});}else{var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();done();}
 }
 function sendToWhatsApp(){
   var n=document.getElementById('cName').value.trim();

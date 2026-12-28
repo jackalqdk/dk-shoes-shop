@@ -653,7 +653,7 @@ function buyNowWhatsApp(){
   jobs.forEach(function(j){p=p.then(function(){return _vPostOne(j[0],j[1],j[2]);});});
   p.then(function(){_vGrid={};_vSaved[PID]={};try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}_vBuildTable();_vRefresh();var vb=document.getElementById('viewCartBtn');if(vb)vb.style.display='block';var ab=document.getElementById('addCartBtn');if(ab)ab.textContent='Added to Cart';updateDelivery();}).catch(function(){alert('Could not add, try again');});
 }
-document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';var hw=document.querySelector('.head-wish');if(hw){hw.classList.toggle('on',on);hw.textContent=on?'♥':'♡';}});});
+document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=!!j.added;b.classList.toggle('on',on);b.textContent=on?'♥':'♡';var hw=document.querySelector('.head-wish');if(hw){hw.classList.toggle('on',on);hw.textContent=on?'♥':'♡';}});});
 async function shareProduct(){
   var descEl=document.querySelector('.desc');var desc=descEl?descEl.textContent.trim():'';
   var sizes=[],colors=[];Object.keys(_vGrid).forEach(function(k){var q=k.split('||');if(q[0]&&colors.indexOf(q[0])<0)colors.push(q[0]);if(q[1]&&sizes.indexOf(q[1])<0)sizes.push(q[1]);});
@@ -845,6 +845,8 @@ async function shareProduct(){
 #wishBtn,.rate-left .mini-icon{width:auto !important;height:auto !important;background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:2px !important}
 #wishBtn{font-size:27px !important;color:#c7c7cc !important;line-height:1}
 #wishBtn.on{color:#f68b1e !important}
+body.dark-mode #wishBtn{color:#e5e5ea !important}
+body.dark-mode #wishBtn.on{color:#f68b1e !important}
 .rate-left .mini-icon{color:#f68b1e !important}
 .rate-left .mini-icon svg{width:25px;height:25px}
 .rating-stars{font-size:19px !important;letter-spacing:2px}

@@ -1448,7 +1448,7 @@ def forgot_password():
         if sent:
             flash('Reset link sent! Check your email + Spam folder.')
         else:
-            flash('Email failed to send. Please WhatsApp us on 0907 248 8838. Or copy this link: ' + reset_link)
+            flash('Email failed to send. Please WhatsApp us on 0907 248 8838.')
         return redirect(url_for('forgot_password'))
     return render_template('forgot_password.html')
 

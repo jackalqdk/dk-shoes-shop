@@ -93,4 +93,10 @@ function openItem(id,link){if(readIds.indexOf(id)===-1)readIds.push(id);saveRead
 function markAll(){items.forEach(function(n){if(readIds.indexOf(n.id)===-1)readIds.push(n.id);});saveRead();render();}
 function toggleDark(){var d=document.body.classList.toggle("dark-mode");var v="0";if(d)v="1";localStorage.setItem("dkm_dark",v);}
 render();
-</script></body></html>
+</script><script id="dkm-menu-close">
+document.addEventListener('click',function(e){
+ var m=document.getElementById('menu');
+ if(m&&!e.target.closest('.dots')&&!e.target.closest('#menu'))m.classList.remove('open');
+});
+</script>
+</body></html>

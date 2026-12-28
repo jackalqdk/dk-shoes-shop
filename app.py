@@ -1162,9 +1162,48 @@ def save_delivery():
         session.modified = True
     return jsonify({"success": True})
 
+def get_buy_now_products():
+    _old = session.get("cart_address", {})
+    session["cart_address"] = {"_variants": session.get("buy_now_variants", []) or []}
+    try:
+        return get_cart_products()
+    finally:
+        session["cart_address"] = _old
+
+@app.route("/buy-now/<int:product_id>", methods=["POST"])
+def buy_now(product_id):
+    if not current_user():
+        return jsonify({"success": False, "login": True}), 401
+    product = db.session.get(Product, product_id)
+    if not product:
+        return jsonify({"success": False}), 404
+    try:
+        _vars = json.loads(request.form.get("variants", "[]"))
+    except Exception:
+        _vars = []
+    _clean = []; _total_qty = 0
+    for _v in _vars:
+        try: _q = int(_v.get("qty", 0))
+        except Exception: _q = 0
+        if _q > 0:
+            _clean.append({"id": product_id, "qty": _q, "size": str(_v.get("size", "") or ""), "color": str(_v.get("color", "") or "")})
+            _total_qty += _q
+    if not _clean:
+        return jsonify({"success": False, "message": "Select first"}), 400
+    _s = getattr(product, "stock", None)
+    if _s is not None and str(_s) != '' and _total_qty > int(_s):
+        return jsonify({"success": False, "message": f"Only {int(_s)} left"}), 400
+    session["buy_now_variants"] = _clean
+    session["checkout_mode"] = "buy_now"
+    session.modified = True
+    return jsonify({"success": True, "redirect": "/checkout?buy=1"})
+
 @app.route("/checkout", methods=["GET", "POST"])
 def checkout():
-    products, total, shipment_total, grand_total = get_cart_products()
+    if request.method == "GET" and request.args.get("buy") != "1":
+        session.pop("checkout_mode", None)
+    _buy = session.get("checkout_mode") == "buy_now" and bool(session.get("buy_now_variants"))
+    products, total, shipment_total, grand_total = get_buy_now_products() if _buy else get_cart_products()
     if not products:
         flash("Your cart is empty.")
         return redirect(url_for("shop"))
@@ -1269,7 +1308,8 @@ def paystack_callback():
             name = session.get('delivery_name', 'Customer')
             phone = session.get('delivery_phone', '')
             address = session.get('delivery_address', '')
-            products, total, shipment_total, grand_total = get_cart_products()
+            _buy = session.get('checkout_mode') == 'buy_now' and bool(session.get('buy_now_variants'))
+            products, total, shipment_total, grand_total = get_buy_now_products() if _buy else get_cart_products()
             if session.get('cart_total'):
                 grand_total = float(session.get('cart_total'))
             user = current_user()
@@ -1294,11 +1334,15 @@ def paystack_callback():
             db.session.commit()
             send_admin_email(f"?? New Order #{order.id} - ?{grand_total:,.0f} - DAN KABO MART",
                 f"New paid order!\n\nOrder: #{order.id}\nCustomer: {name}\nPhone: {phone}\nAddress: {address}\nTotal: ?{grand_total:,.0f}\nPayment: Paystack - Paid\n\nOpen admin: https://dankabomart420.pythonanywhere.com/admin/orders")
-            session['cart'] = {}
-            session.pop('cart_sizes', None)
-            session.pop('cart_colors', None)
-            session.pop('cart_shipment', None)
-            session.pop('cart_address', None)
+            if _buy:
+                session.pop('buy_now_variants', None)
+                session.pop('checkout_mode', None)
+            else:
+                session['cart'] = {}
+                session.pop('cart_sizes', None)
+                session.pop('cart_colors', None)
+                session.pop('cart_shipment', None)
+                session.pop('cart_address', None)
             session.pop('cart_total', None)
             session.pop('paystack_ref', None)
             session.modified = True

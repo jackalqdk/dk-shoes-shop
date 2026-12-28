@@ -135,7 +135,7 @@ body.dark-mode .bottom-nav a{color:#bbb}
 </form></div>
 
 <div class="fixed-bar">
-<a href="/cart" class="modify-btn">Modify Cart</a>
+{% if session.get("checkout_mode")=="buy_now" %}<a href="/shop" class="modify-btn">Continue Shopping</a>{% else %}<a href="/cart" class="modify-btn">Modify Cart</a>{% endif %}
 <button type="submit" form="checkoutForm" class="place-btn" id="confirmBtn">Confirm • ₦0</button>
 <a href="tel:+2349072488838" class="phone-btn" title="Contact" style="display:flex !important;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgb(255,255,255);border:1px solid rgb(230,230,230);flex:0 0 46px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="rgb(20,20,20)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block !important"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg></a>
 </div>
@@ -346,4 +346,11 @@ body{padding-bottom:210px !important}
 .pay-option small{font-size:12px;line-height:1.5;color:rgb(102,102,102)}
 body.dark-mode .dkm-det{color:rgb(174,174,178)}
 </style>
+<script id="dkm-confirm-lock">
+document.getElementById('checkoutForm').addEventListener('submit',function(){
+ var b=document.getElementById('confirmBtn'); if(!b||b.disabled)return;
+ b.disabled=true; b.textContent='Please wait...';
+ setTimeout(function(){b.disabled=false;},8000);
+});
+</script>
 </body></html>

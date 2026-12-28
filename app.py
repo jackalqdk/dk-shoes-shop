@@ -1397,6 +1397,13 @@ def login():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         user = User.query.filter_by(email=email).first()
+        if not user:
+            _d = "".join(c for c in email if c.isdigit())
+            if len(_d) >= 10:
+                for _u in User.query.filter(User.phone.isnot(None)).all():
+                    _pd = "".join(c for c in (_u.phone or "") if c.isdigit())
+                    if _pd and _pd[-10:] == _d[-10:]:
+                        user = _u; break
         if user and check_password_hash(user.password, password):
             saved_addr_type = session.get("delivery_addr_type", "pickup")
             saved_addr_choice = session.get("delivery_address_choice", "")

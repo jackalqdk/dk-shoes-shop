@@ -1357,8 +1357,12 @@ def paystack_callback():
 
 @app.route('/paystack/webhook', methods=['POST'])
 def paystack_webhook():
-    data = request.json
-    print("Paystack webhook:", data)
+    import hashlib, hmac
+    if PAYSTACK_SECRET_KEY:
+        sig = request.headers.get("x-paystack-signature", "")
+        calc = hmac.new(PAYSTACK_SECRET_KEY.encode(), request.get_data(), hashlib.sha512).hexdigest()
+        if not hmac.compare_digest(sig, calc):
+            return jsonify({'status': 'invalid signature'}), 401
     return jsonify({'status': 'success'}), 200
 
 @app.route("/register", methods=["GET", "POST"])

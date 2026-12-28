@@ -1232,6 +1232,9 @@ def checkout():
         if not email:
             flash("Please log in with an email to pay with Paystack.")
             return redirect(url_for("login"))
+        if not name or not phone:
+            flash("Please add your name and phone number in Account first.")
+            return redirect(url_for("profile"))
         # Block checkout if any product is now Out of Stock / over stock
         _qty_by_product = {}
         for _it in products:

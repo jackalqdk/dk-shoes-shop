@@ -354,5 +354,11 @@ btn.style.visibility="visible";
 if(det)det.style.display=oldDisplay;
 }
 </script>
+<script id="dkm-rate-lock">
+document.getElementById('rateForm').addEventListener('submit',function(e){
+ if(!parseInt(document.getElementById('rateValue').value||'0')){e.preventDefault();alert('Tap the stars first');return;}
+ this.querySelectorAll('.rate-submit').forEach(function(b){b.disabled=true;b.textContent='Posting...';});
+});
+</script>
 </body>
 </html>

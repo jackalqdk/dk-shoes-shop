@@ -285,7 +285,7 @@ document.getElementById('sumGrand').textContent=fmt(total+feeTotal+deliveryFee);
 var ct=document.getElementById('checkoutTotal');if(ct)ct.textContent=fmt(total+feeTotal+deliveryFee);}
 function postForm(url,fields){var fd=new FormData();Object.keys(fields).forEach(function(k){fd.append(k,fields[k]);});
 return fetch(url,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json().catch(function(){return{success:true};});});}
-function removeProduct(id){var g=GROUPS[id];if(!g)return;var p=Promise.resolve();
+function removeProduct(id){var g=GROUPS[id];if(!g)return;if(!confirm('Remove this product from Cart?'))return;var p=Promise.resolve();
 g.variants.forEach(function(v){p=p.then(function(){return postForm('/remove-from-cart/'+id,{size:v.size,color:v.color});});});
 p.then(function(){document.querySelectorAll('#variantData .v-row[data-id="'+id+'"]').forEach(function(el){el.remove();});buildCart();});}
 var _vId=0,_vFee=0,_vFeePosted=false,_vTime='',_vPrice=0,_vOldP=0,_vStockNum=-1,_vHasSize=false,_vHasColor=false,_vGrid={},_vOriginal=null,_vSizeList=[],_vColorList=[],_vFromCart=false;

@@ -204,6 +204,7 @@ function toggleNotif(el){
   Notification.requestPermission().then(function(){notifState();});
 }
 function clearHistory(){
+  if(!confirm('Clear Recently Viewed on this phone?'))return;
   ['dkm_recently_viewed','recently_viewed','dkm_recent'].forEach(function(k){localStorage.removeItem(k);});
   alert('Recently Viewed cleared. Your login and settings were not deleted.');
 }
@@ -227,7 +228,7 @@ function installApp(){
 function shareApp(){
   var data={title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:window.location.origin+'/'};
   if(navigator.share){navigator.share(data);}
-  else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){alert('Shop link copied: '+data.url);});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){alert('Shop link copied: '+data.url);}).catch(function(){alert(data.url);});}
   else{alert(data.url);}
 }
 function logout(){

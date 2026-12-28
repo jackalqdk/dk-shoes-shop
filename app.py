@@ -1630,7 +1630,9 @@ def answer_question(qid):
     if not is_admin(): return "Access denied",403
     item=db.session.get(ProductQuestion,qid)
     if item:
-        item.answer=(request.form.get("answer") or "").strip()[:500]; db.session.commit()
+        _ans=(request.form.get("answer") or "").strip()[:500]
+        if _ans:
+            item.answer=_ans; db.session.commit()
     return redirect(request.referrer or url_for("product_detail",product_id=item.product_id if item else 0))
 
 

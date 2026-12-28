@@ -13,8 +13,8 @@
 <small style="color:#888">?? {{ q.user.name if q.user else 'Customer' }}{% if q.created_at %} ? {{ q.created_at.strftime('%d %b %Y, %I:%M %p') }}{% endif %}</small>
 {% if q.answer %}<p style="background:#e8f5e9;color:#0a8a3a;padding:9px;border-radius:8px;font-size:13px"><b>? Your answer:</b> {{ q.answer }}</p>{% endif %}
 <form method="POST" action="/question/{{ q.id }}/answer" style="display:flex;gap:6px;margin-top:8px">
-<input name="answer" value="{{ q.answer or '' }}" placeholder="Write answer..." style="flex:1;padding:11px;border:1px solid #ddd;border-radius:10px">
+<input name="answer" required maxlength="500" value="{{ q.answer or '' }}" placeholder="Write answer..." style="flex:1;padding:11px;border:1px solid #ddd;border-radius:10px">
 <button style="background:#0a8a3a;color:white;border:0;padding:0 16px;border-radius:10px;font-weight:800">{% if q.answer %}Update{% else %}Answer{% endif %}</button></form>
 </div>
 {% else %}<div style="background:white;padding:24px;border-radius:12px;text-align:center">??<br>No customer question yet.</div>{% endfor %}
-</div></body></html>
+</div><script>document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(){var b=f.querySelector('button');b.disabled=true;b.textContent='Saving...';});});</script></body></html>

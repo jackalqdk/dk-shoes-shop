@@ -373,6 +373,7 @@ function showSlide(n){
   dots.forEach((d,i)=> d.classList.toggle('active', i===currentSlide));
 }
 function resetHeroTimer(){ clearInterval(heroTimer); heroTimer = setInterval(()=>{ showSlide(currentSlide+1); }, 4000); }
+document.querySelectorAll('.hero-dots .dot').forEach(function(d,i){if(i>=document.querySelectorAll('.hero-slide').length)d.style.display='none';});
 resetHeroTimer();
 let heroBox = document.getElementById('heroBox');
 let startX = 0;

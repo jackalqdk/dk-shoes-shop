@@ -1980,7 +1980,11 @@ def admin_orders():
         if not current_user():
             return redirect(url_for("login"))
         return "Access denied: administrators only.", 403
-    all_orders = Order.query.order_by(Order.id.desc()).all()
+    _cid = request.args.get("customer", "").strip()
+    _q = Order.query
+    if _cid.isdigit():
+        _q = _q.filter_by(user_id=int(_cid))
+    all_orders = _q.order_by(Order.id.desc()).all()
     return render_template("admin_orders.html", orders=all_orders)
 
 @app.route("/admin/orders/<int:order_id>/status", methods=["POST"])

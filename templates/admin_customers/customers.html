@@ -110,10 +110,11 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 
 <button type="button" onclick="copyAllPhones(this)" style="width:100%;background:#25d366;color:white;border:0;padding:13px;border-radius:10px;font-weight:800;font-size:14px;margin:10px 0;cursor:pointer">?? Copy All Customer Numbers (for WhatsApp Broadcast)</button>
 <script>
+function dkmCopy(text,done){function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){alert(text);}ta.remove();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fb);}else{fb();}}
 function copyAllPhones(btn){
  var nums=[...document.querySelectorAll('.cust')].map(e=>e.dataset.phone.trim()).filter(Boolean);
  if(!nums.length){alert('No customer phone number yet');return;}
- navigator.clipboard.writeText(nums.join('\n')).then(()=>{btn.textContent='? Copied '+nums.length+' numbers! Paste in WhatsApp Broadcast';setTimeout(()=>btn.textContent='?? Copy All Customer Numbers (for WhatsApp Broadcast)',3000);});
+ dkmCopy(nums.join('\n'),()=>{btn.textContent='? Copied '+nums.length+' numbers! Paste in WhatsApp Broadcast';setTimeout(()=>btn.textContent='?? Copy All Customer Numbers (for WhatsApp Broadcast)',3000);});
 }
 </script>
 <div class="filter-box">
@@ -213,9 +214,7 @@ if(a)a.classList.add('active');}})();</script>
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 function copyEmail(btn){
   var text=btn.closest('.cust').querySelector('.email-text').textContent.trim();
-  navigator.clipboard.writeText(text);
-  btn.textContent='✅ Copied';
-  setTimeout(function(){btn.textContent='📋 Copy Email';},1500);
+  dkmCopy(text,function(){btn.textContent='? Copied';setTimeout(function(){btn.textContent='?? Copy Email';},1500);});
 }
 function filterCust(){
   var q=document.getElementById('searchBox').value.toLowerCase().trim();

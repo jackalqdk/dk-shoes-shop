@@ -554,5 +554,5 @@ function showAdd(code,label){
   window.scrollTo({top:0});
 }
 </script>
-</body>
+<script>document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(){var b=[].slice.call(f.querySelectorAll('button')).filter(function(x){return /Publish/.test(x.textContent);})[0];if(b){setTimeout(function(){b.disabled=true;b.textContent='Publishing... Wait';},0);}});});</script></body>
 </html>

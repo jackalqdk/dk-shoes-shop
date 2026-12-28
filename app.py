@@ -1914,7 +1914,7 @@ def admin_trash():
 @app.route("/admin/trash/<int:product_id>/restore", methods=["POST"])
 def restore_product(product_id):
     if not is_admin(): return "Access denied",403
-    prod=db.session.execute(db.select(Product).where(Product.id==product_id).execution_options(include_deleted=True)).scalar_one_or_none()
+    prod=db.session.execute(db.select(Product).where(Product.id==product_id,Product.is_deleted==True).execution_options(include_deleted=True)).scalar_one_or_none()
     if prod:
         prod.is_deleted=False; prod.deleted_at=None; db.session.commit(); flash("Product restored!")
     return redirect(url_for("admin_trash"))
@@ -1922,7 +1922,7 @@ def restore_product(product_id):
 @app.route("/admin/trash/<int:product_id>/delete-forever", methods=["POST"])
 def delete_forever(product_id):
     if not is_admin(): return "Access denied",403
-    prod=db.session.execute(db.select(Product).where(Product.id==product_id).execution_options(include_deleted=True)).scalar_one_or_none()
+    prod=db.session.execute(db.select(Product).where(Product.id==product_id,Product.is_deleted==True).execution_options(include_deleted=True)).scalar_one_or_none()
     if prod:
         Review.query.filter_by(product_id=product_id).delete()
         Wishlist.query.filter_by(product_id=product_id).delete()

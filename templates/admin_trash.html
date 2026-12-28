@@ -3,7 +3,7 @@
 <a href="/admin" style="text-decoration:none;color:#333;font-size:22px">&larr;</a>
 <h2 style="text-align:center">Trash ({{ items|length }})</h2>
 <p style="text-align:center;color:#777;font-size:13px">Deleted products stay here. Restore or delete forever.</p>
-<div style="max-width:600px;margin:auto">
+<div style="max-width:600px;margin:auto">{% for m in get_flashed_messages() %}<p style="background:#e8f5e9;color:#0a8a3a;padding:11px;border-radius:10px;text-align:center;font-weight:800">{{ m }}</p>{% endfor %}
 {% for p in items %}
 <div style="background:white;border-radius:12px;padding:12px;margin:10px 0;display:flex;gap:10px;align-items:center">
 {% if p.image and p.image.startswith('http') %}<img src="{{ p.image }}" style="width:54px;height:54px;object-fit:cover;border-radius:8px">{% endif %}
@@ -14,4 +14,4 @@
 <form method="POST" action="/admin/trash/{{ p.id }}/delete-forever" style="flex:1" onsubmit="return confirm('Delete forever? Cannot undo!')"><button style="width:100%;background:#e61601;color:white;border:0;padding:11px;border-radius:10px;font-weight:800">Delete Forever</button></form>
 </div>
 {% else %}<div style="background:white;padding:24px;border-radius:12px;text-align:center">Trash is empty.</div>{% endfor %}
-</div></body></html>
+</div><script>document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(){var b=f.querySelector('button');setTimeout(function(){b.disabled=true;b.textContent='Wait...';},0);});});</script></body></html>

@@ -357,9 +357,9 @@ p.indexOf('/login')===0||p.indexOf('/register')===0)?'account':'';
 if(k){var a=document.querySelector('.dkm-footer a[data-nav="'+k+'"]');
 if(a)a.classList.add('active');}})();</script>
 <script>
-function toggleNotif(e){ e.stopPropagation(); document.getElementById('notifBox').classList.toggle('open'); document.getElementById('menuBox').classList.remove('open'); }
-function toggleMenu(e){ e.stopPropagation(); document.getElementById('menuBox').classList.toggle('open'); document.getElementById('notifBox').classList.remove('open'); }
-document.addEventListener('click', function(){ document.getElementById('notifBox').classList.remove('open'); document.getElementById('menuBox').classList.remove('open'); });
+function toggleNotif(e){ e.stopPropagation(); document.getElementById('notifBox')?.classList.toggle('open'); document.getElementById('menuBox')?.classList.remove('open'); }
+function toggleMenu(e){ e.stopPropagation(); document.getElementById('menuBox')?.classList.toggle('open'); document.getElementById('notifBox')?.classList.remove('open'); }
+document.addEventListener('click', function(){ document.getElementById('notifBox')?.classList.remove('open'); document.getElementById('menuBox')?.classList.remove('open'); });
 let currentSlide = 0;
 let heroTimer;
 function showSlide(n){

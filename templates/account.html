@@ -286,7 +286,7 @@ function toggleHelp(){
   var b=document.getElementById('helpBox');
   var open=b.style.display==='block';
   b.style.display=open?'none':'block';
-  document.getElementById('helpArrow').textContent=open?'›':'⌄';
+  document.getElementById('helpArrow')?.textContent=open?'›':'⌄';
 }
 function shareShop(){
   var link=window.location.origin+'/shop';
@@ -295,7 +295,7 @@ function shareShop(){
 }
 
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox').classList.toggle('open');}
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox')?.classList.toggle('open');}
 document.addEventListener('click',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});</script>
 <script>window.addEventListener('pageshow',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});</script>
 </body>

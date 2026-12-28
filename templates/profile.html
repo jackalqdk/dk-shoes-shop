@@ -407,7 +407,7 @@ if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';
 else{let city=feeForText(saved);if(city){document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();box.style.display='block';}}})();
 
 </script>
-<script>function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox').classList.toggle('open');}
+<script>function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox')?.classList.toggle('open');}
 document.addEventListener('click',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});
 window.addEventListener('pageshow',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});</script>
 <script>function openBoth(){document.getElementById('editProfileCard').classList.remove('hidden');document.getElementById('editAddressCard').classList.remove('hidden');document.getElementById('editProfileCard').scrollIntoView({behavior:'smooth'});}</script>

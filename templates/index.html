@@ -244,7 +244,7 @@ body.dark-mode .card-name{color:#fff}
 {% else %}
 <span class="simple-qty{% if cart_qty==0 %} sq-empty{% endif %}" data-sq="{{ p.id }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}">{% if cart_qty>0 %}<button type="button" class="s-minus on" onclick="simpleMinus({{ p.id }},this)">-</button><span>{{ cart_qty }}</span><button type="button" onclick="simplePlus({{ p.id }},this)">+</button>{% else %}<button type="button" class="add-btn" onclick="simplePlus({{ p.id }},this)">Add to Cart</button>{% endif %}</span>
 {% endif %}
-{% if p.id in wishlist_ids %}<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn" style="color:#f68b1e;">🧡</button></form>{% else %}<form method="POST" action="{{ url_for('add_to_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn">🤍</button></form>{% endif %}
+{% if p.id in wishlist_ids %}<button type="button" class="heart-btn on" data-heart="{{ p.id }}" onclick="toggleHeart(this)" title="Wishlist">&#9829;</button>{% else %}<button type="button" class="heart-btn" data-heart="{{ p.id }}" onclick="toggleHeart(this)" title="Wishlist">&#9825;</button>{% endif %}
 </div>
 </div>
 {% endfor %}
@@ -270,7 +270,7 @@ body.dark-mode .card-name{color:#fff}
 {% else %}<button type="button" class="add-btn" data-shop-btn="{{ p.id }}" data-name="{{ p.name|e }}" data-desc="{{ (p.description or '')|e|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}" onclick="openShopVariant({{ p.id }},this)">Add to Cart</button>{% endif %}
 {% else %}
 <span class="simple-qty{% if cart_qty==0 %} sq-empty{% endif %}" data-sq="{{ p.id }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}">{% if cart_qty>0 %}<button type="button" class="s-minus on" onclick="simpleMinus({{ p.id }},this)">-</button><span>{{ cart_qty }}</span><button type="button" onclick="simplePlus({{ p.id }},this)">+</button>{% else %}<button type="button" class="add-btn" onclick="simplePlus({{ p.id }},this)">Add to Cart</button>{% endif %}</span>
-{% endif %}{% if p.id in wishlist_ids %}<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn" style="color:#f68b1e;">🧡</button></form>{% else %}<form method="POST" action="{{ url_for('add_to_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn">🤍</button></form>{% endif %}</div>
+{% endif %}{% if p.id in wishlist_ids %}<button type="button" class="heart-btn on" data-heart="{{ p.id }}" onclick="toggleHeart(this)" title="Wishlist">&#9829;</button>{% else %}<button type="button" class="heart-btn" data-heart="{{ p.id }}" onclick="toggleHeart(this)" title="Wishlist">&#9825;</button>{% endif %}</div>
 </div>
 {% endfor %}
 </div>
@@ -295,7 +295,7 @@ body.dark-mode .card-name{color:#fff}
 {% else %}<button type="button" class="add-btn" data-shop-btn="{{ p.id }}" data-name="{{ p.name|e }}" data-desc="{{ (p.description or '')|e|truncate(120) }}" data-img="{{ p.image or '' }}" data-price="{{ p.price }}" data-old="{{ p.old_price or 0 }}" data-size="{{ p.size or '' }}" data-color="{{ p.color or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}" onclick="openShopVariant({{ p.id }},this)">Add to Cart</button>{% endif %}
 {% else %}
 <span class="simple-qty{% if cart_qty==0 %} sq-empty{% endif %}" data-sq="{{ p.id }}" data-fee="{{ p.shipment_fee or 0 }}" data-time="{{ p.shipping_time or p.delivery_time or '' }}" data-stock="{{ p.stock if p.stock is not none else '' }}">{% if cart_qty>0 %}<button type="button" class="s-minus on" onclick="simpleMinus({{ p.id }},this)">-</button><span>{{ cart_qty }}</span><button type="button" onclick="simplePlus({{ p.id }},this)">+</button>{% else %}<button type="button" class="add-btn" onclick="simplePlus({{ p.id }},this)">Add to Cart</button>{% endif %}</span>
-{% endif %}{% if p.id in wishlist_ids %}<form method="POST" action="{{ url_for('remove_from_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn" style="color:#f68b1e;">🧡</button></form>{% else %}<form method="POST" action="{{ url_for('add_to_wishlist', product_id=p.id) }}"><button type="submit" class="heart-btn">🤍</button></form>{% endif %}</div>
+{% endif %}{% if p.id in wishlist_ids %}<button type="button" class="heart-btn on" data-heart="{{ p.id }}" onclick="toggleHeart(this)" title="Wishlist">&#9829;</button>{% else %}<button type="button" class="heart-btn" data-heart="{{ p.id }}" onclick="toggleHeart(this)" title="Wishlist">&#9825;</button>{% endif %}</div>
 </div>
 {% endfor %}
 </div>
@@ -594,6 +594,20 @@ function openShopVariant(id,el){var d=el.dataset;openVariant(id,d.name||'',d.des
 function _sqSet(id,q){document.querySelectorAll('[data-sq="'+id+'"]').forEach(function(box){if(q===0){box.classList.add('sq-empty');box.innerHTML='<button type="button" class="add-btn" onclick="simplePlus('+id+',this)">Add to Cart</button>';}else{box.classList.remove('sq-empty');box.innerHTML='<button type="button" class="s-minus on" onclick="simpleMinus('+id+',this)">-</button><span>'+q+'</span><button type="button" onclick="simplePlus('+id+',this)">+</button>';}});}
 function simplePlus(id,btn){var box=btn.closest('[data-sq]');var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(box.dataset.stock!==''&&cur+1>Number(box.dataset.stock)){alert('Only '+box.dataset.stock+' left in stock.');return;}var fd=new FormData();fd.append('quantity','1');fd.append('shipment_fee',box.dataset.fee||'0');fd.append('shipping_time',box.dataset.time||'');fetch('/add-to-cart/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.success){alert(j.message||'Could not add');return;}_sqSet(id,cur+1);});}
 function simpleMinus(id,btn){var box=btn.closest('[data-sq]');var numEl=box.querySelector('span');var cur=numEl?Number(numEl.textContent)||0:0;if(cur<=0)return;var url=cur===1?'/remove-from-cart/'+id:'/decrease-cart/'+id;var fd=new FormData();fd.append('quantity','1');fetch(url,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd}).then(function(){_sqSet(id,cur-1);});}
+</script>
+<style id="dkm-heart-update">
+.heart-btn{width:auto!important;height:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:2px!important;font-size:27px!important;color:#c7c7cc!important;line-height:1;cursor:pointer}
+.heart-btn.on{color:#f68b1e!important}
+body.dark-mode .heart-btn{color:#e5e5ea!important}
+body.dark-mode .heart-btn.on{color:#f68b1e!important}
+</style>
+<script>
+function toggleHeart(btn){var id=btn.dataset.heart;btn.disabled=true;
+fetch('/add-to-wishlist/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}})
+.then(function(r){if(r.status===401){location.href='/login';return null;}return r.json();})
+.then(function(j){btn.disabled=false;if(!j)return;if(j.login){location.href='/login';return;}
+document.querySelectorAll('[data-heart="'+id+'"]').forEach(function(b){b.classList.toggle('on',!!j.added);b.innerHTML=j.added?'&#9829;':'&#9825;';});})
+.catch(function(){btn.disabled=false;});}
 </script>
 </body>
 </html>

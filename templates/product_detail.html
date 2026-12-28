@@ -642,7 +642,7 @@ function selectedLines(){
   return lines;
 }
 function buyNowWhatsApp(){
- var keys=_vValidate(); if(!keys)return;
+ var keys=_vValidate(); if(!keys){alert('Select size / colour count first, tap +');var w=document.getElementById('vTableWrap');if(w)w.scrollIntoView({behavior:'smooth',block:'center'});return;}
  var btn=document.getElementById('buyNowBtn'); if(btn)btn.textContent='Please wait...';
  var vars=keys.map(function(k){var q=k.split('||');return {color:q[0]||'',size:q[1]||'',qty:_vGrid[k]};});
  var fd=new FormData(); fd.append('variants',JSON.stringify(vars));

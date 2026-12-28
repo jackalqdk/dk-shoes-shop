@@ -2219,7 +2219,7 @@ def recently_viewed():
     products=[]
     for pid in ids:
         p=db.session.get(Product,int(pid))
-        if p: products.append(p)
+        if p and not getattr(p,"is_deleted",False): products.append(p)
     return render_template("recently.html",products=products)
 
 @app.route('/track', methods=['GET','POST'])

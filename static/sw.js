@@ -1,4 +1,4 @@
-const CACHE_NAME = 'DKM-v3';
+const CACHE_NAME = 'DKM-v4';
 const urlsToCache = [
   '/static/manifest.json',
   '/static/images/logo.png',
@@ -27,7 +27,11 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.pathname.startsWith('/static/')) {
     event.respondWith(
-      caches.match(event.request).then(response => response || fetch(event.request))
+      fetch(event.request).then(response => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        return response;
+      }).catch(() => caches.match(event.request))
     );
   } else {
     event.respondWith(

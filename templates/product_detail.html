@@ -642,6 +642,143 @@ function selectedLines(){
   return lines;
 }
 function buyNowWhatsApp(){
+  if(STOCK_NUM===0){alert('This product is out of stock.');return;}
+  var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
+  if(!keys.length){var e=document.getElementById('vPickErr');if(e)e.style.display='block';return;}if(_vHasSize&&_vHasColor){var okSC=false;keys.forEach(function(k){var q=k.split('||');if(q[0]&&q[1])okSC=true;});if(!okSC){document.getElementById('vPickErr').style.display='block';return;}} else if(_vHasSize){var hasS2=false;keys.forEach(function(k){if(k.split('||')[1])hasS2=true;});if(!hasS2){document.getElementById('sizeError').style.display='block';return;}}
+  else if(_vHasColor){var hasC2=false;keys.forEach(function(k){if(k.split('||')[0])hasC2=true;});if(!hasC2){document.getElementById('colorError').style.display='block';return;}}
+  _vSaved[PID]=JSON.parse(JSON.stringify(_vGrid));
+  try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}
+  var jobs=[];keys.forEach(function(k){var p=k.split('||');jobs.push([p[1]||'',p[0]||'',_vGrid[k]]);});
+  var p=Promise.resolve();
+  jobs.forEach(function(j){p=p.then(function(){return _vPostOne(j[0],j[1],j[2]);});});
+  p.then(function(){_vGrid={};_vSaved[PID]={};try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}_vBuildTable();_vRefresh();var vb=document.getElementById('viewCartBtn');if(vb)vb.style.display='block';var ab=document.getElementById('addCartBtn');if(ab)ab.textContent='Added to Cart';updateDelivery();}).catch(function(){alert('Could not add, try again');});
+}
+document.getElementById('wishForm').addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('wishBtn');fetch(this.action,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json();}).then(function(j){if(!j.success){if(j.login)window.location.href='/login';return;}var on=b.classList.toggle('on');b.textContent=on?'♥':'♡';var hw=document.querySelector('.head-wish');if(hw){hw.classList.toggle('on',on);hw.textContent=on?'♥':'♡';}});});
+async function shareProduct(){
+  var descEl=document.querySelector('.desc');var desc=descEl?descEl.textContent.trim():'';
+  var sizes=[],colors=[];Object.keys(_vGrid).forEach(function(k){var q=k.split('||');if(q[0]&&colors.indexOf(q[0])<0)colors.push(q[0]);if(q[1]&&sizes.indexOf(q[1])<0)sizes.push(q[1]);});
+  var _nl=String.fromCharCode(10);
+  var txt=[PNAME,"Price: "+money(PRICE),PBRAND?"Brand: "+PBRAND:"",desc?"Details: "+desc:"",colors.length?"Colours: "+colors.join(', '):"",sizes.length?"Sizes: "+sizes.join(', '):"","Selected: "+selectedLines().join(' | '),"Buy here: "+window.location.href,"DAN KABO MART - Quality You Can Trust"].filter(Boolean).join(_nl);
+  if(!confirm("Share this product with its real image, price, details, size and colour?"))return;
+  try{
+    var imgUrl=slides[cur]||PIMG;
+    var res=await fetch(imgUrl);var blob=await res.blob();
+    var ext=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+    var file=new File([blob],PNAME.replace(/[^a-z0-9]+/gi,'-')+'.'+ext,{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:PNAME,text:txt,files:[file]});return;}
+    throw new Error('no file share');
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    if(navigator.share){navigator.share({title:PNAME,text:txt,url:window.location.href});}
+    else{navigator.clipboard.writeText(txt);alert("Product details copied! Paste it anywhere.");}
+  }
+}
+renderSingleAddr();
+</script>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>
+(function(){
+ var mw=document.querySelector('.main-wrap'), wf=document.getElementById('wishForm');
+ 
+ var badge=document.querySelector('.main-wrap .badge'), disc=document.querySelector('.discount');
+ if(badge){ if(disc)badge.textContent=disc.textContent.trim(); }
+ var rr=document.querySelector('.rating-row'), pn=document.querySelector('.prod-name');
+ var pr=document.querySelector('.price-row'); if(rr&&pr&&pr.parentNode)pr.parentNode.insertBefore(rr,pr); var rl=document.querySelector('.rate-left'); if(rl&&wf)rl.insertBefore(wf,rl.firstChild);
+ var left=document.querySelector('.rate-left');
+ if(left){var wb=left.querySelector('#wishForm');}
+})();
+</script>
+<script>
+
+var si=document.querySelector('.search input');
+if(si)si.placeholder='Search on DAN KABO MART';
+</script>
+<style id="dkm-prod-fix">
+#viewCartBtn{display:none !important}
+.rating-row{display:flex !important;justify-content:space-between;align-items:center;margin:10px 2px 4px}
+.rate-left{display:flex;gap:9px;align-items:center}
+#wishBtn,.mini-icon{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #e5e5ea;box-shadow:0 1px 5px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:20px;color:#333;cursor:pointer}
+#wishBtn.on{color:#f68b1e}
+.mini-icon svg{width:19px;height:19px}
+.rating-stars{color:#f68b1e;font-size:16px;letter-spacing:1px}
+.v-size-scroll{display:flex !important;flex-wrap:nowrap;overflow-x:auto;gap:9px;padding:4px 2px 8px;scrollbar-width:none}
+.v-size-scroll::-webkit-scrollbar{display:none}
+.v-size-card{min-width:104px;flex:0 0 auto;text-align:center;padding:11px 8px}
+.v-size-qty{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.v-size-qty button{width:32px;height:32px;border-radius:50% !important;border:1.5px solid #f68b1e !important;background:#fff3e6 !important;color:#e67a12 !important;font-size:19px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.v-size-qty button:active{transform:scale(.92)}
+.v-size-qty span{font-size:15px;font-weight:800;min-width:16px;color:#222}
+.qty-mini{display:flex;align-items:center;gap:12px}
+.qty-mini button{width:34px;height:34px;border-radius:50%;border:1.5px solid #f68b1e;background:#fff3e6;color:#e67a12;font-size:19px;font-weight:800}
+body.dark-mode #wishBtn,body.dark-mode .mini-icon{background:#1c1c1e;border-color:#2c2c2e;color:#fff}
+body.dark-mode .v-size-qty span{color:#fff}
+body.dark-mode .v-size-qty button{background:rgba(246,139,30,.18) !important;color:#ffb266 !important}
+</style>
+<script>
+function shipRangeText(){
+ var r=(typeof parseShipRange==='function')?parseShipRange():null;
+ var a=r?r[0]:3,b=r?r[1]:5; if(!a||!b){a=3;b=5;}
+ var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var d1=new Date();d1.setDate(d1.getDate()+a);
+ var d2=new Date();d2.setDate(d2.getDate()+b);
+ var dates=(d1.getMonth()===d2.getMonth())?(d1.getDate()+' - '+d2.getDate()+' '+mon[d2.getMonth()]+' '+d2.getFullYear()):(d1.getDate()+' '+mon[d1.getMonth()]+' - '+d2.getDate()+' '+mon[d2.getMonth()]+' '+d2.getFullYear());
+ return a+' - '+b+' days ('+dates+')';
+}
+['shipRangeText','shipRangeText2'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=shipRangeText();});
+var vc=document.getElementById('viewCartBtn');if(vc)vc.remove();
+</script>
+<script>
+(function(){
+ var rr=document.querySelector('.rating-row'),pr=document.querySelector('.price-row');
+ if(rr&&pr)pr.parentNode.insertBefore(rr,pr);
+ var wf=document.getElementById('wishForm'),rl=document.querySelector('.rate-left');
+ if(wf&&rl&&wf.parentNode!==rl)rl.insertBefore(wf,rl.firstChild);
+})();
+</script>
+<style id="dkm-wish-fix">
+#wishForm{position:static !important;margin:0 !important;display:block !important}
+#wishBtn{display:flex !important;visibility:visible !important;opacity:1 !important}
+</style>
+<script>
+function _vPostOne(sz,cl,qty){
+ var fd=new FormData();
+ fd.append('quantity',String(qty));
+ fd.append('size',sz||''); fd.append('color',cl||''); fd.append('colour',cl||'');
+ return fetch('/add-to-cart/'+PID,{method:'POST',body:fd,headers:{'X-Requested-With':'XMLHttpRequest'}})
+ .then(function(r){if(!r.ok)throw new Error('add failed');return r;});
+}
+function addSelected(){ buyNowWhatsApp(); }
+(function(){
+ var wf=document.getElementById('wishForm'),rl=document.querySelector('.rate-left');
+ if(wf&&rl)rl.insertBefore(wf,rl.firstChild);
+ var rr=document.querySelector('.rating-row'),pr=document.querySelector('.price-row');
+ if(rr&&pr)pr.parentNode.insertBefore(rr,pr);
+})();
+</script>
+<script id="dkm-buynow-fix">
+function _vValidate(allowZero){
+ if(STOCK_NUM===0){alert('This product is out of stock.');return null;}
+ var keys=Object.keys(_vGrid).filter(function(k){return _vGrid[k]>0;});
+ if(!keys.length&&!(allowZero&&Object.keys(_vBase).some(function(k){return _vBase[k]>0;}))){var e=document.getElementById('vPickErr');if(e){e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'center'});}return null;}
+ return keys;
+}
+function addSelected(){
+ var keys=_vValidate(true); if(!keys)return;
+ var btn=document.getElementById('addCartBtn'); if(btn)btn.textContent='Adding...';
+ var all={};Object.keys(_vGrid).forEach(function(k){all[k]=1;});Object.keys(_vBase).forEach(function(k){all[k]=1;});
+ var pr=Promise.resolve();
+ Object.keys(all).forEach(function(k){var d=(_vGrid[k]||0)-(_vBase[k]||0);var q=k.split('||');
+   if(d>0){pr=pr.then(function(){return _vPostOne(q[1]||'',q[0]||'',d);});}
+   for(var i=0;i<-d;i++){(function(sz,cl){pr=pr.then(function(){var fd=new FormData();fd.append('size',sz);fd.append('color',cl);return fetch('/decrease-cart/'+PID,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd});});})(q[1]||'',q[0]||'');}
+ });
+ pr.then(function(){
+   _vBase=JSON.parse(JSON.stringify(_vGrid));
+   _vSaved[PID]=JSON.parse(JSON.stringify(_vGrid));
+   try{localStorage.setItem('dkm_variant',JSON.stringify(_vSaved));}catch(e){}
+   _vBuildTable();_vRefresh();updateDelivery();
+   if(btn)btn.textContent=_vTotal()>0?'Added to Cart':'Add to Cart';
+ }).catch(function(){alert('Could not add, try again');_vRefresh();});
+}
+function buyNowWhatsApp(){
  var keys=_vValidate(); if(!keys){alert('Select size / colour count first, tap +');var w=document.getElementById('vTableWrap');if(w)w.scrollIntoView({behavior:'smooth',block:'center'});return;}
  var btn=document.getElementById('buyNowBtn'); if(btn)btn.textContent='Please wait...';
  var vars=keys.map(function(k){var q=k.split('||');return {color:q[0]||'',size:q[1]||'',qty:_vGrid[k]};});

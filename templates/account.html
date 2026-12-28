@@ -291,7 +291,7 @@ function toggleHelp(){
 function shareShop(){
   var link=window.location.origin+'/shop';
   if(navigator.share){navigator.share({title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:link});}
-  else{navigator.clipboard.writeText(link);alert('Shop link copied: '+link);}
+  else if(navigator.clipboard){navigator.clipboard.writeText(link).then(function(){alert('Shop link copied: '+link);}).catch(function(){alert(link);});}else{alert(link);}
 }
 
 </script>

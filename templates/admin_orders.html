@@ -268,7 +268,7 @@ function applyFilter(){
   if(no)no.style.display=visible===0&&document.querySelectorAll('.order-card').length?'block':'none';
 }
 var searchInput=document.getElementById('orderSearch');
-if(searchInput)searchInput.addEventListener('input',applyFilter);
+if(searchInput){var _q=new URLSearchParams(location.search).get('q');if(_q){searchInput.value=_q;applyFilter();}searchInput.addEventListener('input',applyFilter);}
 document.querySelectorAll('.filter-btn').forEach(function(btn){
   btn.addEventListener('click',function(){
     document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});

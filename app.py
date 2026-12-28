@@ -1939,8 +1939,13 @@ def admin_banners():
         return "Access denied: administrators only.",403
     if request.method=="POST":
         img=(request.form.get("image") or "").strip()
-        if img:
-            db.session.add(Banner(image=img,title=(request.form.get("title") or "").strip(),link=(request.form.get("link") or "/shop").strip()))
+        _link=(request.form.get("link") or "/shop").strip()
+        if not img.startswith(("http://","https://")):
+            flash("Banner image must start with https://")
+        elif not _link.startswith(("/","http://","https://")):
+            flash("Tap link must start with / like /shop")
+        else:
+            db.session.add(Banner(image=img,title=(request.form.get("title") or "").strip()[:120],link=_link[:300]))
             db.session.commit(); flash("Banner added!")
         return redirect(url_for("admin_banners"))
     return render_template("admin_banners.html", banners=Banner.query.order_by(Banner.id.desc()).all())

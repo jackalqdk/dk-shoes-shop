@@ -653,7 +653,7 @@ def add_to_wishlist(product_id):
     flash(f"{product.name} added to wishlist!" if added else "Removed from wishlist.")
     return redirect(request.referrer or url_for("shop"))
 
-@app.route("/remove-from-wishlist/<int:product_id>", methods=["GET", "POST"])
+@app.route("/remove-from-wishlist/<int:product_id>", methods=["POST"])
 def remove_from_wishlist(product_id):
     user = current_user()
     if not user:
@@ -1119,7 +1119,7 @@ def decrease_cart(product_id):
     if is_fetch(): return jsonify({"success": True})
     return redirect(url_for("cart"))
 
-@app.route("/remove-from-cart/<int:product_id>", methods=["GET", "POST"])
+@app.route("/remove-from-cart/<int:product_id>", methods=["POST"])
 def remove_from_cart(product_id):
     cart_items = session.get("cart", {}); key = str(product_id)
     _size = request.form.get("size", ""); _color = request.form.get("color", "")

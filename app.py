@@ -340,14 +340,14 @@ if(_menu)_menu.onclick=function(e){e.stopPropagation();};
 document.addEventListener("click",function(e){if(_menu&&e.target!==_dots&&!_menu.contains(e.target))_menu.style.setProperty("display","none","important");});
 </script></body>'''
                 if _auth:
-                    _html=_css+'''<button id="dkmDots" type="button">&#8942;</button><div id="dkmMenu">
+                    _html=_css+'''<button id="dkmDots" type="button" onclick="event.preventDefault();event.stopPropagation();var m=document.getElementById('dkmMenu');m.style.setProperty('display',m.style.display==='block'?'none':'block','important');m.style.setProperty('z-index','99998','important')">&#8942;</button><div id="dkmMenu" style="z-index:99998">
 <a class="dkm-mi" href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank"><span class="dkm-ic" style="background:#25D366"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4L3 21l5.2-1.3A9 9 0 0 1 21 12z"/></svg></span>Help WhatsApp</a>
 <button type="button" class="dkm-mi" onclick="dkmShare(event)"><span class="dkm-ic" style="background:#00838f"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></svg></span>Share Shop</button>
 <button type="button" class="dkm-mi" onclick="dkmInstall(event)"><span class="dkm-ic" style="background:#0a8a3a"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg></span>Install App</button>
 <button type="button" class="dkm-mi" onclick="dkmDark(event)"><span class="dkm-ic" style="background:#263238"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></span>Dark Mode<span class="dkm-sw"></span></button>
 </div>'''+_js
                 else:
-                    _html=_css+'''<button id="dkmDots" type="button">&#8942;</button><div id="dkmMenu">
+                    _html=_css+'''<button id="dkmDots" type="button" onclick="event.preventDefault();event.stopPropagation();var m=document.getElementById('dkmMenu');m.style.setProperty('display',m.style.display==='block'?'none':'block','important');m.style.setProperty('z-index','99998','important')">&#8942;</button><div id="dkmMenu" style="z-index:99998">
 <a class="dkm-mi" href="/notifications"><span class="dkm-ic" style="background:#f68b1e"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span>Notifications__BADGE__</a>
 <a class="dkm-mi" href="/settings"><span class="dkm-ic" style="background:#546e7a"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</a>
 <button type="button" class="dkm-mi" onclick="dkmDark(event)"><span class="dkm-ic" style="background:#263238"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></span>Dark Mode<span class="dkm-sw"></span></button>

@@ -93,7 +93,7 @@ body.dark-mode .footer-links a{color:#ccc}
 #privacyA2 p{font-size:14px;color:#555;line-height:1.65}
 #denyNoticeA2{display:none;margin-top:12px;padding:12px;border-radius:14px;background:#fff0f0;color:#a12626;font-size:13px;line-height:1.6;text-align:left}
 body.a2-mode{background:#fff}
-body.a2-mode .search,body.a2-mode .container,body.a2-mode .dkm-footer,body.a2-mode .up-btn,body.a2-mode .popup{display:none!important}
+body.a2-mode .search,body.a2-mode .dkm-footer,body.a2-mode .up-btn,body.a2-mode .popup{display:none!important}
 body.a2-mode #privacyA2{display:block}
 body.a2-mode .accept-bar{left:14px;right:14px;bottom:14px;max-width:492px;margin:0 auto;padding:0;background:transparent;border:0;box-shadow:none}
 body.a2-mode .accept-bar button{height:48px;border-radius:14px;font-size:15px}
@@ -106,14 +106,25 @@ body.dark-mode #privacyA2 p{color:#ccc}
 body.dark-mode.a2-mode .accept-bar{background:transparent}
 .a2-dots{display:none;color:#f68b1e;font-size:24px;font-weight:900;width:40px;text-align:center}
 body.a2-mode .a2-dots{display:block}
+
+/* A2 CORRECTION full scroll real icons */
+body.a2-mode .header-top{position:relative;height:48px;align-items:center}
+body.a2-mode .header-top .logo{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+body.a2-mode .a2-dots{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+body.a2-mode #privacyA2{padding-bottom:6px}
+body.a2-mode #privacyA2 .a2card{display:none}
+body.a2-mode .container{display:block!important;max-width:520px;padding:0 14px 110px}
+body.a2-mode .hero,body.a2-mode .jump,body.a2-mode .footer-links,body.a2-mode .copy{display:none!important}
+body.a2-mode .card{border-radius:16px;border:1px solid #eee;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+body.dark-mode.a2-mode .card{background:#1c1c1e;border-color:#2c2c2e;color:#fff}
 </style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header">
 <div class="header-top">
-<a href="javascript:history.back()" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px">←</a>
-<a href="/" class="logo" style="color:#f68b1e;text-decoration:none">DAN KABO MART</a><span class="a2-dots">?</span>
+<a href="javascript:history.back()" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="#f68b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="/" class="logo" style="color:#f68b1e;text-decoration:none">DAN KABO MART</a><span class="a2-dots"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4" fill="#f68b1e"/><circle cx="12" cy="12" r="2.4" fill="#f68b1e"/><circle cx="12" cy="19" r="2.4" fill="#f68b1e"/></svg></span>
 
 
 </div>
@@ -122,7 +133,7 @@ body.a2-mode .a2-dots{display:block}
 
 
 <div id="privacyA2">
-<div class="shield">??</div>
+<div class="shield"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M12 3L19 5.5V11C19 16 16 19.4 12 21C8 19.4 5 16 5 11V5.5L12 3Z" fill="#f68b1e"/><path d="M8.8 12L11 14.2L15.4 9.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <h1>Privacy Agreement</h1>
 <div class="sub">Please read and accept to continue</div>
 <div class="a2card">

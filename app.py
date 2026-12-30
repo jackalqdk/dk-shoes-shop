@@ -1503,21 +1503,49 @@ def register_details():
             _pd = "".join(c for c in (_u.phone or "") if c.isdigit())
             if _pd and _pd[-10:] == digits:
                 flash("This phone number already has an account. Please login."); return redirect(url_for("login"))
-        user = User(name=first + " " + last, first_name=first, last_name=last, birth_date=birth,
-                    email=email, phone=request.form.get("country_code","+234") + digits, password=session.get("reg_password_hash", ""),
-                    email_verified=1, phone_verified=0, marketing=1 if request.form.get("marketing") else 0)
+        cc = request.form.get("country_code","+234").strip()
+        if cc != "+234":
+            flash("Phone SMS verification is Nigeria +234 only for now."); return redirect(url_for("register_details"))
+        session["reg_pending"]={"first":first,"last":last,"birth":birth,"phone":cc+digits,"marketing":1 if request.form.get("marketing") else 0}
+        session.modified=True
+        return redirect(url_for("register_phone"))
+    return render_template("register_details.html", phone=session.get("reg_phone", ""))
+
+
+@app.route("/register/phone", methods=["GET","POST"])
+def register_phone():
+    pend = session.get("reg_pending")
+    if not session.get("reg_password_ok") or not pend:
+        return redirect(url_for("register"))
+    if request.method == "POST":
+        token = request.form.get("id_token","").strip()
+        ok=False
+        try:
+            import urllib.request, json as _json
+            req=urllib.request.Request("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyCr2jH8BnOVII3_18mT7Hb1xiFSfwkwYx0", data=_json.dumps({"idToken":token}).encode(), headers={"Content-Type":"application/json"})
+            data=_json.loads(urllib.request.urlopen(req,timeout=15).read().decode())
+            users=data.get("users") or []
+            ok=bool(users and users[0].get("phoneNumber")==pend["phone"])
+        except Exception as e:
+            print("FIREBASE PHONE VERIFY ERROR:", e)
+        if not ok:
+            flash("Phone verification failed. Enter the correct SMS code."); return redirect(url_for("register_phone"))
+        email=session.get("reg_email","")
+        if User.query.filter_by(email=email).first():
+            flash("This email already has an account. Please login."); return redirect(url_for("login"))
+        user=User(name=pend["first"]+" "+pend["last"], first_name=pend["first"], last_name=pend["last"], birth_date=pend["birth"], email=email, phone=pend["phone"], password=session.get("reg_password_hash",""), email_verified=1, phone_verified=1, marketing=pend.get("marketing",0))
         try:
             db.session.add(user); db.session.commit()
         except Exception as e:
             db.session.rollback(); print("REGISTER CREATE ERROR:", e)
-            flash("Registration failed. Please try again."); return redirect(url_for("register_details"))
-        for k in ["reg_code","reg_code_exp","reg_code_try","reg_password_hash","reg_password_ok","reg_email_ok"]:
-            session.pop(k, None)
-        session.permanent = True; session["user_id"] = user.id; session.modified = True
+            flash("Registration failed. Please try again."); return redirect(url_for("register_phone"))
+        for k in ["reg_code","reg_code_exp","reg_code_try","reg_password_hash","reg_password_ok","reg_email_ok","reg_pending","reg_phone"]:
+            session.pop(k,None)
+        session.permanent=True; session["user_id"]=user.id; session.modified=True
         try: load_account_cart(user)
         except Exception: pass
         return redirect(url_for("register_done"))
-    return render_template("register_details.html", phone=session.get("reg_phone", ""))
+    return render_template("register_phone.html", phone=pend["phone"])
 
 @app.route("/register/done")
 def register_done():

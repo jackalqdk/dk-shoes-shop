@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verify Phone - DAN KABO MART</title>
+<style>*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#fff;color:#111;padding:14px}.dark{background:#000;color:#fff}.top{display:flex;align-items:center;gap:12px}.back{color:#f68b1e;font-size:30px;text-decoration:none;line-height:1}h1{font-size:20px;margin:0}.box{max-width:480px;margin:22px auto}.phone{background:#f5f5f5;border-radius:16px;padding:14px;font-size:15px;margin:14px 0}.dark .phone{background:#1c1c1e}button{width:100%;height:48px;border:0;border-radius:14px;background:#f68b1e;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}input{width:100%;height:48px;border:1px solid #ddd;border-radius:14px;padding:0 14px;font-size:16px;letter-spacing:4px;text-align:center;margin:12px 0}.msg{padding:12px;border-radius:12px;margin:12px 0;font-size:14px}.err{background:#ffecec;color:#c00}.ok{background:#e8f7ee;color:#087a35}.small{font-size:12px;color:#888;text-align:center;margin-top:12px}#codeBox{display:none}</style></head>
+<body><div class="top"><a class="back" href="/register/details">&#8249;</a><h1>Verify your phone</h1></div>
+<div class="box">
+{% with msgs=get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="msg {{'ok' if c=='success' else 'err'}}">{{m}}</div>{% endfor %}{% endwith %}
+<p style="font-size:14px">We will send a 6 digit SMS code to:</p><div class="phone">{{phone}}</div>
+<div id="err" class="msg err" style="display:none"></div><div id="ok" class="msg ok" style="display:none"></div>
+<button id="sendBtn" type="button">Send code by SMS</button>
+<div id="codeBox"><input id="code" inputmode="numeric" maxlength="6" placeholder="------"><button id="verifyBtn" type="button">Verify</button><p class="small">Wrong number? Go back and change it. Code expires soon, do not share it.</p></div>
+<form id="doneForm" method="POST" style="display:none"><input type="hidden" name="id_token" id="idToken"></form>
+<div id="recaptcha"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+if(localStorage.getItem('theme')==='dark'||localStorage.getItem('dark')==='1')document.body.classList.add('dark');
+firebase.initializeApp({apiKey:"AIzaSyCr2jH8BnOVII3_18mT7Hb1xiFSfwkwYx0",authDomain:"dan-kabo-mart.firebaseapp.com",projectId:"dan-kabo-mart",storageBucket:"dan-kabo-mart.firebasestorage.app",messagingSenderId:"982237119250",appId:"1:982237119250:web:a0bfbe12e0ba972ac369cb"});
+var err=document.getElementById('err'),ok=document.getElementById('ok'),confirmResult=null;
+function show(el,t){el.textContent=t;el.style.display='block';}
+window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('sendBtn',{size:'invisible'});
+document.getElementById('sendBtn').onclick=function(){
+ var b=this;b.disabled=true;b.textContent='Sending...';err.style.display='none';
+ firebase.auth().signInWithPhoneNumber('{{phone}}',window.recaptchaVerifier).then(function(r){
+  confirmResult=r;show(ok,'Code sent by SMS. Check your messages.');document.getElementById('codeBox').style.display='block';b.textContent='Resend code';b.disabled=false;
+ }).catch(function(e){show(err,'SMS failed: '+e.message);b.textContent='Send code by SMS';b.disabled=false;});
+};
+document.getElementById('verifyBtn').onclick=function(){
+ var code=document.getElementById('code').value.trim();
+ if(!confirmResult){show(err,'Send code first.');return;}
+ if(code.length!==6){show(err,'Enter the 6 digit code.');return;}
+ var b=this;b.disabled=true;b.textContent='Verifying...';
+ confirmResult.confirm(code).then(function(r){return r.user.getIdToken();}).then(function(token){
+  document.getElementById('idToken').value=token;document.getElementById('doneForm').submit();
+ }).catch(function(e){show(err,'Wrong code. Check SMS and try again.');b.disabled=false;b.textContent='Verify';});
+};
+</script></body></html>

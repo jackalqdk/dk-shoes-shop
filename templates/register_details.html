@@ -25,7 +25,7 @@ body.dark-mode{background:#000;color:#fff}body.dark-mode .box{background:#1c1c1e
 <form method="POST" id="f4">
 <label>First Name</label><input name="first_name" required autocomplete="given-name">
 <label>Last Name</label><input name="last_name" required autocomplete="family-name">
-<label>Birth date <small style="color:#888">(18+ only)</small></label><input id="bd" name="birth_date" type="date" required>
+<label>Birth date <small style="color:#888">(18+ only)</small></label><input id="bd" name="birth_date" type="date" min="1990-01-01" required>
 <label>Phone Number</label>
 <div class="phone"><select name="country_code" id="cc" style="width:118px;padding:13px 6px;border:1px solid #ddd;border-radius:14px;font-weight:800;background:#fff"></select><input name="phone" inputmode="numeric" placeholder="812 345 6789" value="{{ phone }}" required></div>
 <script>

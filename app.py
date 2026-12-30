@@ -1607,6 +1607,7 @@ def register_phone_skip():
     session.permanent=True; session["user_id"]=user.id; session.modified=True
     try: load_account_cart(user)
     except Exception: pass
+    _attach_pending_passkey(user)
     return {"ok":True,"next":url_for("register_done")}
 
 @app.route("/register/phone", methods=["GET","POST"])
@@ -1635,6 +1636,7 @@ def register_phone():
         session.permanent=True; session["user_id"]=user.id; session.modified=True
         try: load_account_cart(user)
         except Exception: pass
+        _attach_pending_passkey(user)
         return redirect(url_for("register_done"))
     return render_template("register_phone.html", phone=pend["phone"])
 
@@ -1701,6 +1703,37 @@ def passkey_login_verify():
     try: load_account_cart(user)
     except Exception: pass
     return {"ok":True,"next":url_for("account")}
+
+
+@app.route("/passkey/pending/options", methods=["POST"])
+def passkey_pending_options():
+    if not session.get("reg_email_ok"): return {"ok":False,"error":"Verify email first."},400
+    from webauthn import generate_registration_options, options_to_json
+    from webauthn.helpers.structs import AuthenticatorSelectionCriteria, ResidentKeyRequirement, UserVerificationRequirement
+    email=session.get("reg_email","")
+    opts=generate_registration_options(rp_id=RP_ID,rp_name="Dan Kabo Mart",user_id=email.encode(),user_name=email,user_display_name=email,authenticator_selection=AuthenticatorSelectionCriteria(resident_key=ResidentKeyRequirement.PREFERRED,user_verification=UserVerificationRequirement.REQUIRED))
+    session["pk_pending_challenge"]=_b64u(opts.challenge); session.modified=True
+    return options_to_json(opts),200,{"Content-Type":"application/json"}
+
+@app.route("/passkey/pending/verify", methods=["POST"])
+def passkey_pending_verify():
+    if not session.get("reg_email_ok"): return {"ok":False,"error":"Verify email first."},400
+    from webauthn import verify_registration_response
+    from webauthn.helpers import parse_registration_credential_json
+    try:
+        cred=parse_registration_credential_json(request.get_data(as_text=True))
+        v=verify_registration_response(credential=cred,expected_challenge=_b64d(session.get("pk_pending_challenge","")),expected_rp_id=RP_ID,expected_origin=RP_ORIGIN)
+    except Exception as e:
+        print("PASSKEY PENDING ERROR:",e); return {"ok":False,"error":"Passkey failed. Try again."},400
+    session["reg_passkey"]={"credential_id":_b64u(v.credential_id),"public_key":_b64u(v.credential_public_key),"sign_count":v.sign_count}
+    session.modified=True
+    return {"ok":True}
+
+def _attach_pending_passkey(user):
+    pk=session.get("reg_passkey")
+    if pk and not Passkey.query.filter_by(credential_id=pk["credential_id"]).first():
+        db.session.add(Passkey(user_id=user.id,credential_id=pk["credential_id"],public_key=pk["public_key"],sign_count=pk.get("sign_count",0))); db.session.commit()
+    session.pop("reg_passkey",None); session.pop("pk_pending_challenge",None)
 
 @app.route("/register/done")
 def register_done():

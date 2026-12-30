@@ -2253,15 +2253,10 @@ with app.app_context():
         from sqlalchemy import text as _text2
         for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP"), ("profile_pic", "VARCHAR(300)"), ("first_name", "VARCHAR(100)"), ("last_name", "VARCHAR(100)"), ("birth_date", "VARCHAR(20)"), ("email_verified", "INTEGER"), ("phone_verified", "INTEGER"), ("marketing", "INTEGER"), ("cart_data", "TEXT")]:
             try:
-                db.session.execute(_text2(f'SELECT "{_col}" FROM "user" LIMIT 1'))
-                db.session.commit()
+                db.session.execute(_text2(f'ALTER TABLE "user" ADD COLUMN "{_col}" {_typ}'))
+                db.session.commit(); print("Added user column", _col)
             except Exception:
                 db.session.rollback()
-                try:
-                    db.session.execute(_text2(f'ALTER TABLE "user" ADD COLUMN "{_col}" {_typ}'))
-                    db.session.commit()
-                except Exception:
-                    db.session.rollback()
     except Exception:
         pass
 

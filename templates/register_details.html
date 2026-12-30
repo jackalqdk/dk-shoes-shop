@@ -13,7 +13,7 @@ input:focus{border-color:#f68b1e}
 .phone{display:flex;gap:10px}.pre{width:92px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ddd;border-radius:14px;font-weight:800}.pre i{width:18px;height:13px;background:linear-gradient(90deg,#008751 33%,#fff 33%,#fff 66%,#008751 66%);border:1px solid #ddd}
 .check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px}.check input{width:18px;height:18px;accent-color:#f68b1e}.check a{color:#f68b1e;font-weight:700;text-decoration:none}
 .btn{width:100%;height:48px;margin-top:18px;background:#f68b1e;color:#fff;border:0;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer}
-.msg{padding:10px;margin:12px 0;border-radius:8px;background:#fff0f0;color:#a12626;font-size:13px;border:1px solid #fcc}
+.msg{padding:10px;margin:12px 0;border-radius:8px;background:#fff0f0;color:#a12626;font-size:13px;border:1px solid #fcc}.msg.success{background:#e9f9ee;color:#137333;border-color:#9be2ae}
 .small{text-align:center;font-size:12px;color:#888;margin-top:14px}
 body.dark-mode{background:#000;color:#fff}body.dark-mode .box{background:#1c1c1e;color:#fff}body.dark-mode input{background:#2a2a2a;color:#fff;border-color:#444}body.dark-mode .pre{border-color:#444}
 </style></head>
@@ -21,13 +21,20 @@ body.dark-mode{background:#000;color:#fff}body.dark-mode .box{background:#1c1c1e
 <div class="box">
 <a class="back" href="/register/password">‹</a>
 <h1>Personal Details</h1><p class="sub">Let's get your account set up.</p>
-{% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div class="msg {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
 <form method="POST" id="f4">
 <label>First Name</label><input name="first_name" required autocomplete="given-name">
 <label>Last Name</label><input name="last_name" required autocomplete="family-name">
-<label>Birth date</label><input name="birth_date" type="date" required>
+<label>Birth date <small style="color:#888">(18+ only)</small></label><input id="bd" name="birth_date" type="date" required>
 <label>Phone Number</label>
-<div class="phone"><div class="pre"><i></i>+234</div><input name="phone" inputmode="numeric" placeholder="812 345 6789" value="{{ phone }}" required></div>
+<div class="phone"><select name="country_code" id="cc" style="width:118px;padding:13px 6px;border:1px solid #ddd;border-radius:14px;font-weight:800;background:#fff"></select><input name="phone" inputmode="numeric" placeholder="812 345 6789" value="{{ phone }}" required></div>
+<script>
+var d=new Date();d.setFullYear(d.getFullYear()-18);
+document.getElementById('bd').max=d.toISOString().split('T')[0];
+var C=[["Nigeria","+234"],["Ghana","+233"],["Cameroon","+237"],["Niger","+227"],["Chad","+235"],["Benin","+229"],["Togo","+228"],["Ivory Coast","+225"],["Mali","+223"],["Burkina Faso","+226"],["Senegal","+221"],["Guinea","+224"],["Sierra Leone","+232"],["Liberia","+231"],["Gambia","+220"],["Mauritania","+222"],["Algeria","+213"],["Morocco","+212"],["Tunisia","+216"],["Libya","+218"],["Egypt","+20"],["Sudan","+249"],["Ethiopia","+251"],["Kenya","+254"],["Tanzania","+255"],["Uganda","+256"],["Rwanda","+250"],["Burundi","+257"],["Somalia","+252"],["Djibouti","+253"],["Eritrea","+291"],["South Sudan","+211"],["DR Congo","+243"],["Congo","+242"],["Gabon","+241"],["Equatorial Guinea","+240"],["Central African Rep","+236"],["Angola","+244"],["Zambia","+260"],["Zimbabwe","+263"],["Mozambique","+258"],["Malawi","+265"],["Botswana","+267"],["Namibia","+264"],["South Africa","+27"],["Lesotho","+266"],["Eswatini","+268"],["Madagascar","+261"],["Mauritius","+230"],["Seychelles","+248"],["Comoros","+269"],["Cabo Verde","+238"],["Guinea-Bissau","+245"],["Sao Tome","+239"],["UK","+44"],["Ireland","+353"],["France","+33"],["Germany","+49"],["Spain","+34"],["Italy","+39"],["Portugal","+351"],["Netherlands","+31"],["Belgium","+32"],["Switzerland","+41"],["Austria","+43"],["Sweden","+46"],["Norway","+47"],["Denmark","+45"],["Finland","+358"],["Poland","+48"],["Ukraine","+380"],["Russia","+7"],["Turkey","+90"],["USA","+1"],["Canada","+1"],["Mexico","+52"],["Brazil","+55"],["Argentina","+54"],["Chile","+56"],["Colombia","+57"],["Peru","+51"],["Venezuela","+58"],["Saudi Arabia","+966"],["UAE","+971"],["Qatar","+974"],["Kuwait","+965"],["Oman","+968"],["Bahrain","+973"],["Jordan","+962"],["Lebanon","+961"],["Iraq","+964"],["Iran","+98"],["Yemen","+967"],["Israel","+972"],["Palestine","+970"],["Pakistan","+92"],["India","+91"],["Bangladesh","+880"],["Sri Lanka","+94"],["Nepal","+977"],["China","+86"],["Japan","+81"],["South Korea","+82"],["Indonesia","+62"],["Malaysia","+60"],["Singapore","+65"],["Thailand","+66"],["Vietnam","+84"],["Philippines","+63"],["Myanmar","+95"],["Cambodia","+855"],["Laos","+856"],["Australia","+61"],["New Zealand","+64"],["Afghanistan","+93"],["Kazakhstan","+7"],["Uzbekistan","+998"],["Azerbaijan","+994"],["Georgia","+995"],["Armenia","+374"],["Greece","+30"],["Romania","+40"],["Hungary","+36"],["Czechia","+420"],["Slovakia","+421"],["Bulgaria","+359"],["Serbia","+381"],["Croatia","+385"],["Bosnia","+387"],["Albania","+355"],["North Macedonia","+389"],["Montenegro","+382"],["Slovenia","+386"],["Lithuania","+370"],["Latvia","+371"],["Estonia","+372"],["Belarus","+375"],["Moldova","+373"],["Iceland","+354"],["Luxembourg","+352"],["Malta","+356"],["Cyprus","+357"],["Fiji","+679"],["Papua New Guinea","+675"],["Cuba","+53"],["Jamaica","+1876"],["Trinidad","+1868"],["Bahamas","+1242"],["Dominican Rep","+1809"],["Haiti","+509"],["Panama","+507"],["Costa Rica","+506"],["Guatemala","+502"],["Honduras","+504"],["El Salvador","+503"],["Nicaragua","+505"],["Ecuador","+593"],["Bolivia","+591"],["Paraguay","+595"],["Uruguay","+598"],["Guyana","+592"],["Suriname","+597"]];
+var s=document.getElementById('cc');
+C.forEach(function(x){var o=document.createElement('option');o.value=x[1];o.textContent=x[0]+' '+x[1];if(x[1]==='+234')o.selected=true;s.appendChild(o);});
+</script>
 <label class="check"><input type="checkbox" name="terms" value="1" required><span>I agree to <a href="/terms">Terms</a> and <a href="/privacy">Privacy</a></span></label>
 <label class="check"><input type="checkbox" name="marketing" value="1"><span>Send me offers and news</span></label>
 <button class="btn" id="b4" type="submit">Continue</button>

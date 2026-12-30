@@ -1439,7 +1439,7 @@ def register_verify():
         if code != str(session.get("reg_code","")):
             flash("Wrong code. Check your email + Spam and try again."); return redirect(url_for("register_verify"))
         session["reg_email_ok"]=1; session.modified=True
-        flash("Email verified."); return redirect(url_for("register_password"))
+        flash("Email verified.", "success"); return redirect(url_for("register_password"))
     return render_template("register_verify.html", email=email, need_email=False)
 
 @app.route("/register/resend-code", methods=["POST"])
@@ -1485,15 +1485,15 @@ def register_details():
             from datetime import date as _date
             y,m,d = [int(x) for x in birth.split("-")]; bd = _date(y,m,d); today = _date.today()
             age = today.year - bd.year - ((today.month, today.day) < (bd.month, bd.day))
-            if bd > today or age < 13 or age > 120:
-                flash("Enter a correct birth date."); return redirect(url_for("register_details"))
+            if bd > today or age < 18 or age > 120:
+                flash("You must be 18 years or above."); return redirect(url_for("register_details"))
         except Exception:
             flash("Enter a correct birth date."); return redirect(url_for("register_details"))
         digits = "".join(c for c in phone_raw if c.isdigit())
         if digits.startswith("234"): digits = digits[3:]
         if digits.startswith("0"): digits = digits[1:]
-        if len(digits) != 10:
-            flash("Enter a correct Nigerian phone number, 10 digits after +234."); return redirect(url_for("register_details"))
+        if len(digits) < 7 or len(digits) > 15:
+            flash("Enter a correct phone number."); return redirect(url_for("register_details"))
         if not request.form.get("terms"):
             flash("Tick Terms and Privacy to continue."); return redirect(url_for("register_details"))
         email = session.get("reg_email", "")
@@ -1504,7 +1504,7 @@ def register_details():
             if _pd and _pd[-10:] == digits:
                 flash("This phone number already has an account. Please login."); return redirect(url_for("login"))
         user = User(name=first + " " + last, first_name=first, last_name=last, birth_date=birth,
-                    email=email, phone="+234" + digits, password=session.get("reg_password_hash", ""),
+                    email=email, phone=request.form.get("country_code","+234") + digits, password=session.get("reg_password_hash", ""),
                     email_verified=1, phone_verified=0, marketing=1 if request.form.get("marketing") else 0)
         try:
             db.session.add(user); db.session.commit()
@@ -1553,7 +1553,7 @@ def login():
             if app.config.get("ADMIN_EMAIL") and user.email.lower() == app.config["ADMIN_EMAIL"].lower():
                 send_admin_email("?? Admin Login - DAN KABO MART",
                     f"Admin account just logged in.\n\nEmail: {user.email}\nTime: {__import__('datetime').datetime.now().strftime('%d %b %Y, %I:%M %p')}\nIP: {request.remote_addr}\n\nIf this was not you, change your password immediately.")
-            flash("Login successful.")
+            flash("Login successful.", "success")
             return redirect('/privacy?popup=1')
         flash("Incorrect email or password.")
     return render_template("login.html")

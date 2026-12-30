@@ -37,7 +37,7 @@ body.dark #darkSw{background:#22c55e}body.dark #darkSw i{left:auto;right:3px}</s
 <div id="err" class="msg err" style="display:none"></div><div id="ok" class="msg ok" style="display:none"></div>
 <div class="choice"><button id="chSms" type="button" class="sel">SMS</button><button id="chWa" type="button">WhatsApp</button></div>
 <div class="g-recaptcha" data-sitekey="6LfEK1UuAAAAABioG2YfBhkjQ-C5IGDR0hjQEn-4" style="margin:14px 0"></div><script src="https://www.google.com/recaptcha/api.js" async defer></script>
-<button id="sendBtn" class="main" type="button">Send code by SMS</button>
+<button id="sendBtn" class="main" type="button">Send code by SMS</button><button id="skipBtn" type="button" style="width:100%;height:48px;margin-top:10px;border:2px solid #ddd;border-radius:14px;background:transparent;color:inherit;font-size:15px;font-weight:bold;cursor:pointer">Skip for now</button>
 <div id="codeBox"><input id="code" class="code" inputmode="numeric" maxlength="6" placeholder="------"><button id="verifyBtn" class="main" type="button">Verify</button><p class="small">Wrong number? Go back and change it. Do not share code.</p></div>
 <form id="doneForm" method="POST" style="display:none"><input type="hidden" name="code" id="codeHidden"></form>
 <div id="recaptcha"></div></div>
@@ -47,6 +47,14 @@ var channel='sms',confirmResult=null,err=document.getElementById('err'),ok=docum
 function show(el,t){el.textContent=t;el.style.display='block';}
 document.getElementById('chSms').onclick=function(){channel='sms';this.classList.add('sel');document.getElementById('chWa').classList.remove('sel');document.getElementById('sendBtn').textContent='Send code by SMS';};
 document.getElementById('chWa').onclick=function(){channel='whatsapp';this.classList.add('sel');document.getElementById('chSms').classList.remove('sel');document.getElementById('sendBtn').textContent='Send code by WhatsApp';};
+document.getElementById('skipBtn').onclick=function(){
+ var tok=(window.grecaptcha?grecaptcha.getResponse():'');
+ if(!tok){show(err,'Tick I am not a robot first.');return;}
+ var b=this;b.disabled=true;b.textContent='Please wait...';
+ fetch('/register/phone/skip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok})}).then(function(r){return r.json();}).then(function(d){
+  if(d.ok){location.href=d.next;}else{show(err,d.error||'Skip failed.');b.disabled=false;b.textContent='Skip for now';if(window.grecaptcha)grecaptcha.reset();}
+ }).catch(function(){show(err,'Network failed.');b.disabled=false;b.textContent='Skip for now';});
+};
 document.getElementById('sendBtn').onclick=function(){
  err.style.display='none';
  var tok=(window.grecaptcha?grecaptcha.getResponse():'');if(!tok){show(err,'Tick I am not a robot first.');return;}

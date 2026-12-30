@@ -1563,6 +1563,36 @@ def register_phone_send():
         print("TERMII ERROR:",e); return {"ok":False,"error":"SMS failed. Try again."},400
     return {"ok":True}
 
+
+@app.route("/register/phone/skip", methods=["POST"])
+def register_phone_skip():
+    pend=session.get("reg_pending")
+    if not session.get("reg_password_ok") or not pend:
+        return {"ok":False,"error":"Session expired. Register again."},400
+    import urllib.request, urllib.parse, json as _json
+    token=(request.get_json(silent=True) or {}).get("token","")
+    try:
+        req=urllib.request.Request("https://www.google.com/recaptcha/api/siteverify",data=urllib.parse.urlencode({"secret":os.environ.get("RECAPTCHA_SECRET",""),"response":token}).encode())
+        vr=_json.loads(urllib.request.urlopen(req,timeout=15).read().decode())
+        if not vr.get("success"): return {"ok":False,"error":"Human verification failed. Tick again."},400
+    except Exception as e:
+        print("RECAPTCHA SKIP ERROR:",e); return {"ok":False,"error":"Human verification failed."},400
+    email=session.get("reg_email","")
+    if User.query.filter_by(email=email).first():
+        return {"ok":False,"error":"This email already has an account. Please login."},400
+    user=User(name=pend["first"]+" "+pend["last"], first_name=pend["first"], last_name=pend["last"], birth_date=pend["birth"], email=email, phone=pend["phone"], password=session.get("reg_password_hash",""), email_verified=1, phone_verified=0, marketing=pend.get("marketing",0))
+    try:
+        db.session.add(user); db.session.commit()
+    except Exception as e:
+        db.session.rollback(); print("REGISTER SKIP CREATE ERROR:",e)
+        return {"ok":False,"error":"Registration failed. Please try again."},400
+    for k in ["reg_code","reg_code_exp","reg_code_try","reg_password_hash","reg_password_ok","reg_email_ok","reg_pending","reg_phone","reg_sms_code","reg_sms_exp","reg_sms_try"]:
+        session.pop(k,None)
+    session.permanent=True; session["user_id"]=user.id; session.modified=True
+    try: load_account_cart(user)
+    except Exception: pass
+    return {"ok":True,"next":url_for("register_done")}
+
 @app.route("/register/phone", methods=["GET","POST"])
 def register_phone():
     pend = session.get("reg_pending")

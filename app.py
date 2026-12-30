@@ -2348,7 +2348,7 @@ with app.app_context():
 with app.app_context():
     try:
         from sqlalchemy import text as _text2
-        for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP"), ("profile_pic", "VARCHAR(300)"), ("first_name", "VARCHAR(100)"), ("last_name", "VARCHAR(100)"), ("birth_date", "VARCHAR(20)"), ("email_verified", "INTEGER"), ("phone_verified", "INTEGER"), ("marketing", "INTEGER"), ("cart_data", "TEXT")]:
+        for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP"), ("profile_pic", "VARCHAR(300)"), ("first_name", "VARCHAR(100)"), ("last_name", "VARCHAR(100)"), ("birth_date", "VARCHAR(20)"), ("email_verified", "INTEGER"), ("phone_verified", "INTEGER"), ("marketing", "INTEGER"), ("cart_data", "TEXT"), ("account_status", "VARCHAR(20)"), ("status_reason", "VARCHAR(300)"), ("status_at", "TIMESTAMP"), ("orig_email", "VARCHAR(160)"), ("orig_phone", "VARCHAR(50)")]:
             try:
                 db.session.execute(_text2(f'ALTER TABLE "user" ADD COLUMN "{_col}" {_typ}'))
                 db.session.commit(); print("Added user column", _col)

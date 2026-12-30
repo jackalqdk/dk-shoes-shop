@@ -47,6 +47,11 @@ class User(db.Model):
     profile_pic = db.Column(db.String(300), default='')
     cart_data = db.Column(db.Text, default='')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    account_status = db.Column(db.String(20), default='active')
+    status_reason = db.Column(db.String(300), default='')
+    status_at = db.Column(db.DateTime)
+    orig_email = db.Column(db.String(160), default='')
+    orig_phone = db.Column(db.String(50), default='')
 
 class Order(db.Model):
     __tablename__ = 'order'

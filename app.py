@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import re
 import uuid
@@ -565,7 +565,7 @@ def get_cart_products():
     # Group delivery: highest fee per address group, once. Pickup = FREE
     groups = {}
     max_days = 0
-    max_time_text = "â€”"
+    max_time_text = "Ã¢â‚¬â€"
     for product_id, quantity in list(cart_items.items()):
         try:
             pid = int(product_id)
@@ -596,7 +596,7 @@ def get_cart_products():
         days = parse_shipping_days(ship_time)
         if days > max_days:
             max_days = days
-            max_time_text = ship_time or "â€”"
+            max_time_text = ship_time or "Ã¢â‚¬â€"
         # Real address only - from Profile
         _ua = current_user()
         _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
@@ -1546,7 +1546,7 @@ def register_phone_send():
     if not key: return {"ok":False,"error":"SMS not set on server yet."},500
     payload={"api_key":key,"to":pend["phone"].lstrip("+"),"from":"Termii","sms":f"Your Dan Kabo Mart code is {code}. Expires in 10 minutes. Do not share it.","type":"plain","channel":"whatsapp" if channel=="whatsapp" else "generic"}
     try:
-        req=urllib.request.Request("https://v4.api.termii.com/api/sms/send",data=_json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+        req=urllib.request.Request("https://api.ng.termii.com/api/sms/send",data=_json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
         data=_json.loads(urllib.request.urlopen(req,timeout=20).read().decode())
         print("TERMII SEND:",data)
         if str(data.get("code")) not in ("ok","200","201") and not data.get("message_id"):
@@ -2341,7 +2341,7 @@ with app.app_context():
         try:
             db.session.execute(text("ALTER TABLE product ADD COLUMN size VARCHAR(100)"))
             db.session.commit()
-            print("âœ… Added missing size column to product table!")
+            print("Ã¢Å“â€¦ Added missing size column to product table!")
         except Exception as e:
             print(f"Migration note: {e}")
             db.session.rollback()
@@ -2657,3 +2657,4 @@ def admin_edit_save(pid):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
+

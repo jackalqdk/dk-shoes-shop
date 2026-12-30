@@ -161,7 +161,7 @@ function copyAllPhones(btn){
 <a href="tel:{{ c.phone }}" class="act-call">📞 Call</a>
 <a href="https://wa.me/{{ ('234' + (c.phone|replace(' ','')|replace('-',''))[1:]) if c.phone and (c.phone|replace(' ','')|replace('-','')).startswith('0') else (c.phone|replace(' ','')|replace('+','')|replace('-','') if c.phone else '') }}?text=Hello%20{{ c.name|urlencode }}%2C%20this%20is%20Dan%20Kabo%20Mart" target="_blank" class="act-wa">💬 WhatsApp</a>
 {% endif %}
-{% if c.status=='active' %}<button type="button" style="background:#e61601" onclick="openCustAction({{c.id}},'{{c.name|e}}','{{c.email|e}}','{{c.phone|e}}','active')">&#128465; Delete / Block</button>{% endif %}
+{% if c.status=='active' and not c.is_admin_acct %}<button type="button" style="background:#e61601" onclick="openCustAction({{c.id}},'{{c.name|e}}','{{c.email|e}}','{{c.phone|e}}','active')">&#128465; Delete / Block</button>{% endif %}
 {% if c.status in ['trash','blocked'] %}<form method="POST" action="/admin/customers/{{c.id}}/restore" style="flex:1" onsubmit="return confirm('Restore this account?')"><button type="submit" style="width:100%;background:#087a35">Restore</button></form>{% endif %}
 {% if c.status=='trash' %}<button type="button" style="background:#e61601" onclick="openCustAction({{c.id}},'{{c.name|e}}','{{c.email|e}}','{{c.phone|e}}','trash')">&#128465; Delete Forever</button>{% endif %}
 <button type="button" class="act-copy" onclick="copyEmail(this)">📋 Copy Email</button>

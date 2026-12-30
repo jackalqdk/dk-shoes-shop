@@ -389,7 +389,10 @@ def current_user():
     user_id = session.get("user_id")
     if not user_id:
         return None
-    return db.session.get(User, user_id)
+    u = db.session.get(User, user_id)
+    if u and (getattr(u,"account_status",None) or "active") != "active":
+        return None
+    return u
 
 def is_admin():
     user = current_user()
@@ -1566,6 +1569,10 @@ def login():
                     _pd = "".join(c for c in (_u.phone or "") if c.isdigit())
                     if _pd and _pd[-10:] == _d[-10:]:
                         user = _u; break
+        if user and (getattr(user,"account_status",None) or "active") == "blocked":
+            flash("This account has been blocked. Contact us on WhatsApp 0907 248 8838."); return redirect(url_for("login"))
+        if user and (getattr(user,"account_status",None) or "active") == "trash":
+            flash("This account has been deleted. Register again or contact us on WhatsApp."); return redirect(url_for("login"))
         if user and check_password_hash(user.password, password):
             saved_addr_type = session.get("delivery_addr_type", "pickup")
             saved_addr_choice = session.get("delivery_address_choice", "")
@@ -2192,6 +2199,8 @@ def google_callback():
             flash("Google did not provide a verified email address.")
             return redirect(url_for("login"))
         user = User.query.filter_by(email=email).first()
+        if user and (getattr(user,"account_status",None) or "active") == "blocked":
+            flash("This account has been blocked. Contact us on WhatsApp 0907 248 8838."); return redirect(url_for("login"))
         if user is None:
             user = User(name=name, email=email, password=generate_password_hash(uuid.uuid4().hex + uuid.uuid4().hex))
             db.session.add(user)
@@ -2402,7 +2411,7 @@ def admin_customers():
             'name': getattr(u, 'name', '') or '',
             'email': (getattr(u,'orig_email','') or getattr(u,'email','') or '') if _st(u)=='trash' else (getattr(u,'email','') or ''),
             'phone': (getattr(u,'orig_phone','') or getattr(u,'phone','') or '') if _st(u)=='trash' else (getattr(u,'phone','') or ''),
-            'status': _st(u), 'status_reason': getattr(u,'status_reason','') or '', 'status_at': getattr(u,'status_at',None),
+            'status': _st(u), 'is_admin_acct': bool(app.config.get('ADMIN_EMAIL') and (u.email or '').lower()==app.config['ADMIN_EMAIL'].lower()), 'status_reason': getattr(u,'status_reason','') or '', 'status_at': getattr(u,'status_at',None),
             'address': getattr(u, 'address', '') or '',
             'created_at': getattr(u, 'created_at', None),
             'profile_pic': getattr(u, 'profile_pic', None),

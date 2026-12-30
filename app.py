@@ -2458,7 +2458,6 @@ def admin_customer_action(uid):
     ok = ok and request.form.get("confirm_name","").strip().lower()==(u.name or "").strip().lower()
     if disp_email: ok = ok and request.form.get("confirm_email","").strip().lower()==disp_email.strip().lower()
     if disp_phone: ok = ok and digits(request.form.get("confirm_phone",""))[-10:]==digits(disp_phone)[-10:]
-    ok = ok and check_password_hash(admin.password, request.form.get("admin_password",""))
     if not ok:
         flash("Details do not match. Account not changed."); return redirect(url_for("admin_customers",tab=status))
     if action=="delete" and status=="active":

@@ -30,13 +30,7 @@ body.dark .code{background:#2a2a2a;color:#fff;border-color:#444}
 #codeBox{display:none}
 </style></head>
 <body><script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark');</script>
-<div class="top"><a class="back" href="/register/details">&#8249;</a><h1>Verify your phone</h1><button class="dots" type="button" onclick="var m=document.getElementById('m');m.style.display=m.style.display==='block'?'none':'block'">&#8942;</button></div>
-<div class="menu" id="m">
-<button type="button" onclick="window.open('https://wa.me/2349072488838','_blank')">Help WhatsApp</button>
-<button type="button" onclick="navigator.share?navigator.share({title:'Dan Kabo Mart',url:location.origin}):alert('Copy link: '+location.origin)">Share Shop</button>
-<button type="button" onclick="alert('Use browser menu Add to Home Screen')">Install App</button>
-<button type="button" onclick="toggleDark()">Dark Mode <span class="sw"><i></i></span></button>
-</div>
+<div class="top"><a class="back" href="/register/details">&#8249;</a><h1>Verify your phone</h1></div>
 <div class="box">
 {% with msgs=get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="msg {{'ok' if c=='success' else 'err'}}">{{m}}</div>{% endfor %}{% endwith %}
 <p style="font-size:14px">We will send a 6 digit code to:</p><div class="phone">{{phone}}</div>

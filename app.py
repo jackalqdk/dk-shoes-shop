@@ -1472,7 +1472,58 @@ def register_password():
 def register_details():
     if not session.get("reg_password_ok"):
         return redirect(url_for("register"))
-    flash("Step 4 Personal Details comes next."); return redirect(url_for("register"))
+    if request.method == "POST":
+        first = request.form.get("first_name", "").strip()
+        last = request.form.get("last_name", "").strip()
+        birth = request.form.get("birth_date", "").strip()
+        phone_raw = request.form.get("phone", "").strip() or session.get("reg_phone", "")
+        if not first or not last:
+            flash("Enter your first name and last name."); return redirect(url_for("register_details"))
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", birth):
+            flash("Enter your birth date."); return redirect(url_for("register_details"))
+        try:
+            from datetime import date as _date
+            y,m,d = [int(x) for x in birth.split("-")]; bd = _date(y,m,d); today = _date.today()
+            age = today.year - bd.year - ((today.month, today.day) < (bd.month, bd.day))
+            if bd > today or age < 13 or age > 120:
+                flash("Enter a correct birth date."); return redirect(url_for("register_details"))
+        except Exception:
+            flash("Enter a correct birth date."); return redirect(url_for("register_details"))
+        digits = "".join(c for c in phone_raw if c.isdigit())
+        if digits.startswith("234"): digits = digits[3:]
+        if digits.startswith("0"): digits = digits[1:]
+        if len(digits) != 10:
+            flash("Enter a correct Nigerian phone number, 10 digits after +234."); return redirect(url_for("register_details"))
+        if not request.form.get("terms"):
+            flash("Tick Terms and Privacy to continue."); return redirect(url_for("register_details"))
+        email = session.get("reg_email", "")
+        if User.query.filter_by(email=email).first():
+            flash("This email already has an account. Please login."); return redirect(url_for("login"))
+        for _u in User.query.filter(User.phone.isnot(None)).all():
+            _pd = "".join(c for c in (_u.phone or "") if c.isdigit())
+            if _pd and _pd[-10:] == digits:
+                flash("This phone number already has an account. Please login."); return redirect(url_for("login"))
+        user = User(name=first + " " + last, first_name=first, last_name=last, birth_date=birth,
+                    email=email, phone="+234" + digits, password=session.get("reg_password_hash", ""),
+                    email_verified=1, phone_verified=0, marketing=1 if request.form.get("marketing") else 0)
+        try:
+            db.session.add(user); db.session.commit()
+        except Exception as e:
+            db.session.rollback(); print("REGISTER CREATE ERROR:", e)
+            flash("Registration failed. Please try again."); return redirect(url_for("register_details"))
+        for k in ["reg_code","reg_code_exp","reg_code_try","reg_password_hash","reg_password_ok","reg_email_ok"]:
+            session.pop(k, None)
+        session.permanent = True; session["user_id"] = user.id; session.modified = True
+        try: load_account_cart(user)
+        except Exception: pass
+        return redirect(url_for("register_done"))
+    return render_template("register_details.html", phone=session.get("reg_phone", ""))
+
+@app.route("/register/done")
+def register_done():
+    user = current_user()
+    if not user: return redirect(url_for("register"))
+    return render_template("register_done.html", user=user)
 
 @app.route("/login", methods=["GET", "POST"])
 def login():

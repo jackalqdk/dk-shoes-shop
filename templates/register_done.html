@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Created | Dan Kabo Mart</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f1f2;color:#333;padding:14px}.box{max-width:450px;margin:14px auto;padding:26px 22px;background:#fff;border-radius:16px;text-align:center}
+.tick{width:92px;height:92px;margin:18px auto;border-radius:50%;background:#22c55e;color:#fff;font-size:52px;line-height:92px;font-weight:900}
+h1{font-size:22px}.sub{color:#777;margin-top:8px;line-height:1.6}
+.who{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border:1px solid #eee;border-radius:14px;margin:22px 0}
+.av{width:52px;height:52px;border-radius:50%;background:#ffe9d6;color:#f68b1e;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.who small{color:#777}.btn{display:block;height:48px;line-height:48px;background:#f68b1e;color:#fff;border-radius:14px;font-size:15px;font-weight:800;text-decoration:none}
+.small{font-size:12px;color:#888;margin-top:14px}
+body.dark-mode{background:#000;color:#fff}body.dark-mode .box{background:#1c1c1e;color:#fff}body.dark-mode .who{border-color:#444}
+</style></head>
+<body><script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
+<div class="box">
+<div class="tick">✓</div><h1>Account created</h1><p class="sub">Welcome to<br>DAN KABO MART</p>
+<div class="who"><div class="av">{{ (user.name or 'D')[0] }}</div><div><b>{{ user.name }}</b><br><small>{{ user.email }}</small><br><small>{{ user.phone }}</small></div></div>
+<a class="btn" href="/privacy?popup=1">Get Started</a><p class="small">Shop smarter. Live better.</p>
+</div></body></html>

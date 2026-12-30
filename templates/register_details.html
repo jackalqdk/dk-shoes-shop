@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Details | Dan Kabo Mart</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f1f2;color:#333;padding:14px}.box{max-width:450px;margin:14px auto;padding:22px;background:#fff;border-radius:16px}
+.back{color:#f68b1e;font-size:24px;font-weight:900;text-decoration:none}
+h1{text-align:center;font-size:20px;margin:14px 0 6px}.sub{text-align:center;color:#777;font-size:14px}
+label{display:block;margin:18px 0 6px;font-weight:700;font-size:14px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;font-size:14px;outline:none;background:#fff;color:#333}
+input:focus{border-color:#f68b1e}
+.phone{display:flex;gap:10px}.pre{width:92px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ddd;border-radius:14px;font-weight:800}.pre i{width:18px;height:13px;background:linear-gradient(90deg,#008751 33%,#fff 33%,#fff 66%,#008751 66%);border:1px solid #ddd}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px}.check input{width:18px;height:18px;accent-color:#f68b1e}.check a{color:#f68b1e;font-weight:700;text-decoration:none}
+.btn{width:100%;height:48px;margin-top:18px;background:#f68b1e;color:#fff;border:0;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer}
+.msg{padding:10px;margin:12px 0;border-radius:8px;background:#fff0f0;color:#a12626;font-size:13px;border:1px solid #fcc}
+.small{text-align:center;font-size:12px;color:#888;margin-top:14px}
+body.dark-mode{background:#000;color:#fff}body.dark-mode .box{background:#1c1c1e;color:#fff}body.dark-mode input{background:#2a2a2a;color:#fff;border-color:#444}body.dark-mode .pre{border-color:#444}
+</style></head>
+<body><script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
+<div class="box">
+<a class="back" href="/register/password">‹</a>
+<h1>Personal Details</h1><p class="sub">Let's get your account set up.</p>
+{% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
+<form method="POST" id="f4">
+<label>First Name</label><input name="first_name" required autocomplete="given-name">
+<label>Last Name</label><input name="last_name" required autocomplete="family-name">
+<label>Birth date</label><input name="birth_date" type="date" required>
+<label>Phone Number</label>
+<div class="phone"><div class="pre"><i></i>+234</div><input name="phone" inputmode="numeric" placeholder="812 345 6789" value="{{ phone }}" required></div>
+<label class="check"><input type="checkbox" name="terms" value="1" required><span>I agree to <a href="/terms">Terms</a> and <a href="/privacy">Privacy</a></span></label>
+<label class="check"><input type="checkbox" name="marketing" value="1"><span>Send me offers and news</span></label>
+<button class="btn" id="b4" type="submit">Continue</button>
+</form><p class="small">Your information is secure and private.</p></div>
+<script>document.getElementById('f4').addEventListener('submit',function(){var b=document.getElementById('b4');b.disabled=true;b.textContent='Creating account...';});</script>
+</body></html>

@@ -45,34 +45,27 @@ body.dark .code{background:#2a2a2a;color:#fff;border-color:#444}
 <label class="human"><input id="human" type="checkbox"> I am not a robot - human verification</label>
 <button id="sendBtn" class="main" type="button">Send code by SMS</button>
 <div id="codeBox"><input id="code" class="code" inputmode="numeric" maxlength="6" placeholder="------"><button id="verifyBtn" class="main" type="button">Verify</button><p class="small">Wrong number? Go back and change it. Do not share code.</p></div>
-<form id="doneForm" method="POST" style="display:none"><input type="hidden" name="id_token" id="idToken"></form>
+<form id="doneForm" method="POST" style="display:none"><input type="hidden" name="code" id="codeHidden"></form>
 <div id="recaptcha"></div></div>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
 function toggleDark(){var d=document.body.classList.toggle('dark');localStorage.setItem('dkm_dark',d?'1':'0');}
-firebase.initializeApp({apiKey:"AIzaSyCr2jH8BnOVII3_18mT7Hb1xiFSfwkwYx0",authDomain:"dan-kabo-mart.firebaseapp.com",projectId:"dan-kabo-mart",storageBucket:"dan-kabo-mart.firebasestorage.app",messagingSenderId:"982237119250",appId:"1:982237119250:web:a0bfbe12e0ba972ac369cb"});
 var channel='sms',confirmResult=null,err=document.getElementById('err'),ok=document.getElementById('ok');
 function show(el,t){el.textContent=t;el.style.display='block';}
 document.getElementById('chSms').onclick=function(){channel='sms';this.classList.add('sel');document.getElementById('chWa').classList.remove('sel');document.getElementById('sendBtn').textContent='Send code by SMS';};
 document.getElementById('chWa').onclick=function(){channel='whatsapp';this.classList.add('sel');document.getElementById('chSms').classList.remove('sel');document.getElementById('sendBtn').textContent='Send code by WhatsApp';};
-window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('sendBtn',{size:'invisible'});
 document.getElementById('sendBtn').onclick=function(){
  err.style.display='none';
  if(!document.getElementById('human').checked){show(err,'Tick I am not a robot first.');return;}
- if(channel==='whatsapp'){show(err,'WhatsApp code is not ready yet. Choose SMS for now.');return;}
  var b=this;b.disabled=true;b.textContent='Sending...';
- firebase.auth().signInWithPhoneNumber('{{phone}}',window.recaptchaVerifier).then(function(r){
-  confirmResult=r;show(ok,'Code sent by SMS. Check your messages.');document.getElementById('codeBox').style.display='block';b.textContent='Resend code';b.disabled=false;
- }).catch(function(e){show(err,'SMS failed: '+e.message);b.textContent='Send code by SMS';b.disabled=false;});
+ fetch('/register/phone/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:channel})}).then(function(r){return r.json();}).then(function(d){
+  if(d.ok){show(ok,'Code sent by '+(channel==='whatsapp'?'WhatsApp':'SMS')+'. Check your messages.');document.getElementById('codeBox').style.display='block';b.textContent='Resend code';}
+  else{show(err,d.error||'SMS failed.');b.textContent='Send code by '+(channel==='whatsapp'?'WhatsApp':'SMS');}
+  b.disabled=false;
+ }).catch(function(e){show(err,'Network failed. Try again.');b.disabled=false;b.textContent='Send code';});
 };
 document.getElementById('verifyBtn').onclick=function(){
  var code=document.getElementById('code').value.trim();
- if(!confirmResult){show(err,'Send code first.');return;}
  if(code.length!==6){show(err,'Enter the 6 digit code.');return;}
- var b=this;b.disabled=true;b.textContent='Verifying...';
- confirmResult.confirm(code).then(function(r){return r.user.getIdToken();}).then(function(token){
-  document.getElementById('idToken').value=token;document.getElementById('doneForm').submit();
- }).catch(function(e){show(err,'Wrong code. Check SMS and try again.');b.disabled=false;b.textContent='Verify';});
+ document.getElementById('codeHidden').value=code;document.getElementById('doneForm').submit();
 };
 </script></body></html>

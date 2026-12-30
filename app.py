@@ -1533,24 +1533,40 @@ def register_details():
     return render_template("register_details.html", phone=session.get("reg_phone", ""))
 
 
+
+@app.route("/register/phone/send", methods=["POST"])
+def register_phone_send():
+    pend=session.get("reg_pending")
+    if not pend: return {"ok":False,"error":"Session expired. Register again."},400
+    import random, time, urllib.request, json as _json
+    channel=(request.get_json(silent=True) or {}).get("channel","sms")
+    code=str(random.randint(100000,999999))
+    session["reg_sms_code"]=code; session["reg_sms_exp"]=time.time()+600; session["reg_sms_try"]=0; session.modified=True
+    key=os.environ.get("TERMII_API_KEY","")
+    if not key: return {"ok":False,"error":"SMS not set on server yet."},500
+    payload={"api_key":key,"to":pend["phone"].lstrip("+"),"from":"Termii","sms":f"Your Dan Kabo Mart code is {code}. Expires in 10 minutes. Do not share it.","type":"plain","channel":"whatsapp" if channel=="whatsapp" else "generic"}
+    try:
+        req=urllib.request.Request("https://v4.api.termii.com/api/sms/send",data=_json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+        data=_json.loads(urllib.request.urlopen(req,timeout=20).read().decode())
+        print("TERMII SEND:",data)
+        if str(data.get("code")) not in ("ok","200","201") and not data.get("message_id"):
+            return {"ok":False,"error":str(data.get("message") or data)[:180]},400
+    except Exception as e:
+        print("TERMII ERROR:",e); return {"ok":False,"error":"SMS failed. Try again."},400
+    return {"ok":True}
+
 @app.route("/register/phone", methods=["GET","POST"])
 def register_phone():
     pend = session.get("reg_pending")
     if not session.get("reg_password_ok") or not pend:
         return redirect(url_for("register"))
     if request.method == "POST":
-        token = request.form.get("id_token","").strip()
-        ok=False
-        try:
-            import urllib.request, json as _json
-            req=urllib.request.Request("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyCr2jH8BnOVII3_18mT7Hb1xiFSfwkwYx0", data=_json.dumps({"idToken":token}).encode(), headers={"Content-Type":"application/json"})
-            data=_json.loads(urllib.request.urlopen(req,timeout=15).read().decode())
-            users=data.get("users") or []
-            ok=bool(users and users[0].get("phoneNumber")==pend["phone"])
-        except Exception as e:
-            print("FIREBASE PHONE VERIFY ERROR:", e)
+        import time as _time
+        code=request.form.get("code","").strip()
+        session["reg_sms_try"]=session.get("reg_sms_try",0)+1
+        ok=bool(code and code==session.get("reg_sms_code") and _time.time()<session.get("reg_sms_exp",0) and session["reg_sms_try"]<=5)
         if not ok:
-            flash("Phone verification failed. Enter the correct SMS code."); return redirect(url_for("register_phone"))
+            flash("Wrong or expired code. Send code again."); return redirect(url_for("register_phone"))
         email=session.get("reg_email","")
         if User.query.filter_by(email=email).first():
             flash("This email already has an account. Please login."); return redirect(url_for("login"))
@@ -1560,7 +1576,7 @@ def register_phone():
         except Exception as e:
             db.session.rollback(); print("REGISTER CREATE ERROR:", e)
             flash("Registration failed. Please try again."); return redirect(url_for("register_phone"))
-        for k in ["reg_code","reg_code_exp","reg_code_try","reg_password_hash","reg_password_ok","reg_email_ok","reg_pending","reg_phone"]:
+        for k in ["reg_code","reg_code_exp","reg_code_try","reg_password_hash","reg_password_ok","reg_email_ok","reg_pending","reg_phone","reg_sms_code","reg_sms_exp","reg_sms_try"]:
             session.pop(k,None)
         session.permanent=True; session["user_id"]=user.id; session.modified=True
         try: load_account_cart(user)

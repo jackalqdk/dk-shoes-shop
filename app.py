@@ -415,6 +415,18 @@ def inject_wishlist_and_admin():
 def inject_paystack_key():
     return dict(paystack_public_key=PAYSTACK_PUBLIC_KEY)
 
+
+@app.route("/settings/set-password", methods=["POST"])
+def settings_set_password():
+    user=current_user()
+    if not user: return redirect(url_for("login"))
+    pw=request.form.get("password",""); cf=request.form.get("confirm_password","")
+    checks=[len(pw)>=8,any(c.isupper() for c in pw),any(c.islower() for c in pw),any(c.isdigit() for c in pw),any(not c.isalnum() for c in pw)]
+    if pw!=cf or not all(checks):
+        flash("Password must match and meet all 5 requirements."); return redirect(url_for("settings"))
+    user.password=generate_password_hash(pw); db.session.commit()
+    flash("Password set. You can login with password or passkey.","success"); return redirect(url_for("settings"))
+
 @app.route("/settings")
 def settings():
     return render_template("settings.html")

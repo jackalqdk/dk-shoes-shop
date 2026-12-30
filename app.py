@@ -1390,6 +1390,24 @@ def paystack_webhook():
     return jsonify({'status': 'success'}), 200
 
 import random, time
+
+@app.before_request
+def _blocked_register_guard():
+    if request.method != "POST" or not request.path.startswith("/register"):
+        return None
+    vals=[]
+    for k in ("contact","email","phone"):
+        v=(request.form.get(k) or "").strip().lower()
+        if v: vals.append(v)
+    if not vals: return None
+    for u in User.query.filter_by(account_status="blocked").all():
+        if u.email and u.email.lower() in vals:
+            flash("This account has been blocked. Contact us on WhatsApp 0907 248 8838."); return redirect(url_for("register"))
+        ud="".join(c for c in (u.phone or "") if c.isdigit())[-10:]
+        if ud and any("".join(c for c in v if c.isdigit())[-10:]==ud and len("".join(c for c in v if c.isdigit()))>=10 for v in vals):
+            flash("This account has been blocked. Contact us on WhatsApp 0907 248 8838."); return redirect(url_for("register"))
+    return None
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":

@@ -117,6 +117,11 @@ function copyAllPhones(btn){
  dkmCopy(nums.join('\n'),()=>{btn.textContent='? Copied '+nums.length+' numbers! Paste in WhatsApp Broadcast';setTimeout(()=>btn.textContent='?? Copy All Customer Numbers (for WhatsApp Broadcast)',3000);});
 }
 </script>
+{% with msgs=get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div style="margin:12px;padding:12px;border-radius:12px;font-size:14px;background:{{'#e8f7ee' if c=='success' else '#ffecec'}};color:{{'#087a35' if c=='success' else '#c00'}}">{{m}}</div>{% endfor %}{% endwith %}
+<div style="display:flex;gap:8px;margin:12px">
+<a href="/admin/customers" style="flex:1;text-align:center;padding:12px 4px;border-radius:14px;font-size:13px;font-weight:800;background:{{'#f68b1e' if tab=='active' else '#fff'}};color:{{'#fff' if tab=='active' else '#333'}}">Customers ({{counts.active}})</a>
+<a href="/admin/customers?tab=trash" style="flex:1;text-align:center;padding:12px 4px;border-radius:14px;font-size:13px;font-weight:800;background:{{'#f68b1e' if tab=='trash' else '#fff'}};color:{{'#fff' if tab=='trash' else '#333'}}">Trash ({{counts.trash}})</a>
+<a href="/admin/customers?tab=blocked" style="flex:1;text-align:center;padding:12px 4px;border-radius:14px;font-size:13px;font-weight:800;background:{{'#e61601' if tab=='blocked' else '#fff'}};color:{{'#fff' if tab=='blocked' else '#333'}}">Blocked ({{counts.blocked}})</a></div>
 <div class="filter-box">
 <input type="text" id="searchBox" placeholder="🔍 Search name / email / phone / address...">
 <select id="sortBox">
@@ -156,6 +161,9 @@ function copyAllPhones(btn){
 <a href="tel:{{ c.phone }}" class="act-call">📞 Call</a>
 <a href="https://wa.me/{{ ('234' + (c.phone|replace(' ','')|replace('-',''))[1:]) if c.phone and (c.phone|replace(' ','')|replace('-','')).startswith('0') else (c.phone|replace(' ','')|replace('+','')|replace('-','') if c.phone else '') }}?text=Hello%20{{ c.name|urlencode }}%2C%20this%20is%20Dan%20Kabo%20Mart" target="_blank" class="act-wa">💬 WhatsApp</a>
 {% endif %}
+{% if c.status=='active' %}<button type="button" style="background:#e61601" onclick="openCustAction({{c.id}},'{{c.name|e}}','{{c.email|e}}','{{c.phone|e}}','active')">&#128465; Delete / Block</button>{% endif %}
+{% if c.status in ['trash','blocked'] %}<form method="POST" action="/admin/customers/{{c.id}}/restore" style="flex:1" onsubmit="return confirm('Restore this account?')"><button type="submit" style="width:100%;background:#087a35">Restore</button></form>{% endif %}
+{% if c.status=='trash' %}<button type="button" style="background:#e61601" onclick="openCustAction({{c.id}},'{{c.name|e}}','{{c.email|e}}','{{c.phone|e}}','trash')">&#128465; Delete Forever</button>{% endif %}
 <button type="button" class="act-copy" onclick="copyEmail(this)">📋 Copy Email</button>
 </div>
 </div>
@@ -240,6 +248,48 @@ document.getElementById('sortBox').addEventListener('change',function(){
   items.forEach(function(el){list.appendChild(el);});
 });
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js');}
+</script>
+
+<div id="custModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;padding:14px;overflow:auto">
+<div style="max-width:480px;margin:40px auto;background:#fff;color:#111;border-radius:16px;padding:16px">
+<h2 id="cmTitle" style="font-size:18px;margin-bottom:8px">What do you want to do?</h2>
+<p id="cmWho" style="font-size:13px;color:#666;line-height:1.6"></p>
+<div id="cmChoice">
+<button type="button" onclick="chooseCust('delete')" style="width:100%;height:48px;margin-top:12px;border:2px solid #f68b1e;background:#fff;color:#f68b1e;border-radius:14px;font-weight:800">Delete Account - move to Trash</button>
+<button type="button" onclick="chooseCust('block')" style="width:100%;height:48px;margin-top:10px;border:0;background:#e61601;color:#fff;border-radius:14px;font-weight:800">Block Account</button>
+</div>
+<form id="cmForm" method="POST" style="display:none">
+<input type="hidden" name="action" id="cmAction">
+<label style="font-size:12px;font-weight:700">Username</label><input name="confirm_name" required style="width:100%;height:46px;border:1px solid #ddd;border-radius:12px;padding:0 12px;margin:6px 0 10px">
+<div id="cmEmailBox"><label style="font-size:12px;font-weight:700">Email</label><input name="confirm_email" style="width:100%;height:46px;border:1px solid #ddd;border-radius:12px;padding:0 12px;margin:6px 0 10px"></div>
+<div id="cmPhoneBox"><label style="font-size:12px;font-weight:700">Phone Number</label><input name="confirm_phone" style="width:100%;height:46px;border:1px solid #ddd;border-radius:12px;padding:0 12px;margin:6px 0 10px"></div>
+<div id="cmReasonBox"><label style="font-size:12px;font-weight:700">Reason</label><input name="reason" placeholder="Policy break" style="width:100%;height:46px;border:1px solid #ddd;border-radius:12px;padding:0 12px;margin:6px 0 10px"></div>
+<label style="font-size:12px;font-weight:700" id="cmWordLabel">Type DELETE</label><input name="word" required style="width:100%;height:46px;border:1px solid #ddd;border-radius:12px;padding:0 12px;margin:6px 0 10px">
+<label style="font-size:12px;font-weight:700">Admin Password</label><input name="admin_password" type="password" required style="width:100%;height:46px;border:1px solid #ddd;border-radius:12px;padding:0 12px;margin:6px 0 10px">
+<button type="submit" id="cmSubmit" style="width:100%;height:48px;border:0;background:#e61601;color:#fff;border-radius:14px;font-weight:800">Confirm</button>
+</form>
+<button type="button" onclick="document.getElementById('custModal').style.display='none'" style="width:100%;height:44px;margin-top:10px;border:0;background:#f1f1f2;border-radius:14px;font-weight:800">Cancel</button>
+</div></div>
+<script>
+var cmId=null;
+function openCustAction(id,name,email,phone,status){
+ cmId=id;document.getElementById('custModal').style.display='block';
+ document.getElementById('cmWho').textContent=name+(email?' | '+email:'')+(phone?' | '+phone:'');
+ document.getElementById('cmEmailBox').style.display=email?'block':'none';
+ document.getElementById('cmPhoneBox').style.display=phone?'block':'none';
+ document.getElementById('cmForm').action='/admin/customers/'+id+'/action';
+ if(status==='trash'){document.getElementById('cmChoice').style.display='none';chooseCust('permanent');}
+ else{document.getElementById('cmChoice').style.display='block';document.getElementById('cmForm').style.display='none';document.getElementById('cmTitle').textContent='What do you want to do?';}
+}
+function chooseCust(a){
+ document.getElementById('cmChoice').style.display='none';document.getElementById('cmForm').style.display='block';
+ document.getElementById('cmAction').value=a;
+ var word=a==='block'?'BLOCK':'DELETE';
+ document.getElementById('cmTitle').textContent=a==='block'?'Confirm Block':(a==='permanent'?'Delete Forever':'Confirm Delete');
+ document.getElementById('cmWordLabel').textContent='Type '+word;
+ document.getElementById('cmSubmit').textContent=a==='block'?'Confirm Block':(a==='permanent'?'Delete Forever':'Confirm Delete');
+ document.getElementById('cmReasonBox').style.display=a==='permanent'?'none':'block';
+}
 </script>
 </body>
 </html>

@@ -2385,7 +2385,12 @@ def admin_customers():
         if not current_user():
             return redirect(url_for("login"))
         return "Access denied: administrators only.", 403
-    users = User.query.order_by(User.id.desc()).all()
+    tab = request.args.get("tab","active")
+    if tab not in ("active","trash","blocked"): tab="active"
+    all_users = User.query.order_by(User.id.desc()).all()
+    def _st(u): return (getattr(u,"account_status",None) or "active")
+    counts={"active":len([u for u in all_users if _st(u)=="active"]),"trash":len([u for u in all_users if _st(u)=="trash"]),"blocked":len([u for u in all_users if _st(u)=="blocked"])}
+    users=[u for u in all_users if _st(u)==tab]
     customers = []
     total_orders = 0
     total_spent = 0
@@ -2395,8 +2400,9 @@ def admin_customers():
         customers.append({
             'id': u.id,
             'name': getattr(u, 'name', '') or '',
-            'email': getattr(u, 'email', '') or '',
-            'phone': getattr(u, 'phone', '') or '',
+            'email': (getattr(u,'orig_email','') or getattr(u,'email','') or '') if _st(u)=='trash' else (getattr(u,'email','') or ''),
+            'phone': (getattr(u,'orig_phone','') or getattr(u,'phone','') or '') if _st(u)=='trash' else (getattr(u,'phone','') or ''),
+            'status': _st(u), 'status_reason': getattr(u,'status_reason','') or '', 'status_at': getattr(u,'status_at',None),
             'address': getattr(u, 'address', '') or '',
             'created_at': getattr(u, 'created_at', None),
             'profile_pic': getattr(u, 'profile_pic', None),
@@ -2405,7 +2411,65 @@ def admin_customers():
         })
         total_orders += len(orders)
         total_spent += spent
-    return render_template('admin_customers/customers.html', customers=customers, total_orders=total_orders, total_spent=total_spent)
+    return render_template('admin_customers/customers.html', customers=customers, total_orders=total_orders, total_spent=total_spent, tab=tab, counts=counts)
+
+
+@app.route('/admin/customers/<int:uid>/action', methods=['POST'])
+def admin_customer_action(uid):
+    if not is_admin(): return "Access denied",403
+    from datetime import datetime as _dt
+    u=db.session.get(User,uid); admin=current_user()
+    if not u: flash("Customer not found."); return redirect(url_for("admin_customers"))
+    if admin and u.id==admin.id: flash("Admin account cannot be deleted or blocked."); return redirect(url_for("admin_customers"))
+    action=request.form.get("action","")
+    status=(getattr(u,"account_status",None) or "active")
+    disp_email=(u.orig_email or u.email) if status=="trash" else u.email
+    disp_phone=(u.orig_phone or u.phone or "") if status=="trash" else (u.phone or "")
+    def digits(s): return "".join(c for c in (s or "") if c.isdigit())
+    word={"delete":"DELETE","block":"BLOCK","permanent":"DELETE"}.get(action,"")
+    ok = word and request.form.get("word","").strip()==word
+    ok = ok and request.form.get("confirm_name","").strip().lower()==(u.name or "").strip().lower()
+    if disp_email: ok = ok and request.form.get("confirm_email","").strip().lower()==disp_email.strip().lower()
+    if disp_phone: ok = ok and digits(request.form.get("confirm_phone",""))[-10:]==digits(disp_phone)[-10:]
+    ok = ok and check_password_hash(admin.password, request.form.get("admin_password",""))
+    if not ok:
+        flash("Details do not match. Account not changed."); return redirect(url_for("admin_customers",tab=status))
+    if action=="delete" and status=="active":
+        u.orig_email=u.email; u.orig_phone=u.phone or ""; u.email=f"deleted{u.id}+{u.email}"; u.phone=None
+        u.account_status="trash"; u.status_reason=request.form.get("reason","").strip(); u.status_at=_dt.utcnow(); db.session.commit()
+        flash("Account moved to Trash.","success"); return redirect(url_for("admin_customers",tab="trash"))
+    if action=="block" and status=="active":
+        u.account_status="blocked"; u.status_reason=request.form.get("reason","").strip() or "Policy break"; u.status_at=_dt.utcnow(); db.session.commit()
+        flash("Account blocked.","success"); return redirect(url_for("admin_customers",tab="blocked"))
+    if action=="permanent" and status=="trash":
+        try:
+            Order.query.filter_by(user_id=u.id).update({"user_id":None})
+            Wishlist.query.filter_by(user_id=u.id).delete()
+            Notification.query.filter_by(user_id=u.id).delete()
+        except Exception: db.session.rollback()
+        db.session.delete(u); db.session.commit()
+        flash("Account permanently deleted.","success"); return redirect(url_for("admin_customers",tab="trash"))
+    flash("Action not allowed for this account."); return redirect(url_for("admin_customers",tab=status))
+
+@app.route('/admin/customers/<int:uid>/restore', methods=['POST'])
+def admin_customer_restore(uid):
+    if not is_admin(): return "Access denied",403
+    u=db.session.get(User,uid)
+    if not u: flash("Customer not found."); return redirect(url_for("admin_customers"))
+    status=(getattr(u,"account_status",None) or "active")
+    if status=="trash":
+        email=u.orig_email or ""; phone=u.orig_phone or ""
+        if email and User.query.filter(User.email==email,User.id!=u.id).first():
+            flash("Email already used by new account. Restore blocked."); return redirect(url_for("admin_customers",tab="trash"))
+        if phone:
+            d="".join(c for c in phone if c.isdigit())[-10:]
+            for o in User.query.filter(User.phone.isnot(None),User.id!=u.id).all():
+                if "".join(c for c in (o.phone or "") if c.isdigit())[-10:]==d:
+                    flash("Phone already used by new account. Restore blocked."); return redirect(url_for("admin_customers",tab="trash"))
+        if email: u.email=email
+        u.phone=phone or None; u.orig_email=""; u.orig_phone=""
+    u.account_status="active"; u.status_reason=""; u.status_at=None; db.session.commit()
+    flash("Account restored.","success"); return redirect(url_for("admin_customers"))
 
 # ===== EDIT PRODUCT - HUB - LIST OF 10 CARTS =====
 @app.route('/admin/edit-products')

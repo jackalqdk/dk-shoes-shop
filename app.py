@@ -1453,8 +1453,26 @@ def register_resend_code():
 
 @app.route("/register/password", methods=["GET", "POST"])
 def register_password():
-    if not session.get("reg_email_ok"): return redirect(url_for("register"))
-    flash("Step 3 Password comes next."); return redirect(url_for("register"))
+    if not session.get("reg_email_ok"):
+        return redirect(url_for("register"))
+    if request.method == "POST":
+        pw = request.form.get("password", "")
+        cf = request.form.get("confirm_password", "")
+        if pw != cf:
+            flash("Passwords do not match."); return redirect(url_for("register_password"))
+        checks = [len(pw) >= 8, any(c.isupper() for c in pw), any(c.islower() for c in pw), any(c.isdigit() for c in pw), any(not c.isalnum() for c in pw)]
+        if not all(checks):
+            flash("Password must meet all 5 requirements below."); return redirect(url_for("register_password"))
+        session["reg_password_hash"] = generate_password_hash(pw)
+        session["reg_password_ok"] = 1; session.modified = True
+        return redirect(url_for("register_details"))
+    return render_template("register_password.html", email=session.get("reg_email", ""))
+
+@app.route("/register/details", methods=["GET", "POST"])
+def register_details():
+    if not session.get("reg_password_ok"):
+        return redirect(url_for("register"))
+    flash("Step 4 Personal Details comes next."); return redirect(url_for("register"))
 
 @app.route("/login", methods=["GET", "POST"])
 def login():

@@ -1485,7 +1485,7 @@ def register_details():
             from datetime import date as _date
             y,m,d = [int(x) for x in birth.split("-")]; bd = _date(y,m,d); today = _date.today()
             age = today.year - bd.year - ((today.month, today.day) < (bd.month, bd.day))
-            if bd.year < 1990 or bd > today or age < 18:
+            if bd.year < 1981 or bd > today or age < 18:
                 flash("You must be 18 years or above."); return redirect(url_for("register_details"))
         except Exception:
             flash("Enter a correct birth date."); return redirect(url_for("register_details"))

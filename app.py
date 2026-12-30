@@ -1620,7 +1620,7 @@ def register_phone():
         session.permanent=True; session["user_id"]=user.id; session.modified=True
         try: load_account_cart(user)
         except Exception: pass
-            return redirect(url_for("register_done"))
+        return redirect(url_for("register_done"))
     return render_template("register_phone.html", phone=pend["phone"])
 
 

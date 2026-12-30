@@ -25,7 +25,7 @@ from itsdangerous import URLSafeTimedSerializer
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
-from models import db, Product, User, Order, Wishlist, Review, ProductImage, ProductQuestion, Banner, Notification
+from models import db, Product, User, Passkey, Order, Wishlist, Review, ProductImage, ProductQuestion, Banner, Notification
 
 app = Flask(__name__)
 @app.template_filter("cimg")
@@ -1621,6 +1621,70 @@ def register_phone():
         except Exception: pass
         return redirect(url_for("register_done"))
     return render_template("register_phone.html", phone=pend["phone"])
+
+
+RP_ID="dankabomart420.pythonanywhere.com"
+RP_ORIGIN="https://dankabomart420.pythonanywhere.com"
+def _b64u(b):
+    import base64; return base64.urlsafe_b64encode(b).decode().rstrip("=")
+def _b64d(s):
+    import base64; return base64.urlsafe_b64decode(s+"="*(-len(s)%4))
+
+@app.route("/passkey/register/options", methods=["POST"])
+def passkey_register_options():
+    user=current_user()
+    if not user: return {"ok":False,"error":"Login first."},401
+    from webauthn import generate_registration_options, options_to_json
+    from webauthn.helpers.structs import AuthenticatorSelectionCriteria, ResidentKeyRequirement, UserVerificationRequirement, PublicKeyCredentialDescriptor
+    exclude=[PublicKeyCredentialDescriptor(id=_b64d(p.credential_id)) for p in Passkey.query.filter_by(user_id=user.id).all()]
+    opts=generate_registration_options(rp_id=RP_ID,rp_name="Dan Kabo Mart",user_id=str(user.id).encode(),user_name=user.email,user_display_name=user.name,exclude_credentials=exclude,authenticator_selection=AuthenticatorSelectionCriteria(resident_key=ResidentKeyRequirement.PREFERRED,user_verification=UserVerificationRequirement.PREFERRED))
+    session["pk_challenge"]=_b64u(opts.challenge); session.modified=True
+    return options_to_json(opts),200,{"Content-Type":"application/json"}
+
+@app.route("/passkey/register/verify", methods=["POST"])
+def passkey_register_verify():
+    user=current_user()
+    if not user: return {"ok":False,"error":"Login first."},401
+    from webauthn import verify_registration_response
+    from webauthn.helpers import parse_registration_credential_json
+    try:
+        cred=parse_registration_credential_json(request.get_data(as_text=True))
+        v=verify_registration_response(credential=cred,expected_challenge=_b64d(session.get("pk_challenge","")),expected_rp_id=RP_ID,expected_origin=RP_ORIGIN)
+    except Exception as e:
+        print("PASSKEY REGISTER ERROR:",e); return {"ok":False,"error":"Passkey failed. Try again."},400
+    cid=_b64u(v.credential_id)
+    if not Passkey.query.filter_by(credential_id=cid).first():
+        db.session.add(Passkey(user_id=user.id,credential_id=cid,public_key=_b64u(v.credential_public_key),sign_count=v.sign_count)); db.session.commit()
+    session.pop("pk_challenge",None)
+    return {"ok":True}
+
+@app.route("/passkey/login/options", methods=["POST"])
+def passkey_login_options():
+    from webauthn import generate_authentication_options, options_to_json
+    from webauthn.helpers.structs import UserVerificationRequirement
+    opts=generate_authentication_options(rp_id=RP_ID,user_verification=UserVerificationRequirement.PREFERRED)
+    session["pk_login_challenge"]=_b64u(opts.challenge); session.modified=True
+    return options_to_json(opts),200,{"Content-Type":"application/json"}
+
+@app.route("/passkey/login/verify", methods=["POST"])
+def passkey_login_verify():
+    from webauthn import verify_authentication_response
+    from webauthn.helpers import parse_authentication_credential_json
+    try:
+        cred=parse_authentication_credential_json(request.get_data(as_text=True))
+        pk=Passkey.query.filter_by(credential_id=_b64u(cred.raw_id)).first()
+        if not pk: return {"ok":False,"error":"Passkey not found. Login with password, add passkey in Settings."},400
+        v=verify_authentication_response(credential=cred,expected_challenge=_b64d(session.get("pk_login_challenge","")),expected_rp_id=RP_ID,expected_origin=RP_ORIGIN,credential_public_key=_b64d(pk.public_key),credential_current_sign_count=pk.sign_count or 0)
+        pk.sign_count=v.new_sign_count; db.session.commit()
+    except Exception as e:
+        print("PASSKEY LOGIN ERROR:",e); return {"ok":False,"error":"Passkey login failed."},400
+    user=User.query.get(pk.user_id)
+    if not user or getattr(user,"account_status","active") in ("trash","blocked"):
+        return {"ok":False,"error":"Account not available."},403
+    session.pop("pk_login_challenge",None); session.permanent=True; session["user_id"]=user.id; session.modified=True
+    try: load_account_cart(user)
+    except Exception: pass
+    return {"ok":True,"next":url_for("account")}
 
 @app.route("/register/done")
 def register_done():

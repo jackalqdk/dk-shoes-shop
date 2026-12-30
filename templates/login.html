@@ -117,6 +117,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 <p class="trust">🔒 We never sell your data. We do not store your card, Paystack handles payment.</p>
 </form>
 <div class="divider">or continue with</div>
+<button type="button" class="social-button" onclick="loginPasskey()" style="width:100%;cursor:pointer"><span>?? Login with Passkey</span></button>
 <a href="/login/google" class="social-button"><span class="social-icon">G</span><span>Continue with Google</span></a>
 <div class="register-link"><p>Don't have an account? <a href="/register">Register</a></p></div>
 <div class="help-box">
@@ -196,5 +197,29 @@ document.getElementById('loginForm').addEventListener('submit',function(){
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
 <script>function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');}</script>
+
+<script>
+function pkDecode(o){return PublicKeyCredential.parseCreationOptionsFromJSON?PublicKeyCredential.parseCreationOptionsFromJSON(o):o;}
+function pkDecodeGet(o){return PublicKeyCredential.parseRequestOptionsFromJSON?PublicKeyCredential.parseRequestOptionsFromJSON(o):o;}
+async function addPasskey(){
+ if(!window.PublicKeyCredential){alert('Passkey not supported on this phone/browser.');return;}
+ try{
+  var r=await fetch('/passkey/register/options',{method:'POST'}); var o=await r.json();
+  if(o.ok===false){alert(o.error);return;}
+  var cred=await navigator.credentials.create({publicKey:pkDecode(o)});
+  var v=await fetch('/passkey/register/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cred.toJSON())});
+  var d=await v.json(); alert(d.ok?'Passkey added. You can login with fingerprint/face.':(d.error||'Passkey failed.'));
+ }catch(e){alert('Passkey cancelled or failed.');}
+}
+async function loginPasskey(){
+ if(!window.PublicKeyCredential){alert('Passkey not supported on this phone/browser.');return;}
+ try{
+  var r=await fetch('/passkey/login/options',{method:'POST'}); var o=await r.json();
+  var cred=await navigator.credentials.get({publicKey:pkDecodeGet(o)});
+  var v=await fetch('/passkey/login/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cred.toJSON())});
+  var d=await v.json(); if(d.ok){location.href=d.next;}else{alert(d.error||'Passkey login failed.');}
+ }catch(e){alert('Passkey cancelled or failed.');}
+}
+</script>
 </body>
 </html>

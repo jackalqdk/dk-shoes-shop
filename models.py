@@ -53,6 +53,15 @@ class User(db.Model):
     orig_email = db.Column(db.String(160), default='')
     orig_phone = db.Column(db.String(50), default='')
 
+class Passkey(db.Model):
+    __tablename__ = 'passkey'
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    credential_id = db.Column(db.String(500), unique=True, nullable=False)
+    public_key = db.Column(db.Text, nullable=False)
+    sign_count = db.Column(db.Integer, default=0)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
 class Order(db.Model):
     __tablename__ = 'order'
     id = db.Column(db.Integer, primary_key=True)

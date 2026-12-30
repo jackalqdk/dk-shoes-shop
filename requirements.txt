@@ -8,3 +8,4 @@ itsdangerous
 requests
 psycopg2-binary==2.9.9
 cloudinary==1.40.0
+webauthn

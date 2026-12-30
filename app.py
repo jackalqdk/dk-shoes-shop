@@ -165,6 +165,18 @@ def send_admin_email(subject, body):
     except Exception:
         _send()
 
+
+def send_verify_code_email(to_email, code):
+    try:
+        msg = MIMEText("Hello from Dan Kabo Mart,\n\nYour verification code is: " + str(code) + "\n\nIt expires in 10 minutes. Do not share it.\n\nDan Kabo Mart - Zoo Road, Amana Plaza, Kano\nWhatsApp: 0907 248 8838\n")
+        msg['Subject'] = 'Dan Kabo Mart - Your Verification Code'
+        msg['From'] = app.config['MAIL_USERNAME']; msg['To'] = to_email
+        server = smtplib.SMTP('smtp.gmail.com', 587, timeout=20); server.starttls()
+        server.login(app.config['MAIL_USERNAME'], str(app.config.get('MAIL_PASSWORD') or '').replace(' ','').strip())
+        server.send_message(msg); server.quit(); return True
+    except Exception as e:
+        print("VERIFY EMAIL ERROR:", e); return False
+
 database_url = os.environ.get("DATABASE_URL")
 if database_url:
     if database_url.startswith("postgres://"):
@@ -1374,45 +1386,75 @@ def paystack_webhook():
             return jsonify({'status': 'invalid signature'}), 401
     return jsonify({'status': 'success'}), 200
 
+import random, time
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
-        name = request.form.get("name", "").strip()
-        email = request.form.get("email", "").strip().lower()
-        password = request.form.get("password", "")
-        phone = request.form.get("phone", "").strip()
-        if not name or not email or not password or not phone:
-            flash("Please complete every field.")
-            return redirect(url_for("register"))
-        if len(password) < 8:
-            flash("Your password must contain at least 8 characters.")
-            return redirect(url_for("register"))
-        existing_user = User.query.filter_by(email=email).first()
-        if existing_user:
-            flash("An account with this email already exists.")
-            return redirect(url_for("register"))
-        _d = "".join(c for c in phone if c.isdigit())
-        if len(_d) < 10:
-            flash("Enter a correct phone number.")
-            return redirect(url_for("register"))
+        contact = request.form.get("contact", "").strip()
+        if not contact:
+            flash("Enter your email or phone number."); return redirect(url_for("register"))
+        if "@" in contact:
+            email = contact.lower()
+            if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+                flash("Enter a correct email address."); return redirect(url_for("register"))
+            if User.query.filter_by(email=email).first():
+                flash("This email already has an account. Please login."); return redirect(url_for("login"))
+            code = str(random.randint(1000, 9999))
+            session["reg_email"]=email; session["reg_phone"]=""; session["reg_code"]=code
+            session["reg_code_exp"]=int(time.time())+600; session["reg_code_try"]=0; session.modified=True
+            if send_verify_code_email(email, code): return redirect(url_for("register_verify"))
+            flash("Email failed to send. Please WhatsApp us on 0907 248 8838."); return redirect(url_for("register"))
+        digits = "".join(c for c in contact if c.isdigit())
+        if len(digits) < 10:
+            flash("Enter a correct phone number."); return redirect(url_for("register"))
         for _u in User.query.filter(User.phone.isnot(None)).all():
             _pd = "".join(c for c in (_u.phone or "") if c.isdigit())
-            if _pd and _pd[-10:] == _d[-10:]:
-                flash("An account with this phone number already exists.")
-                return redirect(url_for("register"))
-        user = User(name=name, email=email, phone=phone, password=generate_password_hash(password))
-        try:
-            db.session.add(user)
-            db.session.commit()
-            session.permanent = True
-            session["user_id"] = user.id
-            load_account_cart(user)
-            flash("Your account was created successfully.")
-            return redirect('/privacy?popup=1')
-        except Exception:
-            db.session.rollback()
-            flash("Registration failed. Please try again.")
-    return render_template("register.html")
+            if _pd and _pd[-10:] == digits[-10:]:
+                flash("This phone number already has an account. Please login."); return redirect(url_for("login"))
+        session["reg_phone"]=digits; session["reg_email"]=""; session.modified=True
+        flash("Phone SMS is not connected yet. Enter your email to verify.")
+        return redirect(url_for("register_verify"))
+    return render_template("register_step1.html")
+
+@app.route("/register/verify", methods=["GET", "POST"])
+def register_verify():
+    email = session.get("reg_email", "")
+    if request.method == "GET" and not email:
+        return render_template("register_verify.html", email="", need_email=True)
+    if request.method == "POST":
+        if not email:
+            email = request.form.get("email", "").strip().lower()
+            if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+                flash("Enter a correct email address."); return redirect(url_for("register_verify"))
+            if User.query.filter_by(email=email).first():
+                flash("This email already has an account. Please login."); return redirect(url_for("login"))
+            code = str(random.randint(1000, 9999))
+            session["reg_email"]=email; session["reg_code"]=code; session["reg_code_exp"]=int(time.time())+600; session["reg_code_try"]=0; session.modified=True
+            if send_verify_code_email(email, code): return redirect(url_for("register_verify"))
+            flash("Email failed to send."); return redirect(url_for("register_verify"))
+        code = "".join(c for c in ("".join(request.form.getlist("code")) or request.form.get("code","")) if c.isdigit())
+        session["reg_code_try"]=int(session.get("reg_code_try",0))+1
+        if int(time.time()) > int(session.get("reg_code_exp",0)):
+            flash("Code expired. Resend a new code."); return redirect(url_for("register_verify"))
+        if code != str(session.get("reg_code","")):
+            flash("Wrong code. Check your email + Spam and try again."); return redirect(url_for("register_verify"))
+        session["reg_email_ok"]=1; session.modified=True
+        flash("Email verified."); return redirect(url_for("register_password"))
+    return render_template("register_verify.html", email=email, need_email=False)
+
+@app.route("/register/resend-code", methods=["POST"])
+def register_resend_code():
+    email = session.get("reg_email", "")
+    if not email: return redirect(url_for("register_verify"))
+    code = str(random.randint(1000, 9999))
+    session["reg_code"]=code; session["reg_code_exp"]=int(time.time())+600; session["reg_code_try"]=0; session.modified=True
+    flash("New code sent. Check your email + Spam." if send_verify_code_email(email, code) else "Email failed to send.")
+    return redirect(url_for("register_verify"))
+
+@app.route("/register/password", methods=["GET", "POST"])
+def register_password():
+    if not session.get("reg_email_ok"): return redirect(url_for("register"))
+    flash("Step 3 Password comes next."); return redirect(url_for("register"))
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -2209,7 +2251,7 @@ with app.app_context():
 with app.app_context():
     try:
         from sqlalchemy import text as _text2
-        for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP"), ("profile_pic", "VARCHAR(300)")]:
+        for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP"), ("profile_pic", "VARCHAR(300)"), ("first_name", "VARCHAR(100)"), ("last_name", "VARCHAR(100)"), ("birth_date", "VARCHAR(20)"), ("email_verified", "INTEGER"), ("phone_verified", "INTEGER"), ("marketing", "INTEGER"), ("cart_data", "TEXT")]:
             try:
                 db.session.execute(_text2(f'SELECT "{_col}" FROM "user" LIMIT 1'))
                 db.session.commit()

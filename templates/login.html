@@ -105,7 +105,7 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 {% endwith %}
 <form method="POST" action="{{ url_for('login') }}" id="loginForm">
 <label for="email">✉️ Email or Phone</label>
-<div class="input-wrap"><input type="text" id="email" name="email" placeholder="Enter Email or Phone" autocomplete="username" required></div>
+<div class="input-wrap"><input type="text" id="email" name="email" value="{{ session.get('auth_contact','') }}" placeholder="Enter Email or Phone" autocomplete="username" required></div>
 <label for="password">🔒 Password</label>
 <div class="input-wrap password-wrap"><input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="current-password" required><button type="button" class="show-password" id="togglePassword">Show</button></div>
 <p class="caps" id="capsText">⚠️ Caps Lock is ON</p>

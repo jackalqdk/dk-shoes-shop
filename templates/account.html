@@ -213,6 +213,22 @@ body.dark-mode #menuBox a,body.dark-mode #menuBox button{color:#fff}
 body.dark-mode .links-row a{background:#2a2a2a;border-color:#333;color:#fff!important}
 body.dark-mode .account-box p{color:#bbb}
 </style>
+<style>/*ACC_GUEST3*/
+.header-top{flex-wrap:nowrap!important}
+.header-top>.search{flex:1 1 auto!important;min-width:0!important}
+.header-icons{flex:0 0 auto!important}
+.dots-btn{width:34px;height:40px;display:flex;align-items:center;justify-content:center}
+.guest-logo{background:#fff;border-radius:16px;padding:10px;margin:0 auto 6px;width:190px;max-width:65vw}
+.guest-logo img{width:170px;max-width:100%;height:auto;display:block;margin:0 auto}
+.guest-cap{font-size:15px;font-weight:700;text-align:center;margin:8px 0 14px;line-height:1.5}
+.guest-form input{width:100%;box-sizing:border-box;padding:14px;border:1.5px solid #ddd;border-radius:12px;font-size:14px;background:#fff;color:#111}
+.guest-form input:focus{border-color:#f68b1e;outline:none}
+.guest-form button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#f68b1e;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+body.dark-mode .guest-form input{background:#2a2a2a;border-color:#444;color:#fff}
+.or-row{display:flex;align-items:center;gap:10px;margin:16px 0 2px;color:#999;font-size:12px}
+.or-row:before,.or-row:after{content:"";flex:1;height:1px;background:#e5e5e5}
+body.dark-mode .or-row:before,body.dark-mode .or-row:after{background:#333}
+</style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
@@ -253,12 +269,14 @@ body.dark-mode .account-box p{color:#bbb}
 
 {% else %}
 <div class="account-box">
-<div class="logo-big" style="color:#f68b1e">DAN KABO MART</div>
-<h2>Welcome to Dan Kabo Mart</h2>
-<p>Login or create an account to see your orders, wishlist and delivery address.</p>
-<a href="{{ url_for('login') }}" class="big-btn"><span class="gic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Login</b><span>Sign in to your account</span></div><span class="chev">&#8250;</span></a>
-<a href="{{ url_for('register') }}" class="big-btn"><span class="gic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span><div><b>Create Account</b><span>Create new account</span></div><span class="chev">&#8250;</span></a>
-<a href="/track" class="big-btn"><span class="gic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><b>Track Order</b><span>Track with your phone number</span></div><span class="chev">&#8250;</span></a>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div style="padding:10px;margin:0 0 12px;border-radius:10px;background:{% if cat=='success' %}#e9f9ee;color:#137333{% else %}#fff0f0;color:#a12626{% endif %};font-size:13px">{{ m }}</div>{% endfor %}{% endwith %}
+<div class="guest-logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="DAN KABO MART"></div>
+<div class="guest-cap">Use your email or phone number to log in or sign up</div>
+<form class="guest-form" method="POST" action="/account/continue">
+<input name="contact" type="text" placeholder="Email or phone number" autocomplete="username" required>
+<button type="submit">Continue</button>
+</form>
+<div class="or-row">OR</div>
 <a href="/login/google" class="google-btn"><svg width="19" height="19" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg> Continue with Google</a>
 <div class="links-row"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838" target="_blank">Help</a></div>
 </div>

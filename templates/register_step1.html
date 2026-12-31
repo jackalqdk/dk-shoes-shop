@@ -32,7 +32,7 @@ body.dark-mode input,body.dark-mode .g{background:#2a2a2a;color:#fff;border-colo
 {% with messages = get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div class="msg {{ cat }}">{{ m }}</div>{% if cat=="exists" %}<a href="/login" style="display:block;text-align:center;margin:18px auto 8px;color:#f68b1e;font-weight:800;font-size:16px;text-decoration:none">Login</a>{% endif %}{% endfor %}{% endwith %}
 <form method="POST" id="f1">
 <label>Email or Phone Number</label>
-<input name="contact" type="text" placeholder="e.g. adaeze@example.com" autocomplete="off" required>
+<input name="contact" value="{{ session.get('auth_contact','') }}" type="text" placeholder="e.g. adaeze@example.com" autocomplete="off" required>
 <button class="btn" id="b1" type="submit">Continue</button>
 </form>
 <div class="div">or</div>

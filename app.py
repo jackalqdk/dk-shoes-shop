@@ -1905,6 +1905,27 @@ def logout():
     flash("You have logged out.")
     return redirect(url_for("account"))
 
+
+@app.route("/account/continue", methods=["POST"])
+def account_continue():
+    contact=request.form.get("contact","").strip()
+    if not contact:
+        flash("Enter your email or phone number."); return redirect(url_for("account"))
+    session["auth_contact"]=contact; session.modified=True
+    if "@" in contact:
+        if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", contact.lower()):
+            flash("Enter a correct email address."); return redirect(url_for("account"))
+        exists=User.query.filter_by(email=contact.lower()).first()
+    else:
+        digits="".join(c for c in contact if c.isdigit())
+        if len(digits)<10:
+            flash("Enter a correct phone number."); return redirect(url_for("account"))
+        exists=None
+        for _u in User.query.filter(User.phone.isnot(None)).all():
+            _pd="".join(c for c in (_u.phone or "") if c.isdigit())
+            if _pd and _pd[-10:]==digits[-10:]: exists=_u; break
+    return redirect(url_for("login" if exists else "register"))
+
 @app.route("/orders")
 def orders():
     user = current_user()

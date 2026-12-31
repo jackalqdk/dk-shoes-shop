@@ -32,7 +32,7 @@ body.dark #darkSw{background:#22c55e}body.dark #darkSw i{left:auto;right:3px}</s
 <body><script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark');</script>
 <div class="top"><a class="back" href="/register/details">&#8249;</a><h1>Verify your phone</h1></div>
 <div class="box">
-{% with msgs=get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="msg {{'ok' if c=='success' else 'err'}}">{{m}}</div>{% endfor %}{% endwith %}
+{% with msgs=get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="msg {{'ok' if c=='success' else 'err'}}">{{m}}</div>{% if c=="exists" %}<a href="/login" style="display:block;text-align:center;margin:18px auto 8px;color:#f68b1e;font-weight:800;font-size:16px;text-decoration:none">Login</a>{% endif %}{% endfor %}{% endwith %}
 <p style="font-size:14px">We will send a 6 digit code to:</p><div class="phone">{{phone}}</div>
 <div id="err" class="msg err" style="display:none"></div><div id="ok" class="msg ok" style="display:none"></div>
 <div class="choice"><button id="chSms" type="button" class="sel">SMS</button><button id="chWa" type="button">WhatsApp</button></div>

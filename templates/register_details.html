@@ -21,7 +21,7 @@ body.dark-mode{background:#000;color:#fff}body.dark-mode .box{background:#1c1c1e
 <div class="box">
 <a class="back" href="/register/password">‹</a>
 <h1>Personal Details</h1><p class="sub">Let's get your account set up.</p>
-{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div class="msg {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div class="msg {{ cat }}">{{ m }}</div>{% if cat=="exists" %}<a href="/login" style="display:block;text-align:center;margin:18px auto 8px;color:#f68b1e;font-weight:800;font-size:16px;text-decoration:none">Login</a>{% endif %}{% endfor %}{% endwith %}
 <form method="POST" id="f4">
 <label>First Name</label><input name="first_name" required autocomplete="given-name">
 <label>Last Name</label><input name="last_name" required autocomplete="family-name">

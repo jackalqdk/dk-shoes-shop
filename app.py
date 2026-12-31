@@ -1420,7 +1420,7 @@ def register():
             if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
                 flash("Enter a correct email address."); return redirect(url_for("register"))
             if User.query.filter_by(email=email).first():
-                flash("This email already has an account. Please login."); return redirect(url_for("login"))
+                flash("This email already exists.","exists"); return redirect(url_for("register"))
             code = str(random.randint(1000, 9999))
             session["reg_email"]=email; session["reg_phone"]=""; session["reg_code"]=code
             session["reg_code_exp"]=int(time.time())+600; session["reg_code_try"]=0; session.modified=True
@@ -1432,7 +1432,7 @@ def register():
         for _u in User.query.filter(User.phone.isnot(None)).all():
             _pd = "".join(c for c in (_u.phone or "") if c.isdigit())
             if _pd and _pd[-10:] == digits[-10:]:
-                flash("This phone number already has an account. Please login."); return redirect(url_for("login"))
+                flash("This phone number already exists.","exists"); return redirect(url_for("register"))
         session["reg_phone"]=digits; session["reg_email"]=""; session.modified=True
         flash("Phone SMS is not connected yet. Enter your email to verify.")
         return redirect(url_for("register_verify"))
@@ -1449,7 +1449,7 @@ def register_verify():
             if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
                 flash("Enter a correct email address."); return redirect(url_for("register_verify"))
             if User.query.filter_by(email=email).first():
-                flash("This email already has an account. Please login."); return redirect(url_for("login"))
+                flash("This email already exists.","exists"); return redirect(url_for("register_verify"))
             code = str(random.randint(1000, 9999))
             session["reg_email"]=email; session["reg_code"]=code; session["reg_code_exp"]=int(time.time())+600; session["reg_code_try"]=0; session.modified=True
             if send_verify_code_email(email, code): return redirect(url_for("register_verify"))
@@ -1524,11 +1524,11 @@ def register_details():
             flash("Tick Terms and Privacy to continue."); return redirect(url_for("register_details"))
         email = session.get("reg_email", "")
         if User.query.filter_by(email=email).first():
-            flash("This email already has an account. Please login."); return redirect(url_for("login"))
+            flash("This email already exists.","exists"); return redirect(url_for("register_details"))
         for _u in User.query.filter(User.phone.isnot(None)).all():
             _pd = "".join(c for c in (_u.phone or "") if c.isdigit())
             if _pd and _pd[-10:] == digits:
-                flash("This phone number already has an account. Please login."); return redirect(url_for("login"))
+                flash("This phone number already exists.","exists"); return redirect(url_for("register_details"))
         cc = request.form.get("country_code","+234").strip()
         if cc != "+234":
             flash("Phone SMS verification is Nigeria +234 only for now."); return redirect(url_for("register_details"))
@@ -1584,7 +1584,7 @@ def register_phone_skip():
         print("RECAPTCHA SKIP ERROR:",e); return {"ok":False,"error":"Human verification failed."},400
     email=session.get("reg_email","")
     if User.query.filter_by(email=email).first():
-        return {"ok":False,"error":"This email already has an account. Please login."},400
+        return {"ok":False,"exists":True,"error":"This email already exists."},400
     user=User(name=pend["first"]+" "+pend["last"], first_name=pend["first"], last_name=pend["last"], birth_date=pend["birth"], email=email, phone=pend["phone"], password=session.get("reg_password_hash",""), email_verified=1, phone_verified=0, marketing=pend.get("marketing",0))
     try:
         db.session.add(user); db.session.commit()
@@ -1613,7 +1613,7 @@ def register_phone():
             flash("Wrong or expired code. Send code again."); return redirect(url_for("register_phone"))
         email=session.get("reg_email","")
         if User.query.filter_by(email=email).first():
-            flash("This email already has an account. Please login."); return redirect(url_for("login"))
+            flash("This email already exists.","exists"); return redirect(url_for("register_phone"))
         user=User(name=pend["first"]+" "+pend["last"], first_name=pend["first"], last_name=pend["last"], birth_date=pend["birth"], email=email, phone=pend["phone"], password=session.get("reg_password_hash",""), email_verified=1, phone_verified=1, marketing=pend.get("marketing",0))
         try:
             db.session.add(user); db.session.commit()

@@ -29,7 +29,7 @@ body.dark-mode input,body.dark-mode .g{background:#2a2a2a;color:#fff;border-colo
 <a class="back" href="javascript:history.back()">‹</a>
 <div style="text-align:center"><img src="{{ url_for('static', filename='images/logo.png') }}" style="width:170px;max-width:60vw"></div>
 <h1>Welcome</h1><p class="sub">Create your account to start shopping on DAN KABO MART.</p>
-{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div class="msg {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div class="msg {{ cat }}">{{ m }}</div>{% if cat=="exists" %}<a href="/login" style="display:block;text-align:center;margin:18px auto 8px;color:#f68b1e;font-weight:800;font-size:16px;text-decoration:none">Login</a>{% endif %}{% endfor %}{% endwith %}
 <form method="POST" id="f1">
 <label>Email or Phone Number</label>
 <input name="contact" type="text" placeholder="e.g. adaeze@example.com" autocomplete="off" required>

@@ -29,7 +29,7 @@ body.dark-mode input{background:#2a2a2a;color:#fff;border-color:#444}
 <a class="back" href="/register">‹</a>
 <h1>Verify your email</h1>
 <p class="sub">{% if email %}We sent a 4 digit code to<br><b>{{ email }}</b><br><span style="color:#f68b1e;font-weight:800">Check your Inbox and Spam folder</span><br>If you see it in Spam, tap Not Spam{% else %}Enter your email to get a code.{% endif %}</p>
-{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div class="msg {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div class="msg {{ cat }}">{{ m }}</div>{% if cat=="exists" %}<a href="/login" style="display:block;text-align:center;margin:18px auto 8px;color:#f68b1e;font-weight:800;font-size:16px;text-decoration:none">Login</a>{% endif %}{% endfor %}{% endwith %}
 {% if need_email %}
 <form method="POST"><label>Email Address</label><input name="email" type="email" required><button class="btn" type="submit">Send Code</button></form>
 {% else %}

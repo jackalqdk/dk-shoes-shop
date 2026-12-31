@@ -1730,6 +1730,13 @@ def passkey_has():
     if not user: return {"exists":False,"has":False,"password_set":1}
     return {"exists":True,"has":Passkey.query.filter_by(user_id=user.id).first() is not None,"password_set":1 if getattr(user,"password_set",1) is None else user.password_set}
 
+@app.route("/passkey/delete", methods=["POST"])
+def passkey_delete():
+    user=current_user()
+    if not user: return {"ok":False,"error":"Log in first."},401
+    Passkey.query.filter_by(user_id=user.id).delete(); db.session.commit()
+    return {"ok":True}
+
 @app.route("/password/add", methods=["POST"])
 def password_add():
     user=current_user()

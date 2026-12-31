@@ -227,7 +227,7 @@ passwordInput.placeholder=addPwMode?'Create new password':'Enter Password';
 document.getElementById('addPwBox').style.display=addPwMode?'block':'none';
 document.getElementById('loginBtn').textContent=addPwMode?'Add Password':'Log In';
 }).catch(function(){});}
-emailInput.addEventListener('change',pkCheck);emailInput.addEventListener('blur',pkCheck);pkCheck();
+emailInput.addEventListener('change',pkCheck);emailInput.addEventListener('blur',pkCheck);var _pkT;emailInput.addEventListener('input',function(){clearTimeout(_pkT);_pkT=setTimeout(pkCheck,600);});pkCheck();setTimeout(pkCheck,800);
 document.getElementById('pkBox').onclick=function(){
 if(pkHas){loginPasskey();return;}
 var n=document.getElementById('pkNote');n.style.display='block';

@@ -250,6 +250,12 @@ body.dark-mode .addr-box{background:#14251a}
 <label>Confirm New Password</label>
 <input type="password" name="confirm_password" placeholder="Confirm new password" class="input">
 <p class="small"><a href="/forgot-password">Forgot Password?</a></p>
+<div id="pkProfileBox" style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #eee;border-radius:14px;margin:14px 0;background:#fff">
+<span style="width:42px;height:42px;border-radius:50%;background:#fff1e3;color:#f68b1e;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none">&#128272;</span>
+<div style="flex:1"><b id="pkProfileTitle" style="font-size:13px">Passkey</b><br><small id="pkProfileSub" style="color:#777">Checking...</small></div>
+<span id="pkProfileTick" style="color:#f68b1e;font-weight:900;font-size:20px"></span></div>
+<div id="pkProfileBtns" style="display:flex;gap:8px;margin-bottom:14px"></div>
+
 <button type="submit" class="btn">Save Changes</button>
 <button type="button" class="btn-outline" onclick="closeAll()">Cancel</button>
 </form>
@@ -417,6 +423,27 @@ document.querySelectorAll('form[action="/profile"]').forEach(function(f){
   f.querySelectorAll('button[type="submit"]').forEach(function(b){b.disabled=true;b.textContent='Saving...';});
  });
 });
+</script>
+<script>
+function pkProfilePaint(has){
+document.getElementById('pkProfileTitle').textContent=has?'Passkey added':'Add passkey';
+document.getElementById('pkProfileSub').textContent=has?'Sign in faster with Face ID or fingerprint':'Add Face ID or fingerprint for faster sign in';
+document.getElementById('pkProfileTick').innerHTML=has?'&#10003;':'&#8250;';
+document.getElementById('pkProfileBtns').innerHTML=has
+?'<button type="button" class="btn-outline" style="flex:1" onclick="pkChange()">Change Passkey</button><button type="button" class="btn-outline" style="flex:1;color:#e53935" onclick="pkRemove()">Remove Passkey</button>'
+:'<button type="button" class="btn" style="flex:1" onclick="pkAdd()">Add Passkey</button>';}
+function pkProfileCheck(){fetch('/passkey/has?contact='+encodeURIComponent("{{ user.email }}")).then(function(r){return r.json();}).then(function(d){pkProfilePaint(!!d.has);}).catch(function(){});}
+async function pkAdd(){if(!window.PublicKeyCredential){alert('Passkey not supported on this phone/browser.');return;}
+try{var r=await fetch('/passkey/register/options',{method:'POST'});var o=await r.json();
+if(o.ok===false){alert(o.error);return;}
+var cred=await navigator.credentials.create({publicKey:PublicKeyCredential.parseCreationOptionsFromJSON?PublicKeyCredential.parseCreationOptionsFromJSON(o):o});
+var v=await fetch('/passkey/register/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cred.toJSON())});
+var d=await v.json();alert(d.ok?'Passkey added.':'Passkey failed.');pkProfileCheck();}catch(e){alert('Passkey cancelled or failed.');}}
+async function pkRemove(){if(!confirm('Remove passkey from this account?'))return;
+await fetch('/passkey/delete',{method:'POST'});alert('Passkey removed.');pkProfileCheck();}
+async function pkChange(){if(!confirm('Change passkey? Old passkey will be removed first.'))return;
+await fetch('/passkey/delete',{method:'POST'});pkAdd();}
+pkProfileCheck();
 </script>
 </body>
 </html>

@@ -1882,6 +1882,55 @@ def profile_email_verify_code():
     session["prof_email_ok"] = 1; session.modified = True
     return {"ok": True, "msg": "Email verified."}
 
+
+# PROF_FINAL3 phone verify + password guard
+@app.route("/profile/phone/check", methods=["POST"])
+def profile_phone_check():
+    if not session.get("user_id"):
+        return jsonify(ok=False, error="Login first."), 401
+    user = User.query.get(session["user_id"])
+    phone = "".join(ch for ch in (request.get_json(silent=True) or {}).get("phone","") if ch.isdigit())
+    if len(phone) < 10:
+        return jsonify(ok=False, error="Enter a correct phone number.")
+    own = ["".join(ch for ch in x if ch.isdigit()) for x in (user.phone or "").split(",")]
+    if phone in own:
+        return jsonify(ok=True, msg="Verified")
+    for u in User.query.filter(User.id != user.id).all():
+        others = ["".join(ch for ch in x if ch.isdigit()) for x in (u.phone or "").split(",")]
+        if phone in others:
+            return jsonify(ok=False, error="Already exists")
+    done = session.get("prof_phones_verified", [])
+    if phone not in done:
+        done.append(phone); session["prof_phones_verified"] = done
+    return jsonify(ok=True, msg="Verified")
+
+@app.before_request
+def prof_final3_guard():
+    if request.path != "/profile" or request.method != "POST" or not session.get("user_id"):
+        return None
+    user = User.query.get(session["user_id"])
+    if not user:
+        return None
+    own = ["".join(ch for ch in x if ch.isdigit()) for x in (user.phone or "").split(",") if x.strip()]
+    verified = session.get("prof_phones_verified", [])
+    for key in ("phone","phone2","addr_phone","addr_phone2"):
+        val = "".join(ch for ch in request.form.get(key,"") if ch.isdigit())
+        if val and val not in own and val not in verified:
+            flash("Verify your phone number first before saving.")
+            return redirect(url_for("profile"))
+    new_pw = request.form.get("new_password","")
+    if new_pw and getattr(user, "password_set", False):
+        cur = request.form.get("current_password","")
+        ok = False
+        try:
+            ok = check_password_hash(user.password, cur)
+        except Exception:
+            ok = False
+        if not ok:
+            flash("Current password is not correct. Password not saved.")
+            return redirect(url_for("profile"))
+    return None
+
 @app.route("/profile", methods=["GET", "POST"])
 def profile():
     user = current_user()

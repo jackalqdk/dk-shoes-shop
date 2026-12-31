@@ -685,5 +685,66 @@ d.__open=document.getElementById('editAddressCard').classList.contains('hidden')
 sessionStorage.setItem('dkm_prof_draft',JSON.stringify(d));});
 })();
 </script>
+
+<style>/*PROF_FINAL3*/
+.pf-phone-verify{margin:2px 0 10px}
+.pf-phone-verify button{background:#fff;color:#f68b1e;border:1.5px solid #f68b1e;padding:8px 18px;border-radius:999px;font-weight:800;cursor:pointer}
+.pf-phone-msg{font-size:13px;font-weight:800;margin-left:8px}
+.pf-pw-wrap{position:relative}.pf-pw-wrap .input{padding-right:72px}
+.pf-show{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#fff1e3;color:#f68b1e;border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}
+body.dark-mode .pf-phone-verify button{background:#1c1c1c}body.dark-mode .pf-show{background:#2a2118}
+</style>
+<script>/*PROF_FINAL3*/
+(function(){
+var OLD={{ (user.phone or '')|tojson }}.split(',').map(function(x){return x.replace(/\D/g,'');}).filter(Boolean);
+function digits(v){return (v||'').replace(/\D/g,'');}
+function attachVerify(input){
+ if(!input||input.dataset.pfVerify)return;input.dataset.pfVerify='1';
+ var box=document.createElement('div');box.className='pf-phone-verify';
+ box.innerHTML='<button type="button">Verify Number</button><span class="pf-phone-msg"></span>';
+ input.after(box);
+ var btn=box.querySelector('button'),msg=box.querySelector('.pf-phone-msg');
+ function paint(){var d=digits(input.value);
+  if(!d){input.dataset.verified='1';msg.textContent='';btn.style.display='none';return;}
+  if(OLD.indexOf(d)>=0||input.dataset.verified==='1'){input.dataset.verified='1';msg.innerHTML='<span style="color:#16a34a">&#10003; Verified</span>';btn.style.display='none';return;}
+  msg.innerHTML='<span style="color:#e53935">Not verified yet</span>';btn.style.display='';}
+ input.addEventListener('input',function(){input.dataset.verified='0';paint();hideAddButtons();});
+ btn.onclick=function(){btn.disabled=true;btn.textContent='Checking...';
+  fetch('/profile/phone/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:input.value})})
+  .then(function(r){return r.json();}).then(function(d){btn.disabled=false;btn.textContent='Verify Number';
+   if(d.ok){input.dataset.verified='1';paint();}
+   else{input.dataset.verified='0';msg.innerHTML='<span style="color:#e53935">'+d.error+'</span>';btn.style.display='';}})
+  .catch(function(){btn.disabled=false;btn.textContent='Verify Number';msg.innerHTML='<span style="color:#e53935">Network error</span>';});};
+ paint();}
+function allPhones(){return Array.prototype.slice.call(document.querySelectorAll('[name="phone"],[name="phone2"],[name="addr_phone"],[name="addr_phone2"]'));}
+function hideAddButtons(){[['phone','morePhones'],['addr_phone','moreAddrPhones']].forEach(function(pair){
+ var main=document.querySelector('[name="'+pair[0]+'"]');var box=document.getElementById(pair[1]);
+ if(!main||!box)return;
+ var count=(digits(main.value)?1:0)+box.querySelectorAll('input').length;
+ var btn=box.nextElementSibling;if(btn)btn.style.display=count>=2?'none':'';});}
+function scan(){allPhones().forEach(attachVerify);hideAddButtons();}
+scan();
+var obs=new MutationObserver(scan);
+['morePhones','moreAddrPhones'].forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el,{childList:true});});
+document.querySelectorAll('input[type="password"]').forEach(function(inp){
+ if(inp.dataset.pfShow)return;inp.dataset.pfShow='1';
+ var wrap=document.createElement('div');wrap.className='pf-pw-wrap';
+ inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+ var b=document.createElement('button');b.type='button';b.className='pf-show';b.textContent='Show';
+ b.onclick=function(){var s=inp.type==='password';inp.type=s?'text':'password';b.textContent=s?'Hide':'Show';};
+ wrap.appendChild(b);});
+var np=document.querySelector('[name="new_password"]'),cp=document.querySelector('[name="confirm_password"]'),cur=document.querySelector('[name="current_password"]');
+function paintConfirm(){if(!np||!cp)return;
+ cp.style.borderColor=!np.value?'':((cp.value&&cp.value===np.value)?'#16a34a':'#e53935');}
+if(np&&cp){np.addEventListener('input',paintConfirm);cp.addEventListener('input',paintConfirm);paintConfirm();}
+document.querySelectorAll('form[action="/profile"]').forEach(function(form){
+ form.addEventListener('submit',function(e){scan();
+  var bad=allPhones().filter(function(i){return digits(i.value)&&i.dataset.verified!=='1';});
+  if(bad.length){e.preventDefault();e.stopImmediatePropagation();alert('Verify phone number first. It must say Verified before saving.');bad[0].scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(np&&np.value&&cp&&cp.value!==np.value){e.preventDefault();e.stopImmediatePropagation();paintConfirm();alert('Confirm password must match.');cp.focus();return;}
+  if(np&&np.value&&cur&&!cur.value){e.preventDefault();e.stopImmediatePropagation();alert('Enter current password first.');cur.focus();return;}
+ },true);});
+})();
+</script>
 </body>
 </html>

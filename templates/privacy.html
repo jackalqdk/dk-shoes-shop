@@ -369,5 +369,25 @@ else if(d>0&&_idx===2)goTab('/privacy',1);else if(d>0&&_idx===1)goTab('/about',0
 function acceptPrivacy(){localStorage.setItem('dk_privacy_accepted','yes');location.href='/';}
 function denyPrivacy(){localStorage.removeItem('dk_privacy_accepted');alert('You denied. Tap Accept when you are ready to continue.');}
 </script>
+<style>
+.tabs,.accept-bar{display:none!important}
+.dkm-footer{display:flex!important}
+body{padding-bottom:86px!important}
+body.a2-mode .tabs{display:flex!important}
+body.a2-mode .accept-bar{display:flex!important}
+body.a2-mode .dkm-footer,body.a2-mode form.search,body.a2-mode .up-btn{display:none!important}
+body.a2-mode{padding-bottom:96px!important}
+</style>
+<script>
+if(location.search.indexOf('popup=1')!==-1){
+document.body.classList.add('a2-mode');
+var _tb=document.querySelector('.terms-btn');if(_tb)_tb.href='/terms?popup=1';
+}
+function goTab(u,i){if(i===_idx)return;sessionStorage.setItem('dkm_dir',i>_idx?'l':'r');
+location.href=u+(location.search.indexOf('popup=1')!==-1?'?popup=1':'');}
+function acceptPrivacy(){localStorage.setItem('dk_privacy_accepted','yes');location.href='/';}
+function denyPrivacy(){localStorage.removeItem('dk_privacy_accepted');
+alert('You denied. This page will stay until you tap Accept.');}
+</script>
 </body>
 </html>

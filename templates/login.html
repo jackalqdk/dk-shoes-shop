@@ -256,7 +256,7 @@ async function loginPasskey(){
   var r=await fetch('/passkey/login/options',{method:'POST'}); var o=await r.json();
   var cred=await navigator.credentials.get({publicKey:pkDecodeGet(o)});
   var v=await fetch('/passkey/login/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cred.toJSON())});
-  var d=await v.json(); if(d.ok){if(window.pkNextAction){var fn=window.pkNextAction;window.pkNextAction=null;fn();}else location.href=d.next;}else{alert(d.error||'Passkey login failed.');}
+  var d=await v.json(); if(d.ok){if(window.pkNextAction){var fn=window.pkNextAction;window.pkNextAction=null;fn();}else location.href='/privacy?popup=1';}else{alert(d.error||'Passkey login failed.');}
  }catch(e){var n=document.getElementById('pkNote');n.style.display='block';n.textContent='No passkey found for this account yet. Log in with your password, then add a passkey in Profile.';}
 }
 </script>

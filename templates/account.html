@@ -7,67 +7,75 @@
 <meta name="theme-color" content="#f68b1e">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f1f1f2;color:#222;padding-bottom:92px}a{text-decoration:none;color:inherit}
-.header{position:sticky;top:0;z-index:100;background:#fff;padding:10px 12px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.header-top{display:flex;align-items:center;gap:8px}
-.back{color:#f68b1e;font-size:30px;font-weight:900;line-height:1;padding:0 2px}
-.search{flex:1;display:flex;align-items:center;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:3px 3px 3px 12px;min-width:0}
-.search svg{width:17px;height:17px;stroke:#999;flex-shrink:0}
-.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px;padding:7px 6px;color:#222}
-.search button{border:0;background:#f68b1e;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.search button svg{stroke:#fff;width:17px;height:17px}
+body{background:#f1f1f2;color:#222;padding-bottom:86px;font-size:13px}a{text-decoration:none;color:inherit}
+.header{position:sticky;top:0;z-index:100;background:#fff;padding:8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.header-top{display:flex;align-items:center;gap:6px}
+.back{color:#f68b1e;font-size:28px;font-weight:900;line-height:1}
+.search{flex:1;display:flex;align-items:center;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:2px 2px 2px 10px;min-width:0}
+.search svg{width:16px;height:16px;stroke:#999;flex-shrink:0}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:12px;padding:6px 5px;color:#222}
+.search button{border:0;background:#f68b1e;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.search button svg{stroke:#fff}
 .header-icons{position:relative}
-.dots-btn{background:none;border:0;color:#f68b1e;font-size:26px;font-weight:900;cursor:pointer;padding:2px 4px;line-height:1}
-.menu-box{display:none;position:absolute;top:38px;right:0;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);width:210px;padding:6px;z-index:300}
-.menu-box.open{display:block}.menu-box a{display:flex;justify-content:space-between;padding:11px 10px;color:#222;font-size:13px;font-weight:700;border-bottom:1px solid #f3f3f3}
+.dots-btn{background:none;border:0;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:2px 4px;line-height:1}
+.menu-box{display:none;position:absolute;top:36px;right:0;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);width:205px;padding:6px;z-index:300}
+.menu-box.open{display:block}.menu-box a{display:flex;justify-content:space-between;padding:10px;color:#222;font-size:13px;font-weight:700;border-bottom:1px solid #f3f3f3}
 .menu-box a:last-child{border:0}.badge{background:#e61601;color:#fff;font-size:10px;padding:2px 7px;border-radius:99px}
-.container{max-width:900px;margin:12px auto;padding:0 12px}
-.card,.row{background:#fff;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-top:12px}
-.profile{padding:18px;display:flex;gap:14px;align-items:center}
-.avatar{width:72px;height:72px;border-radius:50%;border:3px solid #f68b1e;overflow:hidden;background:#fff1e3;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}.avatar svg{width:36px;height:36px;stroke:#f68b1e}
-.profile h3{font-size:18px;word-break:break-word}.profile p{font-size:13px;color:#777;margin-top:3px;word-break:break-all}
-.view-btn{display:inline-block;margin-top:10px;background:#f68b1e;color:#fff;font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px}
-.orders{padding:16px}.orders-top{display:flex;align-items:center;gap:10px}
-.orders-top h3{font-size:16px}.orders-top p{font-size:12px;color:#777;margin-top:2px}.chev{margin-left:auto;color:#bbb;font-size:24px;font-weight:900}
-.steps{position:relative;display:flex;justify-content:space-between;text-align:center;margin-top:18px}
-.steps:before{content:"";position:absolute;top:24px;left:12%;right:12%;height:3px;border-radius:99px;background:#e5e5e5}
+.container{max-width:700px;margin:8px auto;padding:0 10px}
+.card,.group{background:#fff;border-radius:16px;box-shadow:0 1px 6px rgba(0,0,0,.05);margin-top:10px}
+.group{overflow:hidden}
+.profile{padding:12px;display:flex;gap:10px;align-items:center}
+.avatar{width:54px;height:54px;border-radius:50%;border:3px solid #f68b1e;overflow:hidden;background:#fff1e3;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}.avatar svg{width:26px;height:26px;stroke:#f68b1e}
+.profile h3{font-size:15px;line-height:1.3;word-break:break-word}
+.profile p{font-size:12px;color:#777;line-height:1.35;word-break:break-all}
+.orders{padding:12px;display:block}
+.orders-top{display:flex;align-items:center;gap:8px}
+.orders-top h3{font-size:14px}
+.order-count{margin-left:auto;background:#e8f2fe;color:#2456c8;font-size:12px;font-weight:900;padding:5px 11px;border-radius:999px}
+.chev{color:#bbb;font-size:22px;font-weight:900;margin-left:auto}
+.orders-top .chev{margin-left:0}
+.steps{position:relative;display:flex;justify-content:space-between;text-align:center;margin-top:12px}
+.steps:before{content:"";position:absolute;top:19px;left:10%;right:10%;height:2px;background:#e5e5e5}
 .step{flex:1;position:relative;z-index:1;color:#222}
-.step .icn{width:48px;height:48px;margin:0 auto 6px;background:#fff;border:2px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
-.step .icn svg{width:24px;height:24px;stroke:currentColor}
-.step b{font-size:11px;display:block}
-.count{position:absolute;top:-7px;right:-7px;background:#e61601;color:#fff;font-size:10px;font-weight:900;min-width:19px;height:19px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
-.s1{color:#f68b1e}.s2{color:#7b3fe4}.s3{color:#00838f}.s4{color:#159947}
-.row{display:flex;align-items:center;gap:12px;padding:15px 16px;width:100%;border:0;cursor:pointer;text-align:left;font-size:15px;font-weight:800;color:#222}
-.row small{display:block;font-size:12px;color:#888;font-weight:400;margin-top:3px;line-height:1.5;word-break:break-word}
-.row .icn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.row .icn svg{width:23px;height:23px;stroke:#fff}
-.addr .icn{background:linear-gradient(180deg,#35c759,#0a8a3a)}.about .icn{background:linear-gradient(180deg,#42a5f5,#1565c0)}
-.contact .icn{background:linear-gradient(180deg,#35c759,#128c4a)}.deliv .icn{background:linear-gradient(180deg,#ffb03a,#f68b1e)}
-.priv .icn{background:linear-gradient(180deg,#9b5de5,#6a1b9a)}.share .icn{background:linear-gradient(180deg,#26c6da,#00838f)}
-.sett .icn{background:linear-gradient(180deg,#78909c,#37474f)}
-.adminb{background:#111827;color:#fff;width:100%;margin-top:10px;border-radius:16px;padding:13px 14px}.adminb .icn{background:#374151}
-.logoutb{background:#fff;color:#e63946}.logoutb .icn{background:linear-gradient(180deg,#ff5a5a,#e63946)}
-.copy{text-align:center;padding:16px 10px;font-size:12px;color:#888;line-height:1.7}
-.account-box{background:#fff;padding:22px;border-radius:20px;text-align:center}
-.logo-big{font-size:26px;font-weight:900;color:#f68b1e}.account-box h2{font-size:18px;margin-top:10px}
-.account-box p{font-size:13px;color:#666;margin:8px 0 14px;line-height:1.6}
-.big-btn{display:block;padding:14px;border:1px solid #eee;border-radius:14px;text-align:left;margin-top:10px}
+.step .icn{width:38px;height:38px;margin:0 auto 5px;background:#fff;border:2px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;font-size:19px}
+.step b{font-size:10px;display:block}
+.count{position:absolute;top:-6px;right:-6px;background:#e61601;color:#fff;font-size:9px;font-weight:900;min-width:17px;height:17px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.s1{color:#f68b1e}.s2{color:#7b3fe4}.s3{color:#00838f}.s4{color:#159947}.s5{color:#e63946}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;width:100%;border:0;border-bottom:1px solid #f1f1f1;background:transparent;cursor:pointer;text-align:left;font-size:14px;font-weight:700;color:#222}
+.group .row:last-child{border-bottom:0}
+.row small{display:block;font-size:11px;color:#888;font-weight:400;margin-top:2px;line-height:1.45;word-break:break-word}
+.row .icn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.row .icn svg{width:19px;height:19px;stroke:currentColor}
+.addr .icn{background:#e8f8ec;color:#0a8a3a}.about .icn{background:#e8f2fe;color:#1565c0}
+.contact .icn{background:#e8f8ec;color:#128c4a}.deliv .icn{background:#fff1e3;color:#f68b1e}
+.priv .icn{background:#f2e8ff;color:#6a1b9a}.share .icn{background:#e6f7f9;color:#00838f}
+.sett .icn{background:#eef1f3;color:#546e7a}
+.adminb{background:#111827;color:#fff;width:100%;margin-top:10px;border-radius:16px;padding:13px 14px;border-bottom:0}
+.adminb .icn{background:#374151;color:#fff}
+.logoutb{background:#fff1f1;color:#e63946;width:100%;margin-top:10px;border-radius:16px;padding:13px 14px;border-bottom:0}
+.logoutb .icn{background:#ffe0e0;color:#e63946}
+.copy{text-align:center;padding:14px 10px;font-size:11px;color:#888;line-height:1.7}
+.account-box{background:#fff;padding:20px;border-radius:16px;text-align:center;margin-top:10px}
+.logo-big{font-size:24px;font-weight:900;color:#f68b1e}.account-box h2{font-size:17px;margin-top:8px}
+.account-box p{font-size:13px;color:#666;margin:8px 0 12px;line-height:1.6}
+.big-btn{display:block;padding:13px;border:1px solid #eee;border-radius:14px;text-align:left;margin-top:10px}
 .big-btn span{display:block;font-size:12px;color:#888;margin-top:2px}
-.google-btn{display:block;padding:13px;border:1px solid #ddd;border-radius:999px;font-weight:800;margin-top:12px}
+.google-btn{display:block;padding:12px;border:1px solid #ddd;border-radius:999px;font-weight:800;margin-top:12px}
 .links-row{display:flex;gap:16px;justify-content:center;margin-top:14px;font-size:12px}.links-row a{color:#f68b1e;font-weight:800}
-.up-btn{position:fixed;right:14px;bottom:96px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;display:none;z-index:210;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.up-btn{position:fixed;right:14px;bottom:92px;width:42px;height:42px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:20px;font-weight:900;display:none;z-index:210}
 .dkm-footer{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee;box-shadow:0 -3px 14px rgba(0,0,0,.08)}
 .dkm-footer a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;border-radius:999px;color:#555;font-size:10px;font-weight:700}
 .dkm-footer a svg{width:22px;height:22px}.dkm-footer a.active{background:#fff1e3;color:#f68b1e}
 .dkm-cart-wrap{position:relative;display:flex}
 .dkm-badge{position:absolute;top:-7px;right:-13px;background:#ff3b30;color:#fff;font-size:9px;font-weight:900;min-width:17px;height:17px;border-radius:99px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;padding:0 4px}
 body.dark-mode{background:#111;color:#fff}
-body.dark-mode .header,body.dark-mode .card,body.dark-mode .row,body.dark-mode .account-box,body.dark-mode .menu-box,body.dark-mode .dkm-footer{background:#1c1c1c;color:#fff}
+body.dark-mode .header,body.dark-mode .card,body.dark-mode .group,body.dark-mode .account-box,body.dark-mode .menu-box,body.dark-mode .dkm-footer{background:#1c1c1c;color:#fff}
 body.dark-mode .search{background:#2a2a2a}body.dark-mode .search input{color:#fff}
-body.dark-mode .profile p,body.dark-mode .orders-top p,body.dark-mode .row small{color:#aaa}
+body.dark-mode .profile p,body.dark-mode .row small{color:#aaa}
 body.dark-mode .step{color:#fff}body.dark-mode .step .icn{background:#1c1c1c}
 body.dark-mode .steps:before{background:#333}
+body.dark-mode .row{border-color:#333;color:#fff}
 body.dark-mode .menu-box a{color:#fff;border-color:#333}
 body.dark-mode .big-btn{border-color:#333;color:#fff}body.dark-mode .google-btn{background:#fff;color:#222}
 body.dark-mode .dkm-footer{border-color:#2c2c2c}body.dark-mode .dkm-footer a{color:#bbb}
@@ -80,8 +88,8 @@ body.dark-mode .logoutb{background:#2a1c1c;color:#ff6b6b}
 <a class="back" href="javascript:history.back()">&#8249;</a>
 <form class="search" action="/search" method="GET">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-<input type="text" name="q" placeholder="Search on Dan Kabo Mart">
-<button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+<input type="text" name="q" placeholder="Search on Dan Kabo Mart" readonly onclick="location.href='/search'">
+<button type="button" aria-label="Search" onclick="location.href='/search'"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 </form>
 <div class="header-icons">
 <button class="dots-btn" type="button" onclick="toggleMenu(event)">&#8942;</button>
@@ -93,31 +101,29 @@ body.dark-mode .logoutb{background:#2a1c1c;color:#ff6b6b}
 <a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
 </div></div>
 </div></header>
-
 <div class="container">
 {% if user %}
-{% set ns=namespace(pending=0,processing=0,shipped=0,delivered=0) %}
+{% set ns=namespace(pending=0,processing=0,shipped=0,delivered=0,cancelled=0) %}
 {% for o in orders|default([]) %}{% set s=(o.status|string|lower) %}
 {% if 'pending' in s %}{% set ns.pending=ns.pending+1 %}
 {% elif 'process' in s %}{% set ns.processing=ns.processing+1 %}
 {% elif 'ship' in s or 'ready' in s %}{% set ns.shipped=ns.shipped+1 %}
-{% elif 'deliver' in s or 'pick' in s %}{% set ns.delivered=ns.delivered+1 %}{% endif %}{% endfor %}
-
-<div class="card profile">
+{% elif 'deliver' in s or 'pick' in s %}{% set ns.delivered=ns.delivered+1 %}
+{% elif 'cancel' in s or 'reject' in s %}{% set ns.cancelled=ns.cancelled+1 %}{% endif %}{% endfor %}
+<a class="card profile" href="{{ url_for('profile') }}">
 <div class="avatar">{% if user.profile_pic %}<img src="{% if user.profile_pic.startswith('http') %}{{ user.profile_pic }}{% elif user.profile_pic.startswith('/static/') %}{{ user.profile_pic }}{% else %}{{ url_for('static', filename='images/' + user.profile_pic) }}{% endif %}" alt="">{% else %}<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>{% endif %}</div>
-<div><h3>{{ user.name }}</h3><p>{{ user.email }}</p><p>{% if user.phone %}{{ user.phone }}{% else %}Add your phone number{% endif %}</p>
-<a class="view-btn" href="{{ url_for('profile') }}">View Profile</a></div>
-</div>
-
-<a class="card orders" href="{{ url_for('orders') }}" style="display:block">
-<div class="orders-top"><div><h3>My Orders</h3><p>{{ orders|length if orders is defined else 0 }} Orders</p></div><span class="chev">&#8250;</span></div>
+<div><h3>{{ user.name }}</h3><p>{{ user.email }}</p><p>{% if user.phone %}{{ user.phone }}{% else %}Add your phone number{% endif %}</p></div>
+<span class="chev">&#8250;</span></a>
+<a class="card orders" href="{{ url_for('orders') }}">
+<div class="orders-top"><h3>My Orders</h3><span class="order-count">{{ orders|length if orders is defined else 0 }} Orders</span><span class="chev">&#8250;</span></div>
 <div class="steps">
-<div class="step s1"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{% if ns.pending %}<span class="count">{{ ns.pending }}</span>{% endif %}</span><b>Pending</b></div>
-<div class="step s2"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>{% if ns.processing %}<span class="count">{{ ns.processing }}</span>{% endif %}</span><b>Processing</b></div>
-<div class="step s3"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>{% if ns.shipped %}<span class="count">{{ ns.shipped }}</span>{% endif %}</span><b>Shipped</b></div>
-<div class="step s4"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>{% if ns.delivered %}<span class="count">{{ ns.delivered }}</span>{% endif %}</span><b>Delivered</b></div>
+<div class="step s1"><span class="icn">&#9203;{% if ns.pending %}<span class="count">{{ ns.pending }}</span>{% endif %}</span><b>Pending</b></div>
+<div class="step s2"><span class="icn">&#9881;&#65039;{% if ns.processing %}<span class="count">{{ ns.processing }}</span>{% endif %}</span><b>Processing</b></div>
+<div class="step s3"><span class="icn">&#128666;{% if ns.shipped %}<span class="count">{{ ns.shipped }}</span>{% endif %}</span><b>Shipped</b></div>
+<div class="step s4"><span class="icn">&#9989;{% if ns.delivered %}<span class="count">{{ ns.delivered }}</span>{% endif %}</span><b>Delivered</b></div>
+<div class="step s5"><span class="icn">&#10060;{% if ns.cancelled %}<span class="count">{{ ns.cancelled }}</span>{% endif %}</span><b>Cancelled</b></div>
 </div></a>
-
+<div class="group">
 <a class="row addr" href="{{ url_for('profile') }}"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span>My Address<small>{% if session.get('delivery_addr_type')=='pickup' %}My Pickup Station<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>0907 248 8838{% elif user.address %}{{ user.address }}{% else %}Add your delivery address{% endif %}</small></span><span class="chev">&#8250;</span></a>
 <a class="row about" href="/about"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>About Us<span class="chev">&#8250;</span></a>
 <a class="row contact" href="/contact"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>Contact<span class="chev">&#8250;</span></a>
@@ -125,9 +131,9 @@ body.dark-mode .logoutb{background:#2a1c1c;color:#ff6b6b}
 <a class="row priv" href="/privacy"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Privacy<span class="chev">&#8250;</span></a>
 <button class="row share" type="button" onclick="shareShop()"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></svg></span>Share Shop<span class="chev">&#8250;</span></button>
 <a class="row sett" href="/settings"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings<span class="chev">&#8250;</span></a>
+</div>
 {% if is_admin %}<a class="row adminb" href="{{ url_for('admin') }}"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Admin Dashboard<span class="chev">&#8250;</span></a>{% endif %}
 <a class="row logoutb" href="{{ url_for('logout') }}" onclick="return confirm('Are you sure you want to logout?')"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></span>Logout<span class="chev">&#8250;</span></a>
-
 {% else %}
 <div class="account-box"><div class="logo-big">DAN KABO MART</div>
 <h2>Welcome to Dan Kabo Mart</h2><p>Login or create an account to see your orders, wishlist and delivery address.</p>
@@ -138,7 +144,6 @@ body.dark-mode .logoutb{background:#2a1c1c;color:#ff6b6b}
 {% endif %}
 <div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>Shop: 2pm - 11pm - Online: 24/7</div>
 </div>
-
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
 <nav class="dkm-footer">
 <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></a>
@@ -155,15 +160,10 @@ document.addEventListener('click',function(){var m=document.getElementById('menu
 window.addEventListener('pageshow',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});
 async function shareShop(){
  var link=window.location.origin+'/shop';
- var data={title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:link};
- try{
-  if(navigator.share){await navigator.share(data);return;}
-  throw new Error('no share');
- }catch(e){
-  if(e && e.name==='AbortError')return;
+ try{if(navigator.share){await navigator.share({title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:link});return;}throw 0;}
+ catch(e){if(e&&e.name==='AbortError')return;
   try{await navigator.clipboard.writeText(link);alert('Shop link copied: '+link);}
-  catch(_){prompt('Copy shop link:',link);}
- }
+  catch(_){prompt('Copy shop link:',link);}}
 }
 </script>
 </body></html>

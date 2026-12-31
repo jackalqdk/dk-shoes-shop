@@ -1896,6 +1896,7 @@ def logout():
 
 @app.route("/account/continue", methods=["POST"])
 def account_continue():
+    import urllib.request, urllib.parse
     _tok=request.form.get("g-recaptcha-response","")
     if not _tok:
         flash("Tick I am not a robot first."); return redirect(url_for("account"))

@@ -48,9 +48,8 @@ body.dark-mode .deny{background:#2a2a2a;color:#fff}
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header"><div class="ht">
 <a class="back" href="/account">&lt;</a><span class="title">DAN KABO MART</span>
-<button class="dots" onclick="document.getElementById('menu').classList.toggle('on')">&#8942;</button>
-<div class="menu" id="menu"><a href="/">Home</a><a href="/account">Account</a>
-<a href="https://wa.me/2349072488838">Help on WhatsApp</a></div></div>
+<span style="width:40px"></span>
+</div>
 <div class="tabs"><button id="t0" class="on" onclick="show(0)">About Us</button>
 <button id="t1" onclick="show(1)">Privacy Policy</button>
 <button id="t2" onclick="show(2)">Terms</button></div></header>
@@ -130,7 +129,7 @@ var cur=0;
 function show(i){cur=i;
 for(var k=0;k<3;k++){document.getElementById('p'+k).classList.toggle('on',k===i);
 document.getElementById('t'+k).classList.toggle('on',k===i);}
-document.getElementById('menu').classList.remove('on');window.scrollTo(0,0);}
+window.scrollTo(0,0);}
 var tx=null;
 addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
 addEventListener('touchend',function(e){if(tx===null)return;

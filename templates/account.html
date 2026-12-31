@@ -95,10 +95,10 @@ body.dark-mode .logoutb{background:#2a1c1c;color:#ff6b6b}
 <button class="dots-btn" type="button" onclick="toggleMenu(event)">&#8942;</button>
 <div class="menu-box" id="menuBox">
 <a href="/notifications">Notifications{% if notif_count|default(0) %}<span class="badge">{{ notif_count }}</span>{% endif %}</a>
-<a href="/track">Track Order</a><a href="/orders">My Orders</a><a href="/wishlist">Wishlist</a>
-<a href="/account">My Account</a><a href="/settings">Settings</a>
+<a href="/settings">Settings</a>
+<button type="button" onclick="event.stopPropagation();var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');syncDarkSw()" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px;background:none;border:0;border-bottom:1px solid #f3f3f3;color:inherit;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left">Dark Mode<span id="darkSw" style="width:46px;height:26px;border-radius:99px;background:#ddd;position:relative;flex:0 0 46px"><span id="darkKnob" style="position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s"></span></span></button>
+<a href="#" onclick="event.preventDefault();shareShop()">Share Shop</a>
 <a href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank">Help WhatsApp</a>
-<a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
 </div></div>
 </div></header>
 <div class="container">
@@ -155,7 +155,8 @@ body.dark-mode .logoutb{background:#2a1c1c;color:#ff6b6b}
 </nav>
 <script>
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
-function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox').classList.toggle('open');}
+function syncDarkSw(){var on=document.body.classList.contains('dark-mode');var s=document.getElementById('darkSw'),k=document.getElementById('darkKnob');if(s)s.style.background=on?'#0a8a3a':'#ddd';if(k)k.style.left=on?'23px':'3px';}
+function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox').classList.toggle('open');syncDarkSw();}
 document.addEventListener('click',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});
 window.addEventListener('pageshow',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});
 async function shareShop(){

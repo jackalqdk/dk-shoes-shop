@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import re
 import uuid
@@ -298,7 +298,7 @@ def _dkm_float(resp):
 
 
             html=resp.get_data(as_text=True)
-            if "</body>" in html and "dkm-newmenu" not in html and not request.path.startswith("/admin") and not request.path.startswith("/receipt"):
+            if "</body>" in html and "dkm-newmenu" not in html and not request.path.startswith("/admin") and not request.path.startswith("/receipt") and not request.path.startswith("/account"):
                 _auth=request.path.startswith(("/login","/register","/forgot-password","/reset-password"))
                 try:
                     _u=current_user(); _nc=Notification.query.filter_by(user_id=_u.id,is_read=False).count() if _u else 0; _adm=is_admin()
@@ -570,7 +570,7 @@ def get_cart_products():
     # Group delivery: highest fee per address group, once. Pickup = FREE
     groups = {}
     max_days = 0
-    max_time_text = "Ã¢â‚¬â€"
+    max_time_text = "â€”"
     for product_id, quantity in list(cart_items.items()):
         try:
             pid = int(product_id)
@@ -601,7 +601,7 @@ def get_cart_products():
         days = parse_shipping_days(ship_time)
         if days > max_days:
             max_days = days
-            max_time_text = ship_time or "Ã¢â‚¬â€"
+            max_time_text = ship_time or "â€”"
         # Real address only - from Profile
         _ua = current_user()
         _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
@@ -2555,7 +2555,7 @@ with app.app_context():
         try:
             db.session.execute(text("ALTER TABLE product ADD COLUMN size VARCHAR(100)"))
             db.session.commit()
-            print("Ã¢Å“â€¦ Added missing size column to product table!")
+            print("âœ… Added missing size column to product table!")
         except Exception as e:
             print(f"Migration note: {e}")
             db.session.rollback()

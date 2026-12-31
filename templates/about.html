@@ -76,6 +76,24 @@ body.dark-mode .why span{color:#ccc}
 body.dark-mode .bottom-nav a{color:#bbb}
 body.dark-mode .bottom-nav a.active{color:#f68b1e}
 body.dark-mode .footer-links a{color:#ccc}
+
+.dkm-footer,.up-btn,form.search{display:none!important}
+body{padding-bottom:96px!important}
+.tabs{position:sticky;top:64px;z-index:99;display:flex;background:#fff;border-bottom:1px solid #eee}
+.tabs button{flex:1;padding:14px 4px;background:none;border:0;border-bottom:3px solid transparent;font-size:15px;font-weight:800;color:#888;cursor:pointer}
+.tabs button.on{color:#f68b1e;border-bottom-color:#f68b1e}
+body.dark-mode .tabs{background:#1c1c1c;border-color:#333}
+.accept-bar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;display:flex!important;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee;z-index:950;max-width:none!important;margin:0!important;border-radius:0!important;box-shadow:0 -3px 14px rgba(0,0,0,.08)}
+.accept-bar button{flex:1;height:50px;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer}
+.btn-accept{background:#f68b1e!important;color:#fff!important;border:0!important}
+.btn-deny{background:#fff!important;color:#333!important;border:1.5px solid #f68b1e!important}
+body.dark-mode .accept-bar{background:#161616;border-color:#333}
+body.dark-mode .btn-deny{background:#2a2a2a!important;color:#fff!important}
+.terms-btn{display:block;width:fit-content;margin:16px auto 4px;padding:12px 26px;border:1.5px solid #f68b1e;border-radius:99px;color:#f68b1e;font-weight:900;text-decoration:none;background:#fff}
+body.dark-mode .terms-btn{background:#1c1c1c}
+.slide-l{animation:sl .25s ease}.slide-r{animation:sr .25s ease}
+@keyframes sl{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes sr{from{transform:translateX(-40px);opacity:.4}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -86,6 +104,7 @@ body.dark-mode .footer-links a{color:#ccc}
 <form class="search" action="/shop" method="GET" style="flex:1;min-width:0;margin:0"><input type="text" name="q" placeholder="Search on Dan Kabo Mart"><button type="submit" aria-label="Search">Search</button></form>
 </div>
 </header>
+<div class="tabs"><button id="tabAbout" onclick="goTab('/about',0)">About Us</button><button id="tabPrivacy" onclick="goTab('/privacy',1)">Privacy Policy</button></div>
 
 <div class="container">
 <div style="text-align:center"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="DAN KABO MART" style="width:170px;max-width:60vw;height:auto;display:block;margin:0 auto"></div><div class="hero"><span class="launch">SINCE 2022</span><h1>DAN <span class="kabo">KABO</span> MART</h1><p>Trusted store in Kano since 2022, now online for customers across Nigeria.</p><a href="/shop" class="btn">🛍️ Shop Now</a></div>
@@ -132,6 +151,7 @@ body.dark-mode .footer-links a{color:#ccc}
 
 <div class="card"><h2 class="blue">👤 OUR CEO</h2><div class="ceo"><div class="avatar">AMU</div><div><b>Abdulqadir Muhammad Umar</b><br><span>Founder &amp; Chief Executive Officer</span></div></div></div>
 
+<a class="terms-btn" href="/terms">Terms &amp; Conditions</a>
 <div class="footer-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
 <div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
 </div>
@@ -182,5 +202,20 @@ if(a)a.classList.add('active');}})();</script>
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><div class="accept-bar" id="acceptBar"><button class="btn-deny" onclick="denyPrivacy()">Deny</button><button class="btn-accept" onclick="acceptPrivacy()">Accept</button></div>
+<script>
+var _p=location.pathname,_idx=_p.indexOf('/privacy')===0?1:_p.indexOf('/terms')===0?2:0;
+document.getElementById(_idx===1?'tabPrivacy':'tabAbout').classList.add('on');
+document.querySelector('.container').classList.add(sessionStorage.getItem('dkm_dir')==='r'?'slide-r':'slide-l');
+function goTab(u,i){if(i===_idx)return;sessionStorage.setItem('dkm_dir',i>_idx?'l':'r');location.href=u;}
+var _tx=null;
+addEventListener('touchstart',function(e){_tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',function(e){if(_tx===null)return;var d=e.changedTouches[0].clientX-_tx;_tx=null;
+if(Math.abs(d)<70)return;
+if(d<0&&_idx===0)goTab('/privacy',1);else if(d<0&&_idx===1)goTab('/terms',2);
+else if(d>0&&_idx===2)goTab('/privacy',1);else if(d>0&&_idx===1)goTab('/about',0);},{passive:true});
+function acceptPrivacy(){localStorage.setItem('dk_privacy_accepted','yes');location.href='/';}
+function denyPrivacy(){localStorage.removeItem('dk_privacy_accepted');alert('You denied. Tap Accept when you are ready to continue.');}
+</script>
+</body>
 </html>

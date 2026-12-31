@@ -1479,7 +1479,8 @@ def register_password():
         return redirect(url_for("register"))
     if request.method == "POST":
         if request.form.get("use_passkey") == "1" and session.get("reg_passkey"):
-            session["reg_password_hash"] = generate_password_hash(uuid.uuid4().hex)
+            _pw=request.form.get("password","")
+            session["reg_password_hash"] = generate_password_hash(_pw) if len(_pw)>=8 and _pw==request.form.get("confirm_password","") else generate_password_hash(uuid.uuid4().hex)
             session["reg_password_ok"] = 1; session["reg_use_passkey"] = 1; session.modified = True
             return redirect(url_for("register_details"))
         pw = request.form.get("password", "")

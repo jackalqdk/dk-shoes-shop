@@ -445,5 +445,104 @@ async function pkChange(){if(!confirm('Change passkey? Old passkey will be remov
 await fetch('/passkey/delete',{method:'POST'});pkAdd();}
 pkProfileCheck();
 </script>
+<style>/*PROF_FINAL1*/
+.header{background:#f7f7f8!important;padding:10px 12px!important}
+.header-top{display:flex;align-items:center;gap:8px}
+.header-top>a:first-child{background:none!important;box-shadow:none!important;width:30px!important;flex:0 0 30px!important;color:#f68b1e!important;font-size:28px!important}
+.search{flex:1;background:#fff!important;border:1.5px solid #f68b1e;border-radius:999px!important;padding:4px 4px 4px 14px!important;margin:0!important;display:flex;align-items:center}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:14px;color:#333}
+.search button{display:flex!important;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f68b1e;color:#fff;align-items:center;justify-content:center;font-size:16px;border:0;cursor:pointer}
+.pf-dots{position:relative;flex:0 0 30px}
+.pf-dots>button{background:none;border:0;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:0 4px}
+.pf-menu{display:none;position:absolute;right:0;top:38px;width:215px;background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:6px;z-index:500}
+.pf-menu.open{display:block}
+.pf-menu a,.pf-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:12px;text-decoration:none;color:#333;font-size:14px;font-weight:700;background:none;border:0;border-bottom:1px solid #f3f3f3;cursor:pointer;text-align:left}
+.pf-menu a:last-child{border-bottom:0}
+.pf-switch{margin-left:auto;width:42px;height:24px;border-radius:999px;background:#ddd;position:relative;flex:none}
+.pf-switch:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+body.dark-mode .pf-switch{background:#f68b1e}body.dark-mode .pf-switch:after{left:21px}
+.verified{display:none!important}
+.avatar{position:relative;overflow:visible!important}
+.avatar img{border-radius:50%}
+.pf-plus{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:#fff;color:#f68b1e;border:2px solid #f68b1e;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+.sec-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sec-box{background:#fff;border-radius:18px;padding:14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.05);cursor:pointer}
+.sec-box b{font-size:14px}.sec-box small{display:block;color:#888;font-size:11px}
+.sec-tick{margin-left:auto;width:26px;height:26px;border-radius:50%;background:#dcf7e5;color:#16a34a;display:flex;align-items:center;justify-content:center;font-weight:900}
+.sec-add{margin-left:auto;color:#f68b1e;font-weight:900;font-size:20px}
+.addr-line{padding:9px 0;border-bottom:1px solid #eee;display:flex;align-items:center;gap:8px}
+.addr-line:last-child{border-bottom:0}
+.addr-line span{flex:1}
+.copy2{background:#f1f1f2;border:1px solid #ddd;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer}
+body.dark-mode .header{background:#111!important}
+body.dark-mode .search{background:#1c1c1c!important}body.dark-mode .search input{color:#fff}
+body.dark-mode .pf-menu,body.dark-mode .sec-box{background:#1c1c1c}
+body.dark-mode .pf-menu a,body.dark-mode .pf-menu button{color:#fff;border-color:#333}
+body.dark-mode .addr-line{border-color:#333}
+body.dark-mode .copy2{background:#2a2a2a;color:#fff;border-color:#444}
+</style>
+<script>/*PROF_FINAL1*/
+(function(){
+var f=document.querySelector('.search');
+if(f){f.action='/search';var i=f.querySelector('input');i.placeholder='Search on Dan Kabo Mart';
+var b=f.querySelector('button');b.innerHTML='&#128269;';}
+var back=document.querySelector('.header-top>a');if(back)back.innerHTML='&lt;';
+var hi=document.querySelector('.header-icons');
+if(hi){hi.className='pf-dots';hi.innerHTML='<button type="button" id="pfDotsBtn">&#8942;</button>'
++'<div class="pf-menu" id="pfMenu">'
++'<a href="/notifications">&#128276; Notifications</a>'
++'<a href="/settings">&#9881;&#65039; Settings</a>'
++'<button type="button" id="pfDark">&#127769; Dark Mode <span class="pf-switch"></span></button>'
++'<button type="button" id="pfShare">&#128279; Share Shop</button>'
++'<a href="https://wa.me/2349072488838" target="_blank">&#128172; Help WhatsApp</a></div>';
+document.getElementById('pfDotsBtn').onclick=function(e){e.stopPropagation();document.getElementById('pfMenu').classList.toggle('open');};
+document.addEventListener('click',function(){document.getElementById('pfMenu').classList.remove('open');});
+document.getElementById('pfDark').onclick=function(e){e.stopPropagation();
+var on=document.body.classList.toggle('dark-mode');
+localStorage.setItem('dkm_dark',on?'1':'0');};
+document.getElementById('pfShare').onclick=function(){
+if(navigator.share)navigator.share({title:'Dan Kabo Mart',text:'Dan Kabo Mart - Quality You Can Trust',url:location.origin});
+else{navigator.clipboard.writeText(location.origin);alert('Shop link copied');}};}
+var av=document.querySelector('.avatar');
+if(av&&!av.querySelector('img')){
+var plus=document.createElement('span');plus.className='pf-plus';plus.textContent='+';av.appendChild(plus);
+plus.onclick=function(){
+var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+inp.onchange=function(){if(!inp.files[0])return;
+var fd=new FormData();fd.append('profile_pic',inp.files[0]);
+fd.append('name',{{ user.name|tojson }});fd.append('email',{{ user.email|tojson }});
+fd.append('phone',{{ (user.phone or '')|tojson }});fd.append('address',{{ (user.address or '')|tojson }});
+fetch('/profile',{method:'POST',body:fd}).then(function(){location.reload();});};
+inp.click();};}
+window.openBoth=function(){openEdit();};
+var one=document.querySelector('.one-box');
+if(one){var pwSet={{ 1 if user.password_set else 0 }};
+var d=document.createElement('div');d.className='sec-boxes';
+d.innerHTML='<div class="sec-box" id="pwBox"><span style="font-size:22px">&#128274;</span><div><b>'
++(pwSet?'Password':'Add Password')+'</b><small>'+(pwSet?'Password added':'No password yet')+'</small></div>'
++(pwSet?'<span class="sec-tick">&#10003;</span>':'<span class="sec-add">+</span>')+'</div>'
++'<div class="sec-box" id="pkBox"><span style="font-size:22px">&#128272;</span><div><b id="pkBoxTitle">Passkey</b><small id="pkBoxSub">Checking...</small></div><span id="pkBoxMark" class="sec-add">&#8250;</span></div>';
+one.after(d);
+document.getElementById('pwBox').onclick=function(){openEdit();
+setTimeout(function(){document.querySelector('[name="new_password"]').scrollIntoView({behavior:'smooth',block:'center'});},300);};
+document.getElementById('pkBox').onclick=function(){openEdit();};
+fetch('/passkey/has?contact='+encodeURIComponent({{ user.email|tojson }}))
+.then(function(r){return r.json();}).then(function(x){
+document.getElementById('pkBoxTitle').textContent=x.has?'Passkey':'Add Passkey';
+document.getElementById('pkBoxSub').textContent=x.has?'Passkey added':'No passkey yet';
+var m=document.getElementById('pkBoxMark');
+m.innerHTML=x.has?'&#10003;':'+';m.className=x.has?'sec-tick':'sec-add';}).catch(function(){});}
+var at=document.querySelector('.addr-text');
+if(at){var loc=document.getElementById('savedLocationText');
+var locText=loc?loc.innerText:'';
+at.innerHTML='<div class="addr-line"><span><b>{{ user.name }}</b></span></div>'
++'<div class="addr-line"><span>{{ user.phone if user.phone else "No phone yet" }}</span></div>'
++'<div class="addr-line"><span id="savedLocationText"></span><button type="button" class="copy2" id="copyLoc">Copy</button></div>';
+document.getElementById('savedLocationText').innerText=locText;
+document.getElementById('copyLoc').onclick=function(){
+navigator.clipboard.writeText(locText);this.textContent='Copied';
+var btn=this;setTimeout(function(){btn.textContent='Copy';},1500);};}
+})();
+</script>
 </body>
 </html>

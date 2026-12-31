@@ -76,6 +76,7 @@ body.dark-mode .input-wrap input{background:#2a2a2a;color:#fff;border-color:#444
 body.dark-mode .social-button{background:#2a2a2a;color:#fff;border-color:#444}
 body.dark-mode .bottom-nav a{color:#bbb}
 body.dark-mode .bottom-nav a.active{color:#f68b1e}
+.passkey{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #eee;border-radius:14px;margin-top:14px;background:#fff}.passkey b{font-size:13px}.passkey small{color:#777}
 body.dark-mode .passkey{background:#2a2a2a!important;border-color:#444!important}
 </style>
 </head>
@@ -84,7 +85,7 @@ body.dark-mode .passkey{background:#2a2a2a!important;border-color:#444!important
 <header class="header"><div class="header-top">
 <a href="javascript:history.back()" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px">&lt;</a>
 <span></span>
-<button type="button" class="dark-btn" onclick="toggleDark()" aria-label="Dark mode">&#9789;</button>
+<span style="width:40px"></span>
 </div></header>
 
 <main class="login-box">
@@ -106,15 +107,13 @@ body.dark-mode .passkey{background:#2a2a2a!important;border-color:#444!important
 <label for="password">Password</label>
 <div class="input-wrap password-wrap"><input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="current-password" required><button type="button" class="show-password" id="togglePassword">Show</button></div>
 <p class="caps" id="capsText">Caps Lock is ON</p>
-<div class="passkey" id="pkBox" style="display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border:1px solid #ddd;border-radius:12px;cursor:pointer;background:#fff"><span style="width:42px;height:42px;border-radius:50%;background:#fff1e3;color:#f68b1e;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12V8a3 3 0 0 1 6 0v3"/><path d="M15 12h4"/></svg></span><div><b>Use passkey</b><br><small>Log in with fingerprint or face</small></div><span id="pkTick" style="margin-left:auto;color:#f68b1e;font-weight:900;font-size:20px">&#8250;</span></div>
+<div class="passkey" id="pkBox" style="cursor:pointer;opacity:1"><span class="fp" style="width:42px;height:42px;border-radius:50%;background:#fff1e3;color:#f68b1e;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none">&#128272;</span><div><b>Use passkey</b><br><small>Sign in faster with Face ID or fingerprint</small></div><span id="pkTick" style="margin-left:auto;color:#f68b1e;font-weight:900;font-size:20px">&#8250;</span></div>
 <p id="pkNote" style="display:none;font-size:12px;color:#d92d20;font-weight:700;margin-top:6px"></p>
 <div class="login-options">
 <label class="remember"><input type="checkbox" name="remember" id="remember" value="yes"> Remember me</label>
 <a href="/forgot-password">Forgot Password?</a>
 </div>
-<div style="margin-top:16px;display:flex;justify-content:center"><div class="g-recaptcha" data-sitekey="6LfEK1UuAAAAABioG2YfBhkjQ-C5IGDR0hjQEn-4" data-callback="rcOk" data-expired-callback="rcExp"></div></div>
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-<button type="submit" class="login-button" id="loginBtn" disabled>Log In</button>
+<button type="submit" class="login-button" id="loginBtn">Log In</button>
 <p class="trust">We never sell your data. We do not store your card, Paystack handles payment.</p>
 </form>
 <div class="divider">or continue with</div>
@@ -192,8 +191,6 @@ document.getElementById('loginForm').addEventListener('submit',function(){
   var btn=document.getElementById('loginBtn');
   btn.disabled=true;btn.textContent='Logging In...';
 });
-function rcOk(){document.getElementById('loginBtn').disabled=false;}
-function rcExp(){document.getElementById('loginBtn').disabled=true;}
 document.getElementById('pkBox').onclick=function(){loginPasskey();};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>

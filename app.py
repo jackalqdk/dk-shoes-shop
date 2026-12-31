@@ -1735,16 +1735,6 @@ def register_done():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        _tok=request.form.get("g-recaptcha-response","")
-        if not _tok:
-            flash("Tick I am not a robot first."); return redirect(url_for("login"))
-        try:
-            _req=urllib.request.Request("https://www.google.com/recaptcha/api/siteverify",data=urllib.parse.urlencode({"secret":os.environ.get("RECAPTCHA_SECRET",""),"response":_tok}).encode())
-            _ok=json.loads(urllib.request.urlopen(_req,timeout=10).read()).get("success")
-        except Exception as e:
-            print("LOGIN RECAPTCHA ERROR:",e); _ok=False
-        if not _ok:
-            flash("Human verification failed. Try again."); return redirect(url_for("login"))
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         user = User.query.filter_by(email=email).first()
@@ -1919,6 +1909,16 @@ def logout():
 
 @app.route("/account/continue", methods=["POST"])
 def account_continue():
+    _tok=request.form.get("g-recaptcha-response","")
+    if not _tok:
+        flash("Tick I am not a robot first."); return redirect(url_for("account"))
+    try:
+        _req=urllib.request.Request("https://www.google.com/recaptcha/api/siteverify",data=urllib.parse.urlencode({"secret":os.environ.get("RECAPTCHA_SECRET",""),"response":_tok}).encode())
+        _ok=json.loads(urllib.request.urlopen(_req,timeout=10).read()).get("success")
+    except Exception as e:
+        print("ACCOUNT RECAPTCHA ERROR:",e); _ok=False
+    if not _ok:
+        flash("Human verification failed. Try again."); return redirect(url_for("account"))
     contact=request.form.get("contact","").strip()
     if not contact:
         flash("Enter your email or phone number."); return redirect(url_for("account"))

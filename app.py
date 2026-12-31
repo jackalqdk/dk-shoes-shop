@@ -431,6 +431,10 @@ def contact():
         return redirect(url_for("contact"))
     return render_template("contact.html")
 
+@app.route("/agreement")
+def agreement():
+    return render_template("agreement.html")
+
 @app.route("/privacy")
 def privacy():
     return render_template("privacy.html")
@@ -1784,7 +1788,7 @@ def login():
                 send_admin_email("?? Admin Login - DAN KABO MART",
                     f"Admin account just logged in.\n\nEmail: {user.email}\nTime: {__import__('datetime').datetime.now().strftime('%d %b %Y, %I:%M %p')}\nIP: {request.remote_addr}\n\nIf this was not you, change your password immediately.")
             flash("Login successful.", "success")
-            return redirect('/privacy?popup=1')
+            return redirect('/agreement')
         flash("Incorrect email or password.")
         session["auth_contact"]=email; session.modified=True
         return redirect(url_for("login"))
@@ -2461,7 +2465,7 @@ def google_callback():
         session["recently_viewed"] = saved_recent
         session.modified = True
         flash("You signed in with Google successfully.")
-        return redirect('/privacy?popup=1')
+        return redirect('/agreement')
     except Exception:
         db.session.rollback()
         app.logger.exception("Google sign-in failed.")

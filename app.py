@@ -1436,7 +1436,7 @@ def register():
         session["reg_phone"]=digits; session["reg_email"]=""; session.modified=True
         flash("Phone SMS is not connected yet. Enter your email to verify.")
         return redirect(url_for("register_verify"))
-    return render_template("register_step1.html")
+    return redirect(url_for("account"))
 
 @app.route("/register/verify", methods=["GET", "POST"])
 def register_verify():
@@ -1924,7 +1924,18 @@ def account_continue():
         for _u in User.query.filter(User.phone.isnot(None)).all():
             _pd="".join(c for c in (_u.phone or "") if c.isdigit())
             if _pd and _pd[-10:]==digits[-10:]: exists=_u; break
-    return redirect(url_for("login" if exists else "register"))
+    if exists:
+        return redirect(url_for("login"))
+    if "@" in contact:
+        email=contact.lower(); code=str(random.randint(1000,9999))
+        session["reg_email"]=email; session["reg_phone"]=""; session["reg_code"]=code
+        session["reg_code_exp"]=int(time.time())+600; session["reg_code_try"]=0; session.modified=True
+        if send_verify_code_email(email,code): return redirect(url_for("register_verify"))
+        flash("Email failed to send. Please WhatsApp us on 0907 248 8838."); return redirect(url_for("account"))
+    digits="".join(c for c in contact if c.isdigit())
+    session["reg_phone"]=digits; session["reg_email"]=""; session.modified=True
+    flash("Enter your email to verify.")
+    return redirect(url_for("register_verify"))
 
 @app.route("/orders")
 def orders():

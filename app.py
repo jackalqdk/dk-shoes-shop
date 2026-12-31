@@ -1899,7 +1899,7 @@ def account_continue():
         flash("Tick I am not a robot first."); return redirect(url_for("account"))
     try:
         _req=urllib.request.Request("https://www.google.com/recaptcha/api/siteverify",data=urllib.parse.urlencode({"secret":os.environ.get("RECAPTCHA_SECRET",""),"response":_tok}).encode())
-        _ok=json.loads(urllib.request.urlopen(_req,timeout=10).read()).get("success")
+        _vr=json.loads(urllib.request.urlopen(_req,timeout=10).read()); print("ACCOUNT RECAPTCHA:",_vr); _ok=_vr.get("success")
     except Exception as e:
         print("ACCOUNT RECAPTCHA ERROR:",e); _ok=False
     if not _ok:

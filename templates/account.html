@@ -150,15 +150,6 @@ body.dark-mode .bottom-nav a.active{color:#f68b1e}
 .steps>div:nth-child(1) .icn{color:#f68b1e}.steps>div:nth-child(2) .icn{color:#7b3fe4}
 .steps>div:nth-child(3) .icn{color:#00838f}.steps>div:nth-child(4) .icn{color:#159947}
 </style>
-<style>/*DOTS*/
-.header-icons{position:relative}
-.dots-btn{font-size:22px;background:none;border:none;cursor:pointer;color:#333;letter-spacing:2px}
-.menu-box{display:none;position:absolute;top:35px;right:0;background:white;border-radius:10px;box-shadow:0 5px 20px rgba(0,0,0,.2);width:200px;padding:6px;z-index:300}
-.menu-box.open{display:block}
-.menu-box a{display:block;padding:10px;text-decoration:none;color:#333;font-size:13px;border-bottom:1px solid #f9f9f9}
-body.dark-mode .menu-box{background:#1c1c1c!important;color:#fff!important}
-body.dark-mode .menu-box a{color:#fff}
-</style>
 <style>/*ACC4*/
 .prof,.addr,.ord{min-height:0!important;padding:14px 15px!important;border-radius:18px!important}
 .prof .in,.addr .in,.ord .in{min-height:0!important;display:flex;align-items:center;gap:12px}
@@ -193,7 +184,7 @@ body.dark-mode .two>*{background:#1c1c1c!important;color:#fff!important;border-c
 .adminb .icn svg{width:23px!important;height:23px!important}
 </style>
 <style>/*ACC_GUEST2*/
-.search{border:1.5px solid #f68b1e!important;background:#fff!important;border-radius:999px!important;padding:4px 4px 4px 12px!important;margin:0!important;gap:6px}
+.search{border:1.5px solid #f68b1e!important;background:#fff!important;border-radius:999px!important;padding:10px 14px!important;margin:0!important;gap:6px}
 .search input{font-size:13px!important;color:#333}
 .search button{width:34px;height:34px;border-radius:50%;background:#f68b1e!important;color:#fff!important;display:flex;align-items:center;justify-content:center;flex:none}
 body.dark-mode .search{background:#1c1c1e!important}
@@ -234,7 +225,7 @@ body.dark-mode .or-row:before,body.dark-mode .or-row:after{background:#333}
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header"><div class="header-top">
 <a href="javascript:history.back()" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px">&#8249;</a>
-<form class="search" action="{{ url_for('shop') }}" method="GET" style="flex:1;margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f68b1e" stroke-width="2.4" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search on Dan Kabo Mart"><button type="submit" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>
+<form class="search" action="{{ url_for('shop') }}" method="GET" style="flex:1;margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f68b1e" stroke-width="2.4" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search on Dan Kabo Mart"></form>
 <div class="header-icons"><button type="button" class="dots-btn" onclick="toggleMenu(event)" aria-label="Menu">&#8942;</button>
 <div id="menuBox">
 <a href="/notifications">Notifications</a>

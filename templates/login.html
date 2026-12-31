@@ -191,6 +191,7 @@ document.getElementById('loginForm').addEventListener('submit',function(){
   var btn=document.getElementById('loginBtn');
   btn.disabled=true;btn.textContent='Logging In...';
 });
+if(!emailInput.value)emailInput.value=sessionStorage.getItem('dkm_login_draft')||'';emailInput.addEventListener('input',function(){sessionStorage.setItem('dkm_login_draft',emailInput.value);});
 document.getElementById('pkBox').onclick=function(){loginPasskey();};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>

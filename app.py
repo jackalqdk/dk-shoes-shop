@@ -1752,6 +1752,8 @@ def login():
             flash("Login successful.", "success")
             return redirect('/privacy?popup=1')
         flash("Incorrect email or password.")
+        session["auth_contact"]=email; session.modified=True
+        return redirect(url_for("login"))
     return render_template("login.html")
 
 @app.route('/forgot-password', methods=['GET', 'POST'])

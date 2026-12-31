@@ -362,7 +362,7 @@ else if(delta<0){p=p.then(function(){return postForm('/remove-from-cart/'+_vId,{
 if(want>0)return postForm('/add-to-cart/'+_vId,{quantity:want,size:a[1]||'',color:a[0]||'',shipment_fee:_vFee,shipping_time:_vTime,addr_type:(document.getElementById('addrType')||{}).value||'pickup'});});}});
 p.then(function(){if(failed)return;if(!goCart&&_vFromCart){closeVariant();syncVariantData(_vId);buildCart();return;}closeVariant();
 if(_vFromCart){syncVariantData(_vId);buildCart();}
-else{location.reload();}});}
+else{syncVariantData(_vId);buildCart();updateRowBtns();}});}
 function updateRowBtns(){document.querySelectorAll('.h-card[data-id]').forEach(function(c){var id=c.dataset.id;var q=0;if(typeof GROUPS!=='undefined'&&GROUPS[id])q=groupQty(GROUPS[id]);var b=c.querySelector('.h-add,.simple-qty');if(!b||b.disabled)return;
 if(q>0){var sp=document.createElement('span');sp.className='simple-qty';sp.innerHTML='<button type="button" class="s-minus on">-</button><span>'+q+'</span><button type="button">+</button>';sp.querySelectorAll('button').forEach(function(x){x.onclick=function(){openVariantCart(+id,x);};});sp.querySelector('span').onclick=function(){openVariantCart(+id,sp);};b.replaceWith(sp);}});}
 buildCart();updateRowBtns();

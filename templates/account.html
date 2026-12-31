@@ -1,340 +1,169 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Account | Dan Kabo Mart</title>
-<meta name="description" content="My Account - Dan Kabo Mart, Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano, Nigeria.">
 <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
 <meta name="theme-color" content="#f68b1e">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dan Kabo Mart">
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
-
-
-
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f1f1f2;color:#333;padding-bottom:90px}
-a{text-decoration:none;color:inherit}
-.header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
-.header-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
-.header-top a{color:#333;font-size:22px;font-weight:900}
-.logo{font-size:17px;font-weight:900;letter-spacing:.5px}
-.logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
-.bell{font-size:20px;position:relative}.bell i{position:absolute;top:-2px;right:-6px;width:8px;height:8px;background:red;border-radius:50%}
-.dark-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f2;font-size:17px;cursor:pointer}
-.search{display:flex;align-items:center;background:#f1f1f2;border-radius:20px;padding:8px 12px;margin-top:8px}
-.search input{border:none;outline:none;background:transparent;flex:1;font-size:13px}
-.search button{border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px;cursor:pointer}
-.container{max-width:900px;margin:12px auto;padding:0 10px}
-.profile-head{background:#f68b1e;border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.avatar{width:60px;height:60px;background:#fff;color:#f68b1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.profile-head h2{font-size:18px;font-weight:700;word-break:break-word}
-.profile-head p{font-size:12px;opacity:.95;margin-top:3px;word-break:break-all}
-.profile-head .go{margin-left:auto;font-size:24px}
-.card{background:#fff;border-radius:12px;padding:14px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.card-top h3{font-size:15px}
-.card-top a{color:#f68b1e;font-size:13px;font-weight:700}
-.orders-row{display:flex;justify-content:space-between;text-align:center;gap:4px;overflow-x:auto}
-.orders-row a{flex:1;min-width:52px;color:#333}
-.orders-row span{width:44px;height:44px;background:#fef3e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 5px}
-.orders-row b{display:block;font-size:11px;font-weight:700}
-.step-green span{background:#e8f5e9!important;color:#2e7d32;border:2px solid #2e7d32}
-.step-green b{color:#2e7d32}
-.step-blue span{background:#e3f2fd!important;color:#1565c0;border:2px solid #1565c0}
-.step-blue b{color:#1565c0}
-.step-grey span{background:#f1f1f2!important;color:#aaa;border:2px solid #ddd}
-.step-grey b{color:#aaa}
-.step-red span{background:#fdecea!important;color:#c62828;border:2px solid #c62828}
-.step-red b{color:#c62828}
-.row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #f0f0f0;color:#333;font-size:14px}
-.row:last-child{border-bottom:none}
-.row .ic{font-size:19px;width:28px;text-align:center}
-.row small{display:block;font-size:11px;color:#888;margin-top:2px;line-height:1.5;word-break:break-word}
-.row i{margin-left:auto;color:#aaa;font-style:normal}
-.red-heart{color:#ff3b30}
-.help-box{display:none;margin-top:10px;background:#f9f9f9;border-radius:10px;padding:8px}
-.help-box a{display:flex;justify-content:space-between;padding:12px 8px;border-bottom:1px solid #eee;color:#333;font-size:13px}
-.help-box a:last-child{border-bottom:none}
-.two-btn{display:flex;gap:10px;margin-top:12px}
-.two-btn a,.two-btn button{flex:1;background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06);font-size:14px;color:#333;border:none;cursor:pointer;font-weight:700}
-.logout-row{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:12px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);color:#e63946;font-size:14px;font-weight:700}
-.logout-row i{margin-left:auto;color:#aaa;font-style:normal}
-.admin-btn{display:block;text-align:center;background:#2456c8;color:#fff;padding:14px;border-radius:12px;font-weight:800;margin-top:12px;font-size:14px}
-.account-box{background:#fff;padding:22px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.logo-big{text-align:center;font-size:28px;font-weight:900;letter-spacing:.5px}
-.logo-big .dan{color:#000}.logo-big .kabo{color:#f68b1e}.logo-big .mart{color:#2456c8}
-.account-box h2{font-size:18px;text-align:center;margin-top:10px}
-.account-box p{font-size:13px;color:#666;margin:6px 0 14px;text-align:center;line-height:1.6}
-.big-btn{display:block;padding:14px;background:#fff;border:1px solid #eee;border-radius:10px;color:#333;margin-top:10px;font-size:14px}
-.big-btn b{display:block}
-.big-btn span{font-size:12px;color:#888}
-.google-btn{display:block;text-align:center;padding:13px;background:#fff;border:1px solid #ddd;border-radius:25px;font-weight:700;margin-top:12px;font-size:14px;color:#333}
-.links-row{display:flex;gap:12px;justify-content:center;margin-top:14px;font-size:12px}
-.links-row a{color:#f68b1e;font-weight:700}
-.copy{text-align:center;padding:14px 10px;font-size:12px;color:#888;line-height:1.6}
-.up-btn{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:210;display:none}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:200;border-top:1px solid #eee}
-.bottom-nav a{color:#666;text-align:center;font-size:12px;font-weight:700;flex:1}
-.bottom-nav a.active{color:#f68b1e}
-.bottom-nav span{display:flex;justify-content:center;margin-bottom:2px;position:relative;font-size:22px;line-height:1.15}
-.cart-badge{position:absolute;top:-7px;right:calc(50% - 22px);background:#ff3b30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+body{background:#f1f1f2;color:#222;padding-bottom:92px}a{text-decoration:none;color:inherit}
+.header{position:sticky;top:0;z-index:100;background:#fff;padding:10px 12px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.header-top{display:flex;align-items:center;gap:8px}
+.back{color:#f68b1e;font-size:30px;font-weight:900;line-height:1;padding:0 2px}
+.search{flex:1;display:flex;align-items:center;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:3px 3px 3px 12px;min-width:0}
+.search svg{width:17px;height:17px;stroke:#999;flex-shrink:0}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px;padding:7px 6px;color:#222}
+.search button{border:0;background:#f68b1e;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.search button svg{stroke:#fff;width:17px;height:17px}
+.header-icons{position:relative}
+.dots-btn{background:none;border:0;color:#f68b1e;font-size:26px;font-weight:900;cursor:pointer;padding:2px 4px;line-height:1}
+.menu-box{display:none;position:absolute;top:38px;right:0;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);width:210px;padding:6px;z-index:300}
+.menu-box.open{display:block}.menu-box a{display:flex;justify-content:space-between;padding:11px 10px;color:#222;font-size:13px;font-weight:700;border-bottom:1px solid #f3f3f3}
+.menu-box a:last-child{border:0}.badge{background:#e61601;color:#fff;font-size:10px;padding:2px 7px;border-radius:99px}
+.container{max-width:900px;margin:12px auto;padding:0 12px}
+.card,.row{background:#fff;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-top:12px}
+.profile{padding:18px;display:flex;gap:14px;align-items:center}
+.avatar{width:72px;height:72px;border-radius:50%;border:3px solid #f68b1e;overflow:hidden;background:#fff1e3;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}.avatar svg{width:36px;height:36px;stroke:#f68b1e}
+.profile h3{font-size:18px;word-break:break-word}.profile p{font-size:13px;color:#777;margin-top:3px;word-break:break-all}
+.view-btn{display:inline-block;margin-top:10px;background:#f68b1e;color:#fff;font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px}
+.orders{padding:16px}.orders-top{display:flex;align-items:center;gap:10px}
+.orders-top h3{font-size:16px}.orders-top p{font-size:12px;color:#777;margin-top:2px}.chev{margin-left:auto;color:#bbb;font-size:24px;font-weight:900}
+.steps{position:relative;display:flex;justify-content:space-between;text-align:center;margin-top:18px}
+.steps:before{content:"";position:absolute;top:24px;left:12%;right:12%;height:3px;border-radius:99px;background:#e5e5e5}
+.step{flex:1;position:relative;z-index:1;color:#222}
+.step .icn{width:48px;height:48px;margin:0 auto 6px;background:#fff;border:2px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.step .icn svg{width:24px;height:24px;stroke:currentColor}
+.step b{font-size:11px;display:block}
+.count{position:absolute;top:-7px;right:-7px;background:#e61601;color:#fff;font-size:10px;font-weight:900;min-width:19px;height:19px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.s1{color:#f68b1e}.s2{color:#7b3fe4}.s3{color:#00838f}.s4{color:#159947}
+.row{display:flex;align-items:center;gap:12px;padding:15px 16px;width:100%;border:0;cursor:pointer;text-align:left;font-size:15px;font-weight:800;color:#222}
+.row small{display:block;font-size:12px;color:#888;font-weight:400;margin-top:3px;line-height:1.5;word-break:break-word}
+.row .icn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.row .icn svg{width:23px;height:23px;stroke:#fff}
+.addr .icn{background:linear-gradient(180deg,#35c759,#0a8a3a)}.about .icn{background:linear-gradient(180deg,#42a5f5,#1565c0)}
+.contact .icn{background:linear-gradient(180deg,#35c759,#128c4a)}.deliv .icn{background:linear-gradient(180deg,#ffb03a,#f68b1e)}
+.priv .icn{background:linear-gradient(180deg,#9b5de5,#6a1b9a)}.share .icn{background:linear-gradient(180deg,#26c6da,#00838f)}
+.sett .icn{background:linear-gradient(180deg,#78909c,#37474f)}
+.adminb{background:#111827;color:#fff}.adminb .icn{background:#374151}
+.logoutb{background:#fff;color:#e63946}.logoutb .icn{background:linear-gradient(180deg,#ff5a5a,#e63946)}
+.copy{text-align:center;padding:16px 10px;font-size:12px;color:#888;line-height:1.7}
+.account-box{background:#fff;padding:22px;border-radius:20px;text-align:center}
+.logo-big{font-size:26px;font-weight:900;color:#f68b1e}.account-box h2{font-size:18px;margin-top:10px}
+.account-box p{font-size:13px;color:#666;margin:8px 0 14px;line-height:1.6}
+.big-btn{display:block;padding:14px;border:1px solid #eee;border-radius:14px;text-align:left;margin-top:10px}
+.big-btn span{display:block;font-size:12px;color:#888;margin-top:2px}
+.google-btn{display:block;padding:13px;border:1px solid #ddd;border-radius:999px;font-weight:800;margin-top:12px}
+.links-row{display:flex;gap:16px;justify-content:center;margin-top:14px;font-size:12px}.links-row a{color:#f68b1e;font-weight:800}
+.up-btn{position:fixed;right:14px;bottom:96px;width:44px;height:44px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:22px;font-weight:900;display:none;z-index:210;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.dkm-footer{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee;box-shadow:0 -3px 14px rgba(0,0,0,.08)}
+.dkm-footer a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;border-radius:999px;color:#555;font-size:10px;font-weight:700}
+.dkm-footer a svg{width:22px;height:22px}.dkm-footer a.active{background:#fff1e3;color:#f68b1e}
+.dkm-cart-wrap{position:relative;display:flex}
+.dkm-badge{position:absolute;top:-7px;right:-13px;background:#ff3b30;color:#fff;font-size:9px;font-weight:900;min-width:17px;height:17px;border-radius:99px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;padding:0 4px}
 body.dark-mode{background:#111;color:#fff}
-body.dark-mode .header,body.dark-mode .card,body.dark-mode .two-btn a,body.dark-mode .two-btn button,body.dark-mode .logout-row,body.dark-mode .account-box,body.dark-mode .bottom-nav{background:#1c1c1c;color:#fff}
-body.dark-mode .header-top a{color:#fff}
-body.dark-mode .logo .dan,body.dark-mode .logo-big .dan{color:#fff}
-body.dark-mode .search,body.dark-mode .dark-btn{background:#2a2a2a}
-body.dark-mode .search input{color:#fff}
-body.dark-mode .row,body.dark-mode .help-box a,body.dark-mode .big-btn,body.dark-mode .google-btn{color:#fff}
-body.dark-mode .row{border-color:#333}
-body.dark-mode .help-box{background:#2a2a2a}
-body.dark-mode .help-box a{border-color:#333}
-body.dark-mode .big-btn{background:#2a2a2a;border-color:#333}
-body.dark-mode .google-btn{background:#fff;color:#333}
-body.dark-mode .bottom-nav a{color:#bbb}
-body.dark-mode .bottom-nav a.active{color:#f68b1e}
-</style>
-<style>
-.box{position:relative;overflow:hidden}.box:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 38%);pointer-events:none}.box>*{position:relative;z-index:1}.edit{display:inline-flex;align-items:center;gap:5px;background:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800}.prof .edit{color:#f68b1e}.addr .edit{color:#159947}.edit svg{width:14px;height:14px}.border-radius:18px;padding:16px;margin-top:12px;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.box h3{font-size:15px;margin-bottom:8px}.box p{font-size:13px;line-height:1.6;word-break:break-word}
-.edit{display:inline-block;margin-top:10px;background:#fff;color:#222;padding:7px 18px;border-radius:999px;font-size:13px;font-weight:800}
-.prof{background:#f68b1e}.addr{background:#1e9e57}.ord{background:#2456c8;display:block}
-.prof .in{display:flex;gap:14px;align-items:center}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.two a,.two button{border:0;cursor:pointer;border-radius:18px;padding:18px 10px;color:#fff;text-align:center;font-size:14px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.two span{display:block;font-size:24px;margin-bottom:6px}
-.about{background:#7b3fe4}.contact{background:#0097a7}.deliv{background:#8d5a2b}
-.priv{background:#283593}.share{background:#d81b60}.sett{background:#546e7a}
-.adminb{background:#111827;display:block;text-align:center;font-weight:800;font-size:15px}
-.logoutb{background:#e63946;display:block;text-align:center;font-weight:800;font-size:15px}
-.ord .orders-row span{background:rgba(255,255,255,.18);color:#fff}
-.ord .orders-row b{color:#fff}
-</style>
-<style>
-.box{border-radius:20px;padding:18px;margin-top:12px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.10);display:block}
-.box h3{font-size:16px}.box p{font-size:13px;line-height:1.55;opacity:.95;word-break:break-word}
-.in{display:flex;align-items:center;gap:14px}.chev{margin-left:auto;font-size:26px;font-weight:900}
-.icn{width:52px;height:52px;flex-shrink:0;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
-.icn svg{width:27px;height:27px}
-.prof{background:linear-gradient(135deg,#f68b1e,#ff9f2e)}.addr{background:linear-gradient(135deg,#159947,#22b45e)}
-.ord{background:linear-gradient(135deg,#2456c8,#2f6df0)}
-.steps{display:flex;justify-content:space-between;text-align:center;margin-top:14px}
-.steps div{flex:1}.steps .icn{width:46px;height:46px;margin:0 auto 6px}.steps .icn{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55)}.steps .icn svg{width:23px;height:23px;fill:#fff;stroke:#fff}
-.steps b{font-size:11px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.two a,.two button{border:0;cursor:pointer;border-radius:20px;padding:16px 12px;color:#fff;display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.10)}.two .icn{width:44px;height:44px;margin:0}.two i{margin-left:auto;font-style:normal;font-size:20px;opacity:.85}
-.two .icn{margin:0}
-.about{background:linear-gradient(135deg,#7b3fe4,#9b5cff)}.contact{background:linear-gradient(135deg,#00838f,#00a7b5)}
-.deliv{background:linear-gradient(135deg,#8d5a2b,#a9713a)}.priv{background:linear-gradient(135deg,#283593,#3949c6)}
-.share{background:linear-gradient(135deg,#d81b60,#ef3f7d)}.sett{background:linear-gradient(135deg,#546e7a,#6d8794)}
-.adminb{background:linear-gradient(135deg,#111827,#1f2937);text-align:center;font-weight:800;font-size:15px}
-.logoutb{background:linear-gradient(135deg,#e63946,#f04b57);text-align:center;font-weight:800;font-size:15px}
-.adminb .in,.logoutb .in{justify-content:center}
-</style>
-<style>/*ACC3*/
-.prof,.addr,.ord{min-height:148px;padding:22px 18px}
-.prof .in,.addr .in{min-height:104px}
-.prof h3,.addr h3,.ord h3{font-size:18px;margin-bottom:6px}
-.prof p,.addr p{font-size:14px;line-height:1.7}
-.chev{margin-left:auto}
-.steps{position:relative;margin-top:20px}
-.steps:before{content:"";position:absolute;top:23px;left:13%;right:13%;height:3px;border-radius:99px;background:rgba(255,255,255,.55)}
-.steps>div{position:relative;z-index:1}
-.steps>div:nth-child(1) .icn{color:#f68b1e}.steps>div:nth-child(2) .icn{color:#7b3fe4}
-.steps>div:nth-child(3) .icn{color:#00838f}.steps>div:nth-child(4) .icn{color:#159947}
-</style>
-<style>/*ACC4*/
-.prof,.addr,.ord{min-height:0!important;padding:14px 15px!important;border-radius:18px!important}
-.prof .in,.addr .in,.ord .in{min-height:0!important;display:flex;align-items:center;gap:12px}
-.prof h3,.addr h3,.ord h3{font-size:15px!important;margin:0 0 2px!important}
-.prof p,.addr p,.ord p{font-size:12px!important;line-height:1.45!important;margin:0}
-.prof .avatar,.prof .icn,.addr .icn,.ord .in>.icn{width:46px!important;height:46px!important;flex:0 0 46px;border-radius:50%!important}
-.steps{margin-top:13px!important}
-.steps .icn{width:38px!important;height:38px!important;background:#fff!important;box-shadow:0 3px 9px rgba(0,0,0,.18)}
-.steps .icn svg{stroke:currentColor!important;width:21px;height:21px}
-.steps b{font-size:10px!important}
-.two>*{background:#fff!important;color:#222!important;border:1px solid #eee!important;box-shadow:0 2px 9px rgba(0,0,0,.05)!important}
-.two .icn{width:38px!important;height:38px!important;flex:0 0 38px;border-radius:50%!important}
-.two .icn svg{stroke:#fff!important}
-.two .about .icn{background:linear-gradient(180deg,#42a5f5,#1565c0)!important}
-.two .contact .icn{background:linear-gradient(180deg,#35c759,#0a8a3a)!important}
-.two .deliv .icn{background:linear-gradient(180deg,#ffb03a,#f68b1e)!important}
-.two .priv .icn{background:linear-gradient(180deg,#9b5de5,#6a1b9a)!important}
-.two .share .icn{background:linear-gradient(180deg,#26c6da,#00838f)!important}
-.two .sett .icn{background:linear-gradient(180deg,#78909c,#37474f)!important}
-.two i{color:#bbb!important}
-body.dark-mode .two>*{background:#1c1c1c!important;color:#fff!important;border-color:#333!important}
-</style>
-<style>/*ACC5*/
-.icn{display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;line-height:0!important}
-.icn svg{display:block!important;fill:none!important;margin:0!important}
-.prof .avatar{width:46px!important;height:46px!important;flex:0 0 46px!important}
-.prof .avatar .icn{width:100%!important;height:100%!important;background:transparent!important}
-.prof .icn svg,.addr .icn svg,.ord .in>.icn svg{width:23px!important;height:23px!important}
-.two .icn svg{width:19px!important;height:19px!important}
-.steps .icn{margin:0 auto 6px!important}
-.steps .icn svg{width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important}
-.adminb .icn svg{width:23px!important;height:23px!important}
-</style>
-<style>/*ACC_GUEST2*/
-.search{border:1.5px solid #f68b1e!important;background:#fff!important;border-radius:999px!important;padding:10px 14px!important;margin:0!important;gap:6px}
-.search input{font-size:13px!important;color:#333}
-.search button{width:34px;height:34px;border-radius:50%;background:#f68b1e!important;color:#fff!important;display:flex;align-items:center;justify-content:center;flex:none}
-body.dark-mode .search{background:#1c1c1e!important}
-body.dark-mode .search input{color:#fff}
-.dots-btn{background:none;border:0;color:#f68b1e;font-size:22px;font-weight:900;cursor:pointer;padding:4px 2px;line-height:1}
-#menuBox{display:none;position:absolute;right:0;top:44px;background:#fff;border:1px solid #eee;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.15);min-width:190px;padding:6px;z-index:200}
-#menuBox.open{display:block}
-#menuBox a,#menuBox button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;font-size:14px;color:#333;text-decoration:none;border-radius:10px;cursor:pointer;font-family:inherit}
-body.dark-mode #menuBox{background:#1c1c1e;border-color:#333}
-body.dark-mode #menuBox a,body.dark-mode #menuBox button{color:#fff}
-.big-btn{display:flex!important;align-items:center;gap:12px;border-radius:14px!important}
-.big-btn .gic{width:42px;height:42px;border-radius:50%;background:#fff1e3;color:#f68b1e;display:flex;align-items:center;justify-content:center;flex:none}
-.big-btn .chev{margin-left:auto;color:#bbb;font-size:20px}
-.google-btn{display:flex!important;align-items:center;justify-content:center;gap:10px;border-radius:14px!important}
-.links-row{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:8px!important}
-.links-row a{border:1px solid #eee;border-radius:12px;padding:11px 4px;text-align:center;color:#333!important;background:#fff}
-body.dark-mode .links-row a{background:#2a2a2a;border-color:#333;color:#fff!important}
-body.dark-mode .account-box p{color:#bbb}
-</style>
-<style>/*ACC_GUEST3*/
-.header-top{flex-wrap:nowrap!important}
-.header-top>.search{flex:1 1 auto!important;min-width:0!important}
-.header-icons{flex:0 0 auto!important}
-.dots-btn{width:34px;height:40px;display:flex;align-items:center;justify-content:center}
-.guest-logo{background:#fff;border-radius:16px;padding:10px;margin:0 auto 6px;width:190px;max-width:65vw}
-.guest-logo img{width:170px;max-width:100%;height:auto;display:block;margin:0 auto}
-.guest-cap{font-size:15px;font-weight:700;text-align:center;margin:8px 0 14px;line-height:1.5}
-.guest-form input{width:100%;box-sizing:border-box;padding:14px;border:1.5px solid #ddd;border-radius:12px;font-size:14px;background:#fff;color:#111}
-.guest-form input:focus{border-color:#f68b1e;outline:none}
-.guest-form button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#f68b1e;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
-body.dark-mode .guest-form input{background:#2a2a2a;border-color:#444;color:#fff}
-.or-row{display:flex;align-items:center;gap:10px;margin:16px 0 2px;color:#999;font-size:12px}
-.or-row:before,.or-row:after{content:"";flex:1;height:1px;background:#e5e5e5}
-body.dark-mode .or-row:before,body.dark-mode .or-row:after{background:#333}
-</style>
-</head>
+body.dark-mode .header,body.dark-mode .card,body.dark-mode .row,body.dark-mode .account-box,body.dark-mode .menu-box,body.dark-mode .dkm-footer{background:#1c1c1c;color:#fff}
+body.dark-mode .search{background:#2a2a2a}body.dark-mode .search input{color:#fff}
+body.dark-mode .profile p,body.dark-mode .orders-top p,body.dark-mode .row small{color:#aaa}
+body.dark-mode .step{color:#fff}body.dark-mode .step .icn{background:#1c1c1c}
+body.dark-mode .steps:before{background:#333}
+body.dark-mode .menu-box a{color:#fff;border-color:#333}
+body.dark-mode .big-btn{border-color:#333;color:#fff}body.dark-mode .google-btn{background:#fff;color:#222}
+body.dark-mode .dkm-footer{border-color:#2c2c2c}body.dark-mode .dkm-footer a{color:#bbb}
+body.dark-mode .dkm-footer a.active{background:rgba(246,139,30,.2);color:#ffb266}
+body.dark-mode .logoutb{background:#1c1c1c;color:#ff6b6b}
+</style></head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header"><div class="header-top">
-<a href="javascript:history.back()" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px">&#8249;</a>
-
-</div>
+<a class="back" href="javascript:history.back()">&#8249;</a>
+<form class="search" action="/search" method="GET">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input type="text" name="q" placeholder="Search on Dan Kabo Mart">
+<button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+</form>
+<div class="header-icons">
+<button class="dots-btn" type="button" onclick="toggleMenu(event)">&#8942;</button>
+<div class="menu-box" id="menuBox">
+<a href="/notifications">Notifications{% if notif_count|default(0) %}<span class="badge">{{ notif_count }}</span>{% endif %}</a>
+<a href="/track">Track Order</a><a href="/orders">My Orders</a><a href="/wishlist">Wishlist</a>
+<a href="/account">My Account</a><a href="/settings">Settings</a>
+<a href="https://wa.me/2349072488838?text=Hello%20DAN%20KABO%20MART" target="_blank">Help WhatsApp</a>
+<a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
+</div></div>
 </div></header>
 
 <div class="container">
 {% if user %}
-<a class="box prof" href="{{ url_for('profile') }}"><div class="in">
-<div class="avatar">{% if user.profile_pic %}<img src="{% if user.profile_pic.startswith('http') %}{{ user.profile_pic }}{% elif user.profile_pic.startswith('/static/') %}{{ user.profile_pic }}{% else %}{{ url_for('static', filename='images/' + user.profile_pic) }}{% endif %}" alt="">{% else %}<span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span>{% endif %}</div>
-<div><h3>{{ user.name }}</h3><p>{{ user.email }}</p><p>{% if user.phone %}{{ user.phone }}{% else %}Add your phone number{% endif %}</p></div>
+{% set ns=namespace(pending=0,processing=0,shipped=0,delivered=0) %}
+{% for o in orders|default([]) %}{% set s=(o.status|string|lower) %}
+{% if 'pending' in s %}{% set ns.pending=ns.pending+1 %}
+{% elif 'process' in s %}{% set ns.processing=ns.processing+1 %}
+{% elif 'ship' in s or 'ready' in s %}{% set ns.shipped=ns.shipped+1 %}
+{% elif 'deliver' in s or 'pick' in s %}{% set ns.delivered=ns.delivered+1 %}{% endif %}{% endfor %}
+
+<div class="card profile">
+<div class="avatar">{% if user.profile_pic %}<img src="{% if user.profile_pic.startswith('http') %}{{ user.profile_pic }}{% elif user.profile_pic.startswith('/static/') %}{{ user.profile_pic }}{% else %}{{ url_for('static', filename='images/' + user.profile_pic) }}{% endif %}" alt="">{% else %}<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>{% endif %}</div>
+<div><h3>{{ user.name }}</h3><p>{{ user.email }}</p><p>{% if user.phone %}{{ user.phone }}{% else %}Add your phone number{% endif %}</p>
+<a class="view-btn" href="{{ url_for('profile') }}">View Profile</a></div>
+</div>
+
+<a class="card orders" href="{{ url_for('orders') }}" style="display:block">
+<div class="orders-top"><div><h3>My Orders</h3><p>{{ orders|length if orders is defined else 0 }} Orders</p></div><span class="chev">&#8250;</span></div>
+<div class="steps">
+<div class="step s1"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{% if ns.pending %}<span class="count">{{ ns.pending }}</span>{% endif %}</span><b>Pending</b></div>
+<div class="step s2"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>{% if ns.processing %}<span class="count">{{ ns.processing }}</span>{% endif %}</span><b>Processing</b></div>
+<div class="step s3"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>{% if ns.shipped %}<span class="count">{{ ns.shipped }}</span>{% endif %}</span><b>Shipped</b></div>
+<div class="step s4"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>{% if ns.delivered %}<span class="count">{{ ns.delivered }}</span>{% endif %}</span><b>Delivered</b></div>
 </div></a>
-<a class="box addr" href="{{ url_for('profile') }}"><div class="in"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-<div><h3>My Address</h3><p>{% if session.get('delivery_addr_type') == 'pickup' %}My Pickup Station<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>0907 248 8838{% elif user.address %}{{ user.address }}{% else %}Add your delivery address{% endif %}</p></div>
-</div></a>
-<a class="box ord" href="{{ url_for('orders') }}"><div class="in"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><h3>My Orders</h3><p>{{ orders|length if orders is defined else 0 }} Orders</p></div><span class="chev">&#8250;</span></div>
-<div class="steps" style="--x:1"><div><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Pending</b></div><div><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span><b>Processing</b></div><div><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><b>Shipped</b></div><div><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><b>Delivered</b></div></div>
-</a>
-<div class="two">
-<a class="about" href="/about"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>About Us<i>&#8250;</i></a>
-<a class="contact" href="/contact"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>Contact<i>&#8250;</i></a>
-<a class="deliv" href="/terms"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>Delivery<i>&#8250;</i></a>
-<a class="priv" href="/privacy"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Privacy<i>&#8250;</i></a>
-<button class="share" type="button" onclick="shareShop()"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></svg></span>Share<i>&#8250;</i></button>
-<a class="sett" href="/settings"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings<i>&#8250;</i></a></div>
-{% if is_admin %}<a class="box adminb" href="{{ url_for('admin') }}"><div class="in"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span>Admin Dashboard</span></div></a>{% endif %}
+
+<a class="row addr" href="{{ url_for('profile') }}"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span>My Address<small>{% if session.get('delivery_addr_type')=='pickup' %}My Pickup Station<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>0907 248 8838{% elif user.address %}{{ user.address }}{% else %}Add your delivery address{% endif %}</small></span><span class="chev">&#8250;</span></a>
+<a class="row about" href="/about"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>About Us<span class="chev">&#8250;</span></a>
+<a class="row contact" href="/contact"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>Contact<span class="chev">&#8250;</span></a>
+<a class="row deliv" href="/terms"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>Delivery<span class="chev">&#8250;</span></a>
+<a class="row priv" href="/privacy"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Privacy<span class="chev">&#8250;</span></a>
+<button class="row share" type="button" onclick="shareShop()"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></svg></span>Share Shop<span class="chev">&#8250;</span></button>
+<a class="row sett" href="/settings"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings<span class="chev">&#8250;</span></a>
+{% if is_admin %}<a class="row adminb" href="{{ url_for('admin') }}"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Admin Dashboard<span class="chev">&#8250;</span></a>{% endif %}
+<a class="row logoutb" href="{{ url_for('logout') }}" onclick="return confirm('Are you sure you want to logout?')"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></span>Logout<span class="chev">&#8250;</span></a>
 
 {% else %}
-<div class="account-box">
-{% with messages=get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div style="padding:10px;margin:0 0 12px;border-radius:10px;background:{% if cat=='success' %}#e9f9ee;color:#137333{% else %}#fff0f0;color:#a12626{% endif %};font-size:13px">{{ m }}</div>{% endfor %}{% endwith %}
-<div class="guest-logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="DAN KABO MART"></div>
-<div class="guest-cap">Use your email or phone number to log in or sign up</div>
-<form class="guest-form" method="POST" action="/account/continue">
-<input name="contact" type="text" placeholder="Email or phone number" autocomplete="username" required>
-<div style="margin:14px 0;display:flex;justify-content:center"><div class="g-recaptcha" data-sitekey="6LfEK1UuAAAAABioG2YfBhkjQ-C5IGDR0hjQEn-4" data-callback="rcOk" data-expired-callback="rcExp"></div></div><script src="https://www.google.com/recaptcha/api.js" async defer></script><script>function rcOk(){document.getElementById("guestBtn").disabled=false;}function rcExp(){document.getElementById("guestBtn").disabled=true;}</script>
-<button type="submit" id="guestBtn" disabled>Continue</button>
-</form>
-<div class="or-row">OR</div>
-<a href="/login/google" class="google-btn"><svg width="19" height="19" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg> Continue with Google</a>
-<div class="links-row"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838" target="_blank">Help</a></div>
-</div>
+<div class="account-box"><div class="logo-big">DAN KABO MART</div>
+<h2>Welcome to Dan Kabo Mart</h2><p>Login or create an account to see your orders, wishlist and delivery address.</p>
+<a href="{{ url_for('login') }}" class="big-btn"><b>Login</b><span>Sign in to your account</span></a>
+<a href="{{ url_for('register') }}" class="big-btn"><b>Create Account</b><span>Create new account</span></a>
+<a href="/login/google" class="google-btn">Continue with Google</a>
+<div class="links-row"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838" target="_blank">Help</a></div></div>
 {% endif %}
-<div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>🕑 Shop: 2pm - 11pm • 🌐 Online: 24/7</div>
+<div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.<br>Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>Shop: 2pm - 11pm - Online: 24/7</div>
 </div>
 
-<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-<style>/*DKM_FOOTER*/
-body{padding-bottom:86px!important}
-.dkm-footer{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:2px;
-padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:#fff;
-border-top:1px solid #eee;box-shadow:0 -3px 14px rgba(0,0,0,.08);font-family:Arial,sans-serif}
-.dkm-footer a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;
-justify-content:center;gap:2px;padding:6px 1px;border-radius:999px;color:#555;
-text-decoration:none;font-size:10px;font-weight:700;line-height:1.1;
-transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
-.dkm-footer a svg{width:22px;height:22px;flex-shrink:0}
-.dkm-footer a:active{transform:scale(.96)}
-.dkm-footer a.active{background:#fff1e3;color:#f68b1e}
-.dkm-cart-wrap{position:relative;display:flex}
-.dkm-badge{position:absolute;top:-7px;right:-13px;background:#ff3b30;color:#fff;
-font-size:9px;font-weight:900;min-width:17px;height:17px;padding:0 4px;
-border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
-body.dark-mode .dkm-footer,body.dark .dkm-footer{background:#161616;
-border-top-color:#2c2c2c;box-shadow:0 -3px 14px rgba(0,0,0,.5)}
-body.dark-mode .dkm-footer a,body.dark .dkm-footer a{color:#bbb}
-body.dark-mode .dkm-footer a.active,body.dark .dkm-footer a.active{
-background:rgba(246,139,30,.20);color:#ffb266}
-body.dark-mode .dkm-badge,body.dark .dkm-badge{border-color:#161616}
-</style>
+<button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
 <nav class="dkm-footer">
-<a href="/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></a>
-<a href="/categories" data-nav="categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Categories</span></a>
-<a href="/shop" data-nav="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h15l-1.5 12h-12L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Shop</span></a>
-<a href="/cart" data-nav="cart"><span class="dkm-cart-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.5 12h12L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><b class="dkm-badge" id="cartBadge" {% if not cart_count|default(0) %}style="display:none"{% endif %}>{{ cart_count|default(0) }}</b></span><span>Cart</span></a>
-<a href="/wishlist" data-nav="wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.9 4 2.2C12.9 5.9 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg><span>Wishlist</span></a>
-<a href="/account" data-nav="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg><span>Account</span></a>
+<a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></a>
+<a href="/categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Categories</span></a>
+<a href="/shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h15l-1.5 12h-12L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Shop</span></a>
+<a href="/cart"><span class="dkm-cart-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3h2l2.5 12h12L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><b class="dkm-badge" {% if not cart_count|default(0) %}style="display:none"{% endif %}>{{ cart_count|default(0) }}</b></span><span>Cart</span></a>
+<a href="/wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.9 4 2.2C12.9 5.9 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg><span>Wishlist</span></a>
+<a href="/account" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg><span>Account</span></a>
 </nav>
-<script>(function(){var p=location.pathname;
-var k=p==='/'?'home':p.indexOf('/categories')===0?'categories':
-(p.indexOf('/shop')===0||p.indexOf('/product/')===0)?'shop':
-(p.indexOf('/cart')===0||p.indexOf('/checkout')===0)?'cart':
-p.indexOf('/wishlist')===0?'wishlist':
-(p.indexOf('/account')===0||p.indexOf('/profile')===0||
-p.indexOf('/orders')===0||p.indexOf('/settings')===0||
-p.indexOf('/login')===0||p.indexOf('/register')===0)?'account':'';
-if(k){var a=document.querySelector('.dkm-footer a[data-nav="'+k+'"]');
-if(a)a.classList.add('active');}})();</script>
 <script>
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
-function toggleHelp(){
-  var b=document.getElementById('helpBox');
-  var open=b.style.display==='block';
-  b.style.display=open?'none':'block';
-  document.getElementById('helpArrow')?.textContent=open?'›':'⌄';
+function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox').classList.toggle('open');}
+document.addEventListener('click',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});
+window.addEventListener('pageshow',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});
+async function shareShop(){
+ var link=window.location.origin+'/shop';
+ var data={title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:link};
+ try{
+  if(navigator.share){await navigator.share(data);return;}
+  throw new Error('no share');
+ }catch(e){
+  if(e && e.name==='AbortError')return;
+  try{await navigator.clipboard.writeText(link);alert('Shop link copied: '+link);}
+  catch(_){prompt('Copy shop link:',link);}
+ }
 }
-function shareShop(){
-  var link=window.location.origin+'/shop';
-  if(navigator.share){navigator.share({title:'Dan Kabo Mart',text:'Shop on Dan Kabo Mart',url:link});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(link).then(function(){alert('Shop link copied: '+link);}).catch(function(){alert(link);});}else{alert(link);}
-}
-
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><script>function toggleMenu(e){e.stopPropagation();document.getElementById('menuBox')?.classList.toggle('open');}
-document.addEventListener('click',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});</script>
-<script>window.addEventListener('pageshow',function(){var m=document.getElementById('menuBox');if(m)m.classList.remove('open');});</script>
-<script>function toggleDark(){var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0');}</script><script>(function(){var i=document.querySelector('.guest-form input[name=contact]');if(!i)return;if(!i.value)i.value=sessionStorage.getItem('dkm_guest_draft')||'';i.addEventListener('input',function(){sessionStorage.setItem('dkm_guest_draft',i.value);});})();</script>
-<script>(function(){if(localStorage.getItem('dkm_add_passkey')!=='1')return;if(document.querySelector('.guest-form'))return;localStorage.removeItem('dkm_add_passkey');
-if(!window.PublicKeyCredential)return;
-fetch('/passkey/register/options',{method:'POST'}).then(function(r){return r.json();}).then(function(o){
-if(o.ok===false)return;var opts=PublicKeyCredential.parseCreationOptionsFromJSON?PublicKeyCredential.parseCreationOptionsFromJSON(o):o;
-return navigator.credentials.create({publicKey:opts});}).then(function(cred){if(!cred)return;
-return fetch('/passkey/register/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cred.toJSON())});})
-.then(function(r){return r?r.json():null;}).then(function(d){if(d&&d.ok)alert('Passkey added.');}).catch(function(){});})();</script>
-</body>
-</html>
+</body></html>

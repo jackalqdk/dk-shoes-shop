@@ -1547,13 +1547,6 @@ def register_phone_send():
     import random, time, urllib.request, json as _json
     data_in=request.get_json(silent=True) or {}
     channel=data_in.get("channel","sms")
-    import urllib.parse, urllib.request, json as _json
-    try:
-        req=urllib.request.Request("https://www.google.com/recaptcha/api/siteverify",data=urllib.parse.urlencode({"secret":os.environ.get("RECAPTCHA_SECRET",""),"response":data_in.get("token","")}).encode())
-        vr=_json.loads(urllib.request.urlopen(req,timeout=15).read().decode())
-        if not vr.get("success"): return {"ok":False,"error":"Human verification failed. Tick again."},400
-    except Exception as e:
-        print("RECAPTCHA ERROR:",e); return {"ok":False,"error":"Human verification failed."},400
     code=str(random.randint(100000,999999))
     session["reg_sms_code"]=code; session["reg_sms_exp"]=time.time()+600; session["reg_sms_try"]=0; session.modified=True
     key=os.environ.get("TERMII_API_KEY","")
@@ -1575,14 +1568,6 @@ def register_phone_skip():
     pend=session.get("reg_pending")
     if not session.get("reg_password_ok") or not pend:
         return {"ok":False,"error":"Session expired. Register again."},400
-    import urllib.request, urllib.parse, json as _json
-    token=(request.get_json(silent=True) or {}).get("token","")
-    try:
-        req=urllib.request.Request("https://www.google.com/recaptcha/api/siteverify",data=urllib.parse.urlencode({"secret":os.environ.get("RECAPTCHA_SECRET",""),"response":token}).encode())
-        vr=_json.loads(urllib.request.urlopen(req,timeout=15).read().decode())
-        if not vr.get("success"): return {"ok":False,"error":"Human verification failed. Tick again."},400
-    except Exception as e:
-        print("RECAPTCHA SKIP ERROR:",e); return {"ok":False,"error":"Human verification failed."},400
     email=session.get("reg_email","")
     if User.query.filter_by(email=email).first():
         return {"ok":False,"exists":True,"error":"This email already exists."},400

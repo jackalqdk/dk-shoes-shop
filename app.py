@@ -1717,6 +1717,19 @@ def register_done():
     if not user: return redirect(url_for("register"))
     return render_template("register_done.html", user=user)
 
+@app.route("/passkey/has")
+def passkey_has():
+    contact=request.args.get("contact","").strip().lower()
+    user=User.query.filter_by(email=contact).first()
+    if not user:
+        _d="".join(c for c in contact if c.isdigit())
+        if len(_d)>=10:
+            for _u in User.query.filter(User.phone.isnot(None)).all():
+                _pd="".join(c for c in (_u.phone or "") if c.isdigit())
+                if _pd and _pd[-10:]==_d[-10:]: user=_u; break
+    if not user: return {"exists":False,"has":False}
+    return {"exists":True,"has":Passkey.query.filter_by(user_id=user.id).first() is not None}
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":

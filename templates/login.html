@@ -107,7 +107,7 @@ body.dark-mode .passkey{background:#2a2a2a!important;border-color:#444!important
 <label for="password">Password</label>
 <div class="input-wrap password-wrap"><input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="current-password" required><button type="button" class="show-password" id="togglePassword">Show</button></div>
 <p class="caps" id="capsText">Caps Lock is ON</p>
-<div class="passkey" id="pkBox" style="cursor:pointer;opacity:1"><span class="fp" style="width:42px;height:42px;border-radius:50%;background:#fff1e3;color:#f68b1e;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none">&#128272;</span><div><b>Use passkey</b><br><small>Sign in faster with Face ID or fingerprint</small></div><span id="pkTick" style="margin-left:auto;color:#f68b1e;font-weight:900;font-size:20px">&#8250;</span></div>
+<div class="passkey" id="pkBox" style="cursor:pointer;opacity:1"><span class="fp" style="width:42px;height:42px;border-radius:50%;background:#fff1e3;color:#f68b1e;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none">&#128272;</span><div><b id="pkTitle">Use passkey</b><br><small id="pkSub">Sign in faster with Face ID or fingerprint</small></div><span id="pkTick" style="margin-left:auto;color:#f68b1e;font-weight:900;font-size:20px">&#8250;</span></div>
 <p id="pkNote" style="display:none;font-size:12px;color:#d92d20;font-weight:700;margin-top:6px"></p>
 <div class="login-options">
 <label class="remember"><input type="checkbox" name="remember" id="remember" value="yes"> Remember me</label>
@@ -192,7 +192,20 @@ document.getElementById('loginForm').addEventListener('submit',function(){
   btn.disabled=true;btn.textContent='Logging In...';
 });
 if(!emailInput.value)emailInput.value=sessionStorage.getItem('dkm_login_draft')||'';emailInput.addEventListener('input',function(){sessionStorage.setItem('dkm_login_draft',emailInput.value);});
-document.getElementById('pkBox').onclick=function(){loginPasskey();};
+var pkHas=null;
+function pkCheck(){var c=emailInput.value.trim();if(!c){pkHas=null;return;}
+fetch('/passkey/has?contact='+encodeURIComponent(c)).then(function(r){return r.json();}).then(function(d){
+pkHas=!!d.has;
+document.getElementById('pkTitle').textContent=pkHas?'Use your passkey':'Add passkey';
+document.getElementById('pkSub').textContent=pkHas?'Sign in faster with Face ID or fingerprint':'Add Face ID or fingerprint for faster sign in';
+document.getElementById('pkTick').innerHTML=pkHas?'&#10003;':'&#8250;';
+}).catch(function(){});}
+emailInput.addEventListener('change',pkCheck);emailInput.addEventListener('blur',pkCheck);pkCheck();
+document.getElementById('pkBox').onclick=function(){
+if(pkHas){loginPasskey();return;}
+var n=document.getElementById('pkNote');n.style.display='block';
+n.textContent='No passkey yet. Log in with your password first, then add a passkey in Profile.';
+passwordInput.focus();};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
 <script>function toggleDark(){var on=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',on?'1':'0');}</script>

@@ -1747,6 +1747,8 @@ def password_add():
     checks=[len(pw)>=8,any(c.isupper() for c in pw),any(c.islower() for c in pw),any(c.isdigit() for c in pw),any(not c.isalnum() for c in pw)]
     if not all(checks): return {"ok":False,"error":"Password must meet all 5 requirements."},400
     user.password=generate_password_hash(pw); user.password_set=1; db.session.commit()
+
+    user.password_set=1
     return {"ok":True,"next":"/account"}
 
 @app.route("/login", methods=["GET", "POST"])
@@ -1826,6 +1828,8 @@ def reset_password(token):
         user = User.query.filter_by(email=email).first()
         if user:
             user.password = generate_password_hash(new_password)
+
+            user.password_set=1
             db.session.commit()
             flash('Password changed! Now login with new password.')
             return redirect(url_for('login'))
@@ -1883,6 +1887,8 @@ def profile():
                 user.address = address
             if new_password:
                 user.password = generate_password_hash(new_password)
+
+                user.password_set=1
             try:
                 db.session.commit()
                 flash("Profile updated successfully.")

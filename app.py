@@ -1918,7 +1918,7 @@ def profile():
             flash("Password must follow all rules: 8+ characters, uppercase, lowercase, number, special character.")
         elif email and email.lower() != (user.email or "").lower() and User.query.filter(User.email.ilike(email), User.id != user.id).first():
             flash("This email already exists.")
-        elif phone and any((u.phone or "").replace(" ", "") == phone.replace(" ", "") or phone.split(",")[0] in (u.phone or "").split(",") for u in User.query.filter(User.id != user.id).all() if u.phone):
+        elif phone and phone.replace(" ", "") != (user.phone or "").replace(" ", "") and any((u.phone or "").replace(" ", "") == phone.replace(" ", "") or phone.split(",")[0] in (u.phone or "").split(",") for u in User.query.filter(User.id != user.id).all() if u.phone):
             flash("This phone number already exists.")
         elif email and email.lower() != (user.email or "").lower() and not (session.get("prof_email_ok") and session.get("prof_email") == email.lower()):
             flash("Verify your new email first before saving.")

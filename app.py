@@ -1847,6 +1847,41 @@ def account():
         customer_orders = Order.query.filter_by(user_id=user.id).order_by(Order.id.desc()).all()
     return render_template("account.html", user=user, orders=customer_orders)
 
+
+# PROF_EMAIL_VERIFY
+@app.route("/profile/email/send-code", methods=["POST"])
+def profile_email_send_code():
+    user = current_user()
+    if not user: return {"ok": False, "error": "Login first."}
+    email = (request.get_json(silent=True) or {}).get("email", "").strip().lower()
+    if not email or "@" not in email: return {"ok": False, "error": "Enter correct email."}
+    if email == (user.email or "").lower(): return {"ok": False, "error": "This is your current email."}
+    if User.query.filter(User.email.ilike(email), User.id != user.id).first():
+        return {"ok": False, "error": "This email already exists."}
+    import random as _r
+    code = str(_r.randint(100000, 999999))
+    session["prof_email"] = email; session["prof_email_code"] = code
+    session["prof_email_exp"] = int(time.time()) + 600; session["prof_email_ok"] = 0
+    session.modified = True
+    if send_verify_code_email(email, code):
+        return {"ok": True, "msg": "Code sent. Check your email + Spam."}
+    return {"ok": False, "error": "Email failed to send. Try again."}
+
+@app.route("/profile/email/verify-code", methods=["POST"])
+def profile_email_verify_code():
+    user = current_user()
+    if not user: return {"ok": False, "error": "Login first."}
+    d = request.get_json(silent=True) or {}
+    email = d.get("email", "").strip().lower(); code = d.get("code", "").strip()
+    if email != session.get("prof_email", ""):
+        return {"ok": False, "error": "Tap Verify Email first."}
+    if int(time.time()) > int(session.get("prof_email_exp", 0)):
+        return {"ok": False, "error": "Code expired. Tap Verify Email again."}
+    if code != str(session.get("prof_email_code", "")):
+        return {"ok": False, "error": "Wrong code. Check and try again."}
+    session["prof_email_ok"] = 1; session.modified = True
+    return {"ok": True, "msg": "Email verified."}
+
 @app.route("/profile", methods=["GET", "POST"])
 def profile():
     user = current_user()
@@ -1855,7 +1890,11 @@ def profile():
     if request.method == "POST":
         name = request.form.get("name", "").strip() or request.form.get("full_name", "").strip()
         email = request.form.get("email", "").strip()
-        phone = request.form.get("phone", "").strip() or request.form.get("addr_phone", "").strip()
+        _phones = [request.form.get("phone", "").strip(), request.form.get("phone2", "").strip(), request.form.get("addr_phone", "").strip(), request.form.get("addr_phone2", "").strip()]
+        _seen = []
+        for _ph in _phones:
+            if _ph and _ph not in _seen: _seen.append(_ph)
+        phone = ",".join(_seen[:2])
         address = request.form.get("address", "").strip() or request.form.get("google_address", "").strip()
         current_password = request.form.get("current_password", "").strip()
         new_password = request.form.get("new_password", "").strip()
@@ -1869,17 +1908,26 @@ def profile():
                 user.profile_pic = _pic
         if not name:
             flash("Name cannot be empty.")
-        elif new_password and not current_password:
+        elif new_password and getattr(user, "password_set", 1) and not current_password:
             flash("Enter your current password first.")
-        elif new_password and not check_password_hash(user.password, current_password):
+        elif new_password and getattr(user, "password_set", 1) and not check_password_hash(user.password, current_password):
             flash("Current password is wrong.")
         elif new_password and new_password != confirm_password:
             flash("New passwords do not match.")
-        elif new_password and len(new_password) < 8:
-            flash("Password must be at least 8 characters.")
+        elif new_password and not (len(new_password) >= 8 and any(c.isupper() for c in new_password) and any(c.islower() for c in new_password) and any(c.isdigit() for c in new_password) and any(not c.isalnum() for c in new_password)):
+            flash("Password must follow all rules: 8+ characters, uppercase, lowercase, number, special character.")
+        elif email and email.lower() != (user.email or "").lower() and User.query.filter(User.email.ilike(email), User.id != user.id).first():
+            flash("This email already exists.")
+        elif phone and any((u.phone or "").replace(" ", "") == phone.replace(" ", "") or phone.split(",")[0] in (u.phone or "").split(",") for u in User.query.filter(User.id != user.id).all() if u.phone):
+            flash("This phone number already exists.")
+        elif email and email.lower() != (user.email or "").lower() and not (session.get("prof_email_ok") and session.get("prof_email") == email.lower()):
+            flash("Verify your new email first before saving.")
         else:
             user.name = name
-            if email: user.email = email
+            if email:
+                if email.lower() != (user.email or "").lower():
+                    user.email = email; user.email_verified = 1
+                    session["prof_email_ok"] = 0; session.modified = True
             if hasattr(user, 'phone'): user.phone = phone
             _at = request.form.get("delivery_addr_type", "").strip()
             if _at == "pickup":

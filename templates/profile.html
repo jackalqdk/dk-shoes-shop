@@ -544,5 +544,146 @@ navigator.clipboard.writeText(locText);this.textContent='Copied';
 var btn=this;setTimeout(function(){btn.textContent='Copy';},1500);};}
 })();
 </script>
+<style>/*PROF_FINAL2*/
+#editProfileCard,#editAddressCard{background:#fff;color:#333}
+#editProfileCard label,#editAddressCard label{color:#333}
+.pf-verify{margin:4px 0 10px}
+.pf-verify button{background:#fff;color:#f68b1e;border:1.5px solid #f68b1e;padding:9px 18px;border-radius:999px;font-weight:800;cursor:pointer}
+.pf-code{display:none;gap:8px;margin-top:8px}
+.pf-code input{flex:1;padding:11px;border:1px solid #ddd;border-radius:12px;font-size:15px;letter-spacing:3px;text-align:center}
+.pf-code button{background:#16a34a;color:#fff;border:0}
+.pf-vmsg{font-size:13px;font-weight:700;margin-top:6px}
+.pf-rules{font-size:13px;line-height:1.7;margin:6px 0;color:#888}
+.pf-rules .ok{color:#16a34a;font-weight:800}
+.pf-bar{height:6px;background:#eee;border-radius:99px;overflow:hidden;margin:6px 0}
+.pf-bar i{display:block;height:100%;width:0;background:#f68b1e;transition:.2s}
+body.dark-mode #editProfileCard,body.dark-mode #editAddressCard{background:#1c1c1c!important;color:#fff!important}
+body.dark-mode #editProfileCard label,body.dark-mode #editAddressCard label{color:#fff!important}
+body.dark-mode #editProfileCard .input,body.dark-mode #editAddressCard .input,
+body.dark-mode #editAddressCard .select,body.dark-mode .pf-code input{background:#2a2a2a!important;color:#fff!important;border-color:#444!important}
+body.dark-mode #pkProfileBox{background:#2a2a2a!important;border-color:#444!important;color:#fff}
+body.dark-mode #pkProfileSub{color:#bbb!important}
+body.dark-mode #addrForm>div:first-child{background:#2a2118!important;color:#fff!important}
+body.dark-mode .google-box textarea{color:#fff!important}
+body.dark-mode .pf-verify button{background:#1c1c1c}
+body.dark-mode .pf-rules{color:#aaa}
+body.dark-mode .small{color:#bbb!important}
+</style>
+<script>/*PROF_FINAL2*/
+(function(){
+var OLD_EMAIL={{ user.email|tojson }}.toLowerCase();
+var OLD_PHONES={{ (user.phone or '')|tojson }}.split(',').map(function(x){return x.trim();}).filter(Boolean);
+var emailOk=false;
+var sf=document.querySelector('.search');
+if(sf){sf.onsubmit=function(e){e.preventDefault();location.href='/search';};
+var si=sf.querySelector('input');si.readOnly=true;
+si.onclick=function(){location.href='/search';};
+sf.querySelector('button').onclick=function(e){e.preventDefault();location.href='/search';};}
+function setupPhones(mainName,boxId,btnFn){
+var main=document.querySelector('[name="'+mainName+'"]');
+var box=document.getElementById(boxId);
+if(!main||!box)return;
+if(OLD_PHONES[0])main.value=OLD_PHONES[0];
+var btn=box.nextElementSibling;
+function addSecond(val){
+if(box.querySelector('input'))return;
+var d=document.createElement('input');d.type='tel';
+d.name=(mainName==='phone'?'phone2':'addr_phone2');
+d.placeholder='Second number';d.className='input';d.value=val||'';
+box.appendChild(d);if(btn)btn.style.display='none';}
+if(OLD_PHONES[1])addSecond(OLD_PHONES[1]);
+window[btnFn]=function(){addSecond('');};}
+setupPhones('phone','morePhones','addPhone');
+setupPhones('addr_phone','moreAddrPhones','addAddrPhone');
+var fn=document.getElementById('fullNameInput');
+if(fn&&!fn.value)fn.value={{ user.name|tojson }};
+var em=document.querySelector('#editProfileCard [name="email"]');
+if(em){var v=document.createElement('div');v.className='pf-verify';
+v.innerHTML='<button type="button" id="pfVerifyBtn">Verify Email</button>'
++'<div class="pf-code" id="pfCodeRow"><input id="pfCode" inputmode="numeric" maxlength="6" placeholder="------">'
++'<button type="button" id="pfCodeBtn">Confirm Code</button></div>'
++'<div class="pf-vmsg" id="pfVmsg"></div>';
+em.after(v);
+var msg=document.getElementById('pfVmsg');
+function paintEmail(){
+if(em.value.trim().toLowerCase()===OLD_EMAIL){
+msg.innerHTML='<span style="color:#16a34a">&#10003; Email verified</span>';
+document.getElementById('pfVerifyBtn').style.display='none';emailOk=true;}
+else if(emailOk){msg.innerHTML='<span style="color:#16a34a">&#10003; Email verified</span>';}
+else{msg.innerHTML='<span style="color:#e53935">New email not verified yet</span>';
+document.getElementById('pfVerifyBtn').style.display='';}}
+em.addEventListener('input',function(){emailOk=false;
+document.getElementById('pfCodeRow').style.display='none';paintEmail();});
+paintEmail();
+document.getElementById('pfVerifyBtn').onclick=function(){
+var btn=this;btn.disabled=true;btn.textContent='Sending...';
+fetch('/profile/email/send-code',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({email:em.value.trim()})}).then(function(r){return r.json();})
+.then(function(d){btn.disabled=false;btn.textContent='Verify Email';
+if(d.ok){document.getElementById('pfCodeRow').style.display='flex';
+msg.innerHTML='<span style="color:#16a34a">'+d.msg+'</span>';
+document.getElementById('pfCode').focus();}
+else msg.innerHTML='<span style="color:#e53935">'+d.error+'</span>';})
+.catch(function(){btn.disabled=false;btn.textContent='Verify Email';
+msg.innerHTML='<span style="color:#e53935">Network error. Try again.</span>';});};
+document.getElementById('pfCodeBtn').onclick=function(){
+fetch('/profile/email/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({email:em.value.trim(),code:document.getElementById('pfCode').value.trim()})})
+.then(function(r){return r.json();}).then(function(d){
+if(d.ok){emailOk=true;document.getElementById('pfCodeRow').style.display='none';paintEmail();}
+else msg.innerHTML='<span style="color:#e53935">'+d.error+'</span>';});};}
+var np=document.querySelector('[name="new_password"]');
+var cp=document.querySelector('[name="confirm_password"]');
+if(np&&cp){var rules=document.createElement('div');
+rules.innerHTML='<div class="pf-bar"><i id="pfBar"></i></div><div class="pf-rules" id="pfRules"></div>';
+np.after(rules);
+var names=['At least 8 characters','Uppercase letter (A-Z)','Lowercase letter (a-z)','Number (0-9)','Special character (!@#$%^&*)'];
+function chk(){var val=np.value;
+var c=[val.length>=8,/[A-Z]/.test(val),/[a-z]/.test(val),/[0-9]/.test(val),/[^A-Za-z0-9]/.test(val)];
+document.getElementById('pfRules').innerHTML=names.map(function(n,i){
+return '<div class="'+(c[i]?'ok':'')+'">'+(c[i]?'&#10003; ':'&#9675; ')+n+'</div>';}).join('');
+document.getElementById('pfBar').style.width=(c.filter(Boolean).length*20)+'%';
+cp.style.borderColor=cp.value?(cp.value===val?'#16a34a':'#e53935'):'';
+return c.every(Boolean);}
+np.addEventListener('input',chk);cp.addEventListener('input',chk);chk();
+window.__pfPwOk=chk;}
+var form=document.querySelector('#editProfileCard form');
+if(form)form.addEventListener('submit',function(e){
+if(em&&em.value.trim().toLowerCase()!==OLD_EMAIL&&!emailOk){
+e.preventDefault();alert('Verify your new email first before saving.');
+em.scrollIntoView({behavior:'smooth',block:'center'});return;}
+if(np&&np.value&&window.__pfPwOk&&!window.__pfPwOk()){
+e.preventDefault();alert('Password must follow all rules.');np.focus();return;}
+if(np&&np.value&&cp&&np.value!==cp.value){
+e.preventDefault();alert('New passwords do not match.');cp.focus();return;}
+sessionStorage.removeItem('dkm_prof_draft');},true);
+function cleanSelect(sel){
+if(!sel)return;
+Array.prototype.slice.call(sel.options).forEach(function(o){
+if(!o.value)o.remove();});
+if(!sel.value)sel.selectedIndex=-1;}
+var st=document.getElementById('stateSelect');
+var lg=document.getElementById('lgaSelect');
+setTimeout(function(){cleanSelect(st);cleanSelect(lg);},50);
+if(st)st.addEventListener('change',function(){
+setTimeout(function(){cleanSelect(lg);},50);});
+var draftFields=['name','email','phone','phone2','addr_phone','addr_phone2','full_name','google_address'];
+try{var draft=JSON.parse(sessionStorage.getItem('dkm_prof_draft')||'{}');
+var has=false;
+draftFields.forEach(function(n){
+var el=document.querySelector('[name="'+n+'"]');
+if(el&&draft[n]){el.value=draft[n];has=true;}});
+if(has&&draft.__open==='profile')openEdit();
+if(has&&draft.__open==='address')openAddress();
+if(em)em.dispatchEvent(new Event('input'));
+}catch(e){}
+document.addEventListener('input',function(e){
+if(!e.target.name||draftFields.indexOf(e.target.name)<0)return;
+var d={};try{d=JSON.parse(sessionStorage.getItem('dkm_prof_draft')||'{}');}catch(x){}
+d[e.target.name]=e.target.value;
+d.__open=document.getElementById('editAddressCard').classList.contains('hidden')?'profile':'address';
+sessionStorage.setItem('dkm_prof_draft',JSON.stringify(d));});
+})();
+</script>
 </body>
 </html>

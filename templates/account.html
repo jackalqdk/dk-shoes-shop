@@ -22,7 +22,7 @@
 body{background:#f1f1f2;color:#333;padding-bottom:90px}
 a{text-decoration:none;color:inherit}
 .header{background:#fff;padding:10px 5% 8px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
-.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
 .header-top a{color:#333;font-size:22px;font-weight:900}
 .logo{font-size:17px;font-weight:900;letter-spacing:.5px}
 .logo .dan{color:#000}.logo .kabo{color:#f68b1e}.logo .mart{color:#2456c8}
@@ -225,7 +225,7 @@ body.dark-mode .or-row:before,body.dark-mode .or-row:after{background:#333}
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
 <header class="header"><div class="header-top">
 <a href="javascript:history.back()" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px">&#8249;</a>
-<form class="search" action="{{ url_for('shop') }}" method="GET" style="flex:1;margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f68b1e" stroke-width="2.4" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search on Dan Kabo Mart"></form>
+
 <div class="header-icons"><button type="button" class="dots-btn" onclick="toggleMenu(event)" aria-label="Menu">&#8942;</button>
 <div id="menuBox">
 <a href="/notifications">Notifications</a>

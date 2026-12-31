@@ -104,9 +104,16 @@ body.dark-mode .passkey{background:#2a2a2a!important;border-color:#444!important
 <form method="POST" action="{{ url_for('login') }}" id="loginForm">
 <label for="email">Email or Phone</label>
 <div class="input-wrap"><input type="text" id="email" name="email" value="{{ session.get('auth_contact','') }}" placeholder="Enter Email or Phone" autocomplete="username" required></div>
-<label for="password">Password</label>
+<label for="password" id="pwLabel">Password</label>
 <div class="input-wrap password-wrap"><input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="current-password" required><button type="button" class="show-password" id="togglePassword">Show</button></div>
 <p class="caps" id="capsText">Caps Lock is ON</p>
+<div id="addPwBox" style="display:none">
+<label for="confirmPassword">Confirm Password</label>
+<div class="input-wrap password-wrap"><input type="password" id="confirmPassword" placeholder="Confirm new password" autocomplete="new-password" style="border:1.5px solid #e53935"><button type="button" class="show-password" id="toggleConfirm">Show</button></div>
+<div style="height:6px;background:#eee;border-radius:99px;margin-top:12px;overflow:hidden"><div id="pwBar" style="height:100%;width:0;background:#16a34a;transition:width .2s"></div></div>
+<p id="pwStrength" style="font-size:12px;color:#777;margin-top:5px">Weak</p>
+<div id="pwRules" style="font-size:12px;line-height:1.9;color:#777"></div>
+</div>
 <div class="passkey" id="pkBox" style="cursor:pointer;opacity:1"><span class="fp" style="width:42px;height:42px;border-radius:50%;background:#fff1e3;color:#f68b1e;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none">&#128272;</span><div><b id="pkTitle">Use passkey</b><br><small id="pkSub">Sign in faster with Face ID or fingerprint</small></div><span id="pkTick" style="margin-left:auto;color:#f68b1e;font-weight:900;font-size:20px">&#8250;</span></div>
 <p id="pkNote" style="display:none;font-size:12px;color:#d92d20;font-weight:700;margin-top:6px"></p>
 <div class="login-options">
@@ -192,19 +199,39 @@ document.getElementById('loginForm').addEventListener('submit',function(){
   btn.disabled=true;btn.textContent='Logging In...';
 });
 if(!emailInput.value)emailInput.value=sessionStorage.getItem('dkm_login_draft')||'';emailInput.addEventListener('input',function(){sessionStorage.setItem('dkm_login_draft',emailInput.value);});
-var pkHas=null;
+function pwChk(){var v=passwordInput.value,cf=document.getElementById('confirmPassword');
+var c=[v.length>=8,/[A-Z]/.test(v),/[a-z]/.test(v),/[0-9]/.test(v),/[^A-Za-z0-9]/.test(v)];
+var names=['At least 8 characters','Uppercase letter (A-Z)','Lowercase letter (a-z)','Number (0-9)','Special character (!@#$%^&*)'];
+document.getElementById('pwRules').innerHTML=c.map(function(ok,i){return '<div style="color:'+(ok?'#16a34a':'#777')+'">'+(ok?'&#10003; ':'&#9675; ')+names[i]+'</div>';}).join('');
+var n=c.filter(Boolean).length;document.getElementById('pwBar').style.width=(n*20)+'%';
+document.getElementById('pwStrength').textContent=n<=2?'Weak':n<=3?'Fair':n<=4?'Good':'Strong';
+cf.style.borderColor=(cf.value&&cf.value===v)?'#16a34a':'#e53935';return c.every(Boolean)&&cf.value===v&&v;}
+passwordInput.addEventListener('input',pwChk);
+document.getElementById('confirmPassword').addEventListener('input',pwChk);
+document.getElementById('toggleConfirm').onclick=function(){var i=document.getElementById('confirmPassword');var hid=i.type==='password';i.type=hid?'text':'password';this.textContent=hid?'Hide':'Show';};
+document.getElementById('loginForm').addEventListener('submit',function(e){
+if(!addPwMode)return;e.preventDefault();e.stopImmediatePropagation();
+if(!pwChk()){alert('Password must meet all rules and confirm must match.');return;}
+window.pkNextAction=function(){fetch('/password/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:passwordInput.value,confirm_password:document.getElementById('confirmPassword').value})}).then(function(r){return r.json();}).then(function(d){if(d.ok){alert('Password added.');location.href=d.next;}else alert(d.error||'Failed.');});};
+loginPasskey();},true);
+var pkHas=null;var addPwMode=false;
 function pkCheck(){var c=emailInput.value.trim();if(!c){pkHas=null;return;}
 fetch('/passkey/has?contact='+encodeURIComponent(c)).then(function(r){return r.json();}).then(function(d){
 pkHas=!!d.has;
 document.getElementById('pkTitle').textContent=pkHas?'Use your passkey':'Add passkey';
 document.getElementById('pkSub').textContent=pkHas?'Sign in faster with Face ID or fingerprint':'Add Face ID or fingerprint for faster sign in';
 document.getElementById('pkTick').innerHTML=pkHas?'&#10003;':'&#8250;';
+addPwMode=(d.exists&&d.password_set===0);
+document.getElementById('pwLabel').textContent=addPwMode?'Add Password':'Password';
+passwordInput.placeholder=addPwMode?'Create new password':'Enter Password';
+document.getElementById('addPwBox').style.display=addPwMode?'block':'none';
+document.getElementById('loginBtn').textContent=addPwMode?'Add Password':'Log In';
 }).catch(function(){});}
 emailInput.addEventListener('change',pkCheck);emailInput.addEventListener('blur',pkCheck);pkCheck();
 document.getElementById('pkBox').onclick=function(){
 if(pkHas){loginPasskey();return;}
 var n=document.getElementById('pkNote');n.style.display='block';
-n.textContent='No passkey yet. Log in with your password first, then add a passkey in Profile.';
+localStorage.setItem('dkm_add_passkey','1');n.textContent='Enter your password and Log In. Passkey adding will open after login.';
 passwordInput.focus();};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
@@ -229,7 +256,7 @@ async function loginPasskey(){
   var r=await fetch('/passkey/login/options',{method:'POST'}); var o=await r.json();
   var cred=await navigator.credentials.get({publicKey:pkDecodeGet(o)});
   var v=await fetch('/passkey/login/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cred.toJSON())});
-  var d=await v.json(); if(d.ok){location.href=d.next;}else{alert(d.error||'Passkey login failed.');}
+  var d=await v.json(); if(d.ok){if(window.pkNextAction){var fn=window.pkNextAction;window.pkNextAction=null;fn();}else location.href=d.next;}else{alert(d.error||'Passkey login failed.');}
  }catch(e){var n=document.getElementById('pkNote');n.style.display='block';n.textContent='No passkey found for this account yet. Log in with your password, then add a passkey in Profile.';}
 }
 </script>

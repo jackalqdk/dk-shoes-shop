@@ -1481,7 +1481,7 @@ def register_password():
         if request.form.get("use_passkey") == "1" and session.get("reg_passkey"):
             _pw=request.form.get("password","")
             session["reg_password_hash"] = generate_password_hash(_pw) if len(_pw)>=8 and _pw==request.form.get("confirm_password","") else generate_password_hash(uuid.uuid4().hex)
-            session["reg_password_ok"] = 1; session["reg_use_passkey"] = 1; session.modified = True
+            session["reg_password_set"]=1 if len(_pw)>=8 and _pw==request.form.get("confirm_password","") else 0; session["reg_password_ok"] = 1; session["reg_use_passkey"] = 1; session.modified = True
             return redirect(url_for("register_details"))
         pw = request.form.get("password", "")
         cf = request.form.get("confirm_password", "")
@@ -1490,7 +1490,7 @@ def register_password():
         checks = [len(pw) >= 8, any(c.isupper() for c in pw), any(c.islower() for c in pw), any(c.isdigit() for c in pw), any(not c.isalnum() for c in pw)]
         if not all(checks):
             flash("Password must meet all 5 requirements below."); return redirect(url_for("register_password"))
-        session["reg_password_hash"] = generate_password_hash(pw)
+        session["reg_password_hash"] = generate_password_hash(pw); session["reg_password_set"]=1
         session["reg_password_ok"] = 1; session.modified = True
         return redirect(url_for("register_details"))
     return render_template("register_password.html", email=session.get("reg_email", ""))
@@ -1571,7 +1571,7 @@ def register_phone_skip():
     email=session.get("reg_email","")
     if User.query.filter_by(email=email).first():
         return {"ok":False,"exists":True,"error":"This email already exists."},400
-    user=User(name=pend["first"]+" "+pend["last"], first_name=pend["first"], last_name=pend["last"], birth_date=pend["birth"], email=email, phone=pend["phone"], password=session.get("reg_password_hash",""), email_verified=1, phone_verified=0, marketing=pend.get("marketing",0))
+    user=User(name=pend["first"]+" "+pend["last"], first_name=pend["first"], last_name=pend["last"], birth_date=pend["birth"], email=email, phone=pend["phone"], password=session.get("reg_password_hash",""), email_verified=1, phone_verified=0, marketing=pend.get("marketing",0), password_set=session.get("reg_password_set",1))
     try:
         db.session.add(user); db.session.commit()
     except Exception as e:
@@ -1600,7 +1600,7 @@ def register_phone():
         email=session.get("reg_email","")
         if User.query.filter_by(email=email).first():
             flash("This email already exists.","exists"); return redirect(url_for("register_phone"))
-        user=User(name=pend["first"]+" "+pend["last"], first_name=pend["first"], last_name=pend["last"], birth_date=pend["birth"], email=email, phone=pend["phone"], password=session.get("reg_password_hash",""), email_verified=1, phone_verified=1, marketing=pend.get("marketing",0))
+        user=User(name=pend["first"]+" "+pend["last"], first_name=pend["first"], last_name=pend["last"], birth_date=pend["birth"], email=email, phone=pend["phone"], password=session.get("reg_password_hash",""), email_verified=1, phone_verified=1, marketing=pend.get("marketing",0), password_set=session.get("reg_password_set",1))
         try:
             db.session.add(user); db.session.commit()
         except Exception as e:
@@ -1727,8 +1727,20 @@ def passkey_has():
             for _u in User.query.filter(User.phone.isnot(None)).all():
                 _pd="".join(c for c in (_u.phone or "") if c.isdigit())
                 if _pd and _pd[-10:]==_d[-10:]: user=_u; break
-    if not user: return {"exists":False,"has":False}
-    return {"exists":True,"has":Passkey.query.filter_by(user_id=user.id).first() is not None}
+    if not user: return {"exists":False,"has":False,"password_set":1}
+    return {"exists":True,"has":Passkey.query.filter_by(user_id=user.id).first() is not None,"password_set":1 if getattr(user,"password_set",1) is None else user.password_set}
+
+@app.route("/password/add", methods=["POST"])
+def password_add():
+    user=current_user()
+    if not user: return {"ok":False,"error":"Log in with passkey first."},401
+    data=request.get_json(silent=True) or {}
+    pw=data.get("password",""); cf=data.get("confirm_password","")
+    if pw!=cf: return {"ok":False,"error":"Passwords do not match."},400
+    checks=[len(pw)>=8,any(c.isupper() for c in pw),any(c.islower() for c in pw),any(c.isdigit() for c in pw),any(not c.isalnum() for c in pw)]
+    if not all(checks): return {"ok":False,"error":"Password must meet all 5 requirements."},400
+    user.password=generate_password_hash(pw); user.password_set=1; db.session.commit()
+    return {"ok":True,"next":"/account"}
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -2576,7 +2588,7 @@ with app.app_context():
 with app.app_context():
     try:
         from sqlalchemy import text as _text2
-        for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP"), ("profile_pic", "VARCHAR(300)"), ("first_name", "VARCHAR(100)"), ("last_name", "VARCHAR(100)"), ("birth_date", "VARCHAR(20)"), ("email_verified", "INTEGER"), ("phone_verified", "INTEGER"), ("marketing", "INTEGER"), ("cart_data", "TEXT"), ("account_status", "VARCHAR(20)"), ("status_reason", "VARCHAR(300)"), ("status_at", "TIMESTAMP"), ("orig_email", "VARCHAR(160)"), ("orig_phone", "VARCHAR(50)")]:
+        for _col, _typ in [("phone", "VARCHAR(50)"), ("address", "VARCHAR(300)"), ("created_at", "TIMESTAMP"), ("profile_pic", "VARCHAR(300)"), ("first_name", "VARCHAR(100)"), ("last_name", "VARCHAR(100)"), ("birth_date", "VARCHAR(20)"), ("email_verified", "INTEGER"), ("phone_verified", "INTEGER"), ("marketing", "INTEGER"), ("cart_data", "TEXT"), ("account_status", "VARCHAR(20)"), ("status_reason", "VARCHAR(300)"), ("status_at", "TIMESTAMP"), ("orig_email", "VARCHAR(160)"), ("orig_phone", "VARCHAR(50)"), ("password_set", "INTEGER DEFAULT 1")]:
             try:
                 db.session.execute(_text2(f'ALTER TABLE "user" ADD COLUMN "{_col}" {_typ}'))
                 db.session.commit(); print("Added user column", _col)

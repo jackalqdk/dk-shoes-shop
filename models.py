@@ -52,6 +52,7 @@ class User(db.Model):
     status_at = db.Column(db.DateTime)
     orig_email = db.Column(db.String(160), default='')
     orig_phone = db.Column(db.String(50), default='')
+    password_set = db.Column(db.Integer, default=1)
 
 class Passkey(db.Model):
     __tablename__ = 'passkey'

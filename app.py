@@ -1903,7 +1903,7 @@ def logout():
     session["delivery_address_choice"] = saved_addr_choice
     session["recently_viewed"] = saved_recent
     flash("You have logged out.")
-    return redirect(url_for("home"))
+    return redirect(url_for("account"))
 
 @app.route("/orders")
 def orders():

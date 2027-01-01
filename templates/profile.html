@@ -262,38 +262,29 @@ body.dark-mode .addr-box{background:#14251a}
 </div>
 
 <div class="card hidden" id="editAddressCard">
-<h2 class="blue"><span class="icn ic-green"[STRIPPED 14 bytes]"0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span>{% if user.address %}Edit Address{% else %}Add Address{% endif %}</h2>
+<h2 class="blue">Edit Address</h2>
 <form method="POST" action="/profile" id="addrForm" onsubmit="return buildAddress()">
-<div style="border:1px solid #f68b1e;border-radius:10px;padding:12px;margin-bottom:12px;background:#fff7ef;color:#333">
-<label><input type="radio" name="addr_choice" value="pickup" onclick="showAddr('pickup');fetch('/save-delivery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({addr_type:'pickup',delivery_address:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano',apply_to_all:true})})"> <b class="green">My Pickup Station - FREE</b></label>
-<p class="small">Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - 0907 248 8838</p>
-<label><input type="radio" name="addr_choice" value="owner" onclick="showAddr('owner');fetch('/save-delivery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({addr_type:'owner',apply_to_all:true})})"> <b class="blue">My Address - Home / Shop</b></label>
-</div>
 <input type="hidden" name="email" value="{{ user.email }}">
 <input type="hidden" name="address" id="finalAddress" value="">
 <input type="hidden" name="delivery_addr_type" id="deliveryAddrType" value="owner">
-
-<div id="ownerBox" class="hidden">
-<div id="addrProfileDetails" style="border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:12px">
+<div id="ownerBox">
+<div style="border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:12px">
 <div class="addr-line"><span><b>{{ user.name }}</b></span></div>
 <div class="addr-line"><span>{{ user.phone if user.phone else 'No phone yet' }}</span></div>
 <div class="addr-line"><span>{{ user.email }}</span></div>
 </div>
-
 <label>State / City</label>
 <select name="state" id="stateSelect" class="select" onchange="loadLGAs();updateDeliveryFee();"><option value="">Select State</option></select>
 <div id="deliveryFeeBox" class="fee-box">Delivery fee to <b id="deliveryCityName"></b> = <b id="deliveryFeeAmount"></b></div>
 <label>Local Government</label>
-<select name="lga" id="lgaSelect" class="select"><option value="">Select LGA first - select State</option></select>
-<a href="https://www.google.com/maps" target="_blank" class="map-btn"><img src="https://maps.google.com/favicon.ico" alt="Google Maps"> Google Maps</a>
-<p class="small" style="text-align:center;font-weight:800">or add your self</p>
+<select name="lga" id="lgaSelect" class="select"><option value="">Select LGA</option></select>
+<a href="https://www.google.com/maps" target="_blank" class="map-btn">Google Maps</a>
 <label>Area / Landmark Address</label>
 <div class="google-box">
-<textarea id="googleAddress" name="google_address" rows="3" placeholder="Paste Google Maps address here, or write area / landmark yourself e.g Sabon Gari, No 12 opposite Central Mosque" oninput="checkGoogleAddr()">{{ user.address if user.address and 'Zoo Road' not in user.address else '' }}</textarea>
+<textarea id="googleAddress" name="google_address" rows="3" placeholder="Write area / landmark e.g Sabon Gari, No 12 opposite Central Mosque" oninput="checkGoogleAddr()">{{ user.address if user.address else '' }}</textarea>
 <button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
 </div>
 </div>
-
 <button type="submit" class="btn">Save Address</button>
 <button type="button" class="btn-outline" onclick="closeAll()">Cancel</button>
 </form>
@@ -394,7 +385,7 @@ function loadLGAs(){let st=stateSel.value,lga=document.getElementById('lgaSelect
 function openEdit(){document.getElementById('editProfileCard').classList.remove('hidden');document.getElementById('editAddressCard').classList.add('hidden');document.getElementById('editProfileCard').scrollIntoView({behavior:'smooth'});}
 function openAddress(){document.getElementById('editAddressCard').classList.remove('hidden');document.getElementById('editProfileCard').classList.add('hidden');document.getElementById('editAddressCard').scrollIntoView({behavior:'smooth'});}
 function closeAll(){document.getElementById('editProfileCard').classList.add('hidden');document.getElementById('editAddressCard').classList.add('hidden');}
-function showAddr(t){document.getElementById('deliveryAddrType').value=t;document.getElementById('ownerBox').classList.toggle('hidden',t!=='owner');localStorage.setItem('dkm_addr_type',t);}
+function showAddr(t){document.getElementById('deliveryAddrType').value='owner';document.getElementById('ownerBox').classList.remove('hidden');}
 var phoneCount=0;function addPhone(){if(phoneCount>=2){alert('Maximum 2 extra numbers');return;}phoneCount++;let d=document.createElement('input');d.type='tel';d.name='phone2';d.placeholder='Another number';d.className='input';document.getElementById('morePhones').appendChild(d);}
 var addrPhoneCount=0;function addAddrPhone(){if(addrPhoneCount>=2){alert('Maximum 2 extra numbers');return;}addrPhoneCount++;let d=document.createElement('input');d.type='tel';d.name='addr_phone2';d.placeholder='Another number';d.className='input';document.getElementById('moreAddrPhones').appendChild(d);}
 function previewPic(inp){if(inp.files&&inp.files[0]){document.getElementById('removePicFlag').value='0';let r=new FileReader();r.onload=e=>{let im=document.getElementById('miniThumb');im.src=e.target.result;im.style.display='block';};r.readAsDataURL(inp.files[0]);}}
@@ -404,7 +395,7 @@ function copySavedAddress(){navigator.clipboard.writeText(document.getElementByI
 function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;let city=feeForText(g);if(city&&!stateSel.value){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';}else{updateDeliveryFee();}}
 function buildAddress(){let _lm=document.getElementById('googleAddress').value.trim();let _st=stateSel.value;let _lg=document.getElementById('lgaSelect').value;if(_lm||_st||_lg){document.getElementById('deliveryAddrType').value='owner';}let type=document.getElementById('deliveryAddrType').value;localStorage.setItem('dkm_addr_type',type);if(type==='pickup'){let old=document.getElementById('savedLocationText').innerText||'';document.getElementById('finalAddress').value=(old&&!old.includes('No address'))?old:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn={{ user.name|tojson }};let ph={{ (user.phone or '')|tojson }};let landmark=document.getElementById('googleAddress').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;landmark=landmark.replace(/,\s*,/g,',').replace(/,\s*$/,'');var low=landmark.toLowerCase();var parts=[landmark];if(lga&&low.indexOf(lga.toLowerCase())<0)parts.push(lga);if(st&&low.indexOf(st.toLowerCase())<0)parts.push(st);document.getElementById('finalAddress').value=parts.filter(Boolean).join(', ');return true;}
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
-(function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup=('{{ session.get('delivery_addr_type','') }}'==='pickup' && !{{ (user.address or '')|tojson }});let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
+(function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup=false;let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
 if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}
 let box=document.getElementById('savedDeliveryFeeBox');
 if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';box.style.display='block';}

@@ -1943,11 +1943,12 @@ def profile():
     user = current_user()
     if not user:
         return redirect(url_for("login"))
-    if request.method == "POST" and request.form.get("delivery_addr_type", "").strip() in ("owner", "pickup"):
+    if request.method == "POST" and "name" not in request.form and (request.form.get("delivery_addr_type", "").strip() in ("owner", "pickup") or request.form.get("google_address", "").strip() or request.form.get("state", "").strip() or request.form.get("lga", "").strip()):
         _at = request.form.get("delivery_addr_type", "").strip()
-        _addr = request.form.get("address", "").strip() or request.form.get("google_address", "").strip()
+        _addr = request.form.get("address", "").strip() or ", ".join([x for x in [request.form.get("google_address", "").strip(), request.form.get("lga", "").strip(), request.form.get("state", "").strip()] if x])
         session["delivery_addr_type"] = _at
-        if _at == "owner" and _addr:
+        if _at != "pickup" and _addr:
+            _at = "owner"; session["delivery_addr_type"] = "owner"
             user.address = _addr
             session["delivery_address_choice"] = _addr
         try:

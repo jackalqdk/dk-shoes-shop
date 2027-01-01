@@ -2143,6 +2143,55 @@ def orders():
 
 
 
+
+@app.route("/orders/<int:order_id>/reorder", methods=["POST"])
+def reorder(order_id):
+    user=current_user()
+    if not user: return redirect(url_for("login"))
+    o=db.session.get(Order, order_id)
+    if not o or o.user_id!=user.id:
+        flash("Order not found."); return redirect(url_for("orders"))
+    import ast
+    try: items=ast.literal_eval(o.items) if o.items else {}
+    except Exception: items={}
+    if not isinstance(items, dict): items={}
+    cart_items=dict(session.get("cart", {}) or {})
+    sizes=dict(session.get("cart_sizes", {}) or {})
+    colors=dict(session.get("cart_colors", {}) or {})
+    shipment=dict(session.get("cart_shipment", {}) or {})
+    added=0; skipped=0
+    for pid, qty in items.items():
+        prod=db.session.get(Product, int(pid))
+        if not prod: skipped+=1; continue
+        q=qty; size=""; color=""; fee=0; stime=""
+        if isinstance(qty, dict):
+            q=qty.get("qty",1); size=qty.get("size","") or ""; color=qty.get("color","") or ""
+            fee=qty.get("shipment_fee",0) or 0; stime=qty.get("shipping_time","") or ""
+        try: q=int(q)
+        except Exception: q=1
+        if q<1: q=1
+        key=str(prod.id)
+        try: in_cart=int(cart_items.get(key,0))
+        except Exception: in_cart=0
+        stock=getattr(prod,"stock",None)
+        if stock is not None and str(stock)!="":
+            try:
+                left=int(stock)-in_cart
+                if left<=0: skipped+=1; continue
+                if q>left: q=left
+            except Exception: pass
+        cart_items[key]=in_cart+q
+        if size: sizes[key]=size
+        if color: colors[key]=color
+        shipment[key]={"fee":fee,"time":stime}
+        added+=1
+    session["cart"]=cart_items; session["cart_sizes"]=sizes
+    session["cart_colors"]=colors; session["cart_shipment"]=shipment
+    session.modified=True
+    if added: flash(f"{added} product(s) added to your cart. Recent cart items kept.")
+    if skipped: flash(f"{skipped} product(s) skipped - out of stock or removed.")
+    return redirect(url_for("cart"))
+
 @app.route("/product/<int:product_id>/ask", methods=["POST"])
 def ask_question(product_id):
     user=current_user()

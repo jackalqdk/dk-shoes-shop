@@ -91,17 +91,27 @@ body.dark-mode .set-dots,body.dark-mode .set-select{background:#2a2a2a;color:#ff
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header"><div class="set-head">
-<a class="set-back" href="javascript:history.back()" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px">&#8592;</a>
-<form class="search" action="/search" method="GET"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" name="q" placeholder="Search settings..."></form>
-
-
-</div></header>
+<header class="header" style="background:#f7f7f8;padding:10px 12px;position:sticky;top:0;z-index:100">
+<div class="abt-head" style="display:flex;align-items:center;gap:8px;position:relative;width:100%">
+<a href="javascript:history.back()" style="color:#f68b1e;font-size:28px;font-weight:900;text-decoration:none;width:26px;flex:0 0 26px;text-align:center">&lt;</a>
+<div class="abt-search" onclick="location.href='/search'" style="flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:4px 4px 4px 13px;cursor:pointer">
+<span style="color:#f68b1e;font-size:16px;flex:none">&#128269;</span>
+<span style="flex:1;min-width:0;font-size:14px;color:#777;white-space:nowrap;overflow:hidden">Search on Dan Kabo Mart</span>
+<span style="width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f68b1e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px">&#128269;</span>
+</div>
+<button type="button" class="abt-dots" onclick="event.stopPropagation();var m=document.getElementById('abtMenu');m.style.display=m.style.display=='block'?'none':'block'" style="width:28px;flex:0 0 28px;border:0;background:none;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:0">&#8942;</button>
+<div id="abtMenu" style="display:none;position:absolute;right:0;top:48px;width:215px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;z-index:300">
+<a href="/notifications" style="display:block;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;border-bottom:1px solid #f3f3f3">&#128276; Notifications</a>
+<a href="/settings" style="display:block;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;border-bottom:1px solid #f3f3f3">&#9881;&#65039; Settings</a>
+<button type="button" onclick="event.stopPropagation();toggleDark()" style="display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f3f3f3;padding:12px;font-size:14px;font-weight:700;color:#222;cursor:pointer">&#127769; Dark Mode</button>
+<button type="button" onclick="shareApp()" style="display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f3f3f3;padding:12px;font-size:14px;font-weight:700;color:#222;cursor:pointer">&#128279; Share Shop</button>
+<a href="https://wa.me/2349072488838" target="_blank" style="display:block;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none">&#128172; Help WhatsApp</a>
+</div></div></header>
 
 <div class="container">
 <div class="card">
 <h3 class="orange">⚙️ App Settings</h3>
-<div class="row"><div><b>🌐 Language</b><small>Shop language</small></div><span class="val"><b>English</b></span></div>
+<div class="row"><div><b>🌐 Language</b><small>English only for now</small></div><span class="val"><b>English</b></span></div>
 <div class="row"><div><b>🌙 Dark Mode</b><small>Dark for pages that support it</small></div><button type="button" class="switch" id="darkSwitch" onclick="toggleSwitch(this,'dark')"></button></div>
 <div class="row"><div><b>🔔 Browser Notifications</b><small id="notifText">Allow this phone / browser to show notifications</small></div><button type="button" class="switch" id="notifSwitch" onclick="toggleNotif(this)"></button></div>
 <div class="row"><div><b>🕒 Recently Viewed</b><small>Deletes only Recently Viewed, not login</small></div><button type="button" class="link" onclick="clearHistory()">Clear</button></div>
@@ -120,12 +130,12 @@ body.dark-mode .set-dots,body.dark-mode .set-select{background:#2a2a2a;color:#ff
 <div class="row"><div><b>📍 Shop Address</b><small>Pickup Station - FREE</small></div><span class="val">Shop 19, Zoo Road,<br>Amana Plaza, Opp Sufi Mart, Kano</span></div>
 <div class="row"><div><b>📞 Phone</b><small>Call or WhatsApp</small></div><span class="val"><a href="tel:09072488838">0907 248 8838</a><br><a href="tel:08034466999">0803 446 6999</a></span></div>
 <div class="row"><div><b>📸 Instagram</b><small>Follow us</small></div><a href="https://instagram.com/abdoul_kabo" target="_blank">@abdoul_kabo</a></div>
-<div class="row"><div><b>ℹ️ App Version</b><small>Dan Kabo Mart</small></div><span class="val">v1.0 - 2026</span></div>
+<div class="row"><div><b>ℹ️ App Version</b><small>Dan Kabo Mart</small></div><span class="val">v1.0 - 2027</span></div>
 </div>
 
 <button type="button" class="btn btn-orange" onclick="logout()">🚪 Log Out</button>
 <button type="button" class="btn btn-red" onclick="deleteAccount()">🗑️ Request Delete My Account</button>
-<p class="note">© 2026 Dan Kabo Mart • Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br><a href="tel:09072488838">0907 248 8838</a> • Instagram: <a href="https://instagram.com/abdoul_kabo" target="_blank">@abdoul_kabo</a></p>
+<p class="note">© 2027 Dan Kabo Mart • Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br><a href="tel:09072488838">0907 248 8838</a> • Instagram: <a href="https://instagram.com/abdoul_kabo" target="_blank">@abdoul_kabo</a></p>
 </div>
 
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -241,5 +251,18 @@ function deleteAccount(){
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
 <script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script>
+<style>/*SETFIX*/
+html,body{overflow-x:hidden!important;max-width:100%}
+.header{background:#f7f7f8!important;box-shadow:none!important;padding:10px 12px!important;border-radius:0!important}
+.container{max-width:560px!important;width:100%;padding:0 12px 28px!important}
+.card{border-radius:18px!important}
+.row .val a{color:#2456c8;text-decoration:none;font-weight:700}
+.dots-btn,.menuBox,.dkm-newmenu,.dots-menu,.header-dots{display:none!important}
+body.dark-mode .header{background:#111!important}
+body.dark-mode .abt-search{background:#1c1c1c!important}
+body.dark-mode #abtMenu{background:#1c1c1c!important}
+body.dark-mode #abtMenu a,body.dark-mode #abtMenu button{color:#fff!important;border-color:#333!important}
+</style>
+<script>/*SETFIX*/document.addEventListener('click',function(e){var m=document.getElementById('abtMenu');if(m&&!e.target.closest('header'))m.style.display='none';});document.querySelectorAll('.dots-btn,.menuBox,.dkm-newmenu').forEach(function(x){x.remove();});</script>
 </body>
 </html>

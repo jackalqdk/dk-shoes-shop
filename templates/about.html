@@ -77,21 +77,25 @@ body.dark-mode .bottom-nav a{color:#bbb}
 body.dark-mode .bottom-nav a.active{color:#f68b1e}
 body.dark-mode .footer-links a{color:#ccc}
 
-to{transform:none;opacity:1}}
+
 </style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header">
-<div style="display:flex;align-items:center;gap:2px;padding-right:42px">
-<a href="javascript:history.back()" style="width:36px;height:44px;min-width:36px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 36px">&lt;</a>
-
-</div>
-</header>
+<header class="header"><div class="abt-head">
+<a class="abt-back" href="javascript:history.back()">&lt;</a>
+<div class="abt-search" onclick="location.href='/search'"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="[STRIPPED 337 bytes]
+<button type="button" class="abt-dots" onclick="event.stopPropagation();document.getElementById('abtMenu').classList.toggle('open')">&#8942;</button>
+<div class="abt-menu" id="abtMenu">
+<a href="/notifications">&#128276; Notifications</a><a href="/settings">&#9881;&#65039; Settings</a>
+<button type="button" onclick="event.stopPropagation();var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0')">&#127769; Dark Mode <span class="abt-switch"></span></button>
+<button type="button" onclick="if(navigator.share)navigator.share({title:'Dan Kabo Mart',text:'Dan Kabo Mart - Quality You Can Trust',url:location.origin});else{navigator.clipboard.writeText(location.origin);alert('Shop link copied')}">&#128279; Share Shop</button>
+<a href="https://wa.me/2349072488838" target="_blank">&#128172; Help WhatsApp</a>
+</div></div></header>
 
 
 <div class="container">
-<div style="text-align:center"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="DAN KABO MART" style="width:170px;max-width:60vw;height:auto;display:block;margin:0 auto"></div>
+<div style="text-align:center"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="DAN KABO MART" style="width:120px;max-width:45vw;height:auto;display:block;margin:0 auto"></div>
 
 <div class="card"><h2 class="orange">📖 ABOUT OUR STORY</h2><p><b>DAN KABO MART - DAN KABO SHOES Nig. Ltd.</b></p><p>Established in Kano in <b>2022</b>, Dan Kabo Mart began as a store built on trust, quality, and fair prices.</p><p>Now Dan Kabo Mart is also online, serving customers in Kano and across Nigeria, with the same shop you can visit at Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano.</p></div>
 
@@ -136,8 +140,8 @@ to{transform:none;opacity:1}}
 <div class="card"><h2 class="blue">👤 OUR CEO</h2><div class="ceo"><div class="avatar">AMU</div><div><b>Abdulqadir Muhammad Umar</b><br><span>Founder &amp; Chief Executive Officer</span></div></div></div>
 
 
-<div class="footer-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
-<div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
+<div class="footer-links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Delivery</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
+<div class="copy">2027 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
 </div>
 
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -190,5 +194,31 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 
 
 
+<style>/*ABT1*/
+html,body{overflow-x:hidden!important;max-width:100%}
+.header{background:#f7f7f8!important;box-shadow:none;padding:10px 12px!important}
+.abt-head{display:flex;align-items:center;gap:8px;position:relative}
+.abt-back{color:#f68b1e;font-size:28px;font-weight:900;text-decoration:none;width:26px;flex:0 0 26px;text-align:center}
+.abt-search{flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:4px 4px 4px 13px;cursor:pointer}
+.abt-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;color:#333}
+.abt-go{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f68b1e;display:flex;align-items:center;justify-content:center}
+.abt-dots{width:28px;flex:0 0 28px;border:0;background:none;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:0}
+.abt-menu{display:none;position:absolute;right:0;top:48px;width:215px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;z-index:300}
+.abt-menu.open{display:block}
+.abt-menu a,.abt-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f3f3f3;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;cursor:pointer}
+.abt-switch{margin-left:auto;width:42px;height:24px;border-radius:999px;background:#ddd;position:relative;flex:none}
+.abt-switch:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+body.dark-mode .abt-switch{background:#f68b1e}body.dark-mode .abt-switch:after{left:21px}
+.container{max-width:560px!important;width:100%;padding:0 12px 28px!important}
+.card{border-radius:18px!important}
+.contact-row b{word-break:break-all;min-width:0}
+.footer-links{flex-wrap:wrap;gap:12px}
+.copy{padding-bottom:26px}
+.up-btn{bottom:96px;z-index:850}
+body.dark-mode .header{background:#111!important}
+body.dark-mode .abt-search{background:#1c1c1c}body.dark-mode .abt-search input{color:#fff}
+body.dark-mode .abt-menu{background:#1c1c1c}body.dark-mode .abt-menu a,body.dark-mode .abt-menu button{color:#fff;border-color:#333}
+</style>
+<script>/*ABT1*/document.addEventListener('click',function(e){var m=document.getElementById('abtMenu');if(m&&!e.target.closest('.abt-head'))m.classList.remove('open');});</script>
 </body>
 </html>

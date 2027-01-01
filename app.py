@@ -298,7 +298,7 @@ def _dkm_float(resp):
 
 
             html=resp.get_data(as_text=True)
-            if "</body>" in html and "dkm-newmenu" not in html and not request.path.startswith("/admin") and not request.path.startswith("/receipt") and not request.path.startswith("/account") and not request.path.startswith("/profile") and not request.path.startswith("/orders"):
+            if "</body>" in html and "dkm-newmenu" not in html and not request.path.startswith("/admin") and not request.path.startswith("/receipt") and not request.path.startswith("/account") and not request.path.startswith("/profile") and not request.path.startswith("/orders") and not request.path.startswith("/terms") and not request.path.startswith("/privacy") and not request.path.startswith("/contact") and not request.path.startswith("/about"):
                 _auth=request.path.startswith(("/login","/register","/forgot-password","/reset-password"))
                 try:
                     _u=current_user(); _nc=Notification.query.filter_by(user_id=_u.id,is_read=False).count() if _u else 0; _adm=is_admin()

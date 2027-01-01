@@ -391,5 +391,39 @@ var m=document.getElementById('ordMenu');
 if(m&&!e.target.closest('.ord-head'))m.classList.remove('open');});
 })();
 </script>
+<style>/*ORD_FIX1*/
+html,body{overflow-x:hidden!important;max-width:100%}
+*{min-width:0}
+.orders-container{max-width:560px;width:100%}
+.filter-tabs{max-width:100%;overflow-x:auto}
+.timeline{max-width:100%}
+.t-step{word-break:break-word}
+.order-top>div{flex:1}
+.prod-row>div{flex:1;word-break:break-word}
+.ord-head .search{min-width:0}
+.ord-head .search input{min-width:0;width:100%}
+.rate-modal{z-index:1000!important;padding:0}
+.rate-box{max-height:92dvh;overflow-y:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.rate-submit{position:sticky;bottom:0;z-index:2}
+.dkm-footer{display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;z-index:900}
+.up-btn{z-index:850}
+</style>
+<script>/*ORD_FIX1*/
+(function(){
+function killFakeDots(){
+ document.querySelectorAll('[id*="newmenu"],[class*="newmenu"],#menuBox,.menu-box').forEach(function(x){x.remove();});
+ document.querySelectorAll('button,a,div,span').forEach(function(x){
+  if(x.classList.contains('ord-dots')||x.closest('.ord-head'))return;
+  var t=(x.textContent||'').trim();
+  if((t==='\u22ee'||t==='\u2026')&&x.children.length===0){
+   var r=x.getBoundingClientRect();
+   if(r.top<90)x.remove();
+  }});
+}
+killFakeDots();
+setTimeout(killFakeDots,300);setTimeout(killFakeDots,1000);
+new MutationObserver(killFakeDots).observe(document.body,{childList:true,subtree:false});
+})();
+</script>
 </body>
 </html>

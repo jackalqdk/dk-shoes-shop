@@ -85,15 +85,21 @@ body.dark-mode .footer-links a{color:#ccc}
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header"><div class="abt-head" style="display:flex;align-items:center;gap:8px;position:relative;width:100%">
-<a class="abt-back" style="color:#f68b1e;font-size:28px;font-weight:900;text-decoration:none;width:26px;flex:0 0 26px;text-align:center" href="javascript:history.back()">&lt;</a>
-<div class="abt-search" style="flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:4px 4px 4px 13px" onclick="location.href='/search'"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="[STRIPPED 337 bytes]
-<button type="button" class="abt-dots" style="width:28px;flex:0 0 28px;border:0;background:none;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:0" onclick="event.stopPropagation();document.getElementById('abtMenu').classList.toggle('open')">&#8942;</button>
-<div class="abt-menu" id="abtMenu">
-<a href="/notifications">&#128276; Notifications</a><a href="/settings">&#9881;&#65039; Settings</a>
-<button type="button" onclick="event.stopPropagation();var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0')">&#127769; Dark Mode <span class="abt-switch"></span></button>
-<button type="button" onclick="if(navigator.share)navigator.share({title:'Dan Kabo Mart',text:'Dan Kabo Mart - Quality You Can Trust',url:location.origin});else{navigator.clipboard.writeText(location.origin);alert('Shop link copied')}">&#128279; Share Shop</button>
-<a href="https://wa.me/2349072488838" target="_blank">&#128172; Help WhatsApp</a>
+<header class="header" style="background:#f7f7f8;padding:10px 12px;position:sticky;top:0;z-index:100">
+<div style="display:flex;align-items:center;gap:8px;position:relative;width:100%">
+<a href="javascript:history.back()" style="color:#f68b1e;font-size:28px;font-weight:900;text-decoration:none;width:26px;flex:0 0 26px;text-align:center">&lt;</a>
+<div onclick="location.href='/search'" style="flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:4px 4px 4px 13px;cursor:pointer">
+<span style="color:#f68b1e;font-size:16px;flex:none">&#128269;</span>
+<span style="flex:1;min-width:0;font-size:14px;color:#777;white-space:nowrap;overflow:hidden">Search on Dan Kabo Mart</span>
+<span style="width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f68b1e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px">&#128269;</span>
+</div>
+<button type="button" onclick="event.stopPropagation();var m=document.getElementById('abtMenu');m.style.display=m.style.display=='block'?'none':'block'" style="width:28px;flex:0 0 28px;border:0;background:none;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:0">&#8942;</button>
+<div id="abtMenu" style="display:none;position:absolute;right:0;top:48px;width:215px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;z-index:300">
+<a href="/notifications" style="display:block;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;border-bottom:1px solid #f3f3f3">&#128276; Notifications</a>
+<a href="/settings" style="display:block;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;border-bottom:1px solid #f3f3f3">&#9881;&#65039; Settings</a>
+<button type="button" onclick="event.stopPropagation();var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0')" style="display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f3f3f3;padding:12px;font-size:14px;font-weight:700;color:#222;cursor:pointer">&#127769; Dark Mode</button>
+<button type="button" onclick="if(navigator.share)navigator.share({title:'Dan Kabo Mart',text:'Dan Kabo Mart - Quality You Can Trust',url:location.origin});else{navigator.clipboard.writeText(location.origin);alert('Shop link copied')}" style="display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f3f3f3;padding:12px;font-size:14px;font-weight:700;color:#222;cursor:pointer">&#128279; Share Shop</button>
+<a href="https://wa.me/2349072488838" target="_blank" style="display:block;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none">&#128172; Help WhatsApp</a>
 </div></div></header>
 
 <div class="container">
@@ -266,5 +272,6 @@ body.dark-mode .abt-menu{background:#1c1c1c!important}body.dark-mode .abt-menu a
 .hero .btn a{flex:1 1 0!important;min-width:0!important;padding:11px 0!important;font-size:12px!important;white-space:nowrap!important}
 </style>
 <script>/*FIX3*/document.addEventListener('click',function(e){var m=document.getElementById('abtMenu');if(m&&!e.target.closest('.abt-head'))m.classList.remove('open');});document.querySelectorAll('.dots-btn,.menuBox,.dkm-newmenu').forEach(function(x){x.remove();});</script>
+<script>/*FIX5*/document.addEventListener('click',function(e){var m=document.getElementById('abtMenu');if(m&&!e.target.closest('header'))m.style.display='none';});</script>
 </body>
 </html>

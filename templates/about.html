@@ -212,5 +212,6 @@ body.dark-mode .abt-menu{background:#1c1c1c!important}body.dark-mode .abt-menu a
 .hero .btn a{flex:1 1 0!important;min-width:0!important;padding:11px 0!important;font-size:12px!important;white-space:nowrap!important}
 </style>
 <script>/*FIX3*/document.addEventListener('click',function(e){var m=document.getElementById('abtMenu');if(m&&!e.target.closest('.abt-head'))m.classList.remove('open');});document.querySelectorAll('.dots-btn,.menuBox,.dkm-newmenu').forEach(function(x){x.remove();});</script>
+<script>/*FIX5*/document.addEventListener('click',function(e){var m=document.getElementById('abtMenu');if(m&&!e.target.closest('header'))m.style.display='none';});</script>
 </body>
 </html>

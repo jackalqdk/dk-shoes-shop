@@ -1898,6 +1898,9 @@ def profile_phone_check():
     phone = _norm_phone((request.get_json(silent=True) or {}).get("phone",""))
     if len(phone) < 10:
         return jsonify(ok=False, error="Enter a correct phone number.")
+    own = [_norm_phone(x) for x in (user.phone or "").split(",")]
+    if phone in own:
+        return jsonify(ok=True, msg="Verified")
     for u in User.query.filter(User.id != user.id).all():
         others = [_norm_phone(x) for x in (u.phone or "").split(",")]
         if phone in others:

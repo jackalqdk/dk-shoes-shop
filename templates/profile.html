@@ -739,7 +739,7 @@ function paintConfirm(){if(!np||!cp)return;
 if(np&&cp){np.addEventListener('input',paintConfirm);cp.addEventListener('input',paintConfirm);paintConfirm();}
 document.querySelectorAll('form[action="/profile"]').forEach(function(form){
  form.addEventListener('submit',function(e){scan();
-  var bad=allPhones().filter(function(i){return digits(i.value)&&i.dataset.verified!=='1';});
+  var bad=Array.prototype.slice.call(form.querySelectorAll('input[type="tel"]')).filter(function(i){return digits(i.value)&&i.dataset.verified!=='1';});
   if(bad.length){e.preventDefault();e.stopImmediatePropagation();alert('Verify phone number first. It must say Verified before saving.');bad[0].scrollIntoView({behavior:'smooth',block:'center'});return;}
   if(np&&np.value&&cp&&cp.value!==np.value){e.preventDefault();e.stopImmediatePropagation();paintConfirm();alert('Confirm password must match.');cp.focus();return;}
   if(np&&np.value&&cur&&!cur.value){e.preventDefault();e.stopImmediatePropagation();alert('Enter current password first.');cur.focus();return;}
@@ -818,6 +818,19 @@ document.addEventListener('click',function(e){
 },true);
 document.addEventListener('submit',function(){syncVerified();},true);
 syncVerified();
+})();
+</script>
+
+<script>/*PROF_FINAL6*/
+(function(){
+function fixAdd(){
+ document.querySelectorAll('#editProfileCard,#editAddressCard').forEach(function(card){
+  var tels=card.querySelectorAll('input[type="tel"]');
+  var btn=Array.prototype.slice.call(card.querySelectorAll('button')).filter(function(b){return b.textContent.indexOf('Add Another Number')>=0;})[0];
+  if(btn)btn.style.display=tels.length>=2?'none':'';
+ });
+}
+setInterval(fixAdd,400);fixAdd();
 })();
 </script>
 </body>

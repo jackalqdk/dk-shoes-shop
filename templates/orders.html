@@ -141,9 +141,10 @@ body.dark-mode .count{color:#fff}
 <div class="search"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="#f68b1e" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="orderSearch" placeholder="Search order # or product..." oninput="filterOrders()"></div>
 <button type="button" class="ord-dots" onclick="document.getElementById('ordMenu').classList.toggle('open')">&#8942;</button>
 <div class="ord-menu" id="ordMenu">
-<a href="/notifications">Notifications</a><a href="/orders">Track Order</a><a href="/wishlist">Wishlist</a><a href="/account">Account</a>
-<a href="https://wa.me/2349072488838" target="_blank">Help on WhatsApp</a>
-<button type="button" onclick="var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0')">Dark Mode</button>
+<a href="/notifications">&#128276; Notifications</a><a href="/settings">&#9881;&#65039; Settings</a>
+<button type="button" onclick="event.stopPropagation();var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0')">&#127769; Dark Mode <span class="ord-switch"></span></button>
+<button type="button" onclick="if(navigator.share)navigator.share({title:'Dan Kabo Mart',text:'Dan Kabo Mart - Quality You Can Trust',url:location.origin});else{navigator.clipboard.writeText(location.origin);alert('Shop link copied')}">&#128279; Share Shop</button>
+<a href="https://wa.me/2349072488838" target="_blank">&#128172; Help WhatsApp</a>
 </div></div></header>
 
 <main class="orders-container">
@@ -155,6 +156,7 @@ body.dark-mode .count{color:#fff}
 <a href="/orders?status=Shipped" class="{% if selected_status=='Shipped' %}active{% endif %}">Shipped</a>
 <a href="/orders?status=Delivered" class="{% if selected_status=='Delivered' %}active{% endif %}">Delivered</a>
 <a href="/orders?status=Ready to Pickup" class="{% if selected_status=='Ready to Pickup' %}active{% endif %}">Ready to Pickup</a>
+<a href="/orders?status=Picked Up" class="{% if selected_status=='Picked Up' %}active{% endif %}">Picked Up</a>
 <a href="/orders?status=Cancelled" class="{% if selected_status=='Cancelled' %}active{% endif %}">Cancelled</a>
 </div>
 
@@ -184,8 +186,8 @@ body.dark-mode .count{color:#fff}
 <a href="/orders?status=Ready to Pickup" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% endif %}"><span>🛍️</span>Ready to Pickup</a><div class="t-line {% if is_cancelled %}line-red{% elif cur>2 %}line-green{% elif cur==2 %}line-blue{% endif %}"></div>
 <a href="/orders?status=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur == 3 %}t-blue{% endif %}"><span>✅</span>Picked Up</a><div class="t-line {% if is_cancelled %}line-red{% elif cur==3 %}line-green{% endif %}"></div>
 {% else %}
-<a href="/orders?status=Shipped" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% endif %}"><span>🚚</span>Shipping</a><div class="t-line {% if is_cancelled %}line-red{% elif cur>0 %}line-green{% elif cur==0 %}line-blue{% endif %}"></div>
-<a href="/orders?status=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur == 3 %}t-blue{% endif %}"><span>✅</span>Delivered</a><div class="t-line {% if is_cancelled %}line-red{% elif cur>1 %}line-green{% elif cur==1 %}line-blue{% endif %}"></div>
+<a href="/orders?status=Shipped" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur > 2 %}t-green{% elif cur == 2 %}t-blue{% endif %}"><span>🚚</span>Shipping</a><div class="t-line {% if is_cancelled %}line-red{% elif cur>2 %}line-green{% elif cur==2 %}line-blue{% endif %}"></div>
+<a href="/orders?status=Delivered" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}{% elif cur == 3 %}t-blue{% endif %}"><span>✅</span>Delivered</a><div class="t-line {% if is_cancelled %}line-red{% elif cur==3 %}line-green{% endif %}"></div>
 {% endif %}
 <a href="/orders?status=Cancelled" onclick="event.stopPropagation()" class="t-step {% if is_cancelled %}t-red{% endif %}"><span>❌</span>Cancelled</a>
 </div>
@@ -198,9 +200,9 @@ body.dark-mode .count{color:#fff}
 <p style="font-size:12px;margin:6px 0"><a href="/shop" class="orange" style="font-weight:700;text-decoration:none">↻ Buy Again ›</a></p>
 {% elif cur == 2 %}
 <p class="delivery-caption pickup">{% if is_pickup %}🛍️ Ready to Pickup - Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - FREE - Code: Order #{{ order.id }}{% else %}Shipped - Out for Delivery - Code: Order #{{ order.id }}{% endif %}</p>
-<div style="text-align:center;margin:8px 0" onclick="event.stopPropagation()"><img src="https://api.qrserver.com/v1/create-qr-code?size=150x150&margin=8&data={{ ('DKM-PICKUP Order #' ~ order.id ~ ' Phone: ' ~ (order.phone or ''))|urlencode }}" alt="Pickup QR" style="width:130px;height:130px;border:2px solid #f68b1e;border-radius:12px;background:white"><div style="font-size:11px;font-weight:800;color:#b35c00">Show this QR at pickup station</div></div>
+<div style="text-align:center;margin:8px 0" onclick="event.stopPropagation()"><img src="https://api.qrserver.com/v1/create-qr-code?size=150x150&margin=8&data={{ ('DKM-PICKUP Order #' ~ order.id ~ ' Phone: ' ~ (order.phone or ''))|urlencode }}" alt="Pickup QR" style="width:130px;height:130px;border:2px solid #f68b1e;border-radius:12px;background:white"><div style="font-size:11px;font-weight:800;color:#b35c00">{% if is_pickup %}Show this QR at pickup station{% else %}Show this QR to delivery rider{% endif %}</div></div>
 {% else %}
-<p class="delivery-caption">🚚 Out for Delivery</p>
+<p class="delivery-caption">{% if cur == 1 %}⚙ Processing - Preparing your order{% else %}🕒 Pending - Waiting for confirmation{% endif %}</p>
 {% endif %}
 
 <div class="order-summary">
@@ -210,11 +212,11 @@ body.dark-mode .count{color:#fff}
 
 <div class="order-details" id="details-{{ order.id }}" onclick="event.stopPropagation()">
 <div style="height:1px;background:#eee;margin:8px 0"></div>
-<div class="addr-line"><p style="flex:1;margin:0"><b class="blue">Address:</b> <span>{{ order.address }}</span></p><button type="button" class="copy-addr" data-address="{{ order.address|e }}" onclick="copyAddr(event,this)">Copy</button></div>
+<div class="addr-line"><p style="flex:1;margin:0;line-height:1.6"><b>{{ user.name }}</b><br>{{ order.phone or user.phone or 'No phone' }}<br>{{ (order.address or '').replace(' | ','<br>')|safe }}<br>Delivery Fee: <b class="orange">{% if is_pickup %}FREE{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></p><button type="button" class="copy-addr" data-address="{{ user.name }} | {{ order.phone or user.phone or '' }} | {{ order.address }}" onclick="copyAddr(event,this)">Copy</button></div>
 <div style="height:1px;background:#eee;margin:8px 0"></div>
 <p><b class="orange">💳 Payment:</b> {{ order.payment_method or 'Paystack' }}</p>
 <div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>
-<div class="fee-line"><span class="orange">📦 Shipment</span><b>{% if order_products[order.id][0].shipment_fee %}₦{{ "{:,.0f}".format(order_products[order.id][0].shipment_fee) }}{% else %}—{% endif %}</b></div>
+<div class="fee-line"><span>📦 Products</span><b>₦{{ "{:,.0f}".format(order_products[order.id]|sum(attribute='subtotal')) }}</b></div>
 <div class="fee-line"><span>🕒 Time</span><b>{% if order.shipping_time %}{{ order.shipping_time }}{% elif order_products[order.id] and order_products[order.id][0].shipping_time %}{{ order_products[order.id][0].shipping_time }}{% else %}—{% endif %}</b></div>
 <div style="height:1px;background:#eee;margin:8px 0"></div>
 <div class="total-line"><span>Total</span><span>₦{{ "{:,.0f}".format(order.total) }}</span></div>
@@ -259,7 +261,7 @@ body.dark-mode .count{color:#fff}
 <p id="rateName" style="font-size:13px;color:#888;margin:6px 0"></p>
 <form id="rateForm" method="POST">
 <input type="hidden" name="rating" id="rateValue" value="0">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="rate-stars" id="rateStars"></div><button type="submit" class="rate-submit" style="width:auto;flex-shrink:0;padding:10px 16px;margin:0">Post </button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="rate-stars" id="rateStars"></div></div>
 <p id="rateWord" style="font-size:12px;font-weight:800;color:#f68b1e;margin:2px">Tap the stars</p>
 <div>
 <button type="button" class="rate-chip" onclick="setComment('Very good quality 👍')">Very good quality 👍</button>
@@ -306,12 +308,12 @@ body.dark-mode .dkm-badge,body.dark .dkm-badge{border-color:#161616}
 </nav>
 <script>(function(){var p=location.pathname;
 var k=p==='/'?'home':p.indexOf('/categories')===0?'categories':
-(p.indexOf('/shop')===0||p.indexOf('/product/')===0)'shop':
-(p.indexOf('/cart')===0||p.indexOf('/checkout')===0)'cart':
+(p.indexOf('/shop')===0||p.indexOf('/product/')===0)?'shop':
+(p.indexOf('/cart')===0||p.indexOf('/checkout')===0)?'cart':
 p.indexOf('/wishlist')===0?'wishlist':
 (p.indexOf('/account')===0||p.indexOf('/profile')===0||
 p.indexOf('/orders')===0||p.indexOf('/settings')===0||
-p.indexOf('/login')===0||p.indexOf('/register')===0)'account':'';
+p.indexOf('/login')===0||p.indexOf('/register')===0)?'account':'';
 if(k){var a=document.querySelector('.dkm-footer a[data-nav="'+k+'"]');
 if(a)a.classList.add('active');}})();</script>
 
@@ -359,6 +361,35 @@ document.getElementById('rateForm').addEventListener('submit',function(e){
  if(!parseInt(document.getElementById('rateValue').value||'0')){e.preventDefault();alert('Tap the stars first');return;}
  this.querySelectorAll('.rate-submit').forEach(function(b){b.disabled=true;b.textContent='Posting...';});
 });
+</script>
+<style>/*ORD_FINAL*/
+.header{background:#f7f7f8!important;box-shadow:none}
+.ord-back{background:none!important;width:30px!important;flex:0 0 30px!important;color:#f68b1e!important;font-size:28px!important}
+.ord-head .search{background:#fff!important;border:1.5px solid #f68b1e;border-radius:999px!important;padding:4px 4px 4px 14px!important}
+.ord-head .search input{font-size:14px;color:#333}
+.ord-dots{background:none!important;width:30px!important;flex:0 0 30px!important;color:#f68b1e}
+.ord-menu{width:215px;border-radius:16px;padding:6px}
+.ord-menu a,.ord-menu button{display:flex;align-items:center;gap:10px;padding:12px;font-size:14px;border-bottom:1px solid #f3f3f3}
+.ord-switch{margin-left:auto;width:42px;height:24px;border-radius:999px;background:#ddd;position:relative;flex:none}
+.ord-switch:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+body.dark-mode .ord-switch{background:#f68b1e}body.dark-mode .ord-switch:after{left:21px}
+body.dark-mode .header{background:#111!important}
+body.dark-mode .ord-head .search{background:#1c1c1c!important}body.dark-mode .ord-head .search input{color:#fff}
+body.dark-mode .ord-menu a,body.dark-mode .ord-menu button{border-color:#333}
+body.dark-mode .size-badge{background:#2a2a2a;color:#fff}
+body.dark-mode .rate-chip{background:#2a2118;color:#fff}
+body.dark-mode .copy-addr{background:#2a2118;color:#ffb266}
+</style>
+<script>/*ORD_FINAL*/
+(function(){
+var back=document.querySelector('.ord-back');if(back)back.innerHTML='&lt;';
+var s=document.querySelector('.ord-head .search');
+if(s){var i=s.querySelector('input');i.placeholder='Search on Dan Kabo Mart';i.readOnly=true;
+s.onclick=function(){location.href='/search';};}
+document.addEventListener('click',function(e){
+var m=document.getElementById('ordMenu');
+if(m&&!e.target.closest('.ord-head'))m.classList.remove('open');});
+})();
 </script>
 </body>
 </html>

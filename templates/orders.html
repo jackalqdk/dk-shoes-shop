@@ -425,5 +425,10 @@ setTimeout(killFakeDots,300);setTimeout(killFakeDots,1000);
 new MutationObserver(killFakeDots).observe(document.body,{childList:true,subtree:false});
 })();
 </script>
+<style>/*ORD_FIX2*/
+.filter-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;max-width:100%}
+.filter-tabs::-webkit-scrollbar{display:none}
+.filter-tabs a{flex:0 0 auto!important;white-space:nowrap!important}
+</style>
 </body>
 </html>

@@ -215,7 +215,7 @@ body.dark-mode .addr-box{background:#14251a}
 </div>
 <div class="addr-text"><b>{{ user.name }}</b><br>{{ user.phone if user.phone else 'No phone yet' }}<br><span id="savedLocationText">{% if user.address %}{{ user.address }}{% else %}No address saved yet. Tap Edit to add.{% endif %}</span></div>
 <span class="selected-badge" id="selectedBadge" style="display:none"></span>
-<div id="savedDeliveryFeeBox" class="fee-box">Delivery fee = <b id="savedDeliveryFeeAmount"></b></div>
+<div id="savedDeliveryFeeBox" class="fee-box" style="display:none!important">Delivery fee = <b id="savedDeliveryFeeAmount"></b></div>
 </div>
 <div class="card hidden" id="editProfileCard">
 <h2 class="orange"><span class="icn ic-orange"[STRIPPED 14 bytes]"0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/></svg></span>Edit Profile</h2>
@@ -526,8 +526,10 @@ if(at){var loc=document.getElementById('savedLocationText');
 var locText=loc?loc.innerText:'';
 at.innerHTML='<div class="addr-line"><span><b>{{ user.name }}</b></span></div>'
 +'<div class="addr-line"><span>{{ user.phone if user.phone else "No phone yet" }}</span></div>'
-+'<div class="addr-line"><span id="savedLocationText"></span><button type="button" class="copy2" id="copyLoc">Copy</button></div>';
++'<div class="addr-line"><span id="savedLocationText"></span><button type="button" class="copy2" id="copyLoc">Copy</button></div>'
++'<div class="addr-line"><span>Delivery Fee: <b id="savedFeeLine" style="color:#f68b1e"></b></span></div>';
 document.getElementById('savedLocationText').innerHTML=locText.replace(' | ','<br>');
+var _fc=feeForText(locText);document.getElementById('savedFeeLine').innerText=_fc?('₦'+DELIVERY_FEES[_fc].toLocaleString()):'Select State to see fee';
 document.getElementById('copyLoc').onclick=function(){
 navigator.clipboard.writeText(locText);this.textContent='Copied';
 var btn=this;setTimeout(function(){btn.textContent='Copy';},1500);};}

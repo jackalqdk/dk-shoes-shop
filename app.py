@@ -1943,6 +1943,20 @@ def profile():
     user = current_user()
     if not user:
         return redirect(url_for("login"))
+    if request.method == "POST" and request.form.get("delivery_addr_type", "").strip() in ("owner", "pickup"):
+        _at = request.form.get("delivery_addr_type", "").strip()
+        _addr = request.form.get("address", "").strip() or request.form.get("google_address", "").strip()
+        session["delivery_addr_type"] = _at
+        if _at == "owner" and _addr:
+            user.address = _addr
+            session["delivery_address_choice"] = _addr
+        try:
+            db.session.commit()
+            flash("Address saved successfully.")
+        except Exception as e:
+            db.session.rollback()
+            flash("Address not saved: " + str(e)[:150])
+        return redirect(url_for("profile"))
     if request.method == "POST":
         name = request.form.get("name", "").strip() or request.form.get("full_name", "").strip() or user.name
         email = request.form.get("email", "").strip()

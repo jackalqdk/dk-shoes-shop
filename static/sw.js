@@ -1,4 +1,4 @@
-const CACHE_NAME = 'DKM-v4';
+const CACHE_NAME = 'DKM-v5';
 const urlsToCache = [
   '/static/manifest.json',
   '/static/images/logo.png',

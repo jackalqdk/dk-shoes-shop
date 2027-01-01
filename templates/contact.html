@@ -85,10 +85,10 @@ body.dark-mode .footer-links a{color:#ccc}
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header"><div class="abt-head">
-<a class="abt-back" href="javascript:history.back()">&lt;</a>
-<div class="abt-search" onclick="location.href='/search'"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="[STRIPPED 337 bytes]
-<button type="button" class="abt-dots" onclick="event.stopPropagation();document.getElementById('abtMenu').classList.toggle('open')">&#8942;</button>
+<header class="header"><div class="abt-head" style="display:flex;align-items:center;gap:8px;position:relative;width:100%">
+<a class="abt-back" style="color:#f68b1e;font-size:28px;font-weight:900;text-decoration:none;width:26px;flex:0 0 26px;text-align:center" href="javascript:history.back()">&lt;</a>
+<div class="abt-search" style="flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:4px 4px 4px 13px" onclick="location.href='/search'"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="[STRIPPED 337 bytes]
+<button type="button" class="abt-dots" style="width:28px;flex:0 0 28px;border:0;background:none;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:0" onclick="event.stopPropagation();document.getElementById('abtMenu').classList.toggle('open')">&#8942;</button>
 <div class="abt-menu" id="abtMenu">
 <a href="/notifications">&#128276; Notifications</a><a href="/settings">&#9881;&#65039; Settings</a>
 <button type="button" onclick="event.stopPropagation();var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0')">&#127769; Dark Mode <span class="abt-switch"></span></button>

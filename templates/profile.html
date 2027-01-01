@@ -794,5 +794,31 @@ document.querySelectorAll('form[action="/profile"]').forEach(function(form){
  },true);});
 })();
 </script>
+
+<script>/*PROF_FINAL5*/
+(function(){
+function norm(v){var d=(v||'').replace(/\D/g,'');if(d.length===13&&d.indexOf('234')===0)d='0'+d.slice(3);return d;}
+function syncVerified(){
+ var list=Array.prototype.slice.call(document.querySelectorAll('[name="phone"],[name="phone2"],[name="addr_phone"],[name="addr_phone2"]'));
+ var good={};
+ list.forEach(function(i){
+  var b=i.nextElementSibling;
+  var txt=b&&b.classList.contains('pf-phone-verify')?b.textContent:'';
+  if(i.type==='hidden'||i.dataset.verified==='1'||txt.indexOf('Verified')>=0&&txt.indexOf('Not verified')<0){
+   if(norm(i.value))good[norm(i.value)]=true;
+  }
+ });
+ list.forEach(function(i){
+  if(i.type==='hidden'||!norm(i.value)||good[norm(i.value)])i.dataset.verified='1';
+ });
+}
+setInterval(syncVerified,400);
+document.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('button[type="submit"]'))syncVerified();
+},true);
+document.addEventListener('submit',function(){syncVerified();},true);
+syncVerified();
+})();
+</script>
 </body>
 </html>

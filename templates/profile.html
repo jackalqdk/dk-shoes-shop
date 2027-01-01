@@ -746,5 +746,53 @@ document.querySelectorAll('form[action="/profile"]').forEach(function(form){
  },true);});
 })();
 </script>
+
+<script>/*PROF_FINAL4*/
+(function(){
+function norm(v){var d=(v||'').replace(/\D/g,'');if(d.length===13&&d.indexOf('234')===0)d='0'+d.slice(3);return d;}
+function phones(){return Array.prototype.slice.call(document.querySelectorAll('input[type="tel"][name="phone"],input[type="tel"][name="phone2"],input[type="tel"][name="addr_phone"],input[type="tel"][name="addr_phone2"]'));}
+function msgBox(input){var b=input.nextElementSibling;return b&&b.classList.contains('pf-phone-verify')?b:null;}
+function setMsg(input,ok,text){var b=msgBox(input);if(!b)return;
+ b.querySelector('.pf-phone-msg').innerHTML='<span style="color:'+(ok?'#16a34a':'#e53935')+'">'+text+'</span>';
+ b.querySelector('button').style.display=ok?'none':'';}
+function check(input){
+ if(!norm(input.value)){input.dataset.verified='1';setMsg(input,true,'');return Promise.resolve(true);}
+ return fetch('/profile/phone/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:input.value})})
+ .then(function(r){return r.json();}).then(function(d){
+  input.dataset.verified=d.ok?'1':'0';
+  setMsg(input,d.ok,d.ok?'&#10003; Verified':d.error);
+  return d.ok;}).catch(function(){return false;});}
+document.addEventListener('click',function(e){
+ var btn=e.target.closest?e.target.closest('.pf-phone-verify button'):null;
+ if(!btn)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ var input=btn.parentNode.previousElementSibling;
+ btn.disabled=true;btn.textContent='Checking...';
+ check(input).then(function(){btn.disabled=false;btn.textContent='Verify Number';});
+},true);
+phones().forEach(function(input){check(input);});
+document.querySelectorAll('input[type="hidden"][name="phone"]').forEach(function(i){i.dataset.verified='1';});
+var np=document.querySelector('[name="new_password"]'),cp=document.querySelector('[name="confirm_password"]');
+function paintConfirm(){if(!np||!cp)return;
+ if(!np.value){cp.style.removeProperty('border');return;}
+ var ok=cp.value&&cp.value===np.value;
+ cp.style.setProperty('border','2px solid '+(ok?'#16a34a':'#e53935'),'important');}
+if(np&&cp){['input','keyup','change','focus','blur'].forEach(function(ev){
+ np.addEventListener(ev,paintConfirm);cp.addEventListener(ev,paintConfirm);});
+ setInterval(paintConfirm,300);paintConfirm();}
+document.querySelectorAll('form[action="/profile"]').forEach(function(form){
+ form.addEventListener('submit',function(e){
+  var list=Array.prototype.slice.call(form.querySelectorAll('input[type="tel"]'));
+  var bad=list.filter(function(i){return norm(i.value)&&i.dataset.verified!=='1';});
+  if(bad.length){
+   e.preventDefault();e.stopImmediatePropagation();
+   check(bad[0]).then(function(ok){
+    if(ok)alert('Number verified now. Tap Save again.');
+    else alert('This number already exists or is not verified.');
+   });
+  }
+ },true);});
+})();
+</script>
 </body>
 </html>

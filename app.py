@@ -1884,19 +1884,22 @@ def profile_email_verify_code():
 
 
 # PROF_FINAL3 phone verify + password guard
+def _norm_phone(v):
+    d = "".join(ch for ch in str(v or "") if ch.isdigit())
+    if len(d) == 13 and d.startswith("234"):
+        d = "0" + d[3:]
+    return d
+
 @app.route("/profile/phone/check", methods=["POST"])
 def profile_phone_check():
     if not session.get("user_id"):
         return jsonify(ok=False, error="Login first."), 401
     user = User.query.get(session["user_id"])
-    phone = "".join(ch for ch in (request.get_json(silent=True) or {}).get("phone","") if ch.isdigit())
+    phone = _norm_phone((request.get_json(silent=True) or {}).get("phone",""))
     if len(phone) < 10:
         return jsonify(ok=False, error="Enter a correct phone number.")
-    own = ["".join(ch for ch in x if ch.isdigit()) for x in (user.phone or "").split(",")]
-    if phone in own:
-        return jsonify(ok=True, msg="Verified")
     for u in User.query.filter(User.id != user.id).all():
-        others = ["".join(ch for ch in x if ch.isdigit()) for x in (u.phone or "").split(",")]
+        others = [_norm_phone(x) for x in (u.phone or "").split(",")]
         if phone in others:
             return jsonify(ok=False, error="Already exists")
     done = session.get("prof_phones_verified", [])
@@ -1911,10 +1914,10 @@ def prof_final3_guard():
     user = User.query.get(session["user_id"])
     if not user:
         return None
-    own = ["".join(ch for ch in x if ch.isdigit()) for x in (user.phone or "").split(",") if x.strip()]
+    own = [_norm_phone(x) for x in (user.phone or "").split(",") if x.strip()]
     verified = session.get("prof_phones_verified", [])
     for key in ("phone","phone2","addr_phone","addr_phone2"):
-        val = "".join(ch for ch in request.form.get(key,"") if ch.isdigit())
+        val = _norm_phone(request.form.get(key,""))
         if val and val not in own and val not in verified:
             flash("Verify your phone number first before saving.")
             return redirect(url_for("profile"))

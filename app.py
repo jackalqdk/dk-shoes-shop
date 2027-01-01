@@ -1944,9 +1944,11 @@ def profile():
     if not user:
         return redirect(url_for("login"))
     if request.method == "POST":
-        name = request.form.get("name", "").strip() or request.form.get("full_name", "").strip()
+        name = request.form.get("name", "").strip() or request.form.get("full_name", "").strip() or user.name
         email = request.form.get("email", "").strip()
         _phones = [request.form.get("phone", "").strip(), request.form.get("phone2", "").strip(), request.form.get("addr_phone", "").strip(), request.form.get("addr_phone2", "").strip()]
+        if not any(_phones):
+            _phones = [x.strip() for x in (user.phone or "").split(",") if x.strip()]
         _seen = []
         for _ph in _phones:
             if _ph and _ph not in _seen: _seen.append(_ph)

@@ -274,12 +274,12 @@ body.dark-mode .addr-box{background:#14251a}
 <input type="hidden" name="delivery_addr_type" id="deliveryAddrType" value="owner">
 
 <div id="ownerBox" class="hidden">
-<label>Full Name</label>
-<input type="text" id="fullNameInput" name="full_name" placeholder="Enter full name" class="input">
-<label>Phone Number</label>
-<input type="tel" id="addrPhoneInput" name="addr_phone" placeholder="e.g 08012345678" class="input">
-<div id="moreAddrPhones"></div>
-<button type="button" class="btn-outline" onclick="addAddrPhone()">+ Add Another Number</button>
+<div id="addrProfileDetails" style="border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:12px">
+<div class="addr-line"><span><b>{{ user.name }}</b></span></div>
+<div class="addr-line"><span>{{ user.phone if user.phone else 'No phone yet' }}</span></div>
+<div class="addr-line"><span>{{ user.email }}</span></div>
+</div>
+
 <label>State / City</label>
 <select name="state" id="stateSelect" class="select" onchange="loadLGAs();updateDeliveryFee();"><option value="">Select State</option></select>
 <div id="deliveryFeeBox" class="fee-box">Delivery fee to <b id="deliveryCityName"></b> = <b id="deliveryFeeAmount"></b></div>
@@ -402,7 +402,7 @@ function removePic(){document.getElementById('removePicFlag').value='1';document
 function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.select();document.execCommand('copy');alert('Copied');}
 function copySavedAddress(){navigator.clipboard.writeText(document.getElementById('savedLocationText').innerText);alert('Copied');}
 function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;let city=feeForText(g);if(city&&!stateSel.value){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';}else{updateDeliveryFee();}}
-function buildAddress(){let type=document.getElementById('deliveryAddrType').value;localStorage.setItem('dkm_addr_type',type);if(type==='pickup'){let old=document.getElementById('savedLocationText').innerText||'';document.getElementById('finalAddress').value=(old&&!old.includes('No address'))?old:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn=document.getElementById('fullNameInput').value.trim();let ph=document.getElementById('addrPhoneInput').value.trim();let landmark=document.getElementById('googleAddress').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;if(!fn||!ph||!st||!lga||!landmark){alert('Fill all address boxes first');return false;}document.getElementById('finalAddress').value=[landmark,lga,st].filter(Boolean).join(', ');return true;}
+function buildAddress(){let type=document.getElementById('deliveryAddrType').value;localStorage.setItem('dkm_addr_type',type);if(type==='pickup'){let old=document.getElementById('savedLocationText').innerText||'';document.getElementById('finalAddress').value=(old&&!old.includes('No address'))?old:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn={{ user.name|tojson }};let ph={{ (user.phone or '')|tojson }};let landmark=document.getElementById('googleAddress').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;if(!fn||!ph||!st||!lga||!landmark){alert('Fill all address boxes first');return false;}document.getElementById('finalAddress').value=[landmark,lga,st].filter(Boolean).join(', ');return true;}
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 (function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup='{{ session.get('delivery_addr_type','') }}'==='pickup';let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
 if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}

@@ -269,9 +269,7 @@ body.dark-mode .addr-box{background:#14251a}
 <p class="small">Zoo Road, Amana Plaza, Opp Sufi Mart, Kano - 0907 248 8838</p>
 <label><input type="radio" name="addr_choice" value="owner" onclick="showAddr('owner');fetch('/save-delivery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({addr_type:'owner',apply_to_all:true})})"> <b class="blue">My Address - Home / Shop</b></label>
 </div>
-<input type="hidden" name="name" id="addrNameHidden" value="{{ user.name }}">
 <input type="hidden" name="email" value="{{ user.email }}">
-<input type="hidden" name="phone" id="addrPhoneHidden" value="{{ user.phone if user.phone else '' }}">
 <input type="hidden" name="address" id="finalAddress" value="">
 <input type="hidden" name="delivery_addr_type" id="deliveryAddrType" value="owner">
 
@@ -404,7 +402,7 @@ function removePic(){document.getElementById('removePicFlag').value='1';document
 function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.select();document.execCommand('copy');alert('Copied');}
 function copySavedAddress(){navigator.clipboard.writeText(document.getElementById('savedLocationText').innerText);alert('Copied');}
 function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;let city=feeForText(g);if(city&&!stateSel.value){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';}else{updateDeliveryFee();}}
-function buildAddress(){let type=document.getElementById('deliveryAddrType').value;localStorage.setItem('dkm_addr_type',type);if(type==='pickup'){let old=document.getElementById('savedLocationText').innerText||'';document.getElementById('finalAddress').value=(old&&!old.includes('No address'))?old:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn=document.getElementById('fullNameInput').value.trim();let ph=document.getElementById('addrPhoneInput').value.trim();let landmark=document.getElementById('googleAddress').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;if(!fn||!ph||!st||!lga||!landmark){alert('Fill all address boxes first');return false;}document.getElementById('finalAddress').value=[landmark,lga,st].filter(Boolean).join(', ');document.getElementById('addrNameHidden').value=fn;var ph2=document.querySelector('[name="addr_phone2"]');document.getElementById('addrPhoneHidden').value=[ph,ph2?ph2.value.trim():''].filter(Boolean).join(', ');return true;}
+function buildAddress(){let type=document.getElementById('deliveryAddrType').value;localStorage.setItem('dkm_addr_type',type);if(type==='pickup'){let old=document.getElementById('savedLocationText').innerText||'';document.getElementById('finalAddress').value=(old&&!old.includes('No address'))?old:'Zoo Road, Amana Plaza, Opp Sufi Mart, Kano';return true;}let fn=document.getElementById('fullNameInput').value.trim();let ph=document.getElementById('addrPhoneInput').value.trim();let landmark=document.getElementById('googleAddress').value.trim();let lga=document.getElementById('lgaSelect').value;let st=stateSel.value;if(!fn||!ph||!st||!lga||!landmark){alert('Fill all address boxes first');return false;}document.getElementById('finalAddress').value=[landmark,lga,st].filter(Boolean).join(', ');return true;}
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 (function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup='{{ session.get('delivery_addr_type','') }}'==='pickup';let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
 if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}
@@ -795,31 +793,6 @@ document.querySelectorAll('form[action="/profile"]').forEach(function(form){
 })();
 </script>
 
-<script>/*PROF_FINAL5*/
-(function(){
-function norm(v){var d=(v||'').replace(/\D/g,'');if(d.length===13&&d.indexOf('234')===0)d='0'+d.slice(3);return d;}
-function syncVerified(){
- var list=Array.prototype.slice.call(document.querySelectorAll('[name="phone"],[name="phone2"],[name="addr_phone"],[name="addr_phone2"]'));
- var good={};
- list.forEach(function(i){
-  var b=i.nextElementSibling;
-  var txt=b&&b.classList.contains('pf-phone-verify')?b.textContent:'';
-  if(i.type==='hidden'||i.dataset.verified==='1'||txt.indexOf('Verified')>=0&&txt.indexOf('Not verified')<0){
-   if(norm(i.value))good[norm(i.value)]=true;
-  }
- });
- list.forEach(function(i){
-  if(i.type==='hidden'||!norm(i.value)||good[norm(i.value)])i.dataset.verified='1';
- });
-}
-setInterval(syncVerified,400);
-document.addEventListener('click',function(e){
- if(e.target.closest&&e.target.closest('button[type="submit"]'))syncVerified();
-},true);
-document.addEventListener('submit',function(){syncVerified();},true);
-syncVerified();
-})();
-</script>
 
 <script>/*PROF_FINAL6*/
 (function(){
@@ -834,17 +807,5 @@ setInterval(fixAdd,400);fixAdd();
 })();
 </script>
 
-<script>/*PROF_FINAL7*/
-(function(){
-function clean(){
- document.querySelectorAll('input[type="hidden"][name="phone"]').forEach(function(i){i.dataset.verified='1';});
- document.querySelectorAll('.pf-phone-verify').forEach(function(b){
-  var prev=b.previousElementSibling;
-  if(prev&&prev.type==='hidden')b.remove();
- });
-}
-clean();setInterval(clean,400);
-})();
-</script>
 </body>
 </html>

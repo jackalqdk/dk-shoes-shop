@@ -85,15 +85,16 @@ body.dark-mode .footer-links a{color:#ccc}
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header">
-<div class="header-top">
-<a href="javascript:history.back()" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px">←</a>
-<a href="/" class="logo" style="color:#f68b1e;text-decoration:none">DAN KABO MART</a>
-
-
-</div>
-<form class="search" action="/shop" method="GET"><input type="text" name="q" placeholder="Search on Dan Kabo Mart..."><button type="submit">Search</button></form>
-</header>
+<header class="header"><div class="abt-head">
+<a class="abt-back" href="javascript:history.back()">&lt;</a>
+<div class="abt-search" onclick="location.href='/search'"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="[STRIPPED 337 bytes]
+<button type="button" class="abt-dots" onclick="event.stopPropagation();document.getElementById('abtMenu').classList.toggle('open')">&#8942;</button>
+<div class="abt-menu" id="abtMenu">
+<a href="/notifications">&#128276; Notifications</a><a href="/settings">&#9881;&#65039; Settings</a>
+<button type="button" onclick="event.stopPropagation();var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0')">&#127769; Dark Mode <span class="abt-switch"></span></button>
+<button type="button" onclick="if(navigator.share)navigator.share({title:'Dan Kabo Mart',text:'Dan Kabo Mart - Quality You Can Trust',url:location.origin});else{navigator.clipboard.writeText(location.origin);alert('Shop link copied')}">&#128279; Share Shop</button>
+<a href="https://wa.me/2349072488838" target="_blank">&#128172; Help WhatsApp</a>
+</div></div></header>
 
 <div class="container">
 <div class="hero"><span class="launch">SINCE 2022</span><h1>DAN <span class="kabo">KABO</span> MART</h1><p>Shop open 2pm to 11pm. Online 24/7.</p><span class="open-status" id="openStatus">🟢 Open Now</span>
@@ -119,6 +120,8 @@ body.dark-mode .footer-links a{color:#ccc}
 <div class="contact-row"><span>📍 Address</span><b id="shopAddress">Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano</b></div>
 <div class="addr-btns"><button type="button" class="copy-btn" id="copyBtn" onclick="copyAddress()">📋 Copy Address</button><a class="dir-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Amana+Plaza+Zoo+Road+Kano">🧭 Directions</a></div>
 
+<div class="contact-row"><span>📞 Phone</span><b><a href="tel:09072488838">0907 248 8838</a> / <a href="tel:08034466999">0803 446 6999</a></b></div>
+<div class="contact-row"><span>✉ Email</span><b><a href="mailto:abdulqadirmuhammadumar420@gmail.com">abdulqadirmuhammadumar420@gmail.com</a></b></div>
 <div class="contact-row"><span>💬 WhatsApp</span><b><a href="https://wa.me/2349072488838" target="_blank" class="green">Chat on WhatsApp</a></b></div>
 
 <div class="contact-row"><span>🕒 Open</span><b>Shop 2pm to 11pm, Online 24/7</b></div>
@@ -133,8 +136,8 @@ body.dark-mode .footer-links a{color:#ccc}
 </div>
 </div>
 
-<div class="footer-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
-<div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
+<div class="footer-links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Delivery</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
+<div class="copy">2027 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
 </div>
 
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -183,7 +186,7 @@ if(a)a.classList.add('active');}})();</script>
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 var h=new Date().getHours(),st=document.getElementById('openStatus');
 if(h>=14&&h<23){st.textContent='🟢 Open Now - closes 11pm';}else{st.textContent='🔴 Shop Closed - opens 2pm, Online 24/7';st.classList.add('closed');}
-['dkm_cName','dkm_cEmail','dkm_cPhone'].forEach(function(k){localStorage.removeItem(k);});
+
 function copyAddress(){
   var t=document.getElementById('shopAddress').textContent.trim();
   function done(){var b=document.getElementById('copyBtn');b.textContent='✅ Copied';setTimeout(function(){b.textContent='📋 Copy Address';},2000);}
@@ -203,5 +206,41 @@ function sendToWhatsApp(){
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script></body>
+<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><style>/*CON1*/
+html,body{overflow-x:hidden!important;max-width:100%}
+.header{background:#f7f7f8!important;box-shadow:none;padding:10px 12px!important}
+.abt-head{display:flex;align-items:center;gap:8px;position:relative}
+.abt-back{color:#f68b1e;font-size:28px;font-weight:900;text-decoration:none;width:26px;flex:0 0 26px;text-align:center}
+.abt-search{flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:4px 4px 4px 13px;cursor:pointer}
+.abt-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;color:#333}
+.abt-go{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f68b1e;display:flex;align-items:center;justify-content:center}
+.abt-dots{width:28px;flex:0 0 28px;border:0;background:none;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:0}
+.abt-menu{display:none;position:absolute;right:0;top:48px;width:215px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;z-index:300}
+.abt-menu.open{display:block}
+.abt-menu a,.abt-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f3f3f3;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;cursor:pointer}
+.abt-switch{margin-left:auto;width:42px;height:24px;border-radius:999px;background:#ddd;position:relative;flex:none}
+.abt-switch:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+body.dark-mode .abt-switch{background:#f68b1e}body.dark-mode .abt-switch:after{left:21px}
+.container{max-width:560px!important;width:100%;padding:0 12px 28px!important}
+.card,.hero{border-radius:18px!important}
+.hero .btn{display:flex;gap:8px}
+.hero .btn a{flex:1;min-width:0;padding:12px 2px;font-size:12px;white-space:nowrap}
+.contact-row b{word-break:break-all;min-width:0}
+.footer-links{flex-wrap:wrap;gap:12px}
+.copy{padding-bottom:26px}
+.up-btn{bottom:96px;z-index:850}
+body.dark-mode .header{background:#111!important}
+body.dark-mode .abt-search{background:#1c1c1c}body.dark-mode .abt-search input{color:#fff}
+body.dark-mode .abt-menu{background:#1c1c1c}body.dark-mode .abt-menu a,body.dark-mode .abt-menu button{color:#fff;border-color:#333}
+</style>
+<script>/*CON1*/
+document.addEventListener('click',function(e){var m=document.getElementById('abtMenu');if(m&&!e.target.closest('.abt-head'))m.classList.remove('open');});
+['cName','cEmail','cPhone','cTopic','cOrder','cMsg'].forEach(function(id){
+ var el=document.getElementById(id);if(!el)return;
+ var v=localStorage.getItem('dkm_'+id);if(v)el.value=v;
+ el.addEventListener('input',function(){localStorage.setItem('dkm_'+id,el.value);});
+ el.addEventListener('change',function(){localStorage.setItem('dkm_'+id,el.value);});
+});
+</script>
+</body>
 </html>

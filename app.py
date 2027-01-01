@@ -1920,10 +1920,11 @@ def prof_final3_guard():
     own = [_norm_phone(x) for x in (user.phone or "").split(",") if x.strip()]
     verified = session.get("prof_phones_verified", [])
     for key in ("phone","phone2","addr_phone","addr_phone2"):
-        val = _norm_phone(request.form.get(key,""))
-        if val and val not in own and val not in verified:
-            flash("Verify your phone number first before saving.")
-            return redirect(url_for("profile"))
+        for part in request.form.get(key,"").split(","):
+            val = _norm_phone(part)
+            if val and val not in own and val not in verified:
+                flash("Verify your phone number first before saving.")
+                return redirect(url_for("profile"))
     new_pw = request.form.get("new_password","")
     if new_pw and getattr(user, "password_set", False):
         cur = request.form.get("current_password","")

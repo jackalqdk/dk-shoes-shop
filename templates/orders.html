@@ -212,7 +212,7 @@ body.dark-mode .count{color:#fff}
 
 <div class="order-details" id="details-{{ order.id }}" onclick="event.stopPropagation()">
 <div style="height:1px;background:#eee;margin:8px 0"></div>
-<div class="addr-line"><p style="flex:1;margin:0;line-height:1.6"><b>{{ user.name }}</b><br>{{ order.phone or user.phone or 'No phone' }}<br>{{ (order.address or '').replace(' | ','<br>')|safe }}<br>Delivery Fee: <b class="orange">{% if is_pickup %}FREE{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></p><button type="button" class="copy-addr" data-address="{{ user.name }} | {{ order.phone or user.phone or '' }} | {{ order.address }}" onclick="copyAddr(event,this)">Copy</button></div>
+<div class="addr-line"><p style="flex:1;margin:0;line-height:1.6"><b>{{ order.customer_name }}</b><br>{{ order.phone or 'No phone' }}<br>{{ (order.address or '').replace(' | ','<br>')|safe }}<br>Delivery Fee: <b class="orange">{% if is_pickup %}FREE{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></p><button type="button" class="copy-addr" data-address="{{ order.customer_name }} | {{ order.phone or '' }} | {{ order.address }}" onclick="copyAddr(event,this)">Copy</button></div>
 <div style="height:1px;background:#eee;margin:8px 0"></div>
 <p><b class="orange">💳 Payment:</b> {{ order.payment_method or 'Paystack' }}</p>
 <div class="fee-line"><span class="blue">🚚 Delivery</span><b>{% if is_pickup %}<span class="green">FREE</span>{% elif order.delivery_fee %}₦{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}—{% endif %}</b></div>

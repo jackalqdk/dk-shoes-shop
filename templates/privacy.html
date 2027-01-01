@@ -118,20 +118,22 @@ body.a2-mode .hero,body.a2-mode .jump,body.a2-mode .footer-links,body.a2-mode .c
 body.a2-mode .card{border-radius:16px;border:1px solid #eee;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 body.dark-mode.a2-mode .card{background:#1c1c1e;border-color:#2c2c2e;color:#fff}
 
-to{transform:none;opacity:1}}
+
 </style>
 </head>
 <body>
 <script>if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark-mode');</script>
-<header class="header">
-<div class="header-top">
-<a href="javascript:history.back()" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="#f68b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a href="/" class="logo" style="color:#f68b1e;text-decoration:none">DAN KABO MART</a>
-
-
-</div>
-
-</header>
+<header class="header"><div class="abt-head">
+<a class="abt-back" href="javascript:history.back()">&lt;</a>
+<span class="abt-title">DAN KABO MART</span>
+<div class="abt-search" onclick="location.href='/search'"[STRIPPED 14 bytes]"0 0 24 24" width="17" height="17" fill="none" stroke="[STRIPPED 337 bytes]
+<button type="button" class="abt-dots" onclick="event.stopPropagation();document.getElementById('abtMenu').classList.toggle('open')">&#8942;</button>
+<div class="abt-menu" id="abtMenu">
+<a href="/notifications">&#128276; Notifications</a><a href="/settings">&#9881;&#65039; Settings</a>
+<button type="button" onclick="event.stopPropagation();var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0')">&#127769; Dark Mode <span class="abt-switch"></span></button>
+<button type="button" onclick="if(navigator.share)navigator.share({title:'Dan Kabo Mart',text:'Dan Kabo Mart - Quality You Can Trust',url:location.origin});else{navigator.clipboard.writeText(location.origin);alert('Shop link copied')}">&#128279; Share Shop</button>
+<a href="https://wa.me/2349072488838" target="_blank">&#128172; Help 【entity-WhatsApp¦canonical_name=WhatsApp】</a>
+</div></div></header>
 
 
 
@@ -238,12 +240,13 @@ to{transform:none;opacity:1}}
 <div class="btn"><a href="tel:+2349072488838" class="call">📞 Call</a><a href="https://wa.me/2349072488838?text=Hello%20Dan%20Kabo%20Mart%2C%20I%20have%20a%20privacy%20question" target="_blank" class="wa">💬 WhatsApp</a><a href="mailto:abdulqadirmuhammadumar420@gmail.com?subject=Privacy%20Question%20-%20Dan%20Kabo%20Mart" class="emailb">✉️ Email</a></div>
 </details>
 
-<div class="footer-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
-<div class="copy">2026 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
+<div class="footer-links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Delivery</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://wa.me/2349072488838">Help</a></div>
+<div class="copy">2027 Dan Kabo Mart - DAN KABO SHOES Nig. Ltd. All rights reserved.</div>
 </div>
 
 
 
+<div class="accept-bar" id="acceptBar"><button type="button" class="btn-deny" onclick="denyPrivacy()">Deny</button><button type="button" class="btn-accept" onclick="acceptPrivacy()">Accept</button></div>
 <div class="popup" id="privacyPopup">
 <div class="popup-box">
 <h2>🛡️ Privacy Policy - DAN KABO MART</h2>
@@ -339,5 +342,48 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 <script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script>
 
 
+<style>/*PRI1*/
+html,body{overflow-x:hidden!important;max-width:100%}
+.header{background:#f7f7f8!important;box-shadow:none;padding:10px 12px!important}
+.abt-head{display:flex;align-items:center;gap:8px;position:relative;min-height:44px}
+.abt-back{color:#f68b1e;font-size:28px;font-weight:900;text-decoration:none;width:26px;flex:0 0 26px;text-align:center}
+.abt-title{display:none;position:absolute;left:50%;transform:translateX(-50%);color:#f68b1e;font-weight:900;font-size:16px;white-space:nowrap}
+.abt-search{flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:4px 4px 4px 13px;cursor:pointer}
+.abt-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;color:#333}
+.abt-go{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f68b1e;display:flex;align-items:center;justify-content:center}
+.abt-dots{width:28px;flex:0 0 28px;border:0;background:none;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:0}
+.abt-menu{display:none;position:absolute;right:0;top:48px;width:215px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;z-index:300}
+.abt-menu.open{display:block}
+.abt-menu a,.abt-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f3f3f3;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;cursor:pointer}
+.abt-switch{margin-left:auto;width:42px;height:24px;border-radius:999px;background:#ddd;position:relative;flex:none}
+.abt-switch:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+body.dark-mode .abt-switch{background:#f68b1e}body.dark-mode .abt-switch:after{left:21px}
+body.a2-mode .abt-search,body.a2-mode .abt-dots{display:none!important}
+body.a2-mode .abt-title{display:block}
+.container{max-width:560px!important;width:100%;padding:0 12px 28px!important}
+.card,.hero{border-radius:18px!important;word-break:break-word}
+.jump{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;max-width:100%}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;white-space:nowrap}
+.btn a{flex:1;min-width:0;padding:12px 2px;font-size:12px;white-space:nowrap}
+.footer-links{flex-wrap:wrap;gap:12px}
+.copy{padding-bottom:26px}
+.up-btn{bottom:96px!important;z-index:850}
+.accept-bar{z-index:950}
+body.dark-mode .header{background:#111!important}
+body.dark-mode .abt-search{background:#1c1c1c}body.dark-mode .abt-search input{color:#fff}
+body.dark-mode .abt-menu{background:#1c1c1c}body.dark-mode .abt-menu a,body.dark-mode .abt-menu button{color:#fff;border-color:#333}
+</style>
+<script>/*PRI1*/
+document.addEventListener('click',function(e){var m=document.getElementById('abtMenu');if(m&&!e.target.closest('.abt-head'))m.classList.remove('open');});
+(function(){
+ var popup=location.search.indexOf('popup=1')!==-1;
+ var bar=document.getElementById('acceptBar');
+ var pop=document.getElementById('privacyPopup');
+ if(pop)pop.classList.remove('show');
+ if(bar)bar.style.display=popup?'flex':'none';
+ if(!popup)document.body.style.paddingBottom='86px';
+})();
+</script>
 </body>
 </html>

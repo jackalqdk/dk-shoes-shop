@@ -393,10 +393,10 @@ function removePic(){document.getElementById('removePicFlag').value='1';document
 function copyGoogleAddress(){let t=document.getElementById('googleAddress');t.select();document.execCommand('copy');alert('Copied');}
 function copySavedAddress(){navigator.clipboard.writeText(document.getElementById('savedLocationText').innerText);alert('Copied');}
 function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;let city=feeForText(g);if(city&&!stateSel.value){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';}else{updateDeliveryFee();}}
-function buildAddress(){document.getElementById('deliveryAddrType').value='owner';var landmark=document.getElementById('googleAddress').value.trim();var lga=document.getElementById('lgaSelect').value;var st=document.getElementById('stateSelect').value;document.getElementById('finalAddress').value=[landmark,lga,st].filter(Boolean).join(', ');return true;}
+function buildAddress(){document.getElementById('deliveryAddrType').value='owner';var landmark=document.getElementById('googleAddress').value.trim();var lga=document.getElementById('lgaSelect').value;var st=document.getElementById('stateSelect').value;var line1=[st,lga].filter(Boolean).join(', ');document.getElementById('finalAddress').value=line1+(landmark?' | '+landmark:'');return true;}
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
 (function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup=false;let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
-if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}
+if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved.indexOf(' | ')>=0?saved.split(' | ')[1]:saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}
 let box=document.getElementById('savedDeliveryFeeBox');
 if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';box.style.display='block';}
 else{let city=feeForText(saved);if(city){document.getElementById('savedDeliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();box.style.display='block';}}})();
@@ -527,7 +527,7 @@ var locText=loc?loc.innerText:'';
 at.innerHTML='<div class="addr-line"><span><b>{{ user.name }}</b></span></div>'
 +'<div class="addr-line"><span>{{ user.phone if user.phone else "No phone yet" }}</span></div>'
 +'<div class="addr-line"><span id="savedLocationText"></span><button type="button" class="copy2" id="copyLoc">Copy</button></div>';
-document.getElementById('savedLocationText').innerText=locText;
+document.getElementById('savedLocationText').innerHTML=locText.replace(' | ','<br>');
 document.getElementById('copyLoc').onclick=function(){
 navigator.clipboard.writeText(locText);this.textContent='Copied';
 var btn=this;setTimeout(function(){btn.textContent='Copy';},1500);};}

@@ -716,7 +716,7 @@ function attachVerify(input){
    else{input.dataset.verified='0';msg.innerHTML='<span style="color:#e53935">'+d.error+'</span>';btn.style.display='';}})
   .catch(function(){btn.disabled=false;btn.textContent='Verify Number';msg.innerHTML='<span style="color:#e53935">Network error</span>';});};
  paint();}
-function allPhones(){return Array.prototype.slice.call(document.querySelectorAll('[name="phone"],[name="phone2"],[name="addr_phone"],[name="addr_phone2"]'));}
+function allPhones(){return Array.prototype.slice.call(document.querySelectorAll('input[type="tel"][name="phone"],input[type="tel"][name="phone2"],input[type="tel"][name="addr_phone"],input[type="tel"][name="addr_phone2"]'));}
 function hideAddButtons(){[['phone','morePhones'],['addr_phone','moreAddrPhones']].forEach(function(pair){
  var main=document.querySelector('[name="'+pair[0]+'"]');var box=document.getElementById(pair[1]);
  if(!main||!box)return;
@@ -831,6 +831,19 @@ function fixAdd(){
  });
 }
 setInterval(fixAdd,400);fixAdd();
+})();
+</script>
+
+<script>/*PROF_FINAL7*/
+(function(){
+function clean(){
+ document.querySelectorAll('input[type="hidden"][name="phone"]').forEach(function(i){i.dataset.verified='1';});
+ document.querySelectorAll('.pf-phone-verify').forEach(function(b){
+  var prev=b.previousElementSibling;
+  if(prev&&prev.type==='hidden')b.remove();
+ });
+}
+clean();setInterval(clean,400);
 })();
 </script>
 </body>

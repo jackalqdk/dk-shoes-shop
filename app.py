@@ -2007,9 +2007,13 @@ def profile():
                 session["delivery_addr_type"] = "pickup"
             elif _at == "owner":
                 session["delivery_addr_type"] = "owner"
-                if address and hasattr(user, 'address'): user.address = address
+                if address and hasattr(user, 'address'):
+                    user.address = address
+                    session["delivery_address_choice"] = address
             elif address and hasattr(user, 'address'):
                 user.address = address
+                session["delivery_addr_type"] = "owner"
+                session["delivery_address_choice"] = address
             if new_password:
                 user.password = generate_password_hash(new_password)
 

@@ -430,5 +430,38 @@ new MutationObserver(killFakeDots).observe(document.body,{childList:true,subtree
 .filter-tabs::-webkit-scrollbar{display:none}
 .filter-tabs a{flex:0 0 auto!important;white-space:nowrap!important}
 </style>
+<script>/*ORDBUY*/
+document.querySelectorAll('form[action*="/reorder"]').forEach(function(form){
+  form.addEventListener('submit',function(e){
+    e.preventDefault();e.stopPropagation();
+    var url=form.getAttribute('action');
+    var btns=document.querySelectorAll('form[action="'+url+'"] button');
+    btns.forEach(function(b){b.disabled=true;b.textContent='Adding...';});
+    fetch(url,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}})
+    .then(function(r){
+      if(r.url&&r.url.indexOf('/login')>-1){location.href='/login';return null;}
+      if(!r.ok)throw new Error('fail');
+      return r;
+    })
+    .then(function(r){
+      if(!r)return;
+      btns.forEach(function(b){b.textContent='Added \u2713';});
+      fetch('/cart').then(function(x){return x.text();}).then(function(html){
+        var doc=new DOMParser().parseFromString(html,'text/html');
+        var src=doc.getElementById('cartBadge'),dst=document.getElementById('cartBadge');
+        if(src&&dst){dst.textContent=src.textContent.trim();
+          dst.style.display=(+dst.textContent>0)?'flex':'none';}
+      }).catch(function(){});
+      setTimeout(function(){
+        btns.forEach(function(b){b.disabled=false;b.textContent='Buy Again';});
+      },1600);
+    })
+    .catch(function(){
+      btns.forEach(function(b){b.disabled=false;b.textContent='Buy Again';});
+      alert('Could not add, try again');
+    });
+  });
+});
+</script>
 </body>
 </html>

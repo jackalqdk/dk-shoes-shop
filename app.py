@@ -552,7 +552,7 @@ def get_cart_products():
             products.append({"product": _p, "quantity": _q, "subtotal": _price * _q, "size": _v.get("size", ""), "color": _v.get("color", ""), "shipment_fee": _fee, "shipping_time": _time, "shipping_days": parse_shipping_days(_time), "shipment_total": _fee * _q, "delivery_addr": "pickup", "delivery_addr_label": "My Pickup"})
             total += _price * _q
         _shipment = sum(groups.values())
-        _ua = current_user(); _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
+        _ua = current_user(); _oa = (((getattr(_ua,"address","") or "").strip()) or " ".join([x for x in [(getattr(_ua,"state","") or ""),(getattr(_ua,"lga","") or ""),(getattr(_ua,"area","") or ""),(getattr(_ua,"google_address","") or "")] if x]).strip()) if _ua else ""
         _delivery = 0
         if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa:
             _low = _oa.lower().replace("nigeria", "")
@@ -604,7 +604,7 @@ def get_cart_products():
             max_time_text = ship_time or "â€”"
         # Real address only - from Profile
         _ua = current_user()
-        _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
+        _oa = (((getattr(_ua,"address","") or "").strip()) or " ".join([x for x in [(getattr(_ua,"state","") or ""),(getattr(_ua,"lga","") or ""),(getattr(_ua,"area","") or ""),(getattr(_ua,"google_address","") or "")] if x]).strip()) if _ua else ""
         _st = session.get("delivery_addr_type")
         addr_type = _st if _st in ("pickup", "owner") and (_st == "pickup" or _oa) else ("owner" if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa else "pickup")
         addr_label = "My Pickup" if addr_type == "pickup" else "My Address"
@@ -618,7 +618,7 @@ def get_cart_products():
     for k, v in groups.items():
         shipment_total += v
     _ua = current_user()
-    _oa = (getattr(_ua, "address", "") or "").strip() if _ua else ""
+    _oa = (((getattr(_ua,"address","") or "").strip()) or " ".join([x for x in [(getattr(_ua,"state","") or ""),(getattr(_ua,"lga","") or ""),(getattr(_ua,"area","") or ""),(getattr(_ua,"google_address","") or "")] if x]).strip()) if _ua else ""
     delivery_fee = 0
     if session.get("delivery_addr_type") != "pickup" and _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa:
         _addr_low = _oa.lower().replace("nigeria", "")
@@ -966,7 +966,7 @@ def cart():
     except Exception:
         matched_items = []
     _u2 = current_user()
-    _owner_addr2 = (getattr(_u2, "address", "") or "").strip() if _u2 else ""
+    _owner_addr2 = (((getattr(_u2,"address","") or "").strip()) or " ".join([x for x in [(getattr(_u2,"state","") or ""),(getattr(_u2,"lga","") or ""),(getattr(_u2,"area","") or ""),(getattr(_u2,"google_address","") or "")] if x]).strip()) if _u2 else ""
     _st = session.get("delivery_addr_type")
     session["delivery_addr_type"] = _st if _st in ("pickup", "owner") and (_st == "pickup" or _owner_addr2) else ("owner" if _owner_addr2 and "Zoo Road" not in _owner_addr2 and "Amana Plaza" not in _owner_addr2 else "pickup")
     if session["delivery_addr_type"] == "owner":
@@ -1228,7 +1228,7 @@ def checkout():
         flash("Your cart is empty.")
         return redirect(url_for("shop"))
     _u = current_user()
-    _owner_addr = (getattr(_u, "address", "") or "").strip() if _u else ""
+    _owner_addr = (((getattr(_u,"address","") or "").strip()) or " ".join([x for x in [(getattr(_u,"state","") or ""),(getattr(_u,"lga","") or ""),(getattr(_u,"area","") or ""),(getattr(_u,"google_address","") or "")] if x]).strip()) if _u else ""
     _st = session.get("delivery_addr_type")
     delivery_type = _st if _st in ("pickup", "owner") and (_st == "pickup" or _owner_addr) else ("owner" if _owner_addr and "Zoo Road" not in _owner_addr and "Amana Plaza" not in _owner_addr else "pickup")
     session["delivery_addr_type"] = delivery_type
@@ -2685,7 +2685,7 @@ def product_detail(product_id):
     except:
         _cart_qty = 0
     _u = current_user()
-    _owner_addr = (getattr(_u, "address", "") or "").strip() if _u else ""
+    _owner_addr = (((getattr(_u,"address","") or "").strip()) or " ".join([x for x in [(getattr(_u,"state","") or ""),(getattr(_u,"lga","") or ""),(getattr(_u,"area","") or ""),(getattr(_u,"google_address","") or "")] if x]).strip()) if _u else ""
     _st = session.get("delivery_addr_type")
     session["delivery_addr_type"] = _st if _st in ("pickup", "owner") and (_st == "pickup" or _owner_addr) else ("owner" if _owner_addr and "Zoo Road" not in _owner_addr and "Amana Plaza" not in _owner_addr else "pickup")
     if session["delivery_addr_type"] == "owner":

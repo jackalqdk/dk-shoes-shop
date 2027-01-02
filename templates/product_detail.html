@@ -462,7 +462,7 @@ var PID={{ product.id }};
 var PNAME={{ product.name|tojson }};
 var PBRAND={{ (product.brand or '')|tojson }};
 var addrType='{{ delivery_addr_type or "pickup" }}';
-try{var _savedAddr=localStorage.getItem('dkm_addr_type');if(_savedAddr==='owner'||_savedAddr==='pickup')addrType=_savedAddr;}catch(e){}
+try{localStorage.setItem('dkm_addr_type',addrType);}catch(e){}
 if(addrType!=='pickup' && addrType!=='owner'){addrType='pickup';}
 var PIMG=document.getElementById('mainImage')?document.getElementById('mainImage').src:'';
 var STOCK_NUM={% if product.stock is not none and product.stock != '' %}{{ product.stock|int }}{% else %}-1{% endif %};

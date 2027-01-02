@@ -98,11 +98,11 @@ body.dark-mode .bottom-nav a{color:#bbb}
 <input type="hidden" name="delivery_fee" id="deliveryFeeInput" value="0">
 <input type="hidden" id="addrType" value="{{'owner' if _is_owner else 'pickup'}}" data-address="{{_addr_text}}">
 
-<div class="card" style="display:none">
-<div class="card-head"><h3>Delivery Address</h3><a href="/profile" class="edit-btn">Edit Address</a></div>
-<div class="addr-show">
-{% if _is_owner %}My Address<br>{{_addr_text if _addr_text else 'No address saved'}}
-{% else %}My Pickup Station<br>Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br>📞 0907 248 8838{% endif %}
+<div class="card">
+<div class="card-head"><h3>📍 Delivery Address</h3><a href="/profile" class="edit-btn">Edit Address</a></div>
+<div class="addr-show" style="line-height:1.65">
+{% if _is_owner %}<b>{{ user.name if user else '' }}</b>{% if user and user.phone %}<br>{{ user.phone }}{% endif %}{% if user and (user.state or user.lga) %}<br>{{ user.state or '' }}{% if user.state and user.lga %} / {% endif %}{{ user.lga or '' }}{% endif %}<br>{{ (user.area if user and user.area else _addr_text) or 'No address saved' }}
+{% else %}<b>My Pickup Station</b><br>0907 248 8838<br>Kano / Kano Municipal<br>Zoo Road, Amana Plaza, Opp Sufi Mart{% endif %}
 </div></div>
 
 <div class="card"><h3>Order Summary</h3>

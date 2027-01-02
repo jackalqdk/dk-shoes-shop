@@ -251,7 +251,7 @@ if(c)return '<p>'+esc(c)+'</p>';
 if(sizes.length&&sizes[0].indexOf('x')!==0)return '<p>Sizes: '+esc(sizes.join(', '))+'</p>';
 return '';}).join('');}
 function buildCart(){readGroups();var wrap=document.getElementById('cartGroups');if(!wrap)return;wrap.innerHTML='';
-ORDER.forEach(function(id){var g=GROUPS[id],q=groupQty(g),oos=g.stock!==''&&+g.stock<=0;
+ORDER.slice().reverse().forEach(function(id){var g=GROUPS[id],q=groupQty(g),oos=g.stock!==''&&+g.stock<=0;
 var box=document.createElement('div');box.className='cart-group';box.dataset.id=id;
 var desc=g.desc||g.name,short=desc.length>80?desc.slice(0,80)+'...':desc;
 var _by={},_ord=[];

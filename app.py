@@ -549,7 +549,7 @@ def get_cart_products():
             except Exception: _fee = 0
             _time = getattr(_p, "shipping_time", "") or getattr(_p, "delivery_time", "") or ""
             groups["shipment"] = max(groups.get("shipment", 0), _fee)
-            products.append({"product": _p, "quantity": _q, "subtotal": _price * _q, "size": _v.get("size", ""), "color": _v.get("color", ""), "shipment_fee": _fee, "shipping_time": _time, "shipping_days": parse_shipping_days(_time), "shipment_total": _fee * _q, "delivery_addr": "pickup", "delivery_addr_label": "My Pickup"})
+            products.append({"product": _p, "quantity": _q, "subtotal": _price * _q, "size": _v.get("size", ""), "color": _v.get("color", ""), "shipment_fee": _fee, "shipping_time": _time, "shipping_days": parse_shipping_days(_time), "shipment_total": _fee * _q, "delivery_addr": "pickup", "delivery_addr_label": "Pickup Station"})
             total += _price * _q
         _shipment = sum(groups.values())
         _ua = current_user(); _oa = (((getattr(_ua,"address","") or "").strip()) or " ".join([x for x in [(getattr(_ua,"state","") or ""),(getattr(_ua,"lga","") or ""),(getattr(_ua,"area","") or ""),(getattr(_ua,"google_address","") or "")] if x]).strip()) if _ua else ""
@@ -607,7 +607,7 @@ def get_cart_products():
         _oa = (((getattr(_ua,"address","") or "").strip()) or " ".join([x for x in [(getattr(_ua,"state","") or ""),(getattr(_ua,"lga","") or ""),(getattr(_ua,"area","") or ""),(getattr(_ua,"google_address","") or "")] if x]).strip()) if _ua else ""
         _st = session.get("delivery_addr_type")
         addr_type = _st if _st in ("pickup", "owner") and (_st == "pickup" or _oa) else ("owner" if _oa and "Zoo Road" not in _oa and "Amana Plaza" not in _oa else "pickup")
-        addr_label = "My Pickup" if addr_type == "pickup" else "My Address"
+        addr_label = "Pickup Station" if addr_type == "pickup" else "My Address"
         # Group key: pickup = one group, owner = one group, custom = its full address
         group_key = "shipment"
         if group_key not in groups or ship_fee > groups[group_key]:
@@ -1041,14 +1041,14 @@ def add_to_cart(product_id):
     # Save delivery choice from Product Details - PER PRODUCT
     _addr_type = (request.form.get("addr_type") or "").strip()
     if _addr_type not in ("pickup", "owner"):
-        _addr_type = "pickup"
+        _addr_type = session.get("delivery_addr_type") if session.get("delivery_addr_type") in ("pickup", "owner") else "pickup"
     _addr_text = (request.form.get("delivery_address") or "").strip()
     if _addr_type:
         session["delivery_addr_type"] = _addr_type
         if _addr_text:
             session["delivery_address_choice"] = _addr_text
         _ca = session.get("cart_address", {}) or {}
-        _label = "My Pickup" if _addr_type == "pickup" else "My Address"
+        _label = "Pickup Station" if _addr_type == "pickup" else "My Address"
         _ca[str(product_id)] = {"type": _addr_type, "label": _label, "address": _addr_text}
         session["cart_address"] = _ca
         session.modified = True
@@ -1164,7 +1164,9 @@ def remove_from_cart(product_id):
 @app.route("/save-delivery", methods=["POST"])
 def save_delivery():
     j = request.get_json() or {}
-    _t = j.get("addr_type", "pickup") or "pickup"
+    _t = j.get("addr_type", "") or ""
+    if _t not in ("pickup", "owner"):
+        _t = session.get("delivery_addr_type") if session.get("delivery_addr_type") in ("pickup", "owner") else "pickup"
     _addr = j.get("delivery_address", "") or ""
     session["delivery_addr_type"] = _t
     if _addr:
@@ -1175,7 +1177,7 @@ def save_delivery():
         _ca = {"_variants": (session.get("cart_address", {}) or {}).get("_variants") or []}
         if _t not in ("pickup", "owner"):
             _t = "pickup"
-        _label = "My Pickup" if _t == "pickup" else "My Address"
+        _label = "Pickup Station" if _t == "pickup" else "My Address"
         for _pid in list((session.get("cart", {}) or {}).keys()):
             _ca[str(_pid)] = {"type": _t, "label": _label, "address": _addr}
         session["cart_address"] = _ca
@@ -1247,7 +1249,7 @@ def checkout():
                 return redirect(url_for("profile"))
             address = _owner_addr
         else:
-            address = "Zoo Road, Amana Plaza, Opp Sufi Mart, Kano"
+            address = "Dan Kabo Mart, Pickup Station, Shop 19, Zoo Road, Amana Plaza, Opp Sufi Mart, Kano / Kano Municipal, 0907 248 8838, 0803 446 6999"
             delivery_type = "pickup"
         if not email:
             flash("Please log in with an email to pay with Paystack.")
@@ -1946,7 +1948,8 @@ def profile():
     if request.method == "POST" and "name" not in request.form and (request.form.get("delivery_addr_type", "").strip() in ("owner", "pickup") or request.form.get("google_address", "").strip() or request.form.get("state", "").strip() or request.form.get("lga", "").strip()):
         _at = request.form.get("delivery_addr_type", "").strip()
         _addr = request.form.get("address", "").strip() or ", ".join([x for x in [request.form.get("google_address", "").strip(), request.form.get("lga", "").strip(), request.form.get("state", "").strip()] if x])
-        session["delivery_addr_type"] = _at
+        if _at in ("owner", "pickup"):
+            session["delivery_addr_type"] = _at
         if _at != "pickup" and _addr:
             _at = "owner"; session["delivery_addr_type"] = "owner"
             user.address = _addr
@@ -2019,7 +2022,6 @@ def profile():
                     session["delivery_address_choice"] = address
             elif address and hasattr(user, 'address'):
                 user.address = address
-                session["delivery_addr_type"] = "owner"
                 session["delivery_address_choice"] = address
             if new_password:
                 user.password = generate_password_hash(new_password)

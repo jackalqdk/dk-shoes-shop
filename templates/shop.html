@@ -565,5 +565,26 @@ fetch('/add-to-wishlist/'+id,{method:'POST',headers:{'X-Requested-With':'XMLHttp
 document.querySelectorAll('[data-heart="'+id+'"]').forEach(function(b){b.classList.toggle('on',!!j.added);b.innerHTML=j.added?'&#9829;':'&#9825;';});})
 .catch(function(){btn.disabled=false;});}
 </script>
+<script>/*SHOPSYNC*/
+var _origShopUpdate=_vUpdateWishBtn;
+_vUpdateWishBtn=function(){
+  _origShopUpdate();
+  var first=document.querySelector('[data-shop-btn="'+_vId+'"]');
+  if(!first)return;
+  document.querySelectorAll('[data-shop-btn="'+_vId+'"]').forEach(function(b){
+    if(b!==first)b.outerHTML=first.outerHTML;
+  });
+};
+function _syncSimple(id){
+  var boxes=document.querySelectorAll('#sq-'+id);
+  if(boxes.length<2)return;
+  boxes.forEach(function(b){
+    if(b!==boxes[0]){b.className=boxes[0].className;b.innerHTML=boxes[0].innerHTML;}
+  });
+}
+var _origShopPlus=simplePlus,_origShopMinus=simpleMinus;
+simplePlus=function(id,btn){_origShopPlus(id,btn);setTimeout(function(){_syncSimple(id);},700);};
+simpleMinus=function(id,btn){_origShopMinus(id,btn);setTimeout(function(){_syncSimple(id);},700);};
+</script>
 </body>
 </html>

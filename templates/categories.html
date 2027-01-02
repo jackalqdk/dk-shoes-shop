@@ -2517,5 +2517,65 @@ document.querySelectorAll('.left button').forEach(function(b){
 var ss=document.querySelector('.search span');
 if(ss)ss.innerHTML=[STRIPPED 185 bytes];
 </script>
+
+<!-- DKM CATEGORIES FINAL -->
+<style>
+body{background:#f2f2f7!important;font-family:-apple-system,Arial,sans-serif!important}
+.top{background:#fff!important;gap:8px!important;padding:10px!important;border:none!important}
+.back{color:#f68b1e!important;font-size:28px!important;font-weight:700!important;line-height:1}
+.search{flex:1;background:#fff!important;border:1.5px solid #f68b1e!important;border-radius:30px!important;padding:4px 4px 4px 12px!important;display:flex;align-items:center;gap:6px}
+.search input{flex:1;font-size:13px!important;min-width:0;border:none;background:transparent;outline:none}
+.search button{width:34px;height:34px;border:none;border-radius:50%;background:#f68b1e;color:#fff;flex-shrink:0;cursor:pointer}
+.dkm-dots{color:#f68b1e;font-size:24px;font-weight:700;background:none;border:none;cursor:pointer;padding:2px 4px}
+.dkm-menu{position:fixed;top:56px;right:10px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:8px;z-index:999;width:210px;display:none}
+.dkm-menu.open{display:block}
+.dkm-menu a,.dkm-menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 10px;border:none;background:none;font-size:14px;color:#222;text-align:left;border-radius:10px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.left{width:92px!important;top:54px!important;height:calc(100vh - 118px)!important}
+.left button{padding:12px 4px!important;font-size:11px!important;border-left:none!important}
+.left button i{display:block;font-style:normal;font-size:22px;margin-bottom:5px}
+.left button.active{background:#fff3e6!important;color:#f68b1e!important;box-shadow:inset 4px 0 #f68b1e}
+.white-box,.list{border-radius:16px!important}
+.item img{border-radius:12px!important}
+.item span{font-size:11px!important}
+.white-box.closed .grid{display:none!important}
+.group-head{cursor:pointer}
+.bottom a b{font-size:20px;font-weight:400;line-height:1}
+body.dark{background:#000!important;color:#fff!important}
+body.dark .top,body.dark .left,body.dark .left button,body.dark .white-box,body.dark .list,body.dark .row,body.dark .bottom,body.dark .dkm-menu{background:#1c1c1e!important;color:#fff!important}
+body.dark .dkm-menu a,body.dark .dkm-menu button{color:#fff!important}
+body.dark .search{background:#2c2c2e!important}
+body.dark .search input{color:#fff!important}
+body.dark .left button.active{background:#3a2a1a!important;color:#f68b1e!important}
+body.dark .item span,body.dark .row,body.dark .group-head h3{color:#fff!important}
+</style>
+<div class="dkm-menu" id="dkmMenu">
+<a href="/notifications">🔔 Notifications</a>
+<a href="/settings">⚙️ Settings</a>
+<button type="button" onclick="dkmDark()">🌙 Dark Mode <span id="dkmDarkState"></span></button>
+<button type="button" onclick="dkmShare()">↗️ Share Shop</button>
+<a href="https://wa.me/2349072488838" target="_blank">💬 Help WhatsApp</a>
+</div>
+<script>
+(function(){
+  var top=document.querySelector('.top');
+  if(top) top.innerHTML='<a href="/" class="back">&lt;</a><form class="search" action="/search" method="GET"><span>🔍</span><input type="search" name="q" placeholder="Search on Dan Kabo Mart"><button type="submit" aria-label="Search">🔍</button></form><button class="dkm-dots" type="button" aria-label="Menu" onclick="document.getElementById(\'dkmMenu\').classList.toggle(\'open\')">⋮</button>';
+  document.addEventListener('click',function(e){var m=document.getElementById('dkmMenu');if(m&&!m.contains(e.target)&&!e.target.classList.contains('dkm-dots'))m.classList.remove('open');});
+  var icons={flash:'⚡',fashion:'👕',food:'🛒',home:'🏠',office:'🎒',health:'💄',electronics:'📺',mobiles:'📱',gaming:'🎮',auto:'🚗',machines:'⚙️'};
+  document.querySelectorAll('#leftMenu button').forEach(function(b){var name=b.textContent.replace('⚡','').trim();b.innerHTML='<i>'+(icons[b.dataset.cat]||'▦')+'</i>'+name;});
+  document.querySelectorAll('.item span,.row,.group-head h3').forEach(function(e){e.innerHTML=e.innerHTML.replace(/Babys/g,'Babies').replace(/Womens/g,'Women');});
+  document.querySelectorAll('.item img').forEach(function(im){im.loading='lazy';im.alt=im.parentElement.textContent.trim();im.onerror=function(){this.onerror=null;this.src='https://placehold.co/200x200/f2f2f7/f68b1e?text=DK+MART';};});
+  document.querySelectorAll('.group-head').forEach(function(h){var t=h.querySelector('h3');if(t&&t.textContent.indexOf('⌄')<0)t.textContent+=' ⌄';h.addEventListener('click',function(e){if(e.target.tagName!=='A')h.parentElement.classList.toggle('closed');});});
+  var nav=document.querySelector('.bottom');
+  if(nav) nav.innerHTML='<a href="/"><b>⌂</b><span>Home</span></a><a href="/categories" class="active"><b>▦</b><span>Categories</span></a><a href="/cart"><b>🛒</b><span>Cart</span></a><a href="/wishlist"><b>♡</b><span>Wishlist</span></a><a href="/account"><b>◉</b><span>Account</span></a>';
+  var oldShow=window.showCat;
+  if(oldShow){window.showCat=function(cat,push){oldShow(cat);if(push!==false)history.pushState({cat:cat},'','#'+cat);};window.addEventListener('popstate',function(e){if(e.state&&e.state.cat)oldShow(e.state.cat);});}
+  function paintDark(){var s=document.getElementById('dkmDarkState');if(s)s.textContent=document.body.classList.contains('dark')?'ON':'OFF';}
+  window.dkmDark=function(){document.body.classList.toggle('dark');try{localStorage.setItem('dkm_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){}paintDark();};
+  window.dkmShare=function(){var d={title:'Dan Kabo Mart',text:'Dan Kabo Mart - Quality You Can Trust',url:location.origin};if(navigator.share)navigator.share(d);else if(navigator.clipboard)navigator.clipboard.writeText(d.url);};
+  try{if(localStorage.getItem('dkm_dark')==='1')document.body.classList.add('dark');}catch(e){}
+  paintDark();
+})();
+</script>
+
 </body>
 </html>

@@ -213,9 +213,9 @@ body.dark-mode .addr-box{background:#14251a}
 <div class="opt {% if session.get('delivery_addr_type') != 'pickup' %}sel{% endif %}"><b>My Address</b><p>Home / Office Delivery</p></div>
 <div class="opt {% if session.get('delivery_addr_type') == 'pickup' %}sel{% endif %}"><b>My Pickup Station</b><p>Pick up nearby</p></div>
 </div>
-<div class="addr-text"><b>{{ user.name }}</b><br>{{ user.phone if user.phone else 'No phone yet' }}<br><span id="savedLocationText">{% if user.address %}{{ user.address }}{% else %}No address saved yet. Tap Edit to add.{% endif %}</span></div>
+<div class="addr-text"><b>{{ user.name }}</b><br>{{ user.phone if user.phone else 'No phone yet' }}{% if user.state or user.lga %}<br>{{ user.state or '' }}{% if user.state and user.lga %} / {% endif %}{{ user.lga or '' }}{% endif %}<br><span id="savedLocationText">{{ user.area or user.google_address or user.address or 'No address saved yet. Tap Edit to add.' }}</span></div>
 <span class="selected-badge" id="selectedBadge" style="display:none"></span>
-<div id="savedDeliveryFeeBox" class="fee-box" style="display:none!important">Delivery fee = <b id="savedDeliveryFeeAmount"></b></div>
+<div id="savedDeliveryFeeBox" class="fee-box" style="display:none">Delivery fee = <b id="savedDeliveryFeeAmount"></b></div>
 </div>
 <div class="card hidden" id="editProfileCard">
 <h2 class="orange"><span class="icn ic-orange"[STRIPPED 14 bytes]"0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/></svg></span>Edit Profile</h2>
@@ -281,7 +281,7 @@ body.dark-mode .addr-box{background:#14251a}
 <a href="https://www.google.com/maps" target="_blank" class="map-btn">Google Maps</a>
 <label>Area / Landmark Address</label>
 <div class="google-box">
-<textarea id="googleAddress" name="google_address" rows="3" placeholder="Write area / landmark e.g Sabon Gari, No 12 opposite Central Mosque" oninput="checkGoogleAddr()">{{ user.address if user.address else '' }}</textarea>
+<textarea id="googleAddress" name="google_address" rows="3" placeholder="Write area / landmark e.g Sabon Gari, No 12 opposite Central Mosque" oninput="checkGoogleAddr()">{{ user.area or user.google_address or '' }}</textarea>
 <button type="button" class="copy-btn" onclick="copyGoogleAddress()">Copy</button>
 </div>
 </div>

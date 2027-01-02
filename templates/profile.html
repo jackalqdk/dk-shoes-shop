@@ -211,7 +211,7 @@ body.dark-mode .addr-box{background:#14251a}
 <div><h3>Address</h3><p>Choose how you receive your orders</p></div><button type="button" class="one-edit" onclick="event.stopPropagation();openAddress()">Edit</button></div>
 <div class="addr-opts">
 <div class="opt {% if session.get('delivery_addr_type') != 'pickup' %}sel{% endif %}"><b>My Address</b><p>Home / Office Delivery</p></div>
-<div class="opt {% if session.get('delivery_addr_type') == 'pickup' %}sel{% endif %}"><b>My Pickup Station</b><p>Pick up nearby</p></div>
+<div class="opt {% if session.get('delivery_addr_type') == 'pickup' %}sel{% endif %}"><b>Pickup Station</b><p>Pick up nearby</p></div>
 </div>
 <div class="addr-text"><b>{{ user.name }}</b><br>{{ user.phone if user.phone else 'No phone yet' }}{% if user.state or user.lga %}<br>{{ user.state or '' }}{% if user.state and user.lga %} / {% endif %}{{ user.lga or '' }}{% endif %}<br><span id="savedLocationText">{{ user.area or user.google_address or user.address or 'No address saved yet. Tap Edit to add.' }}</span></div>
 <span class="selected-badge" id="selectedBadge"></span>
@@ -395,7 +395,7 @@ function copySavedAddress(){navigator.clipboard.writeText(document.getElementByI
 function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;let city=feeForText(g);if(city&&!stateSel.value){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';}else{updateDeliveryFee();}}
 function buildAddress(){document.getElementById('deliveryAddrType').value='owner';var landmark=document.getElementById('googleAddress').value.trim();var lga=document.getElementById('lgaSelect').value;var st=document.getElementById('stateSelect').value;var line1=[st,lga].filter(Boolean).join(', ');document.getElementById('finalAddress').value=line1+(landmark?' | '+landmark:'');return true;}
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
-(function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup={{ 'true' if session.get('delivery_addr_type')=='pickup' else 'false' }};let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
+(function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup={{ 'true' if session.get('delivery_addr_type')=='pickup' else 'false' }};let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: Pickup Station':'Selected: My Address';
 if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved.indexOf(' | ')>=0?saved.split(' | ')[1]:saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}
 let box=document.getElementById('savedDeliveryFeeBox');
 if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';box.style.display='block';}
@@ -816,7 +816,7 @@ setInterval(fixAdd,400);fixAdd();
     opts[0].classList.toggle('sel',type==='owner');
     opts[1].classList.toggle('sel',type==='pickup');
     var badge=document.getElementById('selectedBadge');
-    if(badge)badge.innerText=type==='pickup'?'Selected: My Pickup Station':'Selected: My Address';
+    if(badge)badge.innerText=type==='pickup'?'Selected: Pickup Station':'Selected: My Address';
     var fd=new FormData();fd.append('delivery_addr_type',type);
     fetch('/profile',{method:'POST',body:fd,headers:{'X-Requested-With':'XMLHttpRequest'}})
     .catch(function(){alert('Could not save address choice, try again');});
@@ -825,5 +825,53 @@ setInterval(fixAdd,400);fixAdd();
   opts[1].addEventListener('click',function(){select('pickup');});
 })();
 </script>
+
+<style>/*PROF_FINAL7*/
+.addr-box{cursor:default!important}
+.addr-opts .opt{cursor:pointer}
+#selectedBadge{margin:0 0 10px}
+.addr-text .addr-line:last-child{border-bottom:0}
+</style>
+<script>/*PROF_FINAL7*/
+(function(){
+var isPickup={{ 'true' if session.get('delivery_addr_type')=='pickup' else 'false' }};
+var ownerHTML='';
+var at=document.querySelector('.addr-text');
+var badge=document.getElementById('selectedBadge');
+if(at&&badge&&badge.previousElementSibling!==at){}
+if(badge&&at)at.parentNode.insertBefore(badge,at);
+function owner(){
+ if(!at)return;
+ if(ownerHTML)at.innerHTML=ownerHTML;
+ var fee=document.getElementById('savedFeeLine');
+ if(fee&&!fee.innerText)fee.innerText='Select State to see fee';
+ var box=document.getElementById('savedDeliveryFeeBox');
+ if(box)box.style.display='none';
+ if(badge)badge.innerText='Selected: My Address';
+}
+function pickup(){
+ if(!at)return;
+ if(!ownerHTML)ownerHTML=at.innerHTML;
+ at.innerHTML=
+ '<div class="addr-line"><span><b>Dan Kabo Mart</b></span></div>'
+ +'<div class="addr-line"><span>Shop 19</span></div>'
+ +'<div class="addr-line"><span>Zoo Road, Amana Plaza, Opp Sufi Mart</span></div>'
+ +'<div class="addr-line"><span>Kano / Kano Municipal</span></div>'
+ +'<div class="addr-line"><span>0907 248 8838</span></div>'
+ +'<div class="addr-line"><span>0803 446 6999</span></div>'
+ +'<div class="addr-line"><span>Delivery Fee: <b style="color:#16a34a">FREE</b></span></div>';
+ var box=document.getElementById('savedDeliveryFeeBox');
+ if(box)box.style.display='none';
+ if(badge)badge.innerText='Selected: Pickup Station';
+}
+var opts=document.querySelectorAll('.addr-opts .opt');
+if(opts.length>=2){
+ opts[0].addEventListener('click',function(){setTimeout(owner,50);});
+ opts[1].addEventListener('click',function(){setTimeout(pickup,50);});
+}
+setTimeout(function(){isPickup?pickup():owner();},80);
+})();
+</script>
+
 </body>
 </html>

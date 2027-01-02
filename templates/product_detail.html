@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>{{ product.name }} | Dan Kabo Mart</title>
-<meta name="description" content="{{ (product.description or product.name)|striptags|truncate(150, True)|e }} Price: ?{{ '{:,.0f}'.format(product.price or 0) }} at DAN KABO MART, Kano.">
+<meta name="description" content="{{ (product.description or product.name)|striptags|truncate(150, True)|e }} Price: ₦{{ '{:,.0f}'.format(product.price or 0) }} at DAN KABO MART, Kano.">
 <link rel="canonical" href="https://dankabomart420.pythonanywhere.com/product/{{ product.id }}">
 <meta property="og:title" content="{{ product.name|e }} | DAN KABO MART">
 <meta property="og:description" content="?{{ '{:,.0f}'.format(product.price or 0) }} - {{ (product.description or product.name)|striptags|truncate(120, True)|e }}">
@@ -309,7 +309,7 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 </div>
 {% endif %}
 {% if product.stock is not none and product.stock != '' and product.stock|int > 0 %}
-{% if product.stock|int <= 5 %}<div style="display:inline-block;background:#fff0f0;color:#e63946;border:1px solid #ffc9c9;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;margin:8px 0 0">?? Hurry! Only {{ product.stock }} left</div><div style="height:7px;background:#ffe1e1;border-radius:99px;margin-top:6px;max-width:220px"><div style="height:100%;width:{{ product.stock|int*20 }}%;background:#e63946;border-radius:99px"></div></div>{% else %}<div style="font-size:12px;color:#333;margin:8px 0 0"><b>Units Left:</b> {{ product.stock }}</div>{% endif %}
+{% if product.stock|int <= 5 %}<div style="display:inline-block;background:#fff0f0;color:#e63946;border:1px solid #ffc9c9;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;margin:8px 0 0">Hurry! Only {{ product.stock }} left</div><div style="height:7px;background:#ffe1e1;border-radius:99px;margin-top:6px;max-width:220px"><div style="height:100%;width:{{ product.stock|int*20 }}%;background:#e63946;border-radius:99px"></div></div>{% else %}<div style="font-size:12px;color:#333;margin:8px 0 0"><b>Units Left:</b> {{ product.stock }}</div>{% endif %}
 {% endif %}
 <!--dkm-rating-moved--><div class="rating-row">
 <div class="rate-left">
@@ -336,8 +336,8 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 <div style="margin:12px 0"><button type="button" class="soldout-btn" style="width:100%" disabled>SOLD OUT</button><a href="https://wa.me/2349072488838?text={{ ('Hello DAN KABO MART, please notify me when ' ~ product.name ~ ' is back in stock. Product: https://dankabomart420.pythonanywhere.com/product/' ~ product.id)|urlencode }}" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:8px">Notify Me on WhatsApp</a></div>
 {% else %}
 <div id="vTableWrap">
-<div class="sec-title">Select Colour &amp; Size: <button type="button" onclick="document.getElementById('sizeGuide').style.display='flex'" style="float:right;background:#fff3e6;color:#b35c00;border:0;padding:5px 10px;border-radius:12px;font-weight:800;font-size:11px">?? Size Guide</button></div>
-<div id="sizeGuide" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:16px"><div style="background:white;border-radius:14px;padding:18px;width:100%;max-width:340px"><b>?? Shoe Size Guide</b><table style="width:100%;margin-top:10px;font-size:13px;border-collapse:collapse"><tr style="background:#fff3e6"><th style="padding:7px">Size</th><th>Foot (cm)</th></tr>{% for sz,cm in [(40,'25.0'),(41,'25.7'),(42,'26.0'),(43,'26.7'),(44,'27.1'),(45,'27.8'),(46,'28.3')] %}<tr style="border-bottom:1px solid #eee;text-align:center"><td style="padding:7px"><b>{{ sz }}</b></td><td>{{ cm }} cm</td></tr>{% endfor %}</table><p style="font-size:11px;color:#777">Measure foot heel to toe. Between sizes? Take bigger size.</p><button onclick="document.getElementById('sizeGuide').style.display='none'" style="width:100%;background:#f68b1e;color:white;border:0;padding:11px;border-radius:10px;font-weight:800">Close</button></div></div>
+<div class="sec-title">Select Colour &amp; Size: <button type="button" onclick="document.getElementById('sizeGuide').style.display='flex'" style="float:right;background:#fff3e6;color:#b35c00;border:0;padding:5px 10px;border-radius:12px;font-weight:800;font-size:11px">Size Guide</button></div>
+<div id="sizeGuide" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:16px"><div style="background:white;border-radius:14px;padding:18px;width:100%;max-width:340px"><b>Shoe Size Guide</b><table style="width:100%;margin-top:10px;font-size:13px;border-collapse:collapse"><tr style="background:#fff3e6"><th style="padding:7px">Size</th><th>Foot (cm)</th></tr>{% for sz,cm in [(40,'25.0'),(41,'25.7'),(42,'26.0'),(43,'26.7'),(44,'27.1'),(45,'27.8'),(46,'28.3')] %}<tr style="border-bottom:1px solid #eee;text-align:center"><td style="padding:7px"><b>{{ sz }}</b></td><td>{{ cm }} cm</td></tr>{% endfor %}</table><p style="font-size:11px;color:#777">Measure foot heel to toe. Between sizes? Take bigger size.</p><button onclick="document.getElementById('sizeGuide').style.display='none'" style="width:100%;background:#f68b1e;color:white;border:0;padding:11px;border-radius:10px;font-weight:800">Close</button></div></div>
 <div id="vColorScroll" class="v-color-scroll"></div>
 <div class="v-list" id="vTableBox"></div>
 <div id="vSimpleWrap" style="display:none"><div class="qty-mini" style="margin-top:8px"><button type="button" onclick="_vSimple(-1)">-</button><span id="vSimpleQty">1</span><button type="button" onclick="_vSimple(1)">+</button></div></div>
@@ -347,12 +347,12 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 <p class="err" id="vPickErr">Tap + on at least one size / colour first!</p>
 <div class="v-selected" id="vSelected"><b>Selected:</b> <span id="vSelectedTxt"></span></div>
 {% endif %}
-<div class="reviews" id="deliveryChecker"><b style="font-size:13px">?? Check Delivery Fee</b>
-<select onchange="document.getElementById('feeOut').textContent=this.value?('Delivery to '+this.options[this.selectedIndex].text+': ?'+Number(this.value).toLocaleString()):''" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:8px">
+<div class="reviews" id="deliveryChecker"><b style="font-size:13px">Check Delivery Fee</b>
+<select onchange="document.getElementById('feeOut').textContent=this.value?('Delivery to '+this.options[this.selectedIndex].text+': ₦'+Number(this.value).toLocaleString()):''" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:8px">
 <option value="">Select your state...</option><option value="0">Kano - Pickup Station (FREE)</option>
 {% for st,fee in delivery_fees.items() %}<option value="{{ fee }}">{{ st }}</option>{% endfor %}</select>
 <p id="feeOut" style="font-weight:800;color:#b35c00;font-size:13px;margin:8px 0 0"></p></div>
-<div class="reviews"><b style="font-size:13px">?? Questions &amp; Answers</b>
+<div class="reviews"><b style="font-size:13px">Questions &amp; Answers</b>
 {% for q in questions %}<div style="border-top:1px solid #eee;padding:9px 0"><div style="font-size:13px"><b>Q:</b> {{ q.question }} <small style="color:#999">- {{ q.user.name if q.user else 'Customer' }}</small></div>
 {% if q.answer %}<div style="font-size:13px;color:#0a8a3a;margin-top:4px"><b>A:</b> {{ q.answer }} <small>- DAN KABO MART</small></div>
 {% elif is_admin %}<form method="POST" action="/question/{{ q.id }}/answer" style="display:flex;gap:6px;margin-top:6px"><input name="answer" placeholder="Write answer..." style="flex:1;padding:9px;border:1px solid #ddd;border-radius:8px"><button style="background:#0a8a3a;color:white;border:0;padding:0 14px;border-radius:8px;font-weight:800">Answer</button></form>
@@ -956,6 +956,64 @@ body.dark-mode #pdQty span{background:#3a2a1a;color:#fff}
   var _origRefresh=_vRefresh;
   _vRefresh=function(){_origRefresh();renderPD();};
   renderPD();setTimeout(renderPD,400);
+})();
+</script>
+<style id="PDOPT1">
+.container{max-width:560px!important;padding:8px 10px 96px!important}
+.header{padding:8px 10px!important;gap:7px!important;background:#fff!important}
+.header .back{font-size:30px!important;width:30px!important;min-width:30px!important;flex:0 0 30px!important;margin:0!important}
+.header .search{flex:1!important;background:#fff!important;border:1.5px solid #f68b1e!important;border-radius:999px!important;padding:3px 3px 3px 12px!important;display:flex!important;align-items:center!important}
+.header .search input{font-size:12.5px!important;min-width:0!important}
+.header .search button{width:32px;height:32px;flex:0 0 32px;border-radius:50%!important;background:#f68b1e!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#pdDots{width:30px;flex:0 0 30px;border:0;background:transparent;color:#f68b1e;font-size:27px;font-weight:900;cursor:pointer;line-height:1}
+#pdMenu{display:none;position:absolute;top:54px;right:10px;width:215px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:8px;z-index:500}
+#pdMenu.open{display:block}
+#pdMenu a,#pdMenu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:11px;font-size:13.5px;font-weight:700;color:#222;text-decoration:none;border-radius:10px;cursor:pointer}
+.main-wrap{height:340px!important;background:#fff!important;border-radius:16px!important;box-shadow:0 1px 6px rgba(0,0,0,.05)!important}
+.main-wrap img#mainImage{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;background:#fff!important;padding:6px!important}
+#pdCount{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;z-index:6}
+.thumbs{display:flex!important;gap:7px!important;margin:8px 2px!important;overflow-x:auto!important}
+.thumb{width:48px!important;height:48px!important;object-fit:contain!important;background:#fff!important;border-radius:10px!important}
+.prod-name{font-size:15.5px!important;margin:7px 2px 3px!important;line-height:1.35!important}
+.desc{font-size:12.5px!important;line-height:1.45!important}
+.price-row{padding:10px 12px!important;border-radius:14px!important;margin:8px 0!important}
+.price{font-size:20px!important}
+.box,.reviews{padding:12px!important;border-radius:16px!important;margin:9px 0!important;font-size:12.5px!important}
+.sec-title{font-size:13.5px!important;margin:11px 2px 7px!important}
+.v-size-card{min-width:96px!important;padding:9px 7px!important}
+.car-card img{height:105px!important;object-fit:contain!important;background:#fff!important}
+.sticky{padding:9px 10px!important;gap:8px!important}
+.contact-btn{width:46px!important;flex:0 0 46px!important;padding:11px 0!important;border-radius:12px!important;font-size:19px!important}
+.add-cart,.buy-now{border-radius:12px!important;padding:13px 4px!important;font-size:12.5px!important}
+body.dark-mode .header{background:#1c1c1e!important}
+body.dark-mode .header .search{background:#2c2c2e!important}
+body.dark-mode .main-wrap,body.dark-mode .main-wrap img#mainImage,body.dark-mode .thumb,body.dark-mode .car-card img{background:#1c1c1e!important}
+body.dark-mode #pdMenu{background:#2c2c2e!important}
+body.dark-mode #pdMenu a,body.dark-mode #pdMenu button{color:#fff!important}
+</style>
+<script id="PDOPT1">
+(function(){
+ var back=document.querySelector('.header .back'); if(back)back.textContent='<';
+ var si=document.querySelector('.header .search input'); if(si)si.placeholder='Search on Dan Kabo Mart';
+ var head=document.querySelector('.header');
+ if(head&&!document.getElementById('pdDots')){
+  head.style.position='sticky';
+  var d=document.createElement('button');d.type='button';d.id='pdDots';d.innerHTML='&#8942;';
+  var m=document.createElement('div');m.id='pdMenu';
+  m.innerHTML='<a href="/notifications">Notifications</a><button type="button" id="pdDark">Dark Mode</button><button type="button" id="pdShare">Share</button><a href="https://wa.me/2349072488838" target="_blank">Help WhatsApp</a><a href="/settings">Settings</a>';
+  head.appendChild(d);head.appendChild(m);
+  d.onclick=function(e){e.stopPropagation();m.classList.toggle('open');};
+  document.addEventListener('click',function(e){if(!m.contains(e.target))m.classList.remove('open');});
+  document.getElementById('pdDark').onclick=function(){var on=document.body.classList.toggle('dark-mode');try{localStorage.setItem('dkm_dark',on?'1':'0');}catch(e){}m.classList.remove('open');};
+  document.getElementById('pdShare').onclick=function(){if(typeof shareProduct==='function')shareProduct();m.classList.remove('open');};
+ }
+ var mw=document.querySelector('.main-wrap');
+ if(mw&&!document.getElementById('pdCount')){
+  var c=document.createElement('span');c.id='pdCount';mw.appendChild(c);
+  function upd(){c.textContent=((typeof cur!=='undefined'?cur:0)+1)+'/'+((typeof slides!=='undefined'&&slides.length)?slides.length:1);}
+  upd();setInterval(upd,300);
+ }
+ var cb=document.querySelector('.contact-btn'); if(cb)cb.innerHTML='&#128222;';
 })();
 </script>
 </body>

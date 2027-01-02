@@ -378,7 +378,7 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 <b class="head">Delivery Fee &amp; Address</b>
 <div id="singleAddrBox" class="single-addr"></div>
 </div>
-<div class="box" id="orderInfoBox"><b class="head">Order / Delivery Details</b><br><b>Order Date:</b> <span id="orderDateTime">—</span><br><b>Shipment / Delivery:</b> <span id="shipRangeText2">—</span><br><b>Address in use:</b> <span id="addressInUse">Pickup Station — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838</span><br><b>Products Total:</b> <span id="prodTotalText">—</span><br><span id="shipFeeLine" style="display:none"><b>Shipment Fee:</b> <span id="shipFeeText2"></span><br></span><b>Delivery Fee:</b> <span id="realFeeText">Free</span><br><b>Grand Total:</b> <span id="grandTotalText">—</span><br><span style="font-size:11px;color:#777">Open: 2pm - 11pm • Online: 24/7</span></div>
+<div class="box" id="orderInfoBox"><b class="head">Order / Delivery Details</b><br><b>Order Date:</b> <span id="orderDateTime">—</span><br><b>Shipment / Delivery:</b> <span id="shipRangeText2">—</span><br><b>Address in use:</b> <span id="addressInUse">Dan Kabo Mart, Pickup Station, Shop 19 — Zoo Road, Amana Plaza, Opp Sufi Mart, Kano — 0907 248 8838</span><br><b>Products Total:</b> <span id="prodTotalText">—</span><br><span id="shipFeeLine" style="display:none"><b>Shipment Fee:</b> <span id="shipFeeText2"></span><br></span><b>Delivery Fee:</b> <span id="realFeeText">Free</span><br><b>Grand Total:</b> <span id="grandTotalText">—</span><br><span style="font-size:11px;color:#777">Open: 2pm - 11pm • Online: 24/7</span></div>
 <div class="box"><b class="head">Return Policy</b><br>Return within 7 days if the product is not as described.<br>Product must be unused and in original packing.<br>Contact seller on WhatsApp 0907 248 8838 before returning.</div>
 <div class="seller-grid">
 <div class="seller-box"><b>Dan Kabo Mart — Seller</b><br>Thank you for shopping with us.<br>We pack your order with care.<br>Zoo Road, Amana Plaza, Kano.</div>
@@ -478,7 +478,7 @@ var USER_HOUSE={{ (user.house_no or user.house or '')|tojson if user else '""' }
 var USER_GOOGLE={{ (user.google_address or '')|tojson if user else '""' }};
 var HAS_OWNER_ADDR = (USER_ADDR+' '+USER_STATE+' '+USER_LGA+' '+USER_AREA).trim() !== '';
 if(addrType==='owner' && !HAS_OWNER_ADDR){ addrType='pickup'; try{localStorage.setItem('dkm_addr_type','pickup');}catch(e){} }
-var _curDeliveryFee=0,_curAddrTxt='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';
+var _curDeliveryFee=0,_curAddrTxt='Dan Kabo Mart, Pickup Station, Shop 19 - Zoo Road, Amana Plaza, Kano - 0907 248 8838';
 function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function deliveryFeeFor(addr){
   if(PROFILE_FEE!==null && PROFILE_FEE!==undefined && PROFILE_FEE!=='') return Number(PROFILE_FEE);
@@ -616,8 +616,8 @@ function renderSingleAddr(){
     box.innerHTML = html;
   } else {
     _curDeliveryFee = 0;
-    _curAddrTxt = 'Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';
-    box.innerHTML = '<b>Pickup Station</b><div class="addr-full"><b>Name:</b> Dan Kabo Mart Pickup Station<br><b>Phone:</b> 0907 248 8838<br><b>Address:</b> Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br><b>State:</b> Kano • <b>LGA:</b> Kano Municipal<br><b>Open:</b> 2pm - 11pm • Online: 24/7</div><a href="/profile" class="edit-addr-btn">Edit Address</a><div class="fee-line"><b>Pickup:</b> <span>Free</span></div>';
+    _curAddrTxt = 'Dan Kabo Mart, Pickup Station, Shop 19 - Zoo Road, Amana Plaza, Kano - 0907 248 8838';
+    box.innerHTML = '<b>Pickup Station</b><div class="addr-full"><b>Name:</b> Dan Kabo Mart<br><b>Shop:</b> Pickup Station, Shop 19<br><b>Phone:</b> 0907 248 8838<br><b>Phone:</b> 0803 446 6999<br><b>Address:</b> Zoo Road, Amana Plaza, Opp Sufi Mart, Kano<br><b>State:</b> Kano • <b>LGA:</b> Kano Municipal<br><b>Open:</b> 2pm - 11pm • Online: 24/7</div><a href="/profile" class="edit-addr-btn">Edit Address</a><div class="fee-line"><b>Pickup:</b> <span>Free</span></div>';
   }
   var srt=document.getElementById('shipRangeText');if(srt)srt.textContent=shipRangeText();
   var sft=document.getElementById('shipFeeText');if(sft)sft.textContent=SHIP_FEE>0?money(SHIP_FEE):"";

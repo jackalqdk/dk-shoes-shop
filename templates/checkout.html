@@ -82,8 +82,17 @@ body.dark-mode .bottom-nav a{color:#bbb}
 {%- endmacro %}
 {% set _addr_text = (owner_address if owner_address is defined and owner_address else '') %}
 {% set _is_owner = (delivery_addr_type == 'owner') if delivery_addr_type is defined and delivery_addr_type else (_addr_text and 'Zoo Road' not in _addr_text and 'Amana Plaza' not in _addr_text) %}
-<header class="header"><a href="/cart" class="back" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px">←</a>
-
+<header class="header" id="chkHeader">
+<a href="/cart" class="chk-back">&lt;</a>
+<b class="chk-title">Checkout</b>
+<button type="button" class="chk-dots" id="chkDots">&#8942;</button>
+<div class="chk-menu" id="chkMenu">
+<a href="/notifications">Notifications</a>
+<a href="/settings">Settings</a>
+<button type="button" id="chkDark">Dark Mode</button>
+<button type="button" id="chkShare">Share Shop</button>
+<a href="https://wa.me/2349072488838" target="_blank">Help 【entity-WhatsApp¦canonical_name=WhatsApp】</a>
+</div>
 </header>
 <div class="container">
 {% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div style="background:#fff3e6;color:#b35c00;border:1px solid #f68b1e;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;font-weight:700">{{ msg }}</div>{% endfor %}{% endwith %}
@@ -253,7 +262,7 @@ btn.textContent='Confirm • '+fmt(grand);
 btn.disabled=!qty||hasOOS;
 if(hasOOS)btn.textContent='Out of Stock';
 </script>
-<script>document.querySelectorAll('form.search input').forEach(function(i){i.onfocus=function(){location.href='/search'}})</script><style id="dkm-checkout-ios">
+<style id="dkm-checkout-ios">
 body{background:#f2f2f7 !important}
 .header{padding:10px 12px !important;box-shadow:0 1px 8px rgba(0,0,0,.05) !important}
 .search{background:#f2f2f7 !important;border-radius:22px !important;padding:9px 13px !important}
@@ -352,5 +361,52 @@ document.getElementById('checkoutForm').addEventListener('submit',function(){
  b.disabled=true; b.textContent='Please wait...';
  setTimeout(function(){b.disabled=false;},8000);
 });
+</script>
+<style>/*CHKFINAL*/
+#chkHeader{position:sticky;top:0;z-index:300;display:flex;align-items:center;gap:8px;padding:10px 12px}
+#chkHeader .search,#chkHeader .dark-btn{display:none !important}
+.chk-back{color:#f68b1e;font-size:30px;font-weight:900;text-decoration:none;line-height:1;width:36px;flex:0 0 36px}
+.chk-title{flex:1;text-align:center;font-size:17px}
+.chk-dots{width:36px;height:36px;flex:0 0 36px;border:0;background:transparent;color:#f68b1e;font-size:28px;font-weight:900;cursor:pointer;line-height:1}
+.chk-menu{display:none;position:absolute;top:56px;right:10px;width:220px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:8px;z-index:400}
+.chk-menu.open{display:block}
+.chk-menu a,.chk-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;cursor:pointer;border-radius:10px}
+.chk-menu a:active,.chk-menu button:active{background:#fff3e6}
+.dkm-top{align-items:flex-start !important}
+.dkm-img{width:94px !important;height:94px !important;min-height:94px !important;max-height:94px !important;flex:0 0 94px !important;align-self:flex-start !important;border-radius:14px;overflow:hidden}
+.dkm-img img{display:block;width:94px !important;height:94px !important;object-fit:cover !important}
+.dkm-info{min-height:94px}
+.prod-item{border-bottom:1px solid #f2f2f7}
+.prod-item:last-child{border-bottom:0}
+body.dark-mode .chk-menu{background:#2c2c2e}
+body.dark-mode .chk-menu a,body.dark-mode .chk-menu button{color:#fff}
+body.dark-mode .prod-item{border-bottom-color:#2c2c2e}
+body.dark-mode #couponCode{background:#2c2c2e !important;color:#fff}
+body.dark-mode .phone-btn{background:#2c2c2e !important;border-color:#3a3a3c !important}
+body.dark-mode .phone-btn svg{stroke:#fff}
+</style>
+<script>/*CHKFINAL*/
+(function(){
+  var dots=document.getElementById('chkDots'),menu=document.getElementById('chkMenu');
+  dots.onclick=function(e){e.stopPropagation();menu.classList.toggle('open');};
+  document.addEventListener('click',function(e){
+    if(!menu.contains(e.target))menu.classList.remove('open');
+  });
+  document.getElementById('chkDark').onclick=function(){
+    var on=document.body.classList.toggle('dark-mode');
+    try{localStorage.setItem('dkm_dark',on?'1':'0');}catch(e){}
+    menu.classList.remove('open');
+  };
+  document.getElementById('chkShare').onclick=function(){
+    var txt='DAN KABO MART - Quality You Can Trust\n'+location.origin;
+    if(navigator.share)navigator.share({title:'DAN KABO MART',text:txt,url:location.origin});
+    else{navigator.clipboard.writeText(txt);alert('Shop link copied!');}
+    menu.classList.remove('open');
+  };
+  var coupon=document.getElementById('couponCode');
+  if(coupon)coupon.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyCoupon();}
+  });
+})();
 </script>
 </body></html>

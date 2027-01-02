@@ -308,9 +308,6 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 {% if product.material %}<div><b>Material:</b> {{ product.material }}</div>{% endif %}
 </div>
 {% endif %}
-{% if product.stock is not none and product.stock != '' and product.stock|int > 0 %}
-{% if product.stock|int <= 5 %}<div style="display:inline-block;background:#fff0f0;color:#e63946;border:1px solid #ffc9c9;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;margin:8px 0 0">Hurry! Only {{ product.stock }} left</div><div style="height:7px;background:#ffe1e1;border-radius:99px;margin-top:6px;max-width:220px"><div style="height:100%;width:{{ product.stock|int*20 }}%;background:#e63946;border-radius:99px"></div></div>{% else %}<div style="font-size:12px;color:#333;margin:8px 0 0"><b>Units Left:</b> {{ product.stock }}</div>{% endif %}
-{% endif %}
 <!--dkm-rating-moved--><div class="rating-row">
 <div class="rate-left">
 <form id="wishForm" method="POST" action="/add-to-wishlist/{{ product.id }}" style="margin:0"><button type="submit" id="wishBtn" class="mini-icon {% if in_wishlist %}on{% endif %}" title="Wishlist">{% if in_wishlist %}♥{% else %}♡{% endif %}</button></form>
@@ -332,6 +329,7 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 <span class="discount">-{{ ((product.old_price - product.price) / product.old_price * 100)|int }}%</span>
 {% endif %}
 </div>
+{% if product.stock is not none and product.stock != '' and product.stock|int > 0 %}{% set _st=product.stock|int %}<div style="background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,.04)"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800"><span style="color:{{ '#0a8a3a' if _st>=21 else ('#f68b1e' if _st>=6 else '#e61601') }}">● In Stock</span><span>{{ _st }} left</span></div><div style="height:8px;background:#eee;border-radius:99px;margin-top:7px;overflow:hidden"><div style="height:100%;border-radius:99px;background:{{ '#0a8a3a' if _st>=21 else ('#f68b1e' if _st>=6 else '#e61601') }};width:{{ 100 if _st>=21 else (55 if _st>=6 else (_st*20)) }}%"></div></div></div>{% endif %}
 {% if product.stock is not none and product.stock != '' and product.stock|int <= 0 %}
 <div style="margin:12px 0"><button type="button" class="soldout-btn" style="width:100%" disabled>SOLD OUT</button><a href="https://wa.me/2349072488838?text={{ ('Hello DAN KABO MART, please notify me when ' ~ product.name ~ ' is back in stock. Product: https://dankabomart420.pythonanywhere.com/product/' ~ product.id)|urlencode }}" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:8px">Notify Me on WhatsApp</a></div>
 {% else %}
@@ -347,11 +345,6 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 <p class="err" id="vPickErr">Tap + on at least one size / colour first!</p>
 <div class="v-selected" id="vSelected"><b>Selected:</b> <span id="vSelectedTxt"></span></div>
 {% endif %}
-<div class="reviews" id="deliveryChecker"><b style="font-size:13px">Check Delivery Fee</b>
-<select onchange="document.getElementById('feeOut').textContent=this.value?('Delivery to '+this.options[this.selectedIndex].text+': ₦'+Number(this.value).toLocaleString()):''" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:8px">
-<option value="">Select your state...</option><option value="0">Kano - Pickup Station (FREE)</option>
-{% for st,fee in delivery_fees.items() %}<option value="{{ fee }}">{{ st }}</option>{% endfor %}</select>
-<p id="feeOut" style="font-weight:800;color:#b35c00;font-size:13px;margin:8px 0 0"></p></div>
 <div class="reviews"><b style="font-size:13px">Questions &amp; Answers</b>
 {% for q in questions %}<div style="border-top:1px solid #eee;padding:9px 0"><div style="font-size:13px"><b>Q:</b> {{ q.question }} <small style="color:#999">- {{ q.user.name if q.user else 'Customer' }}</small></div>
 {% if q.answer %}<div style="font-size:13px;color:#0a8a3a;margin-top:4px"><b>A:</b> {{ q.answer }} <small>- DAN KABO MART</small></div>
@@ -469,7 +462,7 @@ var PID={{ product.id }};
 var PNAME={{ product.name|tojson }};
 var PBRAND={{ (product.brand or '')|tojson }};
 var addrType='{{ delivery_addr_type or "pickup" }}';
-try{localStorage.setItem('dkm_addr_type',addrType);}catch(e){}
+try{var _savedAddr=localStorage.getItem('dkm_addr_type');if(_savedAddr==='owner'||_savedAddr==='pickup')addrType=_savedAddr;}catch(e){}
 if(addrType!=='pickup' && addrType!=='owner'){addrType='pickup';}
 var PIMG=document.getElementById('mainImage')?document.getElementById('mainImage').src:'';
 var STOCK_NUM={% if product.stock is not none and product.stock != '' %}{{ product.stock|int }}{% else %}-1{% endif %};
@@ -483,7 +476,7 @@ var USER_LGA={{ (user.lga or '')|tojson if user else '""' }};
 var USER_AREA={{ (user.area or '')|tojson if user else '""' }};
 var USER_HOUSE={{ (user.house_no or user.house or '')|tojson if user else '""' }};
 var USER_GOOGLE={{ (user.google_address or '')|tojson if user else '""' }};
-var HAS_OWNER_ADDR = USER_ADDR.trim() !== '';
+var HAS_OWNER_ADDR = (USER_ADDR+' '+USER_STATE+' '+USER_LGA+' '+USER_AREA).trim() !== '';
 if(addrType==='owner' && !HAS_OWNER_ADDR){ addrType='pickup'; try{localStorage.setItem('dkm_addr_type','pickup');}catch(e){} }
 var _curDeliveryFee=0,_curAddrTxt='Pickup Station - Zoo Road, Amana Plaza, Kano - 0907 248 8838';
 function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -603,10 +596,10 @@ function toggleReviews(b){var box=document.getElementById('hiddenReviews');var o
 function renderSingleAddr(){
   var box=document.getElementById('singleAddrBox'); if(!box) return;
   if(addrType==='owner' && HAS_OWNER_ADDR){
-    var rawAddr = USER_ADDR + ' ' + USER_STATE + ' ' + USER_GOOGLE;
+    var rawAddr = USER_STATE || (USER_ADDR + ' ' + USER_GOOGLE);
     var fee = deliveryFeeFor(rawAddr);
     _curDeliveryFee = fee;
-    _curAddrTxt = (USER_NAME||'') + ' • ' + (USER_PHONE||'') + ' • ' + USER_ADDR;
+    _curAddrTxt = [USER_NAME,USER_PHONE,[USER_STATE,USER_LGA].filter(Boolean).join(' / '),USER_AREA||USER_ADDR].filter(Boolean).join(' • ');
     var html = '<b>My Address</b><div class="addr-full" id="ownerFullAddr">';
     if(USER_NAME) html += '<b>Name:</b> ' + escHtml(USER_NAME) + '<br>';
     if(USER_PHONE) html += '<b>Phone:</b> ' + escHtml(USER_PHONE) + '<br>';
@@ -1047,7 +1040,7 @@ body.dark-mode .pd-line,body.dark-mode .pd-first-review{border-color:#2c2c2e!imp
  var btn=document.querySelector('.show-reviews'),hidden=document.getElementById('hiddenReviews');
  if(btn&&hidden&&!document.querySelector('.pd-first-review')){
   var first=hidden.querySelector('.review');
-  var title=document.createElement('div');title.innerHTML='<b style="font-size:13.5px">⭐ Reviews</b>';
+  var title=document.createElement('div');title.innerHTML='<b style="font-size:13.5px">★ Reviews</b>';
   btn.parentNode.insertBefore(title,btn);
   if(first){var clone=first.cloneNode(true);clone.classList.add('pd-first-review');btn.parentNode.insertBefore(clone,btn);first.style.display='none';
    btn.textContent='Show Reviews';
@@ -1068,7 +1061,7 @@ body.dark-mode .pd-line,body.dark-mode .pd-first-review{border-color:#2c2c2e!imp
   html=html.replace(/^[\s\S]*?<br>/,'');
   var parts=html.split(/<br\s*\/?>/i).filter(function(x){return x.replace(/<[^>]*>/g,'').trim();});
   order.innerHTML='';if(head)order.appendChild(head);
-  parts.forEach(function(part){var d=document.createElement('div');d.className='pd-line';d.innerHTML=part;order.appendChild(d);});
+  parts.forEach(function(part){var d=document.createElement('div');d.className='pd-line';var t=part.replace(/<[^>]*>/g,'').trim();var icon=t.indexOf('Order Date')===0?'📅 ':t.indexOf('Shipment / Delivery')===0?'🚚 ':t.indexOf('Address in use')===0?'📍 ':t.indexOf('Products Total')===0?'📦 ':t.indexOf('Shipment Fee')===0?'💵 ':t.indexOf('Delivery Fee')===0?'🚚 ':t.indexOf('Grand Total')===0?'🧾 ':t.indexOf('Open:')===0?'🕑 ':'';d.innerHTML=icon+part;order.appendChild(d);});
   if(typeof showOrderInfo==='function')showOrderInfo();
  }
  var ship=document.getElementById('shipRangeText');

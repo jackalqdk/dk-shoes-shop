@@ -393,15 +393,12 @@ body.dark-mode .desc{color:#aeaeb2 !important}
 </div>
 {% if related %}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Matched Products</h3><a href="/shop?category={{ product.category }}" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
-<div class="car-row" id="matchedRow">
-{% for p in related %}<a href="/product/{{ p.id }}" class="car-card">{% if p.stock is not none and p.stock != '' and p.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}<img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
+<div class="car-row" id="matchedRow">{% for p in related %}<a href="/product/{{ p.id }}" class="car-card pd-card">{% if p.stock is not none and p.stock != '' and p.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}<img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"><div class="pd-card-name">{{ p.name }}</div><div class="pd-card-desc">{{ (p.description or '')|striptags|truncate(55,True) }}</div><div class="pd-card-rate">{% if p.reviews is defined and p.reviews %}<span class="pd-stars">{% set _a=(p.reviews|map(attribute='rating')|sum)/(p.reviews|length) %}{% for i in range(_a|round|int) %}★{% endfor %}{% for i in range(5-(_a|round|int)) %}☆{% endfor %}</span> ({{ p.reviews|length }}){% else %}<span class="pd-notyet">Not yet rated</span>{% endif %}</div><div class="pd-card-price">₦{{ "{:,.0f}".format(p.price or 0) }}</div>{% if p.old_price and p.old_price > p.price %}<div class="pd-card-old"><s>₦{{ "{:,.0f}".format(p.old_price) }}</s> <span>-{{ ((p.old_price-p.price)/p.old_price*100)|int }}%</span></div>{% endif %}</a>{% endfor %}</div>{% endif %}<img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
 </div>
 {% endif %}
 {% if reviewed_products %}
-<div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Customers Review Products</h3><a href="/shop" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
-<div class="car-row" id="reviewRow">
-{% for p in reviewed_products %}<a href="/product/{{ p.id }}" class="car-card"><img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"><p>{{ p.name }}</p><b>₦{{ "{:,.0f}".format(p.price) }}</b></a>{% endfor %}
-</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:13px 0 7px"><h3 style="font-size:14px">Recently Viewed</h3><a href="/shop" style="color:#f68b1e;font-size:11px;font-weight:700;text-decoration:none">See All →</a></div>
+<div class="car-row" id="reviewRow">{% for p in reviewed_products %}<a href="/product/{{ p.id }}" class="car-card pd-card">{% if p.stock is not none and p.stock != '' and p.stock|int <= 0 %}<div class="oos-badge">OUT OF STOCK</div>{% endif %}<img src="{{ img_url(p.image) }}" onerror="this.src='https://via.placeholder.com/140'"><div class="pd-card-name">{{ p.name }}</div><div class="pd-card-desc">{{ (p.description or '')|striptags|truncate(55,True) }}</div><div class="pd-card-rate">{% if p.reviews is defined and p.reviews %}<span class="pd-stars">{% set _a=(p.reviews|map(attribute='rating')|sum)/(p.reviews|length) %}{% for i in range(_a|round|int) %}★{% endfor %}{% for i in range(5-(_a|round|int)) %}☆{% endfor %}</span> ({{ p.reviews|length }}){% else %}<span class="pd-notyet">Not yet rated</span>{% endif %}</div><div class="pd-card-price">₦{{ "{:,.0f}".format(p.price or 0) }}</div>{% if p.old_price and p.old_price > p.price %}<div class="pd-card-old"><s>₦{{ "{:,.0f}".format(p.old_price) }}</s> <span>-{{ ((p.old_price-p.price)/p.old_price*100)|int }}%</span></div>{% endif %}</a>{% endfor %}</div>
 {% endif %}
 </div>
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -1014,6 +1011,70 @@ body.dark-mode #pdMenu a,body.dark-mode #pdMenu button{color:#fff!important}
   upd();setInterval(upd,300);
  }
  var cb=document.querySelector('.contact-btn'); if(cb)cb.innerHTML='&#128222;';
+})();
+</script>
+<style id="PDOPT2">
+.car-row{display:flex!important;gap:8px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding:2px 2px 8px!important;scrollbar-width:none}
+.car-row::-webkit-scrollbar{display:none}
+.pd-card{flex:0 0 calc(50% - 4px)!important;min-width:0!important;max-width:none!important;scroll-snap-align:start;background:#fff!important;border-radius:14px!important;padding:8px!important;box-shadow:0 1px 6px rgba(0,0,0,.05);text-decoration:none!important;color:#222!important;position:relative}
+.pd-card img{width:100%!important;height:132px!important;object-fit:contain!important;background:#fff!important;border-radius:10px!important}
+.pd-card-name{font-size:12.5px;font-weight:700;line-height:1.3;height:32px;overflow:hidden;margin-top:6px}
+.pd-card-desc{font-size:11px;color:#888;line-height:1.3;height:28px;overflow:hidden;margin-top:2px}
+.pd-card-rate{font-size:11px;color:#1a73e8;font-weight:700;margin-top:3px}
+.pd-stars{color:#f5a623;letter-spacing:1px}
+.pd-notyet{color:#999;font-weight:600}
+.pd-card-price{font-size:14px;font-weight:900;color:#f68b1e;margin-top:3px}
+.pd-card-old{font-size:11px;color:#999;margin-top:1px}
+.pd-card-old span{background:#e61601;color:#fff;font-weight:800;padding:1px 5px;border-radius:5px}
+.pd-line{padding:7px 0;border-bottom:1px solid #eee}
+.pd-line:last-child{border-bottom:0}
+.pd-first-review{border-top:1px solid #eee;margin-top:8px}
+.show-reviews{width:100%;background:#fff3e6!important;color:#b35c00!important;padding:11px!important;border-radius:12px!important;text-align:center!important;margin-top:8px}
+body.dark-mode .pd-card{background:#1c1c1e!important;color:#fff!important}
+body.dark-mode .pd-card img{background:#1c1c1e!important}
+body.dark-mode .pd-line,body.dark-mode .pd-first-review{border-color:#2c2c2e!important}
+</style>
+<script id="PDOPT2">
+(function(){
+ function killExtraDots(){
+  document.querySelectorAll('button,a,div,span').forEach(function(e){
+   if(e.id==='pdDots'||e.id==='pdMenu')return;
+   if(e.children.length===0&&(e.textContent.trim()==='\u22ee'||e.textContent.trim()==='...')&&e.closest('.header')===null)e.remove();
+   if((e.className&&String(e.className).indexOf('dkm-newmenu')>=0)||e.id==='dkmNewMenu')e.remove();
+  });
+  var dots=document.querySelectorAll('#pdDots');
+  dots.forEach(function(d,i){if(i>0)d.remove();});
+ }
+ killExtraDots();setInterval(killExtraDots,800);
+ var btn=document.querySelector('.show-reviews'),hidden=document.getElementById('hiddenReviews');
+ if(btn&&hidden&&!document.querySelector('.pd-first-review')){
+  var first=hidden.querySelector('.review');
+  var title=document.createElement('div');title.innerHTML='<b style="font-size:13.5px">⭐ Reviews</b>';
+  btn.parentNode.insertBefore(title,btn);
+  if(first){var clone=first.cloneNode(true);clone.classList.add('pd-first-review');btn.parentNode.insertBefore(clone,btn);first.style.display='none';
+   btn.textContent='Show Reviews';
+   btn.onclick=function(){var o=hidden.classList.toggle('open');btn.textContent=o?'Hide Reviews':'Show Reviews';};
+  }else{btn.style.display='none';var n=document.createElement('p');n.style.cssText='font-size:12px;color:#888;margin-top:6px';n.textContent='Not yet — no reviews posted.';btn.parentNode.insertBefore(n,btn);}
+ }
+ document.querySelectorAll('.box .head').forEach(function(e){
+  var t=e.textContent.trim();
+  if(t.indexOf('Shipment')===0)e.textContent='🚚 '+t;
+  if(t.indexOf('Delivery Fee')===0)e.textContent='📍 '+t;
+  if(t.indexOf('Order')===0)e.textContent='🧾 '+t;
+  if(t.indexOf('Return')===0)e.textContent='↩️ '+t;
+ });
+ var order=document.getElementById('orderInfoBox');
+ if(order&&!order.dataset.lines){
+  order.dataset.lines='1';
+  var head=order.querySelector('.head');var html=order.innerHTML;
+  html=html.replace(/^[\s\S]*?<br>/,'');
+  var parts=html.split(/<br\s*\/?>/i).filter(function(x){return x.replace(/<[^>]*>/g,'').trim();});
+  order.innerHTML='';if(head)order.appendChild(head);
+  parts.forEach(function(part){var d=document.createElement('div');d.className='pd-line';d.innerHTML=part;order.appendChild(d);});
+  if(typeof showOrderInfo==='function')showOrderInfo();
+ }
+ var ship=document.getElementById('shipRangeText');
+ if(ship&&ship.parentNode&&!ship.parentNode.dataset.icon){ship.parentNode.dataset.icon='1';}
 })();
 </script>
 </body>

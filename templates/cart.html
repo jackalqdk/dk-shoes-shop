@@ -673,5 +673,101 @@ document.addEventListener('click',function(e){var m=document.getElementById('abt
 document.querySelectorAll('.dots-btn,.menuBox,.dkm-newmenu').forEach(function(x){x.remove();});
 var _cb=document.querySelector('.contact-btn');if(_cb)_cb.innerHTML='<span style="font-size:26px;line-height:1">&#128222;</span>';
 </script>
+<script>/*CARROW*/
+var ROWQ={};
+if(typeof GROUPS!=='undefined'){Object.keys(GROUPS).forEach(function(id){ROWQ[id]=groupQty(GROUPS[id]);});}
+function rowCard(id){return document.querySelector('.h-card[data-id="'+id+'"]');}
+function ensureGroup(card,id,grid){
+  var holder=document.getElementById('variantData');
+  if(!holder||!card)return false;
+  if(document.querySelector('#variantData .v-row[data-id="'+id+'"]'))return true;
+  Object.keys(grid).forEach(function(k){
+    if(grid[k]<1)return;
+    var a=k.split('||'),s=document.createElement('span');s.className='v-row';
+    s.dataset.id=id;s.dataset.name=card.dataset.name||'';s.dataset.desc=card.dataset.desc||'';
+    s.dataset.img=card.dataset.img||'';s.dataset.price=card.dataset.price||0;s.dataset.old=card.dataset.old||0;
+    s.dataset.allSize=card.dataset.size||'';s.dataset.allColor=card.dataset.color||'';
+    s.dataset.stock=card.dataset.stock||'';s.dataset.size=a[1]||'';s.dataset.color=a[0]||'';
+    s.dataset.qty=grid[k];s.dataset.fee=card.dataset.fee||0;
+    s.dataset.feePosted=(+card.dataset.fee>0)?'1':'0';
+    s.dataset.timeDays=0;s.dataset.timeText=card.dataset.time||'';
+    s.dataset.brand='';s.dataset.condition='';s.dataset.material='';s.dataset.fits='';
+    holder.appendChild(s);
+  });
+  return true;
+}
+function renderRows(){
+  document.querySelectorAll('.h-card[data-id]').forEach(function(card){
+    var id=+card.dataset.id,q=ROWQ[id]||0;
+    var isVar=!!((card.dataset.size||'').trim()||(card.dataset.color||'').trim());
+    var out=card.dataset.stock!==''&&+card.dataset.stock<=0;
+    var old=card.querySelector('.h-add,.simple-qty');
+    if(!old)return;
+    var el;
+    if(out){
+      el=document.createElement('button');el.type='button';el.className='h-add';
+      el.disabled=true;el.textContent='Sold Out';
+    }else if(q>0){
+      el=document.createElement('span');el.className='simple-qty';
+      el.innerHTML='<button type="button" class="s-minus on">-</button><span>'+q+'</span><button type="button">+</button>';
+      var btns=el.querySelectorAll('button');
+      if(isVar){
+        btns[0].onclick=function(){openVariantCart(id,btns[0]);};
+        btns[1].onclick=function(){openVariantCart(id,btns[1]);};
+        el.querySelector('span').onclick=function(){openVariantCart(id,el);};
+      }else{
+        btns[0].onclick=function(){simpleRowChange(id,-1,card);};
+        btns[1].onclick=function(){simpleRowChange(id,1,card);};
+      }
+    }else{
+      el=document.createElement('button');el.type='button';el.className='h-add';
+      el.textContent='Add to Cart';
+      el.onclick=isVar?function(){openVariantCart(id,el);}:function(){simpleRowChange(id,1,card);};
+    }
+    old.replaceWith(el);
+  });
+}
+function simpleRowChange(id,delta,card){
+  var q=ROWQ[id]||0,nq=q+delta;
+  if(nq<0)return;
+  if(delta>0&&card.dataset.stock!==''&&nq>+card.dataset.stock){
+    alert('Only '+card.dataset.stock+' left in stock.');return;
+  }
+  var url=delta>0?'/add-to-cart/'+id:(nq===0?'/remove-from-cart/'+id:'/decrease-cart/'+id);
+  postForm(url,{quantity:1,size:'',color:'',
+    shipment_fee:card.dataset.fee||0,shipping_time:card.dataset.time||'',
+    addr_type:(document.getElementById('addrType')||{}).value||'pickup'})
+  .then(function(j){
+    if(j&&j.success===false){alert(j.message||'Could not add');return;}
+    ROWQ[id]=nq;
+    if(document.getElementById('cartGroups')){
+      if(nq>0&&!document.querySelector('#variantData .v-row[data-id="'+id+'"]')){
+        ensureGroup(card,id,{'||':nq});
+      }else if(typeof GROUPS!=='undefined'&&GROUPS[id]){
+        _vGrid={'||':nq};syncVariantData(id);
+      }
+      buildCart();
+    }else{
+      var b=document.getElementById('cartBadge');
+      if(b){var n=(+b.textContent||0)+delta;b.textContent=n;b.style.display=n?'flex':'none';}
+    }
+    renderRows();
+  }).catch(function(){alert('Could not add, try again');});
+}
+window.updateRowBtns=renderRows;
+var _origConfirmVariant=confirmVariant;
+confirmVariant=function(goCart){
+  var id=_vId,t=_vTotal(),from=_vFromCart;
+  if(!from&&!t){_origConfirmVariant(goCart);return;}
+  ROWQ[id]=t;
+  if(!from&&t>0){
+    var card=rowCard(id);
+    if(card)ensureGroup(card,id,JSON.parse(JSON.stringify(_vGrid)));
+  }
+  _origConfirmVariant(goCart);
+  setTimeout(renderRows,700);
+};
+renderRows();
+</script>
 </body>
 </html>

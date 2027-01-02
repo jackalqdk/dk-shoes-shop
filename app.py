@@ -971,7 +971,7 @@ def cart():
     session["delivery_addr_type"] = _st if _st in ("pickup", "owner") and (_st == "pickup" or _owner_addr2) else ("owner" if _owner_addr2 and "Zoo Road" not in _owner_addr2 and "Amana Plaza" not in _owner_addr2 else "pickup")
     if session["delivery_addr_type"] == "owner":
         session["delivery_address_choice"] = _owner_addr2
-    return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session["delivery_addr_type"], delivery_address_choice=session.get("delivery_address_choice", ""), wishlist_items=wishlist_items, recent_items=recent_items, matched_items=matched_items, owner_address=_owner_addr2)
+    return render_template("cart.html", products=products, total=total, shipment_total=shipment_total, grand_total=grand_total, delivery_addr_type=session["delivery_addr_type"], delivery_address_choice=session.get("delivery_address_choice", ""), wishlist_items=wishlist_items, recent_items=recent_items, matched_items=matched_items, owner_address=_owner_addr2, user=_u2)
 
 @app.route("/add-to-cart/<int:product_id>", methods=["POST"])
 def add_to_cart(product_id):

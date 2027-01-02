@@ -214,7 +214,7 @@ body.dark-mode .addr-box{background:#14251a}
 <div class="opt {% if session.get('delivery_addr_type') == 'pickup' %}sel{% endif %}"><b>My Pickup Station</b><p>Pick up nearby</p></div>
 </div>
 <div class="addr-text"><b>{{ user.name }}</b><br>{{ user.phone if user.phone else 'No phone yet' }}{% if user.state or user.lga %}<br>{{ user.state or '' }}{% if user.state and user.lga %} / {% endif %}{{ user.lga or '' }}{% endif %}<br><span id="savedLocationText">{{ user.area or user.google_address or user.address or 'No address saved yet. Tap Edit to add.' }}</span></div>
-<span class="selected-badge" id="selectedBadge" style="display:none"></span>
+<span class="selected-badge" id="selectedBadge"></span>
 <div id="savedDeliveryFeeBox" class="fee-box" style="display:none">Delivery fee = <b id="savedDeliveryFeeAmount"></b></div>
 </div>
 <div class="card hidden" id="editProfileCard">
@@ -395,7 +395,7 @@ function copySavedAddress(){navigator.clipboard.writeText(document.getElementByI
 function checkGoogleAddr(){let g=document.getElementById('googleAddress').value;let city=feeForText(g);if(city&&!stateSel.value){document.getElementById('deliveryCityName').innerText=city;document.getElementById('deliveryFeeAmount').innerText='₦'+DELIVERY_FEES[city].toLocaleString();document.getElementById('deliveryFeeBox').style.display='block';}else{updateDeliveryFee();}}
 function buildAddress(){document.getElementById('deliveryAddrType').value='owner';var landmark=document.getElementById('googleAddress').value.trim();var lga=document.getElementById('lgaSelect').value;var st=document.getElementById('stateSelect').value;var line1=[st,lga].filter(Boolean).join(', ');document.getElementById('finalAddress').value=line1+(landmark?' | '+landmark:'');return true;}
 window.addEventListener('scroll',function(){document.getElementById('upBtn').style.display=window.scrollY>300?'block':'none';});
-(function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup=false;let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
+(function(){let saved=document.getElementById('savedLocationText').innerText||'';let isPickup={{ 'true' if session.get('delivery_addr_type')=='pickup' else 'false' }};let type=isPickup?'pickup':'owner';document.querySelectorAll('input[name="addr_choice"]').forEach(function(r){r.checked=r.value===type;});showAddr(type);document.getElementById('selectedBadge').innerText=isPickup?'Selected: My Pickup Station':'Selected: My Address';
 if(!isPickup&&saved&&!saved.includes('No address')){document.getElementById('googleAddress').value=saved.indexOf(' | ')>=0?saved.split(' | ')[1]:saved;let city=feeForText(saved);if(city){stateSel.value=city;loadLGAs();updateDeliveryFee();}}
 let box=document.getElementById('savedDeliveryFeeBox');
 if(isPickup){document.getElementById('savedDeliveryFeeAmount').innerText='FREE';box.style.display='block';}

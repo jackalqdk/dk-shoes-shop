@@ -1951,8 +1951,15 @@ def profile():
             _at = "owner"; session["delivery_addr_type"] = "owner"
             user.address = _addr
             session["delivery_address_choice"] = _addr
+        if request.form.get("state", "").strip(): user.state = request.form.get("state", "").strip()
+        if request.form.get("lga", "").strip(): user.lga = request.form.get("lga", "").strip()
+        if request.form.get("google_address", "").strip():
+            user.area = request.form.get("google_address", "").strip()
+            user.google_address = request.form.get("google_address", "").strip()
         try:
             db.session.commit()
+            if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+                return jsonify({"success": True, "delivery_addr_type": session.get("delivery_addr_type")})
             flash("Address saved successfully.")
         except Exception as e:
             db.session.rollback()

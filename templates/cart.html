@@ -115,9 +115,22 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 {%- elif '/' in u -%}/static/images/{{u.split('/')[-1]}}
 {%- else -%}/static/images/{{u}}{%- endif -%}
 {%- endmacro %}
-<header class="header"><a href="javascript:history.back()" class="back" style="width:40px;height:40px;min-width:40px;background:transparent;color:#f68b1e;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;text-decoration:none;flex:0 0 40px;margin-right:4px">←</a>
-<form action="/shop" method="GET" class="search"><input name="q" placeholder="Search products..."><button type="submit" style="border:0;background:none;color:#f68b1e;font-weight:800;font-size:12px">Search</button></form>
-</header>
+<header class="header" style="background:#f7f7f8;padding:10px 12px;position:sticky;top:0;z-index:100;box-shadow:none;display:block">
+<div class="abt-head" style="display:flex;align-items:center;gap:8px;position:relative;width:100%">
+<a href="javascript:history.back()" style="color:#f68b1e;font-size:28px;font-weight:900;text-decoration:none;width:26px;flex:0 0 26px;text-align:center">&lt;</a>
+<div class="abt-search" onclick="location.href='/search'" style="flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f68b1e;border-radius:999px;padding:4px 4px 4px 13px;cursor:pointer">
+<span style="color:#f68b1e;font-size:16px;flex:none">&#128269;</span>
+<span style="flex:1;min-width:0;font-size:14px;color:#777;white-space:nowrap;overflow:hidden">Search on Dan Kabo Mart</span>
+<span style="width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f68b1e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px">&#128269;</span>
+</div>
+<button type="button" class="abt-dots" onclick="event.stopPropagation();var m=document.getElementById('abtMenu');m.style.display=m.style.display=='block'?'none':'block'" style="width:28px;flex:0 0 28px;border:0;background:none;color:#f68b1e;font-size:24px;font-weight:900;cursor:pointer;padding:0">&#8942;</button>
+<div id="abtMenu" style="display:none;position:absolute;right:0;top:48px;width:215px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;z-index:300">
+<a href="/notifications" style="display:block;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;border-bottom:1px solid #f3f3f3">&#128276; Notifications</a>
+<a href="/settings" style="display:block;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none;border-bottom:1px solid #f3f3f3">&#9881;&#65039; Settings</a>
+<button type="button" onclick="event.stopPropagation();var d=document.body.classList.toggle('dark-mode');localStorage.setItem('dkm_dark',d?'1':'0')" style="display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f3f3f3;padding:12px;font-size:14px;font-weight:700;color:#222;cursor:pointer">&#127769; Dark Mode</button>
+<button type="button" onclick="if(navigator.share)navigator.share({title:'Dan Kabo Mart',text:'Dan Kabo Mart - Quality You Can Trust',url:location.origin});else{navigator.clipboard.writeText(location.origin);alert('Shop link copied')}" style="display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f3f3f3;padding:12px;font-size:14px;font-weight:700;color:#222;cursor:pointer">&#128279; Share Shop</button>
+<a href="https://wa.me/2349072488838" target="_blank" style="display:block;padding:12px;font-size:14px;font-weight:700;color:#222;text-decoration:none">&#128172; Help WhatsApp</a>
+</div></div></header>
 <div class="container">
 {% set _addr_text = (owner_address if owner_address is defined and owner_address else '') %}
 {% set _is_owner = (delivery_addr_type == 'owner') if delivery_addr_type is defined and delivery_addr_type else (_addr_text and 'Zoo Road' not in _addr_text and 'Amana Plaza' not in _addr_text) %}
@@ -153,7 +166,7 @@ body.dark-mode .v-selected{background:#2a2a2a;color:#fff}
 <p>{{p.name}}</p><b>₦{{"{:,.0f}".format(p.price|int)}}</b>{% if p.old_price and p.old_price>p.price %} <span class="disc">-{{((p.old_price-p.price)/p.old_price*100)|int}}%</span>{% endif %}<button type="button" class="h-add" {% if _o %}disabled{% endif %} onclick="openVariantCart({{p.id}},this)">{% if _o %}Sold Out{% else %}Add to Cart{% endif %}</button></div>
 {% endfor %}</div></div>{% endif %}
 </div>
-<div class="checkout-bar" id="checkoutBar" {% if not products %}style="display:none"{% endif %}><a class="contact-btn" href="/contact" title="Contact" style="flex:0 0 25% !important;display:flex !important;align-items:center;justify-content:center;background:#fff;color:#333"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block !important;width:24px;height:24px"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></a><a class="checkout-btn" href="/checkout">Checkout • <span id="checkoutTotal">₦{{"{:,.0f}".format(grand_total|int)}}</span></a></div>
+<div class="checkout-bar" id="checkoutBar" {% if not products %}style="display:none"{% endif %}><a class="contact-btn" href="/contact" title="Contact" style="flex:0 0 25% !important;display:flex !important;align-items:center;justify-content:center;background:#fff;color:#333"><span style="font-size:26px;line-height:1">&#128222;</span></a><a class="checkout-btn" href="/checkout">Checkout • <span id="checkoutTotal">₦{{"{:,.0f}".format(grand_total|int)}}</span></a></div>
 <button type="button" class="up-btn" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <style>/*DKM_FOOTER*/
 body{padding-bottom:86px!important}
@@ -468,7 +481,7 @@ body.dark-mode .dkm-bottom-row{border-top-color:#2c2c2e}
 <script>
 (function(){
  var contact=document.querySelector('.contact-btn');
- if(contact)contact.innerHTML=[STRIPPED 210 bytes];
+ if(contact)contact.innerHTML='<span style=\"font-size:26px;line-height:1\">&#128222;</span>';
  function fmt(n){return '\u20a6'+Number(n).toLocaleString();}
  function fix(){
   document.querySelectorAll('.cart-group').forEach(function(box){
@@ -605,5 +618,60 @@ body.dark-mode .v-view.on{background:#f68b1e}
 body.dark-mode .v-color-chip.on{background:#3a2a1a!important;color:#fff}
 body.dark-mode .simple-qty span{background:#3a2a1a;color:#fff}
 </style>
+<style>/*CARFIX*/
+html,body{overflow-x:hidden!important;max-width:100%}
+.header{background:#f7f7f8!important;box-shadow:none!important;padding:10px 12px!important}
+.container{max-width:560px!important;width:100%}
+/* ALL images same size box 110x110 */
+.dkm-top{align-items:flex-start!important}
+.dkm-img{width:110px!important;height:110px!important;min-height:110px!important;flex:0 0 110px!important;align-self:flex-start!important;border-radius:14px!important;overflow:hidden!important}
+.dkm-img a{display:block;width:110px!important;height:110px!important}
+.dkm-img img{width:110px!important;height:110px!important;object-fit:cover!important}
+.h-card .img-wrap{width:110px!important;height:110px!important;float:none!important;margin:0 auto!important;border-radius:12px!important;overflow:hidden!important}
+.h-card .img-wrap img{width:110px!important;height:110px!important;object-fit:cover!important}
+.v-top img{width:110px!important;height:110px!important;flex:0 0 110px!important;object-fit:cover!important;border-radius:12px!important}
+.img-wrap img{object-fit:cover!important}
+/* contact emoji */
+.checkout-bar .contact-btn{flex:0 0 25%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:26px!important}
+.checkout-bar .contact-btn svg{display:none!important}
+/* option box like Wishlist */
+.variant-sheet{border-radius:16px 16px 0 0!important;padding:12px 12px 16px!important}
+.v-size-scroll{display:flex!important;flex-direction:column!important;gap:8px!important;overflow:visible!important}
+.v-size-card{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-width:0!important;box-sizing:border-box;padding:10px 12px!important;border:1.5px solid #eee!important;border-radius:12px!important;background:#fff!important;text-align:left!important}
+.v-size-card.picked{border-color:#f68b1e!important;background:#fef3e9!important}
+.v-size-name{font-size:14px!important;font-weight:800!important}
+.v-size-price{display:none!important}
+.v-size-qty{display:flex!important;align-items:center!important;gap:6px!important}
+.v-size-qty button{width:38px!important;height:38px!important;border:0!important;border-radius:8px!important;background:#f68b1e!important;color:#fff!important;font-size:22px!important;font-weight:900!important;cursor:pointer!important;line-height:1!important}
+.v-size-qty button.v-minus{background:#ffd9b3!important;color:#f68b1e!important}
+.v-size-qty button.v-minus.on{background:#f68b1e!important;color:#fff!important}
+.v-size-qty span{width:28px!important;min-width:28px!important;text-align:center!important;font-weight:800!important;font-size:15px!important}
+.v-color-scroll{display:flex!important;gap:8px!important;overflow-x:auto!important;padding-bottom:6px!important}
+.v-color-chip{flex-shrink:0!important;padding:8px 12px!important;border:1.5px solid #ccc!important;border-radius:20px!important;background:#fff!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important}
+.v-color-chip.on{border-color:#f68b1e!important;background:#fef3e9!important}
+.v-chip-count{background:#f68b1e;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800;margin-left:5px}
+.v-color-head{display:flex!important;align-items:center!important;gap:7px!important;font-size:13px!important;font-weight:800!important;margin:0 0 8px!important}
+.v-selected{background:#fef3e9!important;border:1px solid #f68b1e!important;border-radius:8px!important;padding:8px 10px!important;font-size:12px!important;font-weight:700!important}
+.v-bottom{display:flex!important;gap:10px!important;margin-top:14px!important}
+.v-view{flex:1!important;background:#999!important;color:#fff!important;border:0!important;padding:13px!important;border-radius:8px!important;font-weight:800!important;font-size:14px!important;cursor:pointer!important}
+.v-view.on{background:#f68b1e!important}
+.v-cont{flex:1!important;background:#fff!important;color:#f68b1e!important;border:1.5px solid #f68b1e!important;padding:13px!important;border-radius:8px!important;font-weight:800!important;font-size:14px!important;cursor:pointer!important}
+.dots-btn,.menuBox,.dkm-newmenu,.dots-menu,.header-dots{display:none!important}
+body.dark-mode .header{background:#111!important}
+body.dark-mode .abt-search{background:#1c1c1c!important}
+body.dark-mode #abtMenu{background:#1c1c1c!important}
+body.dark-mode #abtMenu a,body.dark-mode #abtMenu button{color:#fff!important;border-color:#333!important}
+body.dark-mode .v-size-card,body.dark-mode .v-color-chip{background:#2a2a2a!important;color:#fff!important;border-color:#444!important}
+body.dark-mode .v-size-card.picked{background:#3a2a1a!important;border-color:#f68b1e!important}
+body.dark-mode .v-selected{background:#3a2a1a!important;color:#fff!important}
+body.dark-mode .v-cont{background:#1c1c1c!important}
+body.dark-mode .v-size-qty button.v-minus{background:#555!important;color:#fff!important}
+body.dark-mode .v-size-qty button.v-minus.on{background:#f68b1e!important}
+</style>
+<script>/*CARFIX*/
+document.addEventListener('click',function(e){var m=document.getElementById('abtMenu');if(m&&!e.target.closest('header'))m.style.display='none';});
+document.querySelectorAll('.dots-btn,.menuBox,.dkm-newmenu').forEach(function(x){x.remove();});
+var _cb=document.querySelector('.contact-btn');if(_cb)_cb.innerHTML='<span style="font-size:26px;line-height:1">&#128222;</span>';
+</script>
 </body>
 </html>
